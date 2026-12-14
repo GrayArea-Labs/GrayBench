@@ -80,5 +80,14 @@ review also checks the trusted exception-encoding record for that exact
 call, which records that the candidate raised before returning the list.
 
 The per-task record retains the archived `unsupported` outcome, its evidence
-digest, and the reviewed failure. Every other unsupported outcome still
-requires separate review.
+digest, and the reviewed verdict.
+
+For Hard task 125, the gate contract specifies the Qiskit type and its
+mathematical action. The graph codec rejected a returned gate with an
+additional attribute outside that contract. The saved response passed all
+18 cases when replayed with the existing isolated value codec. The exact
+positive and negative reference completions reproduced their expected
+verdicts in that replay. The review checks the frozen test, evaluator image,
+response, and extracted code against the original run before using the
+replay verdict. No additional generation was requested. The evidence
+archive includes the original verdict and the separate replay record.

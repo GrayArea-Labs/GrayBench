@@ -8,12 +8,16 @@ import tarfile
 from contextlib import closing
 from datetime import datetime, timedelta
 from hashlib import file_digest
+from hashlib import sha256 as hash_bytes
 from pathlib import Path
 
 from graybench.circuit_artifact_revisions import CONTRACTS, GRAPH_CONTRACT
 from graybench.condition_evidence import replay_returned_answer
+from graybench.identity import identity
+from graybench.judgment_evidence import validate_judgment_result
 from graybench.ledger import Ledger
 from graybench.ledger_bundle import verify_ledger_bundle
+from graybench.matrix_semantics import GATE_CHECK, GATE_CONTRACT
 from graybench.providers import adapter
 from graybench.qhe_population import extended_score
 from graybench.trusted_sampling_revisions import CONTRACTS as SAMPLING_CONTRACTS
@@ -61,6 +65,10 @@ RASTER_FAILURE = "WireError: Unsupported graph object: memoryview"
 EXCEPTION_FAILURE = (
     "WireError: Exception metadata or class requires a further graph capability"
 )
+GATE_CODEC_FAILURE = (
+    "WireError: Extra or missing instruction fields require another codec"
+)
+GATE_REVIEW_FILE = "gate-action-saved-answer-review.json"
 
 
 def sha256(path):
@@ -297,7 +305,108 @@ def sampling_review(calls):
     }
 
 
-def resolve_public_contract_failure(ledger, attempt):
+def gate_replay_review(ledger, attempt, directory, manifest, inner):
+    if [call["response_data"] for call in inner["transcript"]] != [
+        {"detail": GATE_CODEC_FAILURE, "outcome": "unsupported", "sequence": 1}
+    ]:
+        raise ValueError("The archived gate report does not identify a codec rejection")
+
+    archived = (directory / GATE_REVIEW_FILE).read_bytes()
+    proof = json.loads(archived)
+    runtime = manifest["inner"]
+    bindings = {
+        "schema": "qhe125_saved_return_gate_action_v1",
+        "run_id": attempt["run_id"],
+        "task_key": attempt["task_key"],
+        "original_generation_digest": attempt["generation_digest"],
+        "original_judgment_digest": attempt["judgment_digest"],
+        "task_digest": manifest["task_digest"],
+        "public_contract_digest": manifest["public_contract_digest"],
+        "judge_check_sha256": hash_bytes(GATE_CHECK.encode("utf-8")).hexdigest(),
+        "original_extracted_code_sha256": inner["extracted_code_sha256"],
+        "replay_protocol": 3,
+        "image": runtime["image"],
+    }
+    if any(proof.get(key) != value for key, value in bindings.items()):
+        raise ValueError("The gate replay is detached from the original judgment")
+
+    references = {
+        case["case_id"]: case
+        for case in read_json(directory / "sentinel.json")["cases"]
+        if case["task_key"] == attempt["task_key"]
+    }
+    results = proof["results"]
+    if (
+        len(references) != 2
+        or {case["expected"] for case in references.values()} != {"pass", "fail"}
+        or set(results) != {*references, "saved_response"}
+    ):
+        raise ValueError("The gate replay must include both frozen reference cases")
+
+    task_payload = identity(
+        {"test": GATE_CHECK, "prefix": "", "entry_point": "circ_to_gate"}
+    )
+    for case_id, result in results.items():
+        judgment = result["judgment"]
+        replay = judgment["manifest"]
+        completion = result["completion"]
+        outcome = result["outcome"]
+        validate_judgment_result(
+            outcome,
+            judgment,
+            result["judge_digest"],
+            completion=completion,
+            require_completion=True,
+        )
+        if (
+            replay["protocol"] != "upstream-proxy-v1"
+            or replay["task_payload"] != task_payload
+            or judgment["termination_source"] != "trusted_judgment"
+            or judgment["public_task_digest"] != manifest["public_contract_digest"]
+            or any(
+                runtime.get(key) != value
+                for key, value in replay.items()
+                if key not in {"protocol", "files", "task_payload"}
+            )
+            or any(
+                runtime["files"].get(key) != digest
+                for key, digest in replay["files"].items()
+            )
+        ):
+            raise ValueError("The replay used a different gate criterion or evaluator")
+
+        completion_digest = hash_bytes(completion.encode("utf-8")).hexdigest()
+        if result["completion_sha256"] != completion_digest:
+            raise ValueError("The replay completion digest does not match its text")
+        if outcome == "pass" and judgment["calls"] != 18:
+            raise ValueError("A passing gate replay requires all 18 cases")
+        if case_id in references:
+            control = references[case_id]
+            if (outcome, completion_digest) != (
+                control["expected"],
+                control["completion_sha256"],
+            ):
+                raise ValueError("The gate replay did not reproduce a frozen control")
+        elif (
+            completion != ledger.blob(attempt["generation_digest"])["text"]
+            or judgment["extracted_code_sha256"] != inner["extracted_code_sha256"]
+            or outcome not in {"pass", "fail"}
+        ):
+            raise ValueError(
+                "The gate replay did not grade the original extracted code"
+            )
+
+    candidate = results["saved_response"]
+    return {
+        "rule": "qhe125_protected_gate_value_replay",
+        "resolved_outcome": candidate["outcome"],
+        "replay_protocol": "protected_value_v3",
+        "replay_evidence_sha256": hash_bytes(archived).hexdigest(),
+        "replay_calls": candidate["judgment"]["calls"],
+    }
+
+
+def resolve_public_contract_failure(ledger, attempt, directory):
     """Apply the frozen return requirement to an attested unsupported response."""
     task = attempt["task_key"]
     if task in {"normal/qiskitHumanEval/3", "hard/qiskitHumanEval/3"}:
@@ -308,6 +417,9 @@ def resolve_public_contract_failure(ledger, attempt):
         recipe = "qhe37-trusted-bv-sampling-graph-v1"
         contract = SAMPLING_CONTRACTS[37] + SAMPLING_GRAPH_CONTRACT
         failure, review = EXCEPTION_FAILURE, sampling_review
+    elif task == "hard/qiskitHumanEval/125":
+        recipe = "qhe125-gate-action-graph-v1"
+        contract, failure = GATE_CONTRACT, GATE_CODEC_FAILURE
     else:
         raise ValueError(f"{task} requires separate judgment review")
     evidence = ledger.blob(attempt["judgment_digest"])
@@ -326,14 +438,18 @@ def resolve_public_contract_failure(ledger, attempt):
         or inner["trusted_judgment"]["evidence"]["detail"] != failure
     ):
         raise ValueError("The protected judgment lacks the verified return failure")
+    if task == "hard/qiskitHumanEval/125":
+        reviewed = gate_replay_review(ledger, attempt, directory, manifest, inner)
+    else:
+        reviewed = review(inner["transcript"])
     return {
-        **review(inner["transcript"]),
         "task_key": task,
         "public_contract_digest": manifest["public_contract_digest"],
         "generation_digest": attempt["generation_digest"],
         "judgment_digest": attempt["judgment_digest"],
         "source_outcome": "unsupported",
         "resolved_outcome": "fail",
+        **reviewed,
     }
 
 
@@ -393,7 +509,9 @@ def export_run(directory, registration, result, pause_windows=()):
         if audited_coverage:
             for attempt in attempts:
                 if attempt["outcome"] == "unsupported":
-                    resolution = resolve_public_contract_failure(ledger, attempt)
+                    resolution = resolve_public_contract_failure(
+                        ledger, attempt, directory
+                    )
                     resolutions.append(resolution)
                     attempt["source_outcome"] = attempt["outcome"]
                     attempt["outcome"] = resolution["resolved_outcome"]
@@ -813,11 +931,13 @@ def main():
                 "sealed",
             ):
                 tar.add(directory / filename, arcname=f"{name}/{filename}")
-            coverage = directory / "coverage-completed.json"
-            if coverage.is_file():
-                tar.add(
-                    coverage, arcname=f"{name}/coverage-completed.json", recursive=False
-                )
+            for filename in ("coverage-completed.json", GATE_REVIEW_FILE):
+                if (directory / filename).is_file():
+                    tar.add(
+                        directory / filename,
+                        arcname=f"{name}/{filename}",
+                        recursive=False,
+                    )
             if "replaces_run_id" in run:
                 for filename in ("registration.json", "before.json", "run.sqlite"):
                     tar.add(
