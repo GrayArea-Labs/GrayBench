@@ -23,8 +23,24 @@ LEFT JOIN generations g ON g.attempt_id=a.id
 LEFT JOIN judgments j ON j.sample_id=s.id AND j.judge_digest=? AND g.content IS NOT NULL
 WHERE s.run_id=? ORDER BY s.task_key,s.replicate,a.ordinal
 """
-TIMINGS = ("first_text_ms", "last_text_ms", "terminal_ms", "total_ms")
+TIMINGS = (
+    "headers_ms",
+    "first_body_chunk_ms",
+    "first_text_ms",
+    "last_text_ms",
+    "visible_text_span_ms",
+    "terminal_ms",
+    "total_ms",
+)
 RATES = ("output_tokens_per_second_end_to_end", "ollama_decode_tokens_per_second")
+TOKEN_FIELDS = (
+    "input_tokens",
+    "output_tokens",
+    "reported_cache_read_input_tokens",
+    "reported_cache_creation_input_tokens",
+    "reported_reasoning_tokens",
+    "reported_total_tokens",
+)
 
 
 def sha256(path):
@@ -68,6 +84,8 @@ def timing_statistics(rows):
 
 def export_attempt(ledger, protocol, provider, row, model, view):
     evidence = ledger.blob(row["evidence"]) if row["evidence"] else {}
+    capture = evidence.get("stream_capture") or {}
+    chunks = capture.get("chunks") or []
     request = ledger.blob(row["request"])
     body = request.get("body", {})
     if body.get("stream") is not True or body.get("tools"):
@@ -93,6 +111,8 @@ def export_attempt(ledger, protocol, provider, row, model, view):
         "tools_available": False,
         "wire_bytes": evidence.get("wire_bytes"),
         "decoded_bytes": evidence.get("response_bytes"),
+        "request_dispatched_at_utc": capture.get("started_at_utc"),
+        "first_body_chunk_ms": milliseconds(chunks[0][1]) if chunks else None,
     }
     if row["generation"] is None:
         export["error_type"] = evidence.get("error_type")
@@ -109,19 +129,38 @@ def export_attempt(ledger, protocol, provider, row, model, view):
     reasoning = output_detail.get(
         "reasoning_tokens", output_detail.get("thinking_tokens")
     )
+    input_detail = usage.get("input_tokens_details") or {}
+    cache_read = (
+        usage.get("prompt_eval_cached_count")
+        if local
+        else input_detail.get("cached_tokens", usage.get("cache_read_input_tokens"))
+    )
+    cache_creation = input_detail.get(
+        "cache_write_tokens", usage.get("cache_creation_input_tokens")
+    )
     total_tokens = usage.get("total_tokens")
+    first_text = telemetry["first_text_ns"]
+    last_text = telemetry["last_text_ns"]
+    if (first_text is None) != (last_text is None):
+        raise ValueError("The replay did not bind both visible text timestamps")
     export.update(
         returned_model=generation.returned_model,
         finish_reason=generation.finish_reason,
         visible_answer_chars=len(generation.text),
         input_tokens=input_tokens,
         output_tokens=output_tokens,
+        reported_cache_read_input_tokens=cache_read,
+        reported_cache_creation_input_tokens=cache_creation,
         reported_reasoning_tokens=reasoning,
         reported_total_tokens=total_tokens,
         token_usage=usage,
+        request_dispatched_at_utc=telemetry["started_at_utc"],
         headers_ms=milliseconds(telemetry["headers_ns"]),
-        first_text_ms=milliseconds(telemetry["first_text_ns"]),
-        last_text_ms=milliseconds(telemetry["last_text_ns"]),
+        first_text_ms=milliseconds(first_text),
+        last_text_ms=milliseconds(last_text),
+        visible_text_span_ms=milliseconds(last_text - first_text)
+        if first_text is not None
+        else None,
         terminal_ms=milliseconds(telemetry["terminal_ns"]),
         total_ms=milliseconds(telemetry["total_ns"]),
         stream_chunks=telemetry["chunks"],
@@ -148,9 +187,16 @@ def export_attempt(ledger, protocol, provider, row, model, view):
     return export
 
 
-def export_run(root, registration, result):
+def export_run(directory, registration, result):
     name = registration["name"]
-    directory = root / name
+    if result["run_id"] != registration["run_id"]:
+        raise ValueError(f"{name} outcome differs from its frozen run ID")
+    for filename, field in (
+        ("setup.json", "setup_sha256"),
+        ("sentinel.json", "sentinel_sha256"),
+    ):
+        if sha256(directory / filename) != registration[field]:
+            raise ValueError(f"{name} {filename} differs from its frozen registration")
     manifest_sha = result["manifest_sha256"]
     bundle = directory / "sealed"
     verify_ledger_bundle(bundle, expected_manifest_digest=manifest_sha)
@@ -183,9 +229,21 @@ def export_run(root, registration, result):
         == report["passes"]
     )
     assert all(row["returned_model"] == protocol.model.model for row in scored)
+    token_reports = {
+        field: [r[field] for r in scored if type(r.get(field)) is int]
+        for field in TOKEN_FIELDS
+    }
     return attempts, {
         "model": registration["model"],
         "view": registration["view"],
+        "run_id": run_id,
+        "protocol_digest": protocol.digest,
+        "judge_digest": protocol.judge_digest,
+        "dataset_digest": protocol.dataset_digest,
+        "runtime_digest": protocol.runtime_digest,
+        "dataset_pin": report.get("dataset_pin"),
+        "extraction_policy": report.get("extraction_policy"),
+        "controls": report.get("sentinels"),
         "score_status": "development_only",
         "passes": report["passes"],
         "tasks": registration["tasks"],
@@ -197,19 +255,71 @@ def export_run(root, registration, result):
         "concurrent_requests_per_model": 1,
         "attempts": len(attempts),
         "provider_counted_tokens": {
-            field: sum(r[field] for r in scored if type(r.get(field)) is int)
-            for field in ("input_tokens", "output_tokens", "reported_reasoning_tokens")
+            field: sum(values) if values else None
+            for field, values in token_reports.items()
+        },
+        "provider_token_reports": {
+            field: len(values) for field, values in token_reports.items()
         },
         "telemetry": timing_statistics(scored),
     }
 
 
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def choose_runs(root, registered, results, recovery):
+    recovered = read_json(recovery / "recovery-summary.json") if recovery else {}
+    choices = []
+    used_recovery = set()
+    for former in registered:
+        name = former["name"]
+        result = results[name]
+        directory = root / name
+        if result["stage"] == "sealed":
+            choices.append((directory, former, result))
+            continue
+        if name not in recovered or recovered[name]["stage"] != "sealed":
+            raise ValueError(f"{name} is still held")
+        # Accept only a pre-dispatch replacement with identical frozen inputs.
+        # A run containing attempts cannot be substituted by this workflow.
+        with closing(Ledger(directory / "run.sqlite", readonly=True)) as ledger:
+            ledger.verify()
+            controls = ledger.sentinel_status(former["run_id"])
+            attempts = ledger.db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+        if controls["before"] != "failed" or attempts:
+            raise ValueError(f"{name} is ineligible for pre-dispatch recovery")
+        candidate = recovery / name
+        new = read_json(candidate / "registration.json")
+        if new["replaces_run_id"] != former["run_id"] or any(
+            new[key] != former[key] for key in former if key != "run_id"
+        ):
+            raise ValueError(f"{name} replacement differs from its frozen registration")
+        if (
+            new["original_dispatched_attempts"] != attempts
+            or new["original_before_report_digest"] != controls["reports"]["before"]
+        ):
+            raise ValueError(
+                f"{name} replacement metadata differs from its predecessor"
+            )
+        choices.append((candidate, new, recovered[name]))
+        used_recovery.add(name)
+    if used_recovery != set(recovered):
+        raise ValueError(
+            "Recovery contains results outside the set of selected replacements"
+        )
+    return choices
+
+
 def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("campaign_directory", type=Path)
-    root = options.parse_args().campaign_directory
-    registration = json.loads((root / "campaign-registered.json").read_bytes())
-    results = json.loads((root / "campaign-summary-verified.json").read_bytes())
+    options.add_argument("--control-recovery", type=Path)
+    args = options.parse_args()
+    root = args.campaign_directory
+    registration = read_json(root / "campaign-registered.json")
+    results = read_json(root / "campaign-summary-verified.json")
     registered = registration["registrations"]
     names = {run["name"] for run in registered}
     planned = sum(run["tasks"] for run in registered)
@@ -220,12 +330,11 @@ def main():
         or planned != registration["planned"]
     ):
         raise ValueError("Export requires every run from the frozen campaign roster")
+    choices = choose_runs(root, registered, results, args.control_recovery)
     rows, summaries = [], {}
-    for run in registration["registrations"]:
+    for directory, run, result in choices:
         name = run["name"]
-        if results[name]["stage"] != "sealed":
-            raise ValueError(f"{name} is still held")
-        attempts, summary = export_run(root, run, results[name])
+        attempts, summary = export_run(directory, run, result)
         rows.extend(attempts)
         summaries[name] = summary
         print(f"Verified {name} ({summary['passes']}/{summary['tasks']})", flush=True)
@@ -235,12 +344,27 @@ def main():
         "source_commit": registration["source_commit"],
         "task_responses": planned,
         "runs": summaries,
+        "pre_dispatch_replacements": {
+            run["name"]: {
+                "original_run_id": run["replaces_run_id"],
+                "verified_run_id": run["run_id"],
+                "original_dispatched_attempts": run["original_dispatched_attempts"],
+                "reason": run["replacement_reason"],
+            }
+            for _, run, _ in choices
+            if "replaces_run_id" in run
+        },
         "metric_definitions": {
+            "headers_ms": "Client dispatch to HTTP response headers",
+            "first_body_chunk_ms": "Client dispatch to first received HTTP body chunk",
             "first_text_ms": "Client dispatch to first visible text event, at HTTP chunk resolution",
             "last_text_ms": "Client dispatch to last visible text event, at HTTP chunk resolution",
+            "visible_text_span_ms": "Interval from first to last visible text event",
             "terminal_ms": "Client dispatch to the event that finalized the response",
+            "total_ms": "Client dispatch to the end of stream consumption",
             "output_tokens_per_second_end_to_end": "Provider output token count per second to terminal event",
             "ollama_decode_tokens_per_second": "Provider eval_count divided by server-side eval_duration",
+            "token_usage": "Provider-native counters, including cache and reasoning counts when reported",
         },
     }
     runtime_path = root / "ollama-runtime-observed.json"
@@ -253,18 +377,24 @@ def main():
     fields = (
         "model",
         "view",
+        "provider_route",
         "task_key",
         "replicate",
         "attempt",
+        "attempt_started_at_utc",
+        "request_dispatched_at_utc",
+        "attempt_finished_at_utc",
         "delivery",
         "outcome",
         "http_status",
         "returned_model",
         "finish_reason",
-        "input_tokens",
-        "output_tokens",
-        "reported_reasoning_tokens",
-        "reported_total_tokens",
+        "visible_answer_chars",
+        "tools_available",
+        "wire_bytes",
+        "decoded_bytes",
+        "stream_chunks",
+        *TOKEN_FIELDS,
         *TIMINGS,
         *RATES,
     )
@@ -290,7 +420,13 @@ def main():
         for optional in ("ollama-runtime-observed.json", "campaign-summary.json"):
             if (root / optional).is_file():
                 tar.add(root / optional, arcname=optional, recursive=False)
-        for run in registration["registrations"]:
+        if args.control_recovery:
+            tar.add(
+                args.control_recovery / "recovery-summary.json",
+                arcname="control-recovery/recovery-summary.json",
+                recursive=False,
+            )
+        for directory, run, _ in choices:
             name = run["name"]
             original_status = root / name / "original-opening-status.json"
             if original_status.is_file():
@@ -306,7 +442,14 @@ def main():
                 "registration.json",
                 "sealed",
             ):
-                tar.add(root / name / filename, arcname=f"{name}/{filename}")
+                tar.add(directory / filename, arcname=f"{name}/{filename}")
+            if "replaces_run_id" in run:
+                for filename in ("registration.json", "before.json", "run.sqlite"):
+                    tar.add(
+                        root / name / filename,
+                        arcname=f"control-recovery/predecessors/{name}/{filename}",
+                        recursive=False,
+                    )
     save_json(
         root / "export-proof.json",
         {
