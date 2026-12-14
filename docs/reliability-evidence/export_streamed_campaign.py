@@ -47,6 +47,9 @@ TOKEN_FIELDS = (
     "reported_total_tokens",
 )
 PRE_DISPATCH = "initial_control_infrastructure_error_before_dispatch"
+REFERENCE_RUNTIME = (
+    "initial_reference_timeout_or_infrastructure_failure_before_dispatch"
+)
 LOCAL_RUNTIME = "unfinished_local_llm_or_judge_runtime_failure"
 
 
@@ -322,8 +325,12 @@ def read_json(path):
 
 def verify_replacement(directory, former, replacement, reason):
     name = former["name"]
+    reported_reason = replacement["replacement_reason"]
+    allowed_reasons = (
+        {reason, REFERENCE_RUNTIME} if reason == PRE_DISPATCH else {reason}
+    )
     if (
-        replacement["replacement_reason"] != reason
+        reported_reason not in allowed_reasons
         or replacement["replaces_run_id"] != former["run_id"]
         or any(replacement[key] != former[key] for key in former if key != "run_id")
     ):
@@ -335,6 +342,25 @@ def verify_replacement(directory, former, replacement, reason):
         if reason == PRE_DISPATCH:
             if controls["before"] != "failed" or attempts:
                 raise ValueError(f"{name} is ineligible for pre-dispatch recovery")
+            if reported_reason == REFERENCE_RUNTIME:
+                frozen = read_json(directory / "sentinel.json")
+                before = read_json(directory / "before.json")
+                expected = {c["case_id"]: c["expected"] for c in frozen["cases"]}
+                differences = {
+                    case: outcome
+                    for case, outcome in before["outcomes"].items()
+                    if expected[case] != outcome
+                }
+                if (
+                    not differences
+                    or not set(differences.values())
+                    <= {"timeout", "infrastructure_error"}
+                    or replacement["opening_mismatches"] != differences
+                    or before["report_digest"] != controls["reports"]["before"]
+                ):
+                    raise ValueError(
+                        f"{name} recovery differs from its reference failure"
+                    )
         else:
             protocol = ledger.protocol(former["run_id"])
             summary = ledger.summary(former["run_id"])
@@ -456,7 +482,7 @@ def main():
                 "reason": run["replacement_reason"],
             }
             for _, run, _ in choices
-            if run.get("replacement_reason") == PRE_DISPATCH
+            if run.get("replacement_reason") in {PRE_DISPATCH, REFERENCE_RUNTIME}
         },
         "local_runtime_replacements": {
             run["name"]: {
