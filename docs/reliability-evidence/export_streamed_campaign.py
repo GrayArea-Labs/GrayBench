@@ -299,6 +299,7 @@ def export_run(directory, registration, result, pause_windows=()):
         "pass_at_1": report["pass_at_1"],
         "cohorts": report.get("extended_qhe"),
         "manifest_sha256": manifest_sha,
+        "operator_reporting_repair": result.get("operator_reporting_repair"),
         "provider_route": provider.name,
         "model_settings": settings,
         "concurrent_requests_per_model": 1,
@@ -321,6 +322,49 @@ def export_run(directory, registration, result, pause_windows=()):
 
 def read_json(path):
     return json.loads(path.read_bytes())
+
+
+def reconcile_protected_progress(directory, registration, result):
+    if result["stage"] != "held" or result.get("reason") != "'denominator'":
+        return result
+    if not registration["view"].startswith("protected-"):
+        raise ValueError("Missing Protected progress field reported on another track")
+    bundle = directory / "sealed"
+    manifest_sha = read_json(directory / "verify.json")["manifest_sha256"]
+    verify_ledger_bundle(bundle, expected_manifest_digest=manifest_sha)
+    saved = [
+        json.loads(line)
+        for line in (bundle / "summaries.jsonl").read_bytes().splitlines()
+    ]
+    if len(saved) != 1 or saved[0] != read_json(directory / "summary.json"):
+        raise ValueError("The original and sealed Protected summaries disagree")
+    summary = saved[0]
+    controls = summary["sentinels"]
+    if (
+        result["run_id"] != registration["run_id"]
+        or summary["run_id"] != registration["run_id"]
+        or summary["score_status"] != "development_only"
+        or summary["score_blockers"]
+        or summary["planned_samples"] != registration["tasks"]
+        or summary["returned_samples"] != registration["tasks"]
+        or summary["judged_samples"] != registration["tasks"]
+        or (controls["before"], controls["after"]) != ("passed", "passed")
+        or controls["progress"]
+        != {
+            "before": registration["controls_per_phase"],
+            "after": registration["controls_per_phase"],
+        }
+    ):
+        raise ValueError(
+            "Protected progress cannot be reconciled to a complete verified run"
+        )
+    return {
+        **result,
+        "stage": "sealed",
+        "passes": summary["passes"],
+        "manifest_sha256": manifest_sha,
+        "operator_reporting_repair": "used_verified_planned_samples_for_protected_progress",
+    }
 
 
 def verify_replacement(directory, former, replacement, reason):
@@ -402,19 +446,22 @@ def choose_runs(root, registered, results, recoveries):
     used_recovery = set()
     for former in registered:
         name = former["name"]
-        result = results[name]
         directory = root / name
+        result = reconcile_protected_progress(directory, former, results[name])
         if result["stage"] == "sealed":
             choices.append((directory, former, result))
             continue
         if result["stage"] != "held" or name not in recovered:
             raise ValueError(f"{name} is still held")
         recovery, reason, replacement_result = recovered[name]
-        if replacement_result["stage"] != "sealed":
-            raise ValueError(f"{name} replacement is still held")
         candidate = recovery / name
         new = read_json(candidate / "registration.json")
         verify_replacement(directory, former, new, reason)
+        replacement_result = reconcile_protected_progress(
+            candidate, new, replacement_result
+        )
+        if replacement_result["stage"] != "sealed":
+            raise ValueError(f"{name} replacement is still held")
         choices.append((candidate, new, replacement_result))
         used_recovery.add(name)
     if used_recovery != set(recovered):
