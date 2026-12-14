@@ -135,6 +135,52 @@ def test_ollama_decodes_text_and_preserves_server_duration():
     assert generation.metadata["stream"]["terminal_ns"] == 35
 
 
+def compatible_chat_events():
+    header = {"id": "completion-local", "model": "qwen-local"}
+    return [
+        *sse(
+            {**header, "choices": [{"index": 0, "delta": {"role": "assistant"}}]},
+            {**header, "choices": [{"index": 0, "delta": {"content": "answer"}}]},
+            {
+                **header,
+                "choices": [{"index": 0, "delta": {}, "finish_reason": "length"}],
+                "timings": {"predicted_n": 6, "predicted_ms": 20.0},
+            },
+            {
+                **header,
+                "choices": [],
+                "usage": {"prompt_tokens": 18, "completion_tokens": 6, "total_tokens": 24},
+            },
+        ),
+        "data: [DONE]\r\n\r\n",
+    ]
+
+
+def test_compatible_chat_keeps_terminal_usage_and_server_timing():
+    evidence = capture(compatible_chat_events())
+    evidence["request_body"]["stream_options"] = {"include_usage": True}
+    generation, _ = parse_generation_response(adapter("openai-compatible-chat"), evidence)
+    assert generation.text == "answer"
+    assert generation.finish_reason == "length"
+    assert generation.usage["completion_tokens"] == 6
+    assert generation.metadata["server_timings"]["predicted_ms"] == 20.0
+    assert generation.metadata["stream"]["last_text_ns"] == 25
+    assert generation.metadata["stream"]["terminal_ns"] == 55
+
+
+def test_compatible_chat_rejects_incomplete_or_unmetered_stream():
+    events = compatible_chat_events()
+    for invalid, diagnostic in (
+        (events[:-1], "terminal"),
+        (events[:-2] + events[-1:], "usage"),
+        (events + events[1:2], "after its terminal"),
+    ):
+        evidence = capture(invalid)
+        evidence["request_body"]["stream_options"] = {"include_usage": True}
+        with pytest.raises(ValueError, match=diagnostic):
+            parse_generation_response(adapter("openai-compatible-chat"), evidence)
+
+
 def test_incomplete_stream_requires_terminal_event():
     evidence = capture(openai_events()[:-1])
     with pytest.raises(ValueError, match="terminal"):

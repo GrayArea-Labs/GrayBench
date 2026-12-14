@@ -6,6 +6,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 STREAM_TYPES = {
+    "openai-compatible-chat": "text/event-stream",
     "openai-responses": "text/event-stream",
     "anthropic-messages": "text/event-stream",
     "ollama": "application/x-ndjson",
@@ -22,7 +23,7 @@ class StreamProjection:
     terminal_end: int
 
 
-def _sse_events(raw: bytes, parse_json: Callable) -> Iterator[tuple[dict, int]]:
+def _sse_frames(raw: bytes) -> Iterator[tuple[bytes, int]]:
     data = []
     offset = 0
     for line in raw.splitlines(keepends=True):
@@ -31,16 +32,109 @@ def _sse_events(raw: bytes, parse_json: Callable) -> Iterator[tuple[dict, int]]:
         if not field and data:
             body = b"\n".join(data)
             data.clear()
-            if body != b"[DONE]":
-                event = parse_json(body.decode("utf-8"))
-                if type(event) is not dict or type(event.get("type")) is not str:
-                    raise ValueError("Malformed server-sent event")
-                yield event, offset
+            yield body, offset
         elif field.startswith(b"data:"):
             value = field[5:]
             data.append(value.removeprefix(b" "))
     if data:
         raise ValueError("Stream ended in an incomplete server-sent event")
+
+
+def _sse_events(raw: bytes, parse_json: Callable) -> Iterator[tuple[dict, int]]:
+    for body, offset in _sse_frames(raw):
+        if body != b"[DONE]":
+            event = parse_json(body.decode("utf-8"))
+            if type(event) is not dict or type(event.get("type")) is not str:
+                raise ValueError("Malformed server-sent event")
+            yield event, offset
+
+
+def _compatible_chat(raw, parse_json, include_usage):
+    kinds = Counter()
+    identity = None
+    fragments, reasoning, refusals = [], [], []
+    first = last = terminal = finish = None
+    usage = timings = fingerprint = None
+    for body, end in _sse_frames(raw):
+        if terminal is not None:
+            raise ValueError("Chat stream emitted data after its terminal frame")
+        if body == b"[DONE]":
+            terminal = end
+            kinds["done"] += 1
+            continue
+        event = parse_json(body.decode("utf-8"))
+        if type(event) is not dict or "error" in event:
+            raise ValueError("Chat stream reported a failure")
+        claimed = (event.get("id"), event.get("model"))
+        if any(type(value) is not str or not value for value in claimed):
+            raise ValueError("Chat stream lacks a response or model identity")
+        if identity is not None and identity != claimed:
+            raise ValueError("Chat stream changed response or model identity")
+        identity = claimed
+        if event.get("system_fingerprint") is not None:
+            fingerprint = event["system_fingerprint"]
+        if event.get("timings") is not None:
+            timings = event["timings"]
+        if event.get("usage") is not None:
+            if type(event["usage"]) is not dict or usage is not None:
+                raise ValueError("Chat stream emitted invalid or duplicate usage")
+            usage = event["usage"]
+        choices = event.get("choices")
+        if choices == [] and finish is not None and event.get("usage") is not None:
+            kinds["usage"] += 1
+            continue
+        if type(choices) is not list or len(choices) != 1 or finish is not None:
+            raise ValueError("Chat stream requires one choice and one finish event")
+        choice = choices[0]
+        if type(choice) is not dict or choice.get("index") != 0:
+            raise ValueError("Chat stream changed the choice index")
+        delta = choice.get("delta")
+        if (
+            type(delta) is not dict
+            or delta.get("role", "assistant") != "assistant"
+            or delta.get("tool_calls")
+            or delta.get("function_call")
+        ):
+            raise ValueError("Chat stream returned unsupported assistant content")
+        for key, target in (
+            ("content", fragments),
+            ("refusal", refusals),
+            ("reasoning_content", reasoning),
+        ):
+            fragment = delta.get(key)
+            if fragment is None:
+                continue
+            if type(fragment) is not str:
+                raise ValueError("Chat stream fragment is not text")
+            target.append(fragment)
+            if key == "content" and fragment:
+                first = end if first is None else first
+                last = end
+        finish = choice.get("finish_reason")
+        if finish is not None and (
+            type(finish) is not str or not finish or finish in {"tool_calls", "function_call"}
+        ):
+            raise ValueError("Chat stream returned an unsupported finish reason")
+        kinds["finish" if finish is not None else "delta"] += 1
+    if terminal is None or finish is None or identity is None:
+        raise ValueError("Chat stream lacks a complete terminal response")
+    if include_usage and not usage:
+        raise ValueError("Chat stream lacks requested usage")
+    message = {"role": "assistant", "content": "".join(fragments)}
+    if refusals:
+        message["refusal"] = "".join(refusals)
+    if reasoning:
+        message["reasoning_content"] = "".join(reasoning)
+    response = {
+        "id": identity[0],
+        "model": identity[1],
+        "choices": [{"index": 0, "message": message, "finish_reason": finish}],
+        "usage": usage,
+        "system_fingerprint": fingerprint,
+    }
+    if timings is not None:
+        response["timings"] = timings
+    return StreamProjection(response, kinds, first, last, terminal)
 
 
 def _openai(events) -> StreamProjection:
@@ -203,6 +297,9 @@ def project_stream(adapter_name: str, evidence: dict, parse_json: Callable) -> S
     raw = evidence["response_body"].encode("utf-8")
     if adapter_name == "ollama":
         return _ollama(raw, parse_json)
+    if adapter_name == "openai-compatible-chat":
+        options = evidence["request_body"].get("stream_options") or {}
+        return _compatible_chat(raw, parse_json, options.get("include_usage") is True)
     events = _sse_events(raw, parse_json)
     return _openai(events) if adapter_name == "openai-responses" else _anthropic(events)
 

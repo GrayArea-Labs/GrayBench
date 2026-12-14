@@ -247,6 +247,7 @@ class OpenAICompatibleChat(OpenAIChat):
     """Chat-shaped endpoint with opt-in model discovery and verified settings."""
 
     name = "openai-compatible-chat"
+    supported_settings = OpenAIChat.supported_settings | {"stream", "stream_options", "top_k"}
 
     def discovery_requests(self, spec):
         rule = spec.metadata_identity
@@ -259,7 +260,26 @@ class OpenAICompatibleChat(OpenAIChat):
     def settings(self, spec):
         if any(setting.support != "verified" for setting in spec.settings):
             raise CapabilityError("Compatible endpoint settings require verified support")
-        return super().settings(spec)
+        settings = super().settings(spec)
+        if "stream_options" in settings:
+            options = settings["stream_options"]
+            if (
+                settings.get("stream") is not True
+                or type(options) is not dict
+                or set(options) != {"include_usage"}
+                or type(options["include_usage"]) is not bool
+            ):
+                raise CapabilityError("stream_options requires streaming and boolean include_usage")
+        return settings
+
+    def parse(self, response):
+        generation = super().parse(response)
+        timings = response.get("timings")
+        if not isinstance(timings, dict):
+            return generation
+        return generation.model_copy(
+            update={"metadata": {**generation.metadata, "server_timings": timings}}
+        )
 
 
 class OpenAIResponses(Adapter):

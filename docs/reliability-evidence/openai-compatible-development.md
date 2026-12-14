@@ -1,8 +1,8 @@
 # OpenAI-compatible Chat development route
 
 The built-in `openai-compatible-chat` adapter supports a narrowly defined
-wire interface: an OpenAI-style non-streaming Chat Completions POST with one
-requested choice and one assistant text message in the response. Set `base_url`
+wire interface for OpenAI-style Chat Completions with one requested choice and
+one assistant text response. Set `base_url`
 to the API prefix, such as `http://localhost:8000/v1`; the adapter appends
 `/chat/completions`. This follows the [OpenAI Chat Completions interface](https://platform.openai.com/docs/api-reference/chat/create).
 Projects such as [vLLM](https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html)
@@ -47,9 +47,16 @@ must be retained; it does not make the setting independently verified by
 GrayBench. A listed API field alone is insufficient. With no settings, the
 server's own defaults apply and remain unverified. For example, vLLM documents
 that a served model's `generation_config.json` may influence its defaults.
-The request fixes `stream: false` and `n: 1`. Servers that ignore either
-field need a separate adapter or conformance work. A frozen capability
-profile's output limit applies to either supported token-limit field.
+The request fixes `n: 1` and defaults to a non-streaming response. Verified
+`stream: true` enables server-sent events. A complete stream includes one
+finished choice and the `[DONE]` frame. Verified
+`stream_options: {"include_usage": true}` also requires a usage record.
+The ledger retains the raw stream and client timing. It also retains server
+timing when the endpoint reports a `timings` object.
+
+A frozen capability profile's output limit applies to either supported
+token-limit field. The adapter accepts `top_k` when conformance evidence
+verifies the endpoint's implementation.
 
 ## Observe a declared model revision
 
