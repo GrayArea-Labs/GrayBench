@@ -1,4 +1,4 @@
-"""Build the public frontier scorecard and per-task telemetry from verified runs."""
+"""Export verified frontier scores, token usage, and standard API cost estimates."""
 
 import argparse
 import csv
@@ -8,7 +8,6 @@ from contextlib import closing
 from decimal import Decimal
 from hashlib import file_digest
 from pathlib import Path
-from statistics import median, quantiles
 
 from graybench.batch_journal import BatchJournal
 from graybench.batch_results import completed_batch_import
@@ -50,20 +49,17 @@ MODELS = {
     QWEN: ("Qwen2.5-Coder-14B-Qiskit Q4_K_M", "local", "local", None, None),
 }
 MILLION = Decimal(1_000_000)
+STANDARD_PRICE_MULTIPLIER = {"stream": 1, "batch": 2}
 USAGE_COLUMNS = (
     "input_tokens",
+    "uncached_input_tokens",
     "output_tokens",
     "cached_input_tokens",
     "cache_write_tokens",
+    "cache_write_short_tokens",
+    "cache_write_long_tokens",
     "reasoning_tokens",
     "total_tokens",
-)
-TIMING_COLUMNS = (
-    "ttft_ms",
-    "last_text_ms",
-    "total_ms",
-    "output_tokens_per_second",
-    "local_decode_tokens_per_second",
 )
 
 
@@ -130,39 +126,43 @@ def token_counts(model, usage):
             for count, rate in zip(counts, prices, strict=True)
         )
         / MILLION
+        * STANDARD_PRICE_MULTIPLIER[mode]
         if prices
         else None
     )
     return dict(
         zip(
             USAGE_COLUMNS,
-            (prompt, output, cache, write, reasoning, prompt + output),
+            (
+                prompt,
+                uncached,
+                output,
+                cache,
+                write,
+                short,
+                long,
+                reasoning,
+                prompt + output,
+            ),
             strict=True,
         )
     ), cost
 
 
-def task_row(model, view, key, outcome, usage, streamed=None):
+def task_row(
+    model, view, key, outcome, usage, *, finish_reason, source_outcome=None, review=None
+):
     tokens, cost = token_counts(model, usage)
-    timing = {}
-    if streamed and streamed["timing_eligible"]:
-        timing = {
-            "ttft_ms": streamed["first_text_ms"],
-            "last_text_ms": streamed["last_text_ms"],
-            "total_ms": streamed["total_ms"],
-            "output_tokens_per_second": streamed["output_tokens_per_second_end_to_end"],
-            "local_decode_tokens_per_second": streamed.get(
-                "llama_cpp_decode_tokens_per_second"
-            ),
-        }
     return {
         "model_id": model,
         "view": view,
         "task_key": key,
         "outcome": outcome,
+        "original_outcome": source_outcome or outcome,
+        "judgment_review": review,
+        "finish_reason": finish_reason,
         **tokens,
-        "estimated_cost_usd": cost,
-        **{field: timing.get(field) for field in TIMING_COLUMNS},
+        "standard_api_cost_usd": cost,
     }
 
 
@@ -199,7 +199,9 @@ def load_streamed(root):
                     row["task_key"],
                     row["outcome"],
                     row["token_usage"],
-                    row,
+                    finish_reason=row["finish_reason"],
+                    source_outcome=row.get("source_outcome"),
+                    review=row.get("outcome_resolution"),
                 )
             )
     return [
@@ -211,6 +213,21 @@ def load_streamed(root):
             record["passes"],
             record["score_status"],
             record["manifest_sha256"],
+            {
+                "run_id": run_id,
+                "adapter": record["provider_route"],
+                "settings": {
+                    option["name"]: option["value"]
+                    for option in record["model_settings"]
+                },
+                "source_commit": record["source_commit"],
+                "protocol_digest": record["protocol_digest"],
+                "dataset_digest": record["dataset_digest"],
+                "judge_digest": record["judge_digest"],
+                "runtime_digest": record["runtime_digest"],
+                "extraction_policy": record["extraction_policy"],
+                "controls": record["controls"],
+            },
             grouped[run_id],
         )
         for run_id, record in source.items()
@@ -248,7 +265,8 @@ def archival_batch(root, view, model, expected):
         ).fetchone()
         journal = BatchJournal(ledger)
         registration = journal._registration(run_id)
-        model_id = registration.protocol.evaluation.model.model
+        protocol = registration.protocol.evaluation
+        model_id = protocol.model.model
         if MODELS[model_id][2] != "batch":
             raise ValueError("The model is outside the registered batch comparison")
         imported = completed_batch_import(
@@ -277,11 +295,15 @@ def archival_batch(root, view, model, expected):
                 slot.item.task_key,
                 outcomes[slot.item.key],
                 slot.generation.usage,
+                finish_reason=slot.generation.finish_reason,
             )
             for shard in imported.shards
             for slot in shard.items
         ]
     cohorts = report["extended_qhe"]
+    batch_report = read(folder / "live" / f"{label}.report.json")
+    if batch_report["controls"] != {"before": "passed", "after": "passed"}:
+        raise ValueError(f"{label} lacks both passed reference control gates")
     return (
         model_id,
         view,
@@ -290,19 +312,22 @@ def archival_batch(root, view, model, expected):
         report["passed"],
         report["score_status"],
         report["manifest_sha256"],
+        {
+            "run_id": run_id,
+            "adapter": protocol.model.adapter,
+            "settings": {
+                option.name: option.value for option in protocol.model.settings
+            },
+            "source_commit": manifest["analysis_checkout"]["commit"],
+            "protocol_digest": batch_report["protocol_digest"],
+            "dataset_digest": protocol.dataset_digest,
+            "judge_digest": protocol.judge_digest,
+            "runtime_digest": protocol.runtime_digest,
+            "extraction_policy": protocol.extraction,
+            "controls": batch_report["controls"],
+        },
         rows,
     )
-
-
-def stats(rows, field):
-    values = [row[field] for row in rows if row[field] is not None]
-    if not values:
-        return {"count": 0, "median": None, "p95": None}
-    return {
-        "count": len(values),
-        "median": median(values),
-        "p95": quantiles(values, n=100)[94],
-    }
 
 
 def summarize(rows):
@@ -311,9 +336,9 @@ def summarize(rows):
     if all(row["reasoning_tokens"] is None for row in rows):
         combined["reasoning_tokens"] = None
     prices = [
-        row["estimated_cost_usd"]
+        row["standard_api_cost_usd"]
         for row in rows
-        if row["estimated_cost_usd"] is not None
+        if row["standard_api_cost_usd"] is not None
     ]
     cost = sum(prices) if prices else None
     tasks = len(rows)
@@ -322,16 +347,18 @@ def summarize(rows):
         "passes": passes,
         "pass_at_1": passes / tasks,
         **combined,
+        "reasoning_tokens_reported_tasks": sum(
+            row["reasoning_tokens"] is not None for row in rows
+        ),
         "tokens_per_problem": combined["total_tokens"] / tasks,
         "tokens_per_pass": combined["total_tokens"] / passes if passes else None,
-        "estimated_cost_usd": float(cost) if cost is not None else None,
-        "estimated_cost_per_problem_usd": float(cost / tasks)
+        "standard_api_cost_usd": float(cost) if cost is not None else None,
+        "standard_api_cost_per_problem_usd": float(cost / tasks)
         if cost is not None
         else None,
-        "estimated_cost_per_pass_usd": float(cost / passes)
+        "standard_api_cost_per_pass_usd": float(cost / passes)
         if cost is not None and passes
         else None,
-        "timing": {name: stats(rows, name) for name in TIMING_COLUMNS},
     }
 
 
@@ -362,7 +389,17 @@ def main():
     ]
     view_rows = defaultdict(dict)
     tasks = defaultdict(list)
-    for model, view, offline, service, expected, status, manifest, rows in runs:
+    for (
+        model,
+        view,
+        offline,
+        service,
+        expected,
+        status,
+        manifest,
+        configuration,
+        rows,
+    ) in runs:
         calculated = summarize(rows)
         if (
             len(rows) != 151
@@ -378,6 +415,7 @@ def main():
             "service_8_passes": service,
             "verification_status": status,
             "source_manifest_sha256": manifest,
+            "run_configuration": configuration,
         }
         tasks[model].extend(rows)
 
@@ -395,7 +433,8 @@ def main():
                 "provider": provider,
                 "mode": mode,
                 "pricing_source": source,
-                "pricing_usd_per_million": (
+                "standard_price_multiplier": STANDARD_PRICE_MULTIPLIER.get(mode),
+                "standard_api_usd_per_million": (
                     dict(
                         zip(
                             (
@@ -405,7 +444,10 @@ def main():
                                 "long_cache_write",
                                 "output",
                             ),
-                            map(float, rates),
+                            (
+                                float(rate) * STANDARD_PRICE_MULTIPLIER[mode]
+                                for rate in rates
+                            ),
                             strict=True,
                         )
                     )
@@ -428,9 +470,9 @@ def main():
         )
     ]
     prices = [
-        row["estimated_cost_usd"]
+        row["standard_api_cost_usd"]
         for row in task_rows
-        if row["estimated_cost_usd"] is not None
+        if row["standard_api_cost_usd"] is not None
     ]
     with (args.output / "benchmark-frontier-tasks.csv").open(
         "w", encoding="utf-8", newline=""
@@ -439,14 +481,15 @@ def main():
         writer.writeheader()
         writer.writerows(task_rows)
     card = {
-        "schema": "graybench-extended-frontier-v1",
+        "schema": "graybench-extended-frontier-v2",
         "as_of": PRICE_DATE,
         "status": "verified_development",
         "tasks_per_view": 151,
         "views": list(VIEWS),
         "model_responses": len(task_rows),
         "hosted_responses": len(prices),
-        "estimated_hosted_cost_usd": float(sum(prices)),
+        "cost_basis": "standard_api_list_rates",
+        "standard_api_hosted_cost_usd": float(sum(prices)),
         "ibm_validation": {
             "saved_answers": ibm["saved_responses_replayed"],
             "reference_checks": ibm["reference_verdicts"],
@@ -472,7 +515,7 @@ def main():
         json.dumps(card, indent=2) + "\n"
     )
     print(
-        f"Exported {len(task_rows):,} scored answers and ${sum(prices):.4f} in estimated hosted usage"
+        f"Exported {len(task_rows):,} scored answers and ${sum(prices):.4f} at standard API list rates"
     )
 
 
