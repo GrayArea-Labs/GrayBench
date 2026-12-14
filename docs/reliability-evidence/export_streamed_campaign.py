@@ -16,6 +16,10 @@ from graybench.ledger import Ledger
 from graybench.ledger_bundle import verify_ledger_bundle
 from graybench.providers import adapter
 from graybench.qhe_population import extended_score
+from graybench.trusted_sampling_revisions import CONTRACTS as SAMPLING_CONTRACTS
+from graybench.trusted_sampling_revisions import (
+    GRAPH_CONTRACT as SAMPLING_GRAPH_CONTRACT,
+)
 
 ATTEMPTS_SQL = """
 SELECT s.run_id,s.task_key,s.replicate,a.ordinal,a.started_at,d.finished_at,d.kind,d.http_status,
@@ -54,6 +58,9 @@ REFERENCE_RUNTIME = (
 )
 LOCAL_RUNTIME = "unfinished_local_llm_or_judge_runtime_failure"
 RASTER_FAILURE = "WireError: Unsupported graph object: memoryview"
+EXCEPTION_FAILURE = (
+    "WireError: Exception metadata or class requires a further graph capability"
+)
 
 
 def sha256(path):
@@ -238,35 +245,9 @@ def export_attempt(ledger, protocol, provider, row, model, view, pause_windows):
     return export
 
 
-def resolve_raster_failure(ledger, attempt):
-    """Apply the published raster type requirement to one archived return."""
-    if attempt["task_key"] not in {
-        "normal/qiskitHumanEval/3",
-        "hard/qiskitHumanEval/3",
-    }:
-        raise ValueError(f"{attempt['task_key']} requires separate judgment review")
-    evidence = ledger.blob(attempt["judgment_digest"])
-    judgment = evidence["judgment"]
-    manifest = judgment["manifest"]
-    if (
-        evidence["generation_digest"] != attempt["generation_digest"]
-        or manifest["track"] != "qhe3-ghz-raster-graph-v1"
-        or manifest["public_contract"] != CONTRACTS[3] + GRAPH_CONTRACT
-    ):
-        raise ValueError(
-            "Raster judgment differs from the frozen public return contract"
-        )
-    inner = judgment["inner"]
-    if (
-        inner["termination_source"] != "trusted_judgment"
-        or inner["trusted_judgment"]["outcome"] != "unsupported"
-        or inner["trusted_judgment"]["evidence"]["detail"] != RASTER_FAILURE
-        or len(inner["transcript"]) != 3
-    ):
-        raise ValueError(
-            "The protected artifact judgment lacks the verified raster type failure"
-        )
-    calls = inner["transcript"]
+def raster_review(calls):
+    if len(calls) != 3:
+        raise ValueError("The raster failure requires the three frozen calls")
     returned = calls[-1]["response_data"]
     graph = calls[-1]["call_data"]["graph"]
     kwargs_id = graph["roots"]["kwargs"]["ref"]
@@ -284,9 +265,70 @@ def resolve_raster_failure(ledger, attempt):
         raise ValueError("The recorded failure is outside the drawing return call")
     return {
         "rule": "qhe3_published_raster_return_type",
-        "task_key": attempt["task_key"],
         "observed_type": "memoryview",
         "required_type": "numpy.ndarray",
+    }
+
+
+def sampling_review(calls):
+    if len(calls) != 1:
+        raise ValueError("The BV failure requires the frozen independent sample call")
+    graph = calls[0]["call_data"]["graph"]
+    nodes = {node["id"]: node for node in graph["nodes"]}
+    args = nodes[graph["roots"]["args"]["ref"]]
+    kwargs = nodes[graph["roots"]["kwargs"]["ref"]]
+    values = args["state"]
+    if (
+        args["kind"] != "tuple"
+        or kwargs["kind"] != "dict"
+        or kwargs["state"] != []
+        or len(values) != 2
+        or values[0] is not None
+        or type(values[1]) is not dict
+        or nodes[values[1]["ref"]]["kind"] != "primitive_result"
+        or calls[0]["response_data"]
+        != {"detail": EXCEPTION_FAILURE, "outcome": "unsupported", "sequence": 1}
+    ):
+        raise ValueError("The recorded exception is outside the valid BV sample call")
+    return {
+        "rule": "qhe37_published_sample_return_requirement",
+        "observed_behavior": "candidate_raised_during_required_return",
+        "required_type": "list",
+    }
+
+
+def resolve_public_contract_failure(ledger, attempt):
+    """Apply the frozen return requirement to an attested unsupported response."""
+    task = attempt["task_key"]
+    if task in {"normal/qiskitHumanEval/3", "hard/qiskitHumanEval/3"}:
+        recipe = "qhe3-ghz-raster-graph-v1"
+        contract = CONTRACTS[3] + GRAPH_CONTRACT
+        failure, review = RASTER_FAILURE, raster_review
+    elif task in {"normal/qiskitHumanEval/37", "hard/qiskitHumanEval/37"}:
+        recipe = "qhe37-trusted-bv-sampling-graph-v1"
+        contract = SAMPLING_CONTRACTS[37] + SAMPLING_GRAPH_CONTRACT
+        failure, review = EXCEPTION_FAILURE, sampling_review
+    else:
+        raise ValueError(f"{task} requires separate judgment review")
+    evidence = ledger.blob(attempt["judgment_digest"])
+    judgment = evidence["judgment"]
+    manifest = judgment["manifest"]
+    if (
+        evidence["generation_digest"] != attempt["generation_digest"]
+        or manifest["track"] != recipe
+        or manifest["public_contract"] != contract
+    ):
+        raise ValueError("Judgment differs from the frozen public return contract")
+    inner = judgment["inner"]
+    if (
+        inner["termination_source"] != "trusted_judgment"
+        or inner["trusted_judgment"]["outcome"] != "unsupported"
+        or inner["trusted_judgment"]["evidence"]["detail"] != failure
+    ):
+        raise ValueError("The protected judgment lacks the verified return failure")
+    return {
+        **review(inner["transcript"]),
+        "task_key": task,
         "public_contract_digest": manifest["public_contract_digest"],
         "generation_digest": attempt["generation_digest"],
         "judgment_digest": attempt["judgment_digest"],
@@ -351,7 +393,7 @@ def export_run(directory, registration, result, pause_windows=()):
         if audited_coverage:
             for attempt in attempts:
                 if attempt["outcome"] == "unsupported":
-                    resolution = resolve_raster_failure(ledger, attempt)
+                    resolution = resolve_public_contract_failure(ledger, attempt)
                     resolutions.append(resolution)
                     attempt["source_outcome"] = attempt["outcome"]
                     attempt["outcome"] = resolution["resolved_outcome"]

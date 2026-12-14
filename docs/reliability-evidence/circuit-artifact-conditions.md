@@ -63,7 +63,7 @@ These checks made zero model requests.
 - Normal roster SHA-256 `060d90e3b5b7da3c09f3e85526677f784c7cb635ba2d782421cf77743e3701ff`
 - Hard roster SHA-256 `8bf16a07cbac95b533b7a1db0e24f3808c3275646c179b45e9d041694c1f1c20`
 
-## Reviewing a raster return-type failure
+## Reviewing archived return failures
 
 The GHZ drawing contract requires the raster to be a NumPy array. Matplotlib
 3.10.1 exposes the renderer buffer as a `memoryview`. The trusted judge can
@@ -74,6 +74,11 @@ from the `drawing=True` call. The return type alone settles this rubric item.
 The streamed export can produce a development score with an explicit contract
 review after all responses, judgments, and reference controls are verified.
 It checks the frozen GHZ contract and the trusted transcript for this exact
-return-type failure. The per-task record retains the archived `unsupported`
-outcome, its evidence digest, and the reviewed failure. Every other
-unsupported outcome still requires separate review.
+return-type failure. The Bernstein–Vazirani sampling contract requires a
+two-item list on a valid independent call with a `PrimitiveResult`. The
+review also checks the trusted exception-encoding record for that exact
+call, which records that the candidate raised before returning the list.
+
+The per-task record retains the archived `unsupported` outcome, its evidence
+digest, and the reviewed failure. Every other unsupported outcome still
+requires separate review.
