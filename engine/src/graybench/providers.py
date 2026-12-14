@@ -70,6 +70,8 @@ class Adapter(ABC):
                 raise CapabilityError(f"{self.name} does not map setting {setting.name}")
             if setting.support not in {"documented", "verified"}:
                 raise CapabilityError(f"Cannot apply {setting.name}: {setting.support}")
+            if setting.name == "stream" and type(setting.value) is not bool:
+                raise CapabilityError("stream must be a boolean")
             if limit is not None and setting.name in cap_settings:
                 if type(setting.value) is not int:
                     raise CapabilityError(f"{setting.name} must be an integer")
@@ -262,7 +264,9 @@ class OpenAICompatibleChat(OpenAIChat):
 
 class OpenAIResponses(Adapter):
     name = "openai-responses"
-    supported_settings = frozenset({"temperature", "top_p", "max_output_tokens", "reasoning"})
+    supported_settings = frozenset(
+        {"temperature", "top_p", "max_output_tokens", "reasoning", "stream"}
+    )
 
     def discovery_requests(self, spec):
         return (("GET", model_metadata_path(spec), None),)
@@ -333,12 +337,15 @@ class Ollama(Adapter):
             "stop",
             "think",
             "keep_alive",
+            "stream",
         }
     )
 
     def _generation_settings(self, spec):
         settings = self.settings(spec)
-        controls = {key: settings.pop(key) for key in ("think", "keep_alive") if key in settings}
+        controls = {
+            key: settings.pop(key) for key in ("think", "keep_alive", "stream") if key in settings
+        }
         if settings:
             controls["options"] = settings
         return controls
@@ -413,6 +420,7 @@ class OllamaCompletion(Ollama):
     """Continue the exact public text without Ollama's prompt template."""
 
     name = "ollama-completion"
+    supported_settings = Ollama.supported_settings - {"stream"}
     supports_system_prompt = False
 
     def prepare(self, spec, task, system):
@@ -543,7 +551,7 @@ class Gemini(Adapter):
 class AnthropicMessages(Adapter):
     name = "anthropic-messages"
     credential_header_names = frozenset({"x-api-key"})
-    supported_settings = frozenset({"max_tokens", "stop_sequences", "thinking"})
+    supported_settings = frozenset({"max_tokens", "stop_sequences", "thinking", "stream"})
 
     def auth_headers(self, secret):
         return {"x-api-key": secret} if secret else {}

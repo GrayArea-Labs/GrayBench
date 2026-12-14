@@ -14,7 +14,7 @@ from graybench.request_evidence import (
     request_evidence_binding,
 )
 from graybench.response_evidence import verify_response_capture
-from graybench.transport import parse_provider_json
+from graybench.transport import parse_generation_response, parse_provider_json
 
 
 def replay_returned_answer(ledger, row, protocol, provider):
@@ -28,8 +28,7 @@ def replay_returned_answer(ledger, row, protocol, provider):
         raise StateError("Returned response contradicts its HTTP capture")
     try:
         verify_response_capture(evidence, complete=True, label="Generation response")
-        decoded = parse_provider_json(raw)
-        reloaded = provider.parse(decoded)
+        reloaded, decoded = parse_generation_response(provider, evidence)
     except (ValueError, TypeError, AttributeError, IndexError, KeyError) as exc:
         raise StateError("Could not replay the returned provider response") from exc
     if canonical(generation.model_dump(mode="json")) != canonical(reloaded.model_dump(mode="json")):
