@@ -16,7 +16,7 @@ from graybench.ledger_bundle import verify_ledger_bundle
 from graybench.providers import adapter
 
 ATTEMPTS_SQL = """
-SELECT s.task_key,s.replicate,a.ordinal,a.started_at,d.finished_at,d.kind,d.http_status,
+SELECT s.run_id,s.task_key,s.replicate,a.ordinal,a.started_at,d.finished_at,d.kind,d.http_status,
        a.request,d.evidence,g.content AS generation,j.outcome,j.evidence AS judgment
 FROM attempts a JOIN samples s ON s.id=a.sample_id
 LEFT JOIN deliveries d ON d.attempt_id=a.id
@@ -33,7 +33,11 @@ TIMINGS = (
     "terminal_ms",
     "total_ms",
 )
-RATES = ("output_tokens_per_second_end_to_end", "ollama_decode_tokens_per_second")
+RATES = (
+    "output_tokens_per_second_end_to_end",
+    "ollama_decode_tokens_per_second",
+    "llama_cpp_decode_tokens_per_second",
+)
 TOKEN_FIELDS = (
     "input_tokens",
     "output_tokens",
@@ -99,6 +103,7 @@ def export_attempt(ledger, protocol, provider, row, model, view, pause_windows):
         "model": model,
         "provider_route": provider.name,
         "view": view,
+        "run_id": row["run_id"],
         "task_key": row["task_key"],
         "replicate": row["replicate"],
         "attempt": row["ordinal"],
@@ -127,13 +132,35 @@ def export_attempt(ledger, protocol, provider, row, model, view, pause_windows):
     telemetry = generation.metadata["stream"]
     usage = generation.usage
     local = provider.name == "ollama"
-    input_tokens = usage.get("prompt_eval_count" if local else "input_tokens")
-    output_tokens = usage.get("eval_count" if local else "output_tokens")
-    output_detail = usage.get("output_tokens_details") or {}
+    compatible = provider.name == "openai-compatible-chat"
+    if local:
+        input_tokens, output_tokens = (
+            usage.get("prompt_eval_count"),
+            usage.get("eval_count"),
+        )
+    elif compatible:
+        input_tokens, output_tokens = (
+            usage.get("prompt_tokens"),
+            usage.get("completion_tokens"),
+        )
+    else:
+        input_tokens, output_tokens = (
+            usage.get("input_tokens"),
+            usage.get("output_tokens"),
+        )
+    output_detail = (
+        usage.get(
+            "completion_tokens_details" if compatible else "output_tokens_details"
+        )
+        or {}
+    )
     reasoning = output_detail.get(
         "reasoning_tokens", output_detail.get("thinking_tokens")
     )
-    input_detail = usage.get("input_tokens_details") or {}
+    input_detail = (
+        usage.get("prompt_tokens_details" if compatible else "input_tokens_details")
+        or {}
+    )
     cache_read = (
         usage.get("prompt_eval_cached_count")
         if local
@@ -195,6 +222,13 @@ def export_attempt(ledger, protocol, provider, row, model, view, pause_windows):
                 "total_duration",
             )
         }
+    if compatible and generation.metadata.get("server_timings"):
+        timings = generation.metadata["server_timings"]
+        export["server_timings"] = timings
+        decode = timings.get("predicted_ms")
+        tokens = timings.get("predicted_n")
+        if type(decode) in (int, float) and decode > 0 and type(tokens) is int:
+            export["llama_cpp_decode_tokens_per_second"] = tokens * 1000 / decode
     return export
 
 
@@ -445,13 +479,16 @@ def main():
             "total_ms": "Client dispatch to the end of stream consumption",
             "output_tokens_per_second_end_to_end": "Provider output token count per second to terminal event",
             "ollama_decode_tokens_per_second": "Provider eval_count divided by server-side eval_duration",
+            "llama_cpp_decode_tokens_per_second": "Server predicted_n divided by server-side predicted_ms in seconds",
             "token_usage": "Provider-native counters, including cache and reasoning counts when reported",
             "timing_eligible": "Returned stream timing without overlap with a recorded operator pause",
         },
     }
-    runtime_path = root / "ollama-runtime-observed.json"
-    if runtime_path.is_file():
-        scorecard["local_runtime_observation"] = json.loads(runtime_path.read_bytes())
+    for filename in ("local-runtime-observed.json", "ollama-runtime-observed.json"):
+        runtime_path = root / filename
+        if runtime_path.is_file():
+            scorecard["local_runtime_observation"] = read_json(runtime_path)
+            break
     evaluator_path = root / "evaluator-runtime-observed.json"
     if evaluator_path.is_file():
         scorecard["evaluator_runtime_observation"] = read_json(evaluator_path)
@@ -463,6 +500,7 @@ def main():
         "model",
         "view",
         "provider_route",
+        "run_id",
         "task_key",
         "replicate",
         "attempt",
@@ -500,16 +538,18 @@ def main():
             "streaming-scorecard.json",
             "task-telemetry.jsonl",
             "task-telemetry.csv",
-            "conformance-openai.json",
-            "conformance-anthropic.json",
         ):
             tar.add(root / filename, arcname=filename, recursive=False)
         for optional in (
+            "conformance-openai.json",
+            "conformance-anthropic.json",
+            "local-runtime-observed.json",
             "ollama-runtime-observed.json",
             "evaluator-runtime-observed.json",
             "campaign-summary.json",
             "user-pause-state.json",
             "user-resume-state.json",
+            "operator-qualification.tar.gz",
         ):
             if (root / optional).is_file():
                 tar.add(root / optional, arcname=optional, recursive=False)
