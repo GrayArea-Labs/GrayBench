@@ -6,6 +6,7 @@ import json
 import statistics
 import tarfile
 from contextlib import closing
+from datetime import datetime, timedelta
 from hashlib import file_digest
 from pathlib import Path
 
@@ -41,6 +42,8 @@ TOKEN_FIELDS = (
     "reported_reasoning_tokens",
     "reported_total_tokens",
 )
+PRE_DISPATCH = "initial_control_infrastructure_error_before_dispatch"
+LOCAL_RUNTIME = "unfinished_local_llm_or_judge_runtime_failure"
 
 
 def sha256(path):
@@ -82,7 +85,7 @@ def timing_statistics(rows):
     return result
 
 
-def export_attempt(ledger, protocol, provider, row, model, view):
+def export_attempt(ledger, protocol, provider, row, model, view, pause_windows):
     evidence = ledger.blob(row["evidence"]) if row["evidence"] else {}
     capture = evidence.get("stream_capture") or {}
     chunks = capture.get("chunks") or []
@@ -113,6 +116,7 @@ def export_attempt(ledger, protocol, provider, row, model, view):
         "decoded_bytes": evidence.get("response_bytes"),
         "request_dispatched_at_utc": capture.get("started_at_utc"),
         "first_body_chunk_ms": milliseconds(chunks[0][1]) if chunks else None,
+        "timing_eligible": False,
     }
     if row["generation"] is None:
         export["error_type"] = evidence.get("error_type")
@@ -143,6 +147,11 @@ def export_attempt(ledger, protocol, provider, row, model, view):
     last_text = telemetry["last_text_ns"]
     if (first_text is None) != (last_text is None):
         raise ValueError("The replay did not bind both visible text timestamps")
+    dispatched = datetime.fromisoformat(telemetry["started_at_utc"])
+    ended = dispatched + timedelta(microseconds=telemetry["total_ns"] / 1000)
+    overlap = any(
+        dispatched < resumed and paused < ended for paused, resumed in pause_windows
+    )
     export.update(
         returned_model=generation.returned_model,
         finish_reason=generation.finish_reason,
@@ -164,6 +173,8 @@ def export_attempt(ledger, protocol, provider, row, model, view):
         terminal_ms=milliseconds(telemetry["terminal_ns"]),
         total_ms=milliseconds(telemetry["total_ns"]),
         stream_chunks=telemetry["chunks"],
+        timing_eligible=not overlap,
+        timing_interruption="operator_pause" if overlap else None,
         provider_event_counts=telemetry["event_counts"],
         output_tokens_per_second_end_to_end=rate(
             output_tokens, telemetry["terminal_ns"]
@@ -187,7 +198,7 @@ def export_attempt(ledger, protocol, provider, row, model, view):
     return export
 
 
-def export_run(directory, registration, result):
+def export_run(directory, registration, result, pause_windows=()):
     name = registration["name"]
     if result["run_id"] != registration["run_id"]:
         raise ValueError(f"{name} outcome differs from its frozen run ID")
@@ -215,6 +226,7 @@ def export_run(directory, registration, result):
                 row,
                 registration["model"],
                 registration["view"],
+                pause_windows,
             )
             for row in ledger.db.execute(ATTEMPTS_SQL, (protocol.judge_digest, run_id))
         ]
@@ -261,7 +273,12 @@ def export_run(directory, registration, result):
         "provider_token_reports": {
             field: len(values) for field, values in token_reports.items()
         },
-        "telemetry": timing_statistics(scored),
+        "timing_exclusions": {
+            "operator_pause": sum(
+                r["timing_interruption"] == "operator_pause" for r in scored
+            )
+        },
+        "telemetry": timing_statistics([r for r in scored if r["timing_eligible"]]),
     }
 
 
@@ -269,8 +286,58 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def choose_runs(root, registered, results, recovery):
-    recovered = read_json(recovery / "recovery-summary.json") if recovery else {}
+def verify_replacement(directory, former, replacement, reason):
+    name = former["name"]
+    if (
+        replacement["replacement_reason"] != reason
+        or replacement["replaces_run_id"] != former["run_id"]
+        or any(replacement[key] != former[key] for key in former if key != "run_id")
+    ):
+        raise ValueError(f"{name} replacement differs from its frozen registration")
+    with closing(Ledger(directory / "run.sqlite", readonly=True)) as ledger:
+        ledger.verify()
+        controls = ledger.sentinel_status(former["run_id"])
+        attempts = ledger.db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+        if reason == PRE_DISPATCH:
+            if controls["before"] != "failed" or attempts:
+                raise ValueError(f"{name} is ineligible for pre-dispatch recovery")
+        else:
+            protocol = ledger.protocol(former["run_id"])
+            summary = ledger.summary(former["run_id"])
+            ambiguous = ledger.db.execute(
+                "SELECT COUNT(*) FROM deliveries WHERE kind='ambiguous'"
+            ).fetchone()[0]
+            infrastructure = ledger.db.execute(
+                "SELECT COUNT(*) FROM judgments WHERE outcome='infrastructure_error'"
+            ).fetchone()[0]
+            if (
+                protocol.model.adapter != "ollama"
+                or controls["before"] != "passed"
+                or not 0 < attempts <= former["tasks"]
+                or summary["returned_samples"] >= former["tasks"]
+                or not (ambiguous or infrastructure)
+                or (
+                    replacement["original_returned_samples"],
+                    replacement["original_ambiguous_deliveries"],
+                    replacement["original_infrastructure_judgments"],
+                )
+                != (summary["returned_samples"], ambiguous, infrastructure)
+            ):
+                raise ValueError(f"{name} is ineligible for local runtime recovery")
+    if (
+        replacement["original_dispatched_attempts"] != attempts
+        or replacement["original_before_report_digest"] != controls["reports"]["before"]
+    ):
+        raise ValueError(f"{name} replacement metadata differs from its predecessor")
+
+
+def choose_runs(root, registered, results, recoveries):
+    recovered = {}
+    for recovery, reason in recoveries:
+        for name, result in read_json(recovery / "recovery-summary.json").items():
+            if name in recovered:
+                raise ValueError(f"{name} has multiple replacement results")
+            recovered[name] = (recovery, reason, result)
     choices = []
     used_recovery = set()
     for former in registered:
@@ -280,30 +347,15 @@ def choose_runs(root, registered, results, recovery):
         if result["stage"] == "sealed":
             choices.append((directory, former, result))
             continue
-        if name not in recovered or recovered[name]["stage"] != "sealed":
+        if result["stage"] != "held" or name not in recovered:
             raise ValueError(f"{name} is still held")
-        # Accept only a pre-dispatch replacement with identical frozen inputs.
-        # A run containing attempts cannot be substituted by this workflow.
-        with closing(Ledger(directory / "run.sqlite", readonly=True)) as ledger:
-            ledger.verify()
-            controls = ledger.sentinel_status(former["run_id"])
-            attempts = ledger.db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
-        if controls["before"] != "failed" or attempts:
-            raise ValueError(f"{name} is ineligible for pre-dispatch recovery")
+        recovery, reason, replacement_result = recovered[name]
+        if replacement_result["stage"] != "sealed":
+            raise ValueError(f"{name} replacement is still held")
         candidate = recovery / name
         new = read_json(candidate / "registration.json")
-        if new["replaces_run_id"] != former["run_id"] or any(
-            new[key] != former[key] for key in former if key != "run_id"
-        ):
-            raise ValueError(f"{name} replacement differs from its frozen registration")
-        if (
-            new["original_dispatched_attempts"] != attempts
-            or new["original_before_report_digest"] != controls["reports"]["before"]
-        ):
-            raise ValueError(
-                f"{name} replacement metadata differs from its predecessor"
-            )
-        choices.append((candidate, new, recovered[name]))
+        verify_replacement(directory, former, new, reason)
+        choices.append((candidate, new, replacement_result))
         used_recovery.add(name)
     if used_recovery != set(recovered):
         raise ValueError(
@@ -316,6 +368,7 @@ def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("campaign_directory", type=Path)
     options.add_argument("--control-recovery", type=Path)
+    options.add_argument("--runtime-recovery", type=Path)
     args = options.parse_args()
     root = args.campaign_directory
     registration = read_json(root / "campaign-registered.json")
@@ -330,11 +383,28 @@ def main():
         or planned != registration["planned"]
     ):
         raise ValueError("Export requires every run from the frozen campaign roster")
-    choices = choose_runs(root, registered, results, args.control_recovery)
+    recoveries = [
+        (path, reason)
+        for path, reason in (
+            (args.control_recovery, PRE_DISPATCH),
+            (args.runtime_recovery, LOCAL_RUNTIME),
+        )
+        if path is not None
+    ]
+    choices = choose_runs(root, registered, results, recoveries)
+    resume_path = root / "user-resume-state.json"
+    pause_windows = ()
+    if resume_path.is_file():
+        resume = read_json(resume_path)
+        paused = datetime.fromisoformat(resume["pause_started_at_utc"])
+        resumed = datetime.fromisoformat(resume["resumed_at_utc"])
+        if not paused < resumed:
+            raise ValueError("The saved pause timestamps are out of order")
+        pause_windows = ((paused, resumed),)
     rows, summaries = [], {}
     for directory, run, result in choices:
         name = run["name"]
-        attempts, summary = export_run(directory, run, result)
+        attempts, summary = export_run(directory, run, result, pause_windows)
         rows.extend(attempts)
         summaries[name] = summary
         print(f"Verified {name} ({summary['passes']}/{summary['tasks']})", flush=True)
@@ -352,7 +422,18 @@ def main():
                 "reason": run["replacement_reason"],
             }
             for _, run, _ in choices
-            if "replaces_run_id" in run
+            if run.get("replacement_reason") == PRE_DISPATCH
+        },
+        "local_runtime_replacements": {
+            run["name"]: {
+                "original_run_id": run["replaces_run_id"],
+                "verified_run_id": run["run_id"],
+                "original_dispatched_attempts": run["original_dispatched_attempts"],
+                "original_returned_samples": run["original_returned_samples"],
+                "reason": run["replacement_reason"],
+            }
+            for _, run, _ in choices
+            if run.get("replacement_reason") == LOCAL_RUNTIME
         },
         "metric_definitions": {
             "headers_ms": "Client dispatch to HTTP response headers",
@@ -365,11 +446,15 @@ def main():
             "output_tokens_per_second_end_to_end": "Provider output token count per second to terminal event",
             "ollama_decode_tokens_per_second": "Provider eval_count divided by server-side eval_duration",
             "token_usage": "Provider-native counters, including cache and reasoning counts when reported",
+            "timing_eligible": "Returned stream timing without overlap with a recorded operator pause",
         },
     }
     runtime_path = root / "ollama-runtime-observed.json"
     if runtime_path.is_file():
         scorecard["local_runtime_observation"] = json.loads(runtime_path.read_bytes())
+    evaluator_path = root / "evaluator-runtime-observed.json"
+    if evaluator_path.is_file():
+        scorecard["evaluator_runtime_observation"] = read_json(evaluator_path)
     save_json(root / "streaming-scorecard.json", scorecard)
     with (root / "task-telemetry.jsonl").open("w", encoding="utf-8") as handle:
         for row in rows:
@@ -394,6 +479,8 @@ def main():
         "wire_bytes",
         "decoded_bytes",
         "stream_chunks",
+        "timing_eligible",
+        "timing_interruption",
         *TOKEN_FIELDS,
         *TIMINGS,
         *RATES,
@@ -417,13 +504,19 @@ def main():
             "conformance-anthropic.json",
         ):
             tar.add(root / filename, arcname=filename, recursive=False)
-        for optional in ("ollama-runtime-observed.json", "campaign-summary.json"):
+        for optional in (
+            "ollama-runtime-observed.json",
+            "evaluator-runtime-observed.json",
+            "campaign-summary.json",
+            "user-pause-state.json",
+            "user-resume-state.json",
+        ):
             if (root / optional).is_file():
                 tar.add(root / optional, arcname=optional, recursive=False)
-        if args.control_recovery:
+        for recovery, _ in recoveries:
             tar.add(
-                args.control_recovery / "recovery-summary.json",
-                arcname="control-recovery/recovery-summary.json",
+                recovery / "recovery-summary.json",
+                arcname=f"{recovery.name}/recovery-summary.json",
                 recursive=False,
             )
         for directory, run, _ in choices:
@@ -447,9 +540,17 @@ def main():
                 for filename in ("registration.json", "before.json", "run.sqlite"):
                     tar.add(
                         root / name / filename,
-                        arcname=f"control-recovery/predecessors/{name}/{filename}",
+                        arcname=f"{directory.parent.name}/predecessors/{name}/{filename}",
                         recursive=False,
                     )
+        replay = root / "qwen-native-hard-first-replay"
+        if (replay / "verified.json").is_file():
+            for filename in ("plan.json", "replay.jsonl", "verified.json"):
+                tar.add(
+                    replay / filename,
+                    arcname=f"{replay.name}/{filename}",
+                    recursive=False,
+                )
     save_json(
         root / "export-proof.json",
         {
