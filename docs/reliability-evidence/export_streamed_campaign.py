@@ -10,10 +10,12 @@ from datetime import datetime, timedelta
 from hashlib import file_digest
 from pathlib import Path
 
+from graybench.circuit_artifact_revisions import CONTRACTS, GRAPH_CONTRACT
 from graybench.condition_evidence import replay_returned_answer
 from graybench.ledger import Ledger
 from graybench.ledger_bundle import verify_ledger_bundle
 from graybench.providers import adapter
+from graybench.qhe_population import extended_score
 
 ATTEMPTS_SQL = """
 SELECT s.run_id,s.task_key,s.replicate,a.ordinal,a.started_at,d.finished_at,d.kind,d.http_status,
@@ -51,6 +53,7 @@ REFERENCE_RUNTIME = (
     "initial_reference_timeout_or_infrastructure_failure_before_dispatch"
 )
 LOCAL_RUNTIME = "unfinished_local_llm_or_judge_runtime_failure"
+RASTER_FAILURE = "WireError: Unsupported graph object: memoryview"
 
 
 def sha256(path):
@@ -235,6 +238,63 @@ def export_attempt(ledger, protocol, provider, row, model, view, pause_windows):
     return export
 
 
+def resolve_raster_failure(ledger, attempt):
+    """Apply the published raster type requirement to one archived return."""
+    if attempt["task_key"] not in {
+        "normal/qiskitHumanEval/3",
+        "hard/qiskitHumanEval/3",
+    }:
+        raise ValueError(f"{attempt['task_key']} requires separate judgment review")
+    evidence = ledger.blob(attempt["judgment_digest"])
+    judgment = evidence["judgment"]
+    manifest = judgment["manifest"]
+    if (
+        evidence["generation_digest"] != attempt["generation_digest"]
+        or manifest["track"] != "qhe3-ghz-raster-graph-v1"
+        or manifest["public_contract"] != CONTRACTS[3] + GRAPH_CONTRACT
+    ):
+        raise ValueError(
+            "Raster judgment differs from the frozen public return contract"
+        )
+    inner = judgment["inner"]
+    if (
+        inner["termination_source"] != "trusted_judgment"
+        or inner["trusted_judgment"]["outcome"] != "unsupported"
+        or inner["trusted_judgment"]["evidence"]["detail"] != RASTER_FAILURE
+        or len(inner["transcript"]) != 3
+    ):
+        raise ValueError(
+            "The protected artifact judgment lacks the verified raster type failure"
+        )
+    calls = inner["transcript"]
+    returned = calls[-1]["response_data"]
+    graph = calls[-1]["call_data"]["graph"]
+    kwargs_id = graph["roots"]["kwargs"]["ref"]
+    if (
+        any(event["response_data"]["outcome"] != "returned" for event in calls[:-1])
+        or returned
+        != {"detail": RASTER_FAILURE, "outcome": "unsupported", "sequence": 3}
+        or not any(
+            node["id"] == kwargs_id
+            and node["kind"] == "dict"
+            and node["state"] == [["drawing", True]]
+            for node in graph["nodes"]
+        )
+    ):
+        raise ValueError("The recorded failure is outside the drawing return call")
+    return {
+        "rule": "qhe3_published_raster_return_type",
+        "task_key": attempt["task_key"],
+        "observed_type": "memoryview",
+        "required_type": "numpy.ndarray",
+        "public_contract_digest": manifest["public_contract_digest"],
+        "generation_digest": attempt["generation_digest"],
+        "judgment_digest": attempt["judgment_digest"],
+        "source_outcome": "unsupported",
+        "resolved_outcome": "fail",
+    }
+
+
 def export_run(directory, registration, result, pause_windows=()):
     name = registration["name"]
     if result["run_id"] != registration["run_id"]:
@@ -248,10 +308,28 @@ def export_run(directory, registration, result, pause_windows=()):
     manifest_sha = result["manifest_sha256"]
     bundle = directory / "sealed"
     verify_ledger_bundle(bundle, expected_manifest_digest=manifest_sha)
+    audited_coverage = result.get("contract_review") is True
+    resolutions = []
     with closing(Ledger(bundle / "ledger.sqlite", readonly=True)) as ledger:
         run_id = registration["run_id"]
         report = ledger.summary(run_id)
-        if report["score_status"] != "development_only" or report["score_blockers"]:
+        if audited_coverage:
+            if report["score_blockers"] != ["unsupported"]:
+                raise ValueError(
+                    f"{name} has unresolved requirements beyond type review"
+                )
+            controls = report["sentinels"]
+            if (
+                (controls["before"], controls["after"]) != ("passed", "passed")
+                or controls["progress"] != {"before": 302, "after": 302}
+                or report["returned_samples"] != registration["tasks"]
+                or report["judged_samples"] != registration["tasks"]
+                or report["planned_samples"] != registration["tasks"]
+            ):
+                raise ValueError(
+                    f"{name} type review requires all responses and both closing gates"
+                )
+        elif report["score_status"] != "development_only" or report["score_blockers"]:
             raise ValueError(f"{name} lacks a complete verified development score")
         protocol = ledger.protocol(run_id)
         provider = adapter(protocol.model.adapter)
@@ -270,13 +348,30 @@ def export_run(directory, registration, result, pause_windows=()):
         settings = [
             setting.model_dump(mode="json") for setting in protocol.model.settings
         ]
+        if audited_coverage:
+            for attempt in attempts:
+                if attempt["outcome"] == "unsupported":
+                    resolution = resolve_raster_failure(ledger, attempt)
+                    resolutions.append(resolution)
+                    attempt["source_outcome"] = attempt["outcome"]
+                    attempt["outcome"] = resolution["resolved_outcome"]
+                    attempt["outcome_resolution"] = resolution["rule"]
     scored = [attempt for attempt in attempts if attempt["outcome"] is not None]
     assert len(scored) == len({r["task_key"] for r in scored}) == registration["tasks"]
-    assert (
-        sum(row["outcome"] == "pass" for row in scored)
-        == result["passes"]
-        == report["passes"]
-    )
+    passed = sum(row["outcome"] == "pass" for row in scored)
+    if audited_coverage:
+        if not resolutions or any(
+            row["outcome"] not in {"pass", "fail", "candidate_error", "timeout"}
+            for row in scored
+        ):
+            raise ValueError(f"{name} has unresolved judgments")
+        suite = registration["view"].rsplit("-", 1)[1]
+        cohorts = extended_score(
+            suite, 1, {r["task_key"]: int(r["outcome"] == "pass") for r in scored}
+        )
+    else:
+        assert passed == result["passes"] == report["passes"]
+        cohorts = report.get("extended_qhe")
     assert all(row["returned_model"] == protocol.model.model for row in scored)
     token_reports = {
         field: [r[field] for r in scored if type(r.get(field)) is int]
@@ -293,11 +388,14 @@ def export_run(directory, registration, result, pause_windows=()):
         "dataset_pin": report.get("dataset_pin"),
         "extraction_policy": report.get("extraction_policy"),
         "controls": report.get("sentinels"),
-        "score_status": "development_only",
-        "passes": report["passes"],
+        "score_status": "development_only_contract_review"
+        if audited_coverage
+        else "development_only",
+        "passes": passed,
         "tasks": registration["tasks"],
-        "pass_at_1": report["pass_at_1"],
-        "cohorts": report.get("extended_qhe"),
+        "pass_at_1": passed / registration["tasks"],
+        "cohorts": cohorts,
+        "judgment_resolutions": resolutions,
         "manifest_sha256": manifest_sha,
         "operator_reporting_repair": result.get("operator_reporting_repair"),
         "provider_route": provider.name,
@@ -325,6 +423,28 @@ def read_json(path):
 
 
 def reconcile_protected_progress(directory, registration, result):
+    coverage_path = directory / "coverage-completed.json"
+    if result["stage"] == "held" and coverage_path.is_file():
+        coverage = read_json(coverage_path)
+        if (
+            not registration["view"].startswith("protected-")
+            or not result.get("reason", "").endswith("(unsupported)")
+            or coverage["original_operator_status"] != result
+            or coverage["run_id"] != result["run_id"]
+            or coverage["run_id"] != registration["run_id"]
+            or coverage["returned"] != registration["tasks"]
+            or coverage["judged"] != registration["tasks"]
+            or coverage["score_blockers"] != ["unsupported"]
+            or coverage["manifest_sha256"]
+            != read_json(directory / "verify.json")["manifest_sha256"]
+        ):
+            raise ValueError("The saved coverage does not match the held Protected run")
+        return {
+            **result,
+            "stage": "sealed",
+            "manifest_sha256": coverage["manifest_sha256"],
+            "contract_review": True,
+        }
     if result["stage"] != "held" or result.get("reason") != "'denominator'":
         return result
     if not registration["view"].startswith("protected-"):
@@ -582,6 +702,8 @@ def main():
         "attempt_finished_at_utc",
         "delivery",
         "outcome",
+        "source_outcome",
+        "outcome_resolution",
         "http_status",
         "returned_model",
         "finish_reason",
@@ -649,6 +771,11 @@ def main():
                 "sealed",
             ):
                 tar.add(directory / filename, arcname=f"{name}/{filename}")
+            coverage = directory / "coverage-completed.json"
+            if coverage.is_file():
+                tar.add(
+                    coverage, arcname=f"{name}/coverage-completed.json", recursive=False
+                )
             if "replaces_run_id" in run:
                 for filename in ("registration.json", "before.json", "run.sqlite"):
                     tar.add(

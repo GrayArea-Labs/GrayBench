@@ -62,3 +62,18 @@ These checks made zero model requests.
 - Worker control report SHA-256 `0a622d8af2e7f0f7dacba947f609381effce664c940c46a3ddd5e21f38fd6de5`
 - Normal roster SHA-256 `060d90e3b5b7da3c09f3e85526677f784c7cb635ba2d782421cf77743e3701ff`
 - Hard roster SHA-256 `8bf16a07cbac95b533b7a1db0e24f3808c3275646c179b45e9d041694c1f1c20`
+
+## Reviewing a raster return-type failure
+
+The GHZ drawing contract requires the raster to be a NumPy array. Matplotlib
+3.10.1 exposes the renderer buffer as a `memoryview`. The trusted judge can
+record an unsupported wire value when a candidate returns that view directly
+from the `drawing=True` call. The return type alone settles this rubric item.
+[Matplotlib buffer documentation](https://matplotlib.org/3.10.1/api/backend_agg_api.html#matplotlib.backends.backend_agg.FigureCanvasAgg.buffer_rgba)
+
+The streamed export can produce a development score with an explicit contract
+review after all responses, judgments, and reference controls are verified.
+It checks the frozen GHZ contract and the trusted transcript for this exact
+return-type failure. The per-task record retains the archived `unsupported`
+outcome, its evidence digest, and the reviewed failure. Every other
+unsupported outcome still requires separate review.
