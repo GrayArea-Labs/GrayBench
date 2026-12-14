@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import timedelta
 from textwrap import dedent, indent
 from typing import TYPE_CHECKING
 
@@ -387,7 +388,7 @@ def _rz_revision(snapshot: IbmSnapshot, protected: bool) -> _Revision:
     )
 
 
-def _jobs_revision() -> _Revision:
+def _jobs_revision(snapshot: IbmSnapshot) -> _Revision:
     def job(name, created):
         return {"job_id": name, "creation_date": created}
 
@@ -405,6 +406,11 @@ def _jobs_revision() -> _Revision:
         ("2026-01-01T05:30:00+05:30", [[recent], [too_old, start]], [too_old, start]),
         ("2026-03-31T12:00:00+00:00", [[], [too_old, too_new]], []),
     ]
+    if observation := snapshot.observed_job:
+        observed = job("observed_ibm_job", observation.created_at.isoformat())
+        cutoff = observation.observed_at - timedelta(days=90)
+        expected = [observed] if cutoff <= observation.created_at else []
+        cases.append((observation.observed_at.isoformat(), [[observed]], expected))
     instructions = (
         "Return the jobs submitted in the last 90 days from the supplied benchmark job "
         "history. The pages argument is a list of pages, each a list of job dictionaries "
@@ -851,7 +857,7 @@ def revised_service_task(source: JudgeTask, snapshot: IbmSnapshot, *, protected:
         case "qiskitHumanEval/129":
             revision = _rz_revision(snapshot, protected)
         case "qiskitHumanEval/133":
-            revision = _jobs_revision()
+            revision = _jobs_revision(snapshot)
         case "qiskitHumanEval/134":
             revision = _inventory_revision(snapshot)
         case "qiskitHumanEval/146":

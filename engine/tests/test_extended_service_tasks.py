@@ -8,7 +8,7 @@ from graph_control_support import run_graph_control
 from graybench.contracts import PublicTask
 from graybench.datasets import JudgeTask, load_suite
 from graybench.extraction import extract
-from graybench.ibm_snapshot import BackendSnapshot, IbmSnapshot
+from graybench.ibm_snapshot import BackendSnapshot, IbmSnapshot, ObservedRuntimeJob
 from graybench.native_assembly import check_test_shape, native_payload
 from graybench.native_worker import run_payload
 from graybench.upstream import UpstreamJudge
@@ -323,6 +323,27 @@ def test_authored_job_history_rejects_wrong_date_boundaries(snapshot, before, af
         after = ".replace(tzinfo=None).timestamp()"
     with pytest.raises(AssertionError, match="Wrong jobs"):
         protected_result(task, original.replace(before, after))
+
+
+@pytest.mark.parametrize("suite", ["normal", "hard"])
+@pytest.mark.parametrize("protected", [False, True])
+def test_observed_job_adds_a_hidden_case_without_changing_the_prompt(snapshot, suite, protected):
+    job = ObservedRuntimeJob(
+        created_at=datetime(2026, 12, 14, 19, 0, tzinfo=UTC),
+        observed_at=datetime(2026, 12, 14, 19, 1, tzinfo=UTC),
+    )
+    observed = snapshot.model_copy(update={"observed_job": job})
+    baseline = revise(133, suite, snapshot, protected=protected)
+    task = revise(133, suite, observed, protected=protected)
+    assert baseline.public == task.public
+    assert baseline.canonical_solution == task.canonical_solution
+    assert "observed_job" not in snapshot.model_dump(mode="json")
+    assert observed.digest != snapshot.digest
+    assert "observed_ibm_job" in task.upstream_test
+    if protected:
+        protected_result(task, alternative(133, True))
+    else:
+        assert native_result(task, task.canonical_solution)["status"] == "pass"
 
 
 def test_trivial_layout_rejects_rewriting_the_input_gate_sequence(snapshot):
