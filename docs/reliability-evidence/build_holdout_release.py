@@ -128,11 +128,16 @@ def build_release_record(args):
         )
         receipt = read_regular_file(args.receipt, limit=MIB, label="Timestamp response")
         trust = read_regular_file(args.trusted_ca, limit=MIB, label="Timestamp trust policy")
+        query = (
+            read_regular_file(args.query, limit=MIB, label="Timestamp query")
+            if args.query is not None
+            else None
+        )
         executable = args.openssl or executable_on_absolute_path("openssl")
         if executable is None:
             raise ValueError("Supply an absolute OpenSSL executable path")
         timing = verify_preregistration(
-            raw_plan, commitment, receipt, trust, executable, left, a, right, b
+            raw_plan, commitment, receipt, trust, executable, left, a, right, b, query=query
         )
         _check_release_timing(timing)
         return _release_record(
@@ -178,6 +183,7 @@ def main():
         metavar=("STATEMENT", "NOTES", "SIGNATURE"),
     )
     parser.add_argument("--openssl")
+    parser.add_argument("--query", type=Path, help="Bind the original query to the release")
     parser.add_argument("--approval", nargs=3, metavar=("SIGNATURE", "ALLOWED_SIGNERS", "SIGNER"))
     args = parser.parse_args()
     if args.approval is not None and args.command != "verify":

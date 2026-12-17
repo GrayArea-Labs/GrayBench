@@ -327,9 +327,9 @@ uv run --locked graybench ledger-bundle LEFT.sqlite LEFT_BUNDLE
 uv run --locked graybench ledger-bundle RIGHT.sqlite RIGHT_BUNDLE
 release_inputs=(COMPARISON.json RESULTS.json LEFT_BUNDLE RIGHT_BUNDLE COMMITMENT.json RECEIPT.tsr TSA_TRUST.pem RELEASE.json)
 uv run --locked --extra dataset python ../docs/reliability-evidence/build_holdout_release.py freeze \
-  "${inputs[@]}" "${release_inputs[@]}" "${reviews[@]}"
+  "${inputs[@]}" "${release_inputs[@]}" "${reviews[@]}" --query COMMITMENT.tsq
 uv run --locked --extra dataset python ../docs/reliability-evidence/build_holdout_release.py verify \
-  "${inputs[@]}" "${release_inputs[@]}" "${reviews[@]}"
+  "${inputs[@]}" "${release_inputs[@]}" "${reviews[@]}" --query COMMITMENT.tsq
 ```
 
 The tool replays admission, both sealed ledgers, the exact comparison report
@@ -338,6 +338,15 @@ timing. It requires both runs to be complete and the timestamp's stated
 accuracy window to end before the first recorded attempt. Pass
 the same `--development` arguments used to screen the split. Use
 `--openssl PATH` if OpenSSL is outside the absolute PATH.
+
+With `--query`, supply the original RFC 3161 query and a TSA trust
+bundle containing the certificate revocation lists needed to verify the
+chain at the signed time. The manifest binds the query SHA-256 and the
+nonce and revocation verification result. Replay a query-bound manifest
+with the same query and trust bundle. For archived manifests, use their
+recorded verification tools and inputs.
+[RFC 3161 timestamp requests](https://www.rfc-editor.org/rfc/rfc3161#section-2.4.1) ·
+[OpenSSL timestamp verification](https://docs.openssl.org/3.5/man1/openssl-ts/#timestamp-response-verification)
 
 The compact manifest records aggregate results, requested model identifiers,
 and fingerprints for the evaluator, software and archived evidence. The
@@ -350,7 +359,7 @@ against a separately provisioned signer list.
 ssh-keygen -Y sign -f RELEASE_REVIEWER_KEY -n graybench-holdout-release-v1@github.com RELEASE.json
 uv run --locked --extra dataset python ../docs/reliability-evidence/build_holdout_release.py verify \
   "${inputs[@]}" "${release_inputs[@]}" "${reviews[@]}" \
-  --approval RELEASE.json.sig RELEASE_SIGNERS RELEASE_REVIEWER
+  --query COMMITMENT.tsq --approval RELEASE.json.sig RELEASE_SIGNERS RELEASE_REVIEWER
 ```
 
 The manifest records technical evidence for review. Independent task
@@ -362,3 +371,11 @@ pair. Both verified the disposable release signature and the retained
 timestamp query. The verifier rejected a changed report, swapped ledgers,
 a corrupted database, an altered publication claim and the wrong signer.
 [Archive verification receipt](artifacts/holdout-release-smoke-2026-12-01.json)
+
+On the integrated engine, Linux and Windows reproduced a query-bound
+manifest from a new synthetic Normal and Hard comparison. Both rejected
+an alternate nonce, a trust bundle without the revocation list, and
+replay of the query-bound manifest with the query omitted. The
+receipt-only workflow also replayed a separate synthetic manifest.
+The four answer requests went to a local fixture endpoint.
+[Query-bound fixture receipt](artifacts/holdout-query-release-fixture-2026-12-03.json)

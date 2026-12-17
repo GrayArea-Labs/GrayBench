@@ -262,13 +262,13 @@ def freeze_preregistration(plan_bytes, left, a, right, b):
 
 
 def verify_preregistration(
-    plan_bytes, commitment_bytes, receipt, trusted_ca, executable, left, a, right, b
+    plan_bytes, commitment_bytes, receipt, trusted_ca, executable, left, a, right, b, *, query=None
 ):
     plan = load_plan(plan_bytes)
     runs = comparison_snapshots(plan, left, a, right, b)
     if canonical(commitment_record(plan, plan_bytes, runs)) != commitment_bytes:
         raise ValueError("Comparison commitment differs from the exact plan or selected runs")
-    stamp = verify_timestamp(commitment_bytes, receipt, trusted_ca, executable)
+    stamp = verify_timestamp(commitment_bytes, receipt, trusted_ca, executable, query=query)
     first = min(
         (
             datetime.fromisoformat(row["first_recorded_attempt_utc"])
@@ -318,6 +318,7 @@ def main():
     parser.add_argument("right_run")
     parser.add_argument("commitment", type=Path)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--query", type=Path, help="Verify the original timestamp query and nonce")
     parser.add_argument("--trusted-ca", type=Path)
     parser.add_argument("--openssl")
     parser.add_argument("--output", type=Path)
@@ -325,6 +326,8 @@ def main():
     plan = read_regular_file(args.plan, limit=8 * 1024**2, label="Comparison plan")
     ledgers = (args.left_ledger, args.left_run, args.right_ledger, args.right_run)
     if args.command == "freeze":
+        if args.query is not None:
+            parser.error("--query is only used during verification")
         commitment = freeze_preregistration(plan, *ledgers)
         with args.commitment.open("xb") as stream:
             stream.write(canonical(commitment))
@@ -335,6 +338,11 @@ def main():
     executable = args.openssl or executable_on_absolute_path("openssl")
     if executable is None:
         parser.error("Supply --openssl with the absolute path to OpenSSL")
+    query = (
+        read_regular_file(args.query, limit=1024**2, label="Timestamp query")
+        if args.query is not None
+        else None
+    )
     report = verify_preregistration(
         plan,
         read_regular_file(args.commitment, limit=64 * 1024, label="Comparison commitment"),
@@ -342,6 +350,7 @@ def main():
         read_regular_file(args.trusted_ca, limit=1024**2, label="TSA trust policy"),
         executable,
         *ledgers,
+        query=query,
     )
     if args.output is not None:
         with args.output.open("xb") as stream:

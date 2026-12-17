@@ -46,6 +46,8 @@ def test_release_requires_complete_scores_before_producing_manifest(pair, tmp_pa
             str(tmp_path / "missing-receipt"),
             str(tmp_path / "missing-tsa-policy"),
             str(manifest),
+            "--query",
+            str(tmp_path / "missing-query"),
             *map(str, approved),
         ],
     )

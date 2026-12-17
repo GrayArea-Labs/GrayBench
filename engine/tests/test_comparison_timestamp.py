@@ -11,6 +11,10 @@ from functools import partial
 from pathlib import Path
 
 import pytest
+from graybench.fs_paths import executable_on_absolute_path
+from graybench.identity import canonical
+from graybench.ledger import Ledger
+from graybench.ledger_bundle import export_ledger_bundle
 from test_batch_pair import (
     CACHE,
     CODES,
@@ -25,10 +29,6 @@ from test_binary_comparison import binary_fixture
 from test_comparison import setup
 from test_protocol_identity import archived_run
 
-from graybench.fs_paths import executable_on_absolute_path
-from graybench.identity import canonical
-from graybench.ledger import Ledger
-from graybench.ledger_bundle import export_ledger_bundle
 from graybench.providers import Ollama
 
 SCRIPT = Path(__file__).parents[2] / "docs/reliability-evidence/verify_comparison_timestamp.py"
@@ -113,6 +113,18 @@ def authority(tmp_path_factory):
     return directory, run, executable
 
 
+def trust_with_crl(directory, run):
+    (directory / "crl-index").write_bytes(b"")
+    (directory / "crl.cnf").write_text(
+        "[ca]\ndefault_ca = local\n[local]\n"
+        "database = crl-index\nprivate_key = root.key\ncertificate = root.pem\n"
+        "default_md = sha256\ndefault_crl_days = 2\n",
+        encoding="ascii",
+    )
+    run("ca", "-config", "crl.cnf", "-gencrl", "-out", "root.crl")
+    return (directory / "root.pem").read_bytes() + (directory / "root.crl").read_bytes()
+
+
 @pytest.mark.parametrize("planner", [setup, binary_fixture])
 def test_timestamp_binds_plan_and_exact_runs(
     authority, protocol, task, tmp_path, monkeypatch, planner
@@ -127,6 +139,7 @@ def test_timestamp_binds_plan_and_exact_runs(
         pair = (left_path, a, right_path, b)
         committed = canonical(module["freeze_preregistration"](frozen, *pair))
         (directory / "commitment.json").write_bytes(committed)
+        trust = trust_with_crl(directory, run)
         run("ts", "-query", "-data", "commitment.json", "-sha256", "-cert", "-out", "plan.tsq")
         run("ts", "-reply", "-config", "tsa.cnf", "-queryfile", "plan.tsq", "-out", "plan.tsr")
         receipt = (directory / "plan.tsr").read_bytes()
@@ -157,6 +170,24 @@ def test_timestamp_binds_plan_and_exact_runs(
         checked = verify(*inputs, *pair)
         assert checked["ordering"] == "timestamp_bound_before_recorded_attempts"
         assert checked["runs"][0]["attempts"] == 1 and checked["runs"][1]["attempts"] == 0
+        query = (directory / "plan.tsq").read_bytes()
+        with_query = verify(frozen, committed, receipt, trust, executable, *pair, query=query)
+        assert with_query["ordering"] == checked["ordering"]
+        assert with_query["timestamp"]["nonce_and_revocation_verified"]
+        assert with_query["timestamp"]["query_sha256"] == module["sha256"](query)
+        with pytest.raises(ValueError, match="certificate or imprint"):
+            verify(*inputs, *pair, query=query)
+        run("ts", "-query", "-data", "commitment.json", "-sha256", "-out", "alternate.tsq")
+        with pytest.raises(ValueError, match="query imprint or nonce"):
+            verify(
+                frozen,
+                committed,
+                receipt,
+                trust,
+                executable,
+                *pair,
+                query=(directory / "alternate.tsq").read_bytes(),
+            )
         with pytest.raises(ValueError, match="before recording any attempts"):
             module["freeze_preregistration"](frozen, *pair)
 
@@ -227,15 +258,7 @@ def test_batch_timestamp_binds_plan_archives_and_first_dispatch(authority, tmp_p
     cache = Path(CACHE)
     verify = partial(module["verify_batch_preregistration"], cache=cache)
     directory, run, executable = authority
-    (directory / "crl-index").write_bytes(b"")
-    (directory / "crl.cnf").write_text(
-        "[ca]\ndefault_ca = local\n[local]\n"
-        "database = crl-index\nprivate_key = root.key\ncertificate = root.pem\n"
-        "default_md = sha256\ndefault_crl_days = 2\n",
-        encoding="ascii",
-    )
-    run("ca", "-config", "crl.cnf", "-gencrl", "-out", "root.crl")
-    trusted = (directory / "root.pem").read_bytes() + (directory / "root.crl").read_bytes()
+    trusted = trust_with_crl(directory, run)
     monkeypatch.setenv(KEY_ENV, "fixture-key-for-local-tsa")
     with (
         closing(Ledger(tmp_path / "left.sqlite")) as left,

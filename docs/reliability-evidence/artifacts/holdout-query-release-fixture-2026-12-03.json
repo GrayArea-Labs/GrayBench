@@ -1,0 +1,29 @@
+{
+  "alternate_nonce_rejected": true,
+  "attempts": [
+    2,
+    2
+  ],
+  "engine_source_digest": "903e729fa045f52750b8d35acc2346e53c08b3f97df93bef827f04876bfd37dc",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "fixture_model_requests": 4,
+  "hosted_provider_requests": 0,
+  "manifest_sha256": "7105fe96982f4dfab2d8104a47febf7f7b987d5d395a9deb0d15843c09ac5fa4",
+  "nonce_and_revocation_verified": true,
+  "omitted_query_rejected_for_query_bound_manifest": true,
+  "private_archive_sha256": "1d9c613618b803858d6f02dfb630386d5b898aff0a896c3511a90be9808535d0",
+  "publication_eligible": false,
+  "query_sha256": "3403c35858ad0a3bd3242393233b357b24838dea125d3699a41e1aff9e5f31b4",
+  "receipt_only_fixture_still_supported": true,
+  "schema": "graybench_private_holdout_query_release_fixture_v1",
+  "scope": "synthetic holdout with a disposable local timestamp authority",
+  "suite_differences": {
+    "hard": -1.0,
+    "normal": 1.0
+  },
+  "trust_without_crl_rejected": true,
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}
