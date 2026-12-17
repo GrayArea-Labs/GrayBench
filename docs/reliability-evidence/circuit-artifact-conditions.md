@@ -62,3 +62,32 @@ These checks made zero model requests.
 - Worker control report SHA-256 `0a622d8af2e7f0f7dacba947f609381effce664c940c46a3ddd5e21f38fd6de5`
 - Normal roster SHA-256 `060d90e3b5b7da3c09f3e85526677f784c7cb635ba2d782421cf77743e3701ff`
 - Hard roster SHA-256 `8bf16a07cbac95b533b7a1db0e24f3808c3275646c179b45e9d041694c1f1c20`
+
+## Reviewing archived return failures
+
+The GHZ drawing contract requires the raster to be a NumPy array. Matplotlib
+3.10.1 exposes the renderer buffer as a `memoryview`. The trusted judge can
+record an unsupported wire value when a candidate returns that view directly
+from the `drawing=True` call. The return type alone settles this rubric item.
+[Matplotlib buffer documentation](https://matplotlib.org/3.10.1/api/backend_agg_api.html#matplotlib.backends.backend_agg.FigureCanvasAgg.buffer_rgba)
+
+The streamed export can produce a development score with an explicit contract
+review after all responses, judgments, and reference controls are verified.
+It checks the frozen GHZ contract and the trusted transcript for this exact
+return-type failure. The Bernstein–Vazirani sampling contract requires a
+two-item list on a valid independent call with a `PrimitiveResult`. The
+review also checks the trusted exception-encoding record for that exact
+call, which records that the candidate raised before returning the list.
+
+The per-task record retains the archived `unsupported` outcome, its evidence
+digest, and the reviewed verdict.
+
+For Hard task 125, the gate contract specifies the Qiskit type and its
+mathematical action. The graph codec rejected a returned gate with an
+additional attribute outside that contract. The saved response passed all
+18 cases when replayed with the existing isolated value codec. The exact
+positive and negative reference completions reproduced their expected
+verdicts in that replay. The review checks the frozen test, evaluator image,
+response, and extracted code against the original run before using the
+replay verdict. No additional generation was requested. The evidence
+archive includes the original verdict and the separate replay record.

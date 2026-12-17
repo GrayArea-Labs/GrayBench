@@ -19,7 +19,7 @@ from graybench.contracts import (
 from graybench.identity import canonical, identity, reject_credential_value
 from graybench.providers import Adapter
 from graybench.request_evidence import request_evidence_binding
-from graybench.transport import Transport, parse_provider_json
+from graybench.transport import Transport, parse_generation_response
 
 PROBE_TASK = PublicTask(
     suite="normal",
@@ -152,7 +152,7 @@ def verify_probe_record(record: CapabilityProbe, target: ModelSpec, provider: Ad
         ):
             raise ValueError("Capability probe returned state is inconsistent")
         try:
-            parsed = provider.parse(parse_provider_json(body))
+            parsed, _ = parse_generation_response(provider, evidence)
         except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
             raise ValueError("Capability probe response cannot be parsed") from exc
         if parsed != record.generation:

@@ -1122,3 +1122,20 @@ screens proposed tasks and preserves a replayable record for reviewers.
 
 Green tests and passing canonical solutions do not make a benchmark fair or its
 oracles adequate. Publication eligibility remains false until those gates pass.
+
+## Measure streamed responses
+
+Set `stream` to `true` as a documented model setting for the OpenAI Responses,
+Anthropic Messages, or Ollama chat adapter. Use a synchronous campaign. The
+provider Batch routes require non-streaming requests.
+
+The ledger retains the HTTP entity, delivery outcome, provider token counts,
+finish reason, and client monotonic timestamps for the received chunks. Replay
+reconstructs the final provider response before the usual answer extraction and
+grading. Interrupted streams remain incomplete deliveries. Request
+authorization headers stay out of the ledger.
+
+First and last text timings measure arrival of visible text at the HTTP
+client. They include network delivery and buffering. Provider token counts
+can include hidden reasoning. Ollama also reports prompt and decode durations
+in nanoseconds for server-side throughput.

@@ -76,6 +76,24 @@ class BackendSnapshot(Contract):
         return self
 
 
+class ObservedRuntimeJob(Contract):
+    """Timestamps from one authenticated job-history observation."""
+
+    created_at: AwareDatetime
+    observed_at: AwareDatetime
+
+    @field_validator("created_at", "observed_at")
+    @classmethod
+    def normalize_time(cls, value: datetime) -> datetime:
+        return value.astimezone(UTC)
+
+    @model_validator(mode="after")
+    def validate_order(self) -> "ObservedRuntimeJob":
+        if self.observed_at < self.created_at:
+            raise ValueError("IBM job observation predates job creation")
+        return self
+
+
 class IbmSnapshot(Contract):
     """Versioned backend observations suitable for binding to a frozen benchmark."""
 
@@ -84,6 +102,9 @@ class IbmSnapshot(Contract):
     schema_version: Literal["1"] = "1"
     backends: tuple[BackendSnapshot, ...]
     captured_at: AwareDatetime
+    observed_job: ObservedRuntimeJob | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @field_validator("captured_at")
     @classmethod

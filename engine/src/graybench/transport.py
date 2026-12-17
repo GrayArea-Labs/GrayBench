@@ -30,6 +30,7 @@ from graybench.request_headers import (
     validate_credential_headers,
     validate_frozen_public_headers,
 )
+from graybench.streaming import STREAM_TYPES, project_stream, stream_metrics
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,21 @@ def _unique_provider_json_pairs(pairs):
 def parse_provider_json(body: str):
     """Refuse ambiguous object members at every nesting level."""
     return json.loads(body, object_pairs_hook=_unique_provider_json_pairs)
+
+
+def parse_generation_response(provider: Adapter, evidence: dict) -> tuple[Generation, dict]:
+    """Reconstruct the final provider response from the exact saved entity."""
+    if (evidence.get("request_body") or {}).get("stream") is True:
+        projection = project_stream(provider.name, evidence, parse_provider_json)
+        generation = provider.parse(projection.response)
+        metadata = {**generation.metadata, "stream": stream_metrics(projection, evidence)}
+        return generation.model_copy(update={"metadata": metadata}), projection.response
+    if "stream_capture" in evidence:
+        raise ValueError("Unrequested streaming evidence")
+    raw = parse_provider_json(evidence["response_body"])
+    if not isinstance(raw, dict):
+        raise ValueError("Response must be a JSON object")
+    return provider.parse(raw), raw
 
 
 def _omit_metadata_credential(evidence):
@@ -272,11 +288,31 @@ class Transport:
         received = bytearray()
         decoded_received = bytearray()
         wire_available = True
+        streaming = (
+            method == "POST"
+            and (body or {}).get("stream") is True
+            and provider.name in STREAM_TYPES
+        )
+        byte_limit = (
+            max(self.max_response_bytes, 64 * 1024 * 1024) if streaming else self.max_response_bytes
+        )
+        clock = None
+        if streaming:
+            clock = {
+                "started_at_utc": datetime.now(UTC).isoformat(),
+                "headers_ns": None,
+                "chunks": [],
+                "encoded_byte_limit": byte_limit,
+            }
+            evidence["stream_capture"] = clock
+        send_tick = time.perf_counter_ns()
         try:
             with closing(
                 self.client.send(request, stream=True, auth=None, follow_redirects=False)
             ) as response:
                 status = response.status_code
+                if clock is not None:
+                    clock["headers_ns"] = time.perf_counter_ns() - send_tick
                 evidence["response_headers"] = {
                     k: self._redact(v)
                     for k, v in response.headers.items()
@@ -292,6 +328,9 @@ class Transport:
                         "openai-version",
                         "content-encoding",
                     }
+                    or (
+                        streaming and k.lower().startswith(("x-ratelimit-", "anthropic-ratelimit-"))
+                    )
                 }
                 if response.is_stream_consumed:
                     # Injected clients can supply an already-decoded Response.
@@ -306,19 +345,23 @@ class Transport:
                     # iter_bytes() can allocate unbounded decompressed chunks.
                     # Capture the encoded entity, then decode with a hard output cap.
                     for chunk in response.iter_raw():
-                        if len(received) + len(chunk) > self.max_response_bytes:
+                        if len(received) + len(chunk) > byte_limit:
                             raise ValueError("Response exceeded frozen encoded byte limit")
                         received.extend(chunk)
+                        if clock is not None and chunk:
+                            clock["chunks"].append(
+                                [len(received), time.perf_counter_ns() - send_tick]
+                            )
                     evidence["wire_sha256"] = hashlib.sha256(received).hexdigest()
                     decoded_chunks = (
                         _decode_entity(
                             bytes(received),
                             response.headers.get("content-encoding", ""),
-                            self.max_response_bytes,
+                            byte_limit,
                         ),
                     )
                 for chunk in decoded_chunks:
-                    if len(decoded_received) + len(chunk) > self.max_response_bytes:
+                    if len(decoded_received) + len(chunk) > byte_limit:
                         raise ValueError("Response exceeded frozen decoded byte limit")
                     decoded_received.extend(chunk)
                 evidence["decoded_body_sha256"] = hashlib.sha256(decoded_received).hexdigest()
@@ -329,16 +372,38 @@ class Transport:
                     # redacted evidence, but leave delivery and discovery unresolved.
                     evidence["error_type"] = "CredentialEcho"
                     evidence["error"] = "Successful provider response contained the credential"
+                elif streaming and self.secret and 200 <= status < 300:
+                    self._reject_split_stream_credential(provider, evidence)
         except (httpx.HTTPError, ValueError) as exc:
             # Never replay a timeout: the server may already have generated and charged an answer.
             evidence["error_type"] = type(exc).__name__
             evidence["error"] = self._error_text(str(exc))
             evidence["partial_response_bytes"] = len(decoded_received)
             evidence["partial_wire_bytes"] = len(received) if wire_available else None
+            encoding = evidence["response_headers"].get("content-encoding", "").strip().lower()
+            if streaming and received and encoding in {"", "identity"}:
+                evidence["partial_stream_text"] = self._redact(received.decode("utf-8", "replace"))
+        if clock is not None:
+            clock["total_ns"] = time.perf_counter_ns() - send_tick
         evidence["latency_seconds"] = time.perf_counter() - started
         evidence["wire_bytes"] = len(received) if wire_available else None
         evidence["response_bytes"] = len(decoded_received)
         return status, evidence
+
+    def _reject_split_stream_credential(self, provider: Adapter, evidence: dict) -> None:
+        """Catch a credential the model echoed across several stream events.
+
+        The raw-body check cannot see a secret split between deltas, and the
+        fragments would survive redaction, so the whole stream is withheld.
+        """
+        try:
+            projected = project_stream(provider.name, evidence, parse_provider_json).response
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError, RecursionError):
+            return
+        if contains_credential_value(projected, self.secret):
+            evidence["response_body"] = None
+            evidence["error_type"] = "CredentialEcho"
+            evidence["error"] = "Successful streamed response contained the credential"
 
     def generate(self, request: PreparedRequest, adapter: Adapter) -> Delivery:
         prepared_digest = request.digest
@@ -396,10 +461,7 @@ class Transport:
             evidence["error"] = "Unexpected HTTP status; redirects are not followed"
             return Delivery("ambiguous", status, evidence)
         try:
-            raw = parse_provider_json(evidence["response_body"])
-            if not isinstance(raw, dict):
-                raise ValueError("Response must be a JSON object")
-            generation = adapter.parse(raw)
+            generation, _ = parse_generation_response(adapter, evidence)
             # Validate the persisted representation while the HTTP capture is still available.
             canonical(generation.model_dump(mode="json"))
         except (ValueError, TypeError, KeyError, AttributeError, IndexError, RecursionError) as exc:

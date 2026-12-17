@@ -130,6 +130,8 @@ def _validate_requests(protocol: BatchProtocol, requests: Mapping[str, PreparedR
             or request.path != expected_path
         ):
             raise ValueError("Prepared batch request differs from its frozen source")
+        if request.body.get("stream") is True:
+            raise ValueError("Provider batch requests must use non-streaming generation")
         reject_model_credential(model, request.model_dump(mode="json"), "batch input")
         if route == "openai-chat-jsonl-v1" and (
             request.body.get("model") != model.model
