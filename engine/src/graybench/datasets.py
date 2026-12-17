@@ -75,6 +75,10 @@ KNOWN_FINDINGS = {
         "Upstream requires an unstated Bell preparation operator "
         "and rejects other phi-plus preparations"
     ],
+    28: [
+        "Upstream rejects valid Bell histograms when unseeded shot counts round outside its band",
+        "Upstream accepts two copies of the same Z-basis histogram without checking Bell phases",
+    ],
     41: [
         "Normal requests both XZ and Pauli YX while hard requests YX; "
         "both upstream judges require undisclosed qargs [0, 2]"
@@ -87,6 +91,7 @@ KNOWN_FINDINGS = {
         "Upstream accepts a fixed BB84 sender circuit that ignores state and basis",
         "Protected BB84 amplitude value-v1 omits valid inputs; a wrong answer passes its 124 cases",
     ],
+    96: ["Upstream rejects an exact sampled histogram match at Hellinger fidelity 1.0"],
 }
 
 

@@ -190,6 +190,33 @@ def test_refresh_finding_registry_preserves_review_work_and_adds_task62(cache):
         assert "known_findings_unresolved" in admission_blockers(card)
 
 
+def test_refresh_preserves_history_with_new_bell_sampling_findings(cache, monkeypatch):
+    affected = {28: ("unseeded", "Bell phases"), 96: ("Hellinger fidelity 1.0",)}
+    previous_registry = {key: value for key, value in KNOWN_FINDINGS.items() if key not in affected}
+    with monkeypatch.context() as patch:
+        patch.setattr(admission, "KNOWN_FINDINGS", previous_registry)
+        saved = build_pending_inventory(cache)
+
+    validate_inventory(saved, cache)
+    with pytest.raises(ValueError, match="current finding registry"):
+        admission.require_current_finding_registry(saved)
+    updated = admission.refresh_finding_registry(saved, cache)
+    admission.require_current_finding_registry(updated)
+    changed = set()
+    for before, after in zip(saved.cards, updated.cards, strict=True):
+        if before == after:
+            continue
+        changed.add(after.source_key)
+        task = int(after.source_key.rsplit("/", 1)[1])
+        for text in affected[task]:
+            assert any(text in finding for finding in after.known_findings)
+        assert before == after.model_copy(update={"known_findings": before.known_findings})
+        assert "known_findings_unresolved" in admission_blockers(after)
+    assert changed == {
+        f"{suite}/qiskitHumanEval/{task}" for suite in ("normal", "hard") for task in affected
+    }
+
+
 def test_v3_admission_inventory_survives_engine_changes_but_v1_does_not(cache, monkeypatch):
     inventory = build_pending_inventory(cache)
     old = inventory.model_copy(

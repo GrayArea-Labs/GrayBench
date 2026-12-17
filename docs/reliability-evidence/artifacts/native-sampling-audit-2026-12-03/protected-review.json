@@ -1,0 +1,145 @@
+{
+  "accepted_exact_native_histogram": {
+    "00": 239,
+    "01": 251,
+    "10": 286,
+    "11": 248
+  },
+  "control_log_sha256": "436bf8c6d4936b3851002a037c053528cc6f82f24012475d33991afe460d7912",
+  "control_plan_sha256": "e54e9e4eb0934463456720c28493430811cf5c24258a27e36644f29643e93078",
+  "controls": {
+    "hard/qiskitHumanEval/28/biased-height": {
+      "oracle_reason": "Incorrect Bell histogram probabilities",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/28/born-statevector": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "hard/qiskitHumanEval/28/duplicate-z-series": {
+      "oracle_reason": "Incorrect Bell histogram probabilities",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/28/parity-ratios": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "hard/qiskitHumanEval/96/bitstring-histogram": {
+      "oracle_reason": null,
+      "outcome": "pass",
+      "trusted_histogram": {
+        "00": 239,
+        "01": 247,
+        "10": 288,
+        "11": 250
+      }
+    },
+    "hard/qiskitHumanEval/96/direct-histogram": {
+      "oracle_reason": null,
+      "outcome": "pass",
+      "trusted_histogram": {
+        "00": 239,
+        "01": 251,
+        "10": 286,
+        "11": 248
+      }
+    },
+    "hard/qiskitHumanEval/96/phi-minus-preparation": {
+      "oracle_reason": "Incorrect phi-plus Bell state",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/96/shift-one-count": {
+      "oracle_reason": "Incorrect counts from the trusted sampler result",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/28/biased-height": {
+      "oracle_reason": "Incorrect Bell histogram probabilities",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/28/born-statevector": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "normal/qiskitHumanEval/28/duplicate-z-series": {
+      "oracle_reason": "Incorrect Bell histogram probabilities",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/28/parity-ratios": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "normal/qiskitHumanEval/96/bitstring-histogram": {
+      "oracle_reason": null,
+      "outcome": "pass",
+      "trusted_histogram": {
+        "00": 239,
+        "01": 247,
+        "10": 288,
+        "11": 250
+      }
+    },
+    "normal/qiskitHumanEval/96/direct-histogram": {
+      "oracle_reason": null,
+      "outcome": "pass",
+      "trusted_histogram": {
+        "00": 239,
+        "01": 251,
+        "10": 286,
+        "11": 248
+      }
+    },
+    "normal/qiskitHumanEval/96/phi-minus-preparation": {
+      "oracle_reason": "Incorrect phi-plus Bell state",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/96/shift-one-count": {
+      "oracle_reason": "Incorrect counts from the trusted sampler result",
+      "outcome": "fail"
+    }
+  },
+  "correct_controls_passed": 8,
+  "engine_source_digest": "acc7ab051238cb2a9fa5d7b730b99c8c92376c2cddb0aa4765f8c62eba684c01",
+  "exact_histogram_controls": [
+    "normal/qiskitHumanEval/96/direct-histogram",
+    "hard/qiskitHumanEval/96/direct-histogram"
+  ],
+  "finding_links_bound": 6,
+  "incorrect_controls_rejected": 8,
+  "independent_review": false,
+  "native_equality_witness_sha256": "536f27a16bd60763f7b02dc2a57ac2bec493697e55b3a7f5fa04a9c27e203244",
+  "packet_manifest_sha256": "7bc08ef01c372aed73c7c3eeb693b207a2f1b2b9e74d6d3deca4f039ce634693",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "requirement_map_sha256": "fa3629c90f6a4188661dfd4c322d85497822c1f445e571f64b8b461fbe9bd481",
+  "requirements_bound": 8,
+  "target_digest": "40ecb10a10165c30de4f52c12d71f4d6e78248d9dc94e8a66ed636177ceba0ff",
+  "target_sha256": "40ecb10a10165c30de4f52c12d71f4d6e78248d9dc94e8a66ed636177ceba0ff",
+  "target_task_cards": [
+    "normal/qiskitHumanEval/28",
+    "normal/qiskitHumanEval/96",
+    "hard/qiskitHumanEval/28",
+    "hard/qiskitHumanEval/96"
+  ],
+  "transition": {
+    "current_engine_source": "acc7ab051238cb2a9fa5d7b730b99c8c92376c2cddb0aa4765f8c62eba684c01",
+    "fresh_finding_cards": [
+      "hard/qiskitHumanEval/28",
+      "hard/qiskitHumanEval/96",
+      "normal/qiskitHumanEval/28",
+      "normal/qiskitHumanEval/96"
+    ],
+    "matching_recipe_execution_inputs": 262,
+    "matching_value_cards": 24,
+    "migration_digest": "ada53bc3eb9a9cbcc4bd012a6b8650b50fad4c3b10ec902245879d50dd3a5a01",
+    "only_changed_engine_file": "datasets.py",
+    "prior_source": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+    "recipe_projection_digest": "2cca928ac138d6fc287cea46ee4b0ea1e6136e8a9a304f9098c5a85693bdda7e",
+    "source_records": 302
+  },
+  "unsigned_notes_sha256": "bdb0932ab2094d9ed82852bdc906c9ccd3ff1a06f1dd9396fcead363f3706b77",
+  "private_archive_sha256": "033eb982a389ab629a00e3cc4f76d6386b3f58f42a9b33ea25d988dc0302c7c3",
+  "windows_reproduced_unsigned_notes": true,
+  "omitted_finding_rejected": true,
+  "windows_focused_tests_passed": 111,
+  "linux_docker_tests_passed": 6
+}

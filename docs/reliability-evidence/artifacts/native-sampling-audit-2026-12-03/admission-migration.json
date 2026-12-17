@@ -1,0 +1,26 @@
+{
+  "source_inventory_sha256": "829300bdfc231d9cc220d49913b3e5266f91f35ee1684a3e8641128bb5d99551",
+  "source_inventory_digest": "829300bdfc231d9cc220d49913b3e5266f91f35ee1684a3e8641128bb5d99551",
+  "inventory_sha256": "2467330458ba976f3b48d0d5a934708bec2bb1d06139650f106066f7500e5776",
+  "inventory_digest": "ada53bc3eb9a9cbcc4bd012a6b8650b50fad4c3b10ec902245879d50dd3a5a01",
+  "finding_registry_digest": "454d5827e736991c27f52512711cc43a0acf28298ec357e963772fbf1d0e8c56",
+  "engine_source_digest": "acc7ab051238cb2a9fa5d7b730b99c8c92376c2cddb0aa4765f8c62eba684c01",
+  "card_count": 302,
+  "changed_cards": {
+    "normal/qiskitHumanEval/28": [
+      "Upstream rejects valid Bell histograms when unseeded shot counts round outside its band",
+      "Upstream accepts two copies of the same Z-basis histogram without checking Bell phases"
+    ],
+    "normal/qiskitHumanEval/96": [
+      "Upstream rejects an exact sampled histogram match at Hellinger fidelity 1.0"
+    ],
+    "hard/qiskitHumanEval/28": [
+      "Upstream rejects valid Bell histograms when unseeded shot counts round outside its band",
+      "Upstream accepts two copies of the same Z-basis histogram without checking Bell phases"
+    ],
+    "hard/qiskitHumanEval/96": [
+      "Upstream rejects an exact sampled histogram match at Hellinger fidelity 1.0"
+    ]
+  },
+  "publication_eligible": false
+}
