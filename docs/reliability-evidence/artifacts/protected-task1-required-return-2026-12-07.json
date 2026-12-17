@@ -1,0 +1,55 @@
+{
+  "archived_source_verification": {
+    "analysis_checkout": {
+      "commit": null,
+      "dependencies_match_commit": null,
+      "dependency_sha256": {},
+      "format": "graybench-engine-checkout-v1",
+      "source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+      "source_matches_commit": null
+    },
+    "chain_head": "4488dacd57eca5855a2c95a36c0032bdd780c6134c15a7da42e173b25e6d900c",
+    "external_anchor": "matched_manifest_digest",
+    "format": "graybench-ledger-bundle-v1",
+    "integrity": "verified",
+    "judgments": 2,
+    "manifest_sha256": "708f6fcece01210a2b5f1d1aa199273a66aaf74b88cadd593bfff1f1fa81b7f5",
+    "runs": 1,
+    "scope": "entire_ledger"
+  },
+  "diagnostic_sha256": "b5956a2c4ab2cdba440a1a468ed0a02d380698cf4955941692e5ce4089343efe",
+  "diagnostic_trials": 9,
+  "focused_linux_tests": 7,
+  "focused_linux_tests_sha256": "f88430a3a9fce6d0cbb4aab0967c88e13afa2693032d6b9a88ab851c75689483",
+  "hosted_model_requests": 0,
+  "original_pilot_scored": false,
+  "qualification": {
+    "evidence_chain_head": "adba3ab6c5b6ee5f67a5e8bd97280e8764dcb8d79e7a25a6b60f3a773daec1fb",
+    "evidence_complete": true,
+    "evidence_sha256": "45b95e76231f7472534cf3c8af87a2b968bf6172ae8193bb7161a4cab4793122",
+    "judged_samples": 2,
+    "outcome_counts": {
+      "candidate_error": 1,
+      "pass": 1
+    },
+    "pending_sample": null,
+    "plan_digest": "41e7d6b90cb70529b1c1a51784b22976f5979a645bbd11af8a4a627837f23bc8",
+    "planned_samples": 6,
+    "publication_eligible": false,
+    "returned_samples": 2,
+    "saved_answer_pass_fraction": null,
+    "verdict_transitions": {
+      "pass -> pass": 1,
+      "unsupported -> candidate_error": 1
+    }
+  },
+  "qualification_receipt_sha256": {
+    "Linux": "9d6c8b1e524dbc01347869b2ddd37d1d043ce4a8441d9e1b9973c41a6ca65696",
+    "Windows": "1d714e163388202ddadea761487474ec786563bf422c4eee3e49e76725515de3"
+  },
+  "schema": "graybench_saved_bell_count_required_return_verification_v1",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

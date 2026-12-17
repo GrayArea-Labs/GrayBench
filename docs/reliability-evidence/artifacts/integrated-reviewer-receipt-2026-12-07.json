@@ -1,0 +1,123 @@
+{
+  "engine_git_tree": "7e52bbf49d880bff1c46f14bd7077f4443760ec9",
+  "engine_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+  "focused_regression": {
+    "linux": {
+      "checkout": "56b18496600d79b58c91bd686b789e7e80e7b62b",
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "26b5085d58e1089a992e438bedd87bfb922ff3dde206dc2515865a1cafc023c9",
+      "passed": 515,
+      "skipped": 1
+    },
+    "windows": {
+      "checkout": "66b01dbd32eebc14f24b3e0627dd3d6162827512",
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "93913873e6fd5cf58e909f1f794bba4f1192c4eaea1f9d9713201e70c2862835",
+      "passed": 324,
+      "skipped": 29
+    }
+  },
+  "hosted_provider_requests": 0,
+  "independent_review_recorded": false,
+  "latest_evidence_merge": "0a86f81fe6667c789fcaa0b7aaa88c1f5b6893d0",
+  "offline_planning_continuity": {
+    "cohorts": {
+      "native-hard": {
+        "native_execution_fingerprints_match": true,
+        "public_preparations_matching": 858,
+        "task_count": 143
+      },
+      "native-normal": {
+        "native_execution_fingerprints_match": true,
+        "public_preparations_matching": 858,
+        "task_count": 143
+      },
+      "protected-hard": {
+        "native_execution_fingerprints_match": null,
+        "public_preparations_matching": 858,
+        "task_count": 143
+      },
+      "protected-normal": {
+        "native_execution_fingerprints_match": null,
+        "public_preparations_matching": 858,
+        "task_count": 143
+      }
+    },
+    "engine_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+    "hosted_requests": 0,
+    "native_manifests_matching_excluding_cohort_identity": 286,
+    "prepared_request_semantics_matches": 3432,
+    "previous_engine_source_digest": "903e729fa045f52750b8d35acc2346e53c08b3f97df93bef827f04876bfd37dc",
+    "protected_manifest_changes": {
+      "hard": {
+        "identical": 12,
+        "source_manifest_only": 131
+      },
+      "normal": {
+        "identical": 12,
+        "source_manifest_only": 131
+      }
+    },
+    "protected_trusted_payloads_matching": 286,
+    "source_file_changes_in_protected_manifests": [
+      "batch_evidence.py",
+      "batch_journal.py",
+      "batch_pair.py",
+      "batch_plan.py",
+      "cli.py",
+      "contracts.py",
+      "providers.py",
+      "transport.py"
+    ]
+  },
+  "protected_review_handoff": {
+    "archive_built_from": "56b18496600d79b58c91bd686b789e7e80e7b62b",
+    "archived_verification_platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "checkout": "66b01dbd32eebc14f24b3e0627dd3d6162827512",
+    "engine_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+    "finding_links": 10,
+    "independent_reviews": 0,
+    "manifest_sha256": "0f793b9f710dc30960a66a4a8990a80a37d42ea406cac270554a4498cf827fc1",
+    "negative_check_rejected_missing_finding": true,
+    "packet_files_reproduced": 14,
+    "portable_private_handoff_sha256": "0fdad80fd7cfdb6b788b962e4f7c49266d513d883bfa6ee7f8ce7368e87056e6",
+    "positive_and_negative_controls": 42,
+    "provider_requests": 0,
+    "public_requirement_links": 30,
+    "publication_eligible": false,
+    "verified_targets": {
+      "all-recipe": {
+        "cards": 262,
+        "digest": "5088b7a1bbad68773bb142258aced78c6020eb66ecd877ab3e8b3247c10a5e59"
+      },
+      "all-value": {
+        "cards": 24,
+        "digest": "2e9cdea75855b6e6795458f5b38e6708d34afe012fbafecec66c00997f2fa418"
+      },
+      "new-finding-recipes": {
+        "cards": 6,
+        "digest": "3b975eb7fc688d9b084b9a9d65f2f7236eb41f0935a3c8b9d44ad0ea07dd6f34"
+      }
+    }
+  },
+  "publication_eligible": false,
+  "schema": "graybench_integrated_reviewer_receipt_v1",
+  "sealed_openai_responses_loopback_routes": [
+    "test_batch_cli_socket_to_sandbox_with_offline_replay[route4-normal-native-True-False]",
+    "test_batch_cli_socket_to_sandbox_with_offline_replay[route5-hard-protected-True-False]"
+  ],
+  "synthetic_holdout_receipt": {
+    "manifest_sha256": "e734dcb95b2442e6a299972d0ece7a77d63aa56a1c8b87fbb336c7817d0f2cd1",
+    "query_and_revocation_verified": true,
+    "verified_on": [
+      "Linux",
+      "Windows"
+    ],
+    "wrong_nonce_rejected": true
+  }
+}

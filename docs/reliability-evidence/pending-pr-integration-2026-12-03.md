@@ -66,3 +66,27 @@ portable private archive and its predecessor. Independent assessments
 remain pending.
 [Integrated handoff receipt](artifacts/integrated-protected-review-handoff-2026-12-03.json) ·
 [Original targeted handoff](current-admission-review-packet.md#complete-targeted-control-handoff)
+
+## Current combined review evidence
+
+The review branch combines PRs 4–11 and the saved-answer correctness audit
+from PR 8. The receipt binds the focused test runs and the portable Protected
+reviewer packet to the same `engine` Git tree.
+
+| Verified check | Result |
+| --- | --- |
+| Focused Linux regression | 515 passed, 1 skipped |
+| Focused Windows compatibility | 324 passed, 29 skipped |
+| OpenAI Responses Batch through a local fixture | Native Normal and Protected Hard both completed and replayed |
+| Protected reviewer packet on Windows | All 14 files and three review targets reproduced from the private archive |
+| Frozen Protected review targets | 262 recipe cards, 24 structured-value cards, and six cards with new findings |
+
+The packet binds 42 fresh control verdicts to 30 public requirements and 10
+findings. The signed-holdout verification used a synthetic timestamp fixture
+to check the query nonce and revocation evidence on Linux and Windows. The
+private task inputs, oracle files, and unsigned notes are retained in the
+local archive. Independent assessments and independently authored holdout
+validation remain pending.
+
+[Integrated reviewer receipt](artifacts/integrated-reviewer-receipt-2026-12-07.json) ·
+[Saved-answer correctness audit](native-normal-replay-and-qwen-baseline-2026-12-03.md#saved-answer-correctness-audit)

@@ -36,6 +36,30 @@ order, calibration results and transcript identities. No arbitrary
 frequency threshold can reject an otherwise valid finite sample.
 [Original Bell count audit](bell-shot-diagnostics.md)
 
+## Required return for Task 1
+
+Each Task 1 call requires either a preparation circuit or a counts
+dictionary. The earlier graph bridge classified some candidate exceptions
+as unsupported when their class or metadata could not be represented.
+The Protected Hard Qwen pilot stopped on that outcome after two answers
+and recorded no pilot score.
+
+New Task 1 plans in both suites explicitly require a returned value. An
+ordinary exception raised by the candidate before it returns is recorded
+as a candidate error. A value the bridge cannot represent remains
+unsupported. The policy is bound in the judgment manifest. The tests
+verified identical public prompts and prepared requests across both
+conditions.
+
+Nine paired diagnostics exercised the two rules on authored controls
+and the saved Qwen answer. The authored passing and failing controls
+kept their outcomes, and the saved exception became a candidate error.
+A separate replay of the archived pilot verified both saved answers on
+Linux and Windows. It recorded one pass and one candidate error, with
+four unreturned slots and an empty pilot score. Seven focused Linux tests
+passed. The replay made zero model requests.
+[Verification receipt](artifacts/protected-task1-required-return-2026-12-07.json)
+
 ## Verification
 
 The local runs used Python 3.12.14, Qiskit 2.4.2, Aer 0.17.0 and
