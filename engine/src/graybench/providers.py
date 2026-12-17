@@ -281,16 +281,27 @@ class OpenAIResponses(Adapter):
             raise ResponseError("Response did not reach a terminal generation state")
         if not isinstance(response.get("output"), list):
             raise ResponseError("Missing output array")
+        assistant_messages = [
+            item
+            for item in response["output"]
+            if item.get("type") == "message" and item.get("role") == "assistant"
+        ]
+        final_messages = [
+            item for item in assistant_messages if item.get("phase") == "final_answer"
+        ]
+        # The phase is optional on older responses. Commentary is an intermediate update.
+        selected = final_messages or [
+            item for item in assistant_messages if item.get("phase") is None
+        ]
         text, refusals = [], []
-        for item in response["output"]:
-            if item.get("type") == "message" and item.get("role") == "assistant":
-                for part in item.get("content", []):
-                    if part.get("type") == "output_text":
-                        if not isinstance(part.get("text"), str):
-                            raise ResponseError("Malformed output text")
-                        text.append(part["text"])
-                    elif part.get("type") == "refusal":
-                        refusals.append(part.get("refusal"))
+        for item in selected:
+            for part in item.get("content", []):
+                if part.get("type") == "output_text":
+                    if not isinstance(part.get("text"), str):
+                        raise ResponseError("Malformed output text")
+                    text.append(part["text"])
+                elif part.get("type") == "refusal":
+                    refusals.append(part.get("refusal"))
         return Generation(
             text="".join(text),
             returned_model=response.get("model"),

@@ -528,6 +528,11 @@ An external adapter can freeze its per-model metadata request and provider-repor
 revision using `metadata_identity`. See the
 [external adapter metadata contract](../docs/reliability-evidence/external-adapter-model-metadata.md).
 
+OpenAI Responses uses assistant messages marked `final_answer` when present
+and falls back to unphased assistant messages. A response containing only
+`commentary` has an empty answer. The original response remains in the
+transport evidence. [OpenAI message phases](https://developers.openai.com/api/reference/resources/responses/methods/create)
+
 For direct Claude API campaigns, set `adapter` to `anthropic-messages`,
 `base_url` to `https://api.anthropic.com/v1`, `model` to the model ID returned
 by Anthropic's Models API, and `credential_env` to your workspace key's

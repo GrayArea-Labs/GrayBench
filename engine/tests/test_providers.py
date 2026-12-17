@@ -78,6 +78,90 @@ def test_chat_response_requires_assistant_role(name, role):
         adapter(name).parse({"choices": [{"message": message, "finish_reason": "stop"}]})
 
 
+def test_responses_transport_uses_final_answer_and_retains_all_messages(task):
+    provider = OpenAIResponses()
+    model = ModelSpec(adapter=provider.name, model="test-snapshot", base_url="https://example.test")
+    commentary = {
+        "type": "message",
+        "role": "assistant",
+        "phase": "commentary",
+        "content": [{"type": "output_text", "text": "I will work through the task."}],
+    }
+    response = {
+        "id": "resp-phase-test",
+        "model": model.model,
+        "status": "completed",
+        "output": [
+            commentary,
+            {**commentary, "phase": None},
+            {
+                **commentary,
+                "phase": "final_answer",
+                "content": [
+                    {"type": "output_text", "text": "def answer(x):\n"},
+                    {"type": "output_text", "text": "    return x + 1\n"},
+                ],
+            },
+        ],
+        "usage": {"input_tokens": 17, "output_tokens": 21},
+    }
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=response))
+    ) as client:
+        result = Transport(model, client).generate(provider.prepare(model, task, None), provider)
+    assert result.kind == "returned"
+    assert json.loads(result.evidence["response_body"]) == response
+    assert result.generation.text == "def answer(x):\n    return x + 1\n"
+    assert result.generation.returned_model == model.model
+    assert result.generation.response_id == response["id"]
+    assert result.generation.usage == response["usage"]
+
+
+@pytest.mark.parametrize(
+    ("status", "answer_phase", "answer_parts", "expected_text", "expected_refusals"),
+    [
+        (
+            "completed",
+            None,
+            [{"type": "output_text", "text": "return 1"}],
+            "return 1",
+            [],
+        ),
+        (
+            "completed",
+            "final_answer",
+            [{"type": "refusal", "refusal": "I cannot answer."}],
+            "",
+            ["I cannot answer."],
+        ),
+        ("incomplete", "commentary", [], "", []),
+    ],
+    ids=("unphased-answer", "final-refusal", "commentary-only"),
+)
+def test_responses_phase_selection_preserves_terminal_outcomes(
+    status, answer_phase, answer_parts, expected_text, expected_refusals
+):
+    output = [
+        {
+            "type": "message",
+            "role": "assistant",
+            "phase": "commentary",
+            "content": [{"type": "output_text", "text": "Thinking about the task."}],
+        },
+    ]
+    if answer_parts:
+        output.append(
+            {"type": "message", "role": "assistant", "phase": answer_phase, "content": answer_parts}
+        )
+    details = {"reason": "max_output_tokens"} if status == "incomplete" else None
+    generation = OpenAIResponses().parse(
+        {"status": status, "incomplete_details": details, "output": output}
+    )
+    assert generation.text == expected_text
+    assert generation.finish_reason == status
+    assert generation.metadata == {"incomplete_details": details, "refusals": expected_refusals}
+
+
 @pytest.mark.parametrize(
     "model_id",
     ("gemini-3.5-flash-lite", "models/gemini-3.6-flash", "gemini-3.8-flash"),
