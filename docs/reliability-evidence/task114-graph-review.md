@@ -50,3 +50,21 @@ version 1.4; the concrete observations above come from the pinned 2.4.2 runtime.
 
 Validated diagnostic SHA-256:
 `c34355eeeb1299f80a794ee0f6223825fce70a972702ac32df3cf3f4f0a7e0b8`.
+
+## Protected return-type check
+
+The Protected prompt requires a Qiskit `CouplingMap`. A saved IBM Qwen answer
+returned an `EdgeList`. The previous run stopped at `unsupported` because the
+graph transport could not encode the edge list. The explicit
+`qiskit-coupling-map-v1` return policy records a task failure for that answer
+before encoding. A valid map still reaches the existing node and edge checks.
+A map that exceeds the projection bounds still yields `unsupported`.
+
+The same setting applies to Protected Normal and Hard. Explicit selection is
+bound to each run's judge configuration. The replay matched the request paths,
+bodies, and public headers for all 143 original Normal tasks across the old
+and new engines. The only changed verdict among 19 saved answers was Task 114,
+which moved from `unsupported` to `fail`. The run has 124 missing answers, so
+the replay has no full-suite score. The original ledger is preserved. No new
+model generation was needed.
+[Replay and regression receipt](artifacts/protected-task114-coupling-map-return-2026-12-07.json)

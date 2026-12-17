@@ -1,0 +1,39 @@
+{
+  "schema": "graybench_protected_coupling_map_return_v1",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "tested_engine_tree": "9c42a54e03594a984e1f7f92fc1a75fc0c40a5eb",
+  "revised_analysis_source": "4532a5f6a8f7da4d90f525370913ac7eb4a81b6a00a505ab798a75fc0ac12d89",
+  "new_model_requests": 0,
+  "original_source_bundle_sha256": "0c8032ee4ccbe7907083dab948e09e5f927940bb9cccfef9e30bdb57a53d7225",
+  "verified_replay": {
+    "plan_digest": "a06f0aa969d0f5d4e53b497e1785ef721b088d0a1a94d77a6e9a69c296592773",
+    "evidence_complete": true,
+    "evidence_sha256": "ff38c676433d9d4cda0b6f54d6ebef96f673dd2786392e72211dab79b530724d",
+    "evidence_chain_head": "ca567332d0cd2c516b8327ee1102fab9b6ea86574d559d5826e0db3f474279ef",
+    "pending_sample": null,
+    "planned_samples": 143,
+    "returned_samples": 19,
+    "judged_samples": 19,
+    "outcome_counts": {
+      "candidate_error": 9,
+      "fail": 3,
+      "pass": 7
+    },
+    "publication_eligible": false,
+    "verdict_transitions": {
+      "candidate_error -> candidate_error": 9,
+      "fail -> fail": 2,
+      "pass -> pass": 7,
+      "unsupported -> fail": 1
+    },
+    "saved_answer_pass_fraction": null
+  },
+  "matching_request_count": 143,
+  "matching_request_hashes_sha256": "998f75591af9beed828ba11ee2ab59cd4baae2237e7585c98b3de14e0b4ccc22",
+  "focused_regression": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "3482d81c5c8bfbdfc46009d48d575bed9a023064cf12f06bf7ad0cab438df4a6"
+  }
+}

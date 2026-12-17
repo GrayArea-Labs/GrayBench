@@ -399,3 +399,48 @@ def test_ranking_return_contract_rejects_wrong_types_and_preserves_transport_err
     answer = header + indent(unencodable, "    ") + "\n"
     assert new.evaluate(task, answer).outcome == "unsupported"
     assert new.evaluate(task, task.revised.canonical_solution).outcome == "pass"
+
+
+@pytest.mark.skipif(not CACHE or not RUNTIME_IMAGE, reason="Pinned image and dataset required")
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+def test_coupling_map_policy_rejects_edge_list_without_changing_the_prompt(suite, model):
+    cache = Path(CACHE)
+    source = load_suite(suite, cache)[114]
+    key = task_key(source)
+    recipe = "qhe114-directed-coupling-map-graph-v1"
+    policy = "qiskit-coupling-map-v1"
+    old, new = (
+        build_setup(
+            "coupling-map-return-contract",
+            model,
+            (source,),
+            RUNTIME_IMAGE,
+            extraction="raw_or_single_python_fence_v1",
+            task_conditions={key: condition},
+        )
+        for condition in (
+            RecipeCondition(recipe=recipe),
+            RecipeCondition(recipe=recipe, graph_call_return_policy=policy),
+        )
+    )
+    (old_task,) = old.tasks(cache)
+    (new_task,) = new.tasks(cache)
+    assert old_task.revised == new_task.revised
+    assert old.protocol.request_digests == new.protocol.request_digests
+    assert old.protocol.judge_digest != new.protocol.judge_digest
+
+    header = "" if suite == "normal" else "def create_and_modify_coupling_map():\n"
+    body = (
+        "from qiskit.transpiler import CouplingMap\nreturn CouplingMap.from_line(7).get_edges()\n"
+    )
+    wrong_type = header + indent(body, "    ")
+    unsupported_map = header + indent(
+        body.replace("from_line(7).get_edges()", "from_line(257)"), "    "
+    )
+    assert old.judge().evaluate(old_task, wrong_type).outcome == "unsupported"
+    judge = new.judge()
+    rejected = judge.evaluate(new_task, wrong_type)
+    assert rejected.outcome == "fail"
+    assert "Expected a Qiskit CouplingMap" in rejected.evidence["inner"]["detail"]
+    assert judge.evaluate(new_task, unsupported_map).outcome == "unsupported"
+    assert judge.evaluate(new_task, new_task.revised.canonical_solution).outcome == "pass"

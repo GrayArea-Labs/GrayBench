@@ -8,13 +8,18 @@ RETURN_REQUIRED = "return-required-v1"
 BACKEND_RANKING_NAME = "backend-ranking-name-v1"
 BACKEND_RANKING_COST = "backend-ranking-cost-v1"
 MATPLOTLIB_FIGURE = "matplotlib-figure-v1"
+QISKIT_COUPLING_MAP = "qiskit-coupling-map-v1"
 GraphCallReturnPolicy = Literal[
-    "backend-ranking-name-v1", "backend-ranking-cost-v1", "matplotlib-figure-v1"
+    "backend-ranking-name-v1",
+    "backend-ranking-cost-v1",
+    "matplotlib-figure-v1",
+    "qiskit-coupling-map-v1",
 ]
 PAIR_REQUIRED = "Expected a plain pair for the backend ranking"
 CIRCUITS_REQUIRED = "Expected a plain dictionary of compiled circuits"
 NAME_REQUIRED = "Expected a plain string for the backend name"
 FIGURE_REQUIRED = "Expected a Matplotlib Figure"
+COUPLING_MAP_REQUIRED = "Expected a Qiskit CouplingMap"
 
 EXCEPTIONS = {
     cls.__name__: cls
@@ -43,17 +48,22 @@ class GraphReturnContractError(ValueError):
 
 def validate_call_return_policy(policy, *, protocol, batch_mode):
     if policy is not None and (
-        policy not in (BACKEND_RANKING_NAME, BACKEND_RANKING_COST, MATPLOTLIB_FIGURE)
+        policy
+        not in (BACKEND_RANKING_NAME, BACKEND_RANKING_COST, MATPLOTLIB_FIGURE, QISKIT_COUPLING_MAP)
         or protocol != 4
         or batch_mode != "none"
     ):
         raise ValueError("A graph return contract needs a known policy and individual graph calls")
 
 
-def check_call_return(value, policy, *, figure_type=None):
+def check_call_return(value, policy, *, expected_type=None):
     if policy == MATPLOTLIB_FIGURE:
-        if not issubclass(type(value), figure_type):
+        if not issubclass(type(value), expected_type):
             raise GraphReturnContractError(FIGURE_REQUIRED)
+        return
+    if policy == QISKIT_COUPLING_MAP:
+        if type(value) is not expected_type:
+            raise GraphReturnContractError(COUPLING_MAP_REQUIRED)
         return
     if type(value) not in (tuple, list) or len(value) != 2:
         raise GraphReturnContractError(PAIR_REQUIRED)
@@ -67,6 +77,8 @@ def check_call_return(value, policy, *, figure_type=None):
 def known_return_contract_error(policy, detail):
     if policy == MATPLOTLIB_FIGURE:
         return detail == FIGURE_REQUIRED
+    if policy == QISKIT_COUPLING_MAP:
+        return detail == COUPLING_MAP_REQUIRED
     return detail in (PAIR_REQUIRED, CIRCUITS_REQUIRED) or (
         policy == BACKEND_RANKING_NAME and detail == NAME_REQUIRED
     )

@@ -2,7 +2,11 @@
 
 from typing import Literal, get_args
 
-from graybench.backend_profile_revisions import BACKEND_RECIPES, BackendProfileJudge
+from graybench.backend_profile_revisions import (
+    BACKEND_PROFILE_RETURN_POLICIES,
+    BACKEND_RECIPES,
+    BackendProfileJudge,
+)
 from graybench.bb84_batch_revision import BB84BatchJudge
 from graybench.bb84_revision import BB84Judge
 from graybench.bell_revision import BellStatevectorJudge
@@ -79,7 +83,11 @@ from graybench.trusted_sampling_revisions import SAMPLING_RECIPES, TrustedSampli
 from graybench.uniform_batch_revisions import UNIFORM_BATCH_RECIPES, UniformBatchJudge
 from graybench.upstream import UpstreamJudge
 
-GRAPH_RETURN_POLICIES = {**BACKEND_RANKING_RETURN_POLICIES, **VISUAL_FIGURE_RETURN_POLICIES}
+GRAPH_RETURN_POLICIES = {
+    **BACKEND_RANKING_RETURN_POLICIES,
+    **VISUAL_FIGURE_RETURN_POLICIES,
+    **BACKEND_PROFILE_RETURN_POLICIES,
+}
 
 EvaluationRecipe = Literal[
     "upstream",

@@ -3,12 +3,16 @@
 from pathlib import Path
 from textwrap import indent
 
-from graybench.graph_rpc import RETURN_REQUIRED
+from graybench.graph_rpc import QISKIT_COUPLING_MAP, RETURN_REQUIRED
 from graybench.identity import identity
 from graybench.judge import Judgment
 from graybench.provenance import source_manifest
 from graybench.seeded_count_revisions import LIMIT, LIMITS
 from graybench.upstream import UpstreamJudge
+
+COUPLING_MAP_RECIPE = "qhe114-directed-coupling-map-graph-v1"
+BACKEND_PROFILE_RETURN_POLICIES = {COUPLING_MAP_RECIPE: QISKIT_COUPLING_MAP}
+
 
 BACKEND_RECIPES = {
     "qhe103-fake-operation-catalog-graph-v1": (
@@ -21,7 +25,7 @@ BACKEND_RECIPES = {
         "fake_providers_v2_with_ecr",
         "operation_name='ecr'",
     ),
-    "qhe114-directed-coupling-map-graph-v1": (
+    COUPLING_MAP_RECIPE: (
         114,
         "create_and_modify_coupling_map",
         "",
@@ -264,8 +268,16 @@ class BackendProfileJudge:
         if recipe == "qhe103-fake-operation-catalog-graph-v2":
             if kwargs.setdefault("graph_call_exception_policy", RETURN_REQUIRED) != RETURN_REQUIRED:
                 raise ValueError("Task 103 requires its frozen return policy")
-        elif self.number != 135 and kwargs.get("graph_call_exception_policy") is not None:
+        elif (
+            self.number not in (114, 135) and kwargs.get("graph_call_exception_policy") is not None
+        ):
             raise ValueError("Backend profile does not support an explicit return requirement")
+        return_policy = kwargs.get("graph_call_return_policy")
+        if (
+            return_policy is not None
+            and BACKEND_PROFILE_RETURN_POLICIES.get(recipe) != return_policy
+        ):
+            raise ValueError("Backend profile does not support the graph return contract")
         if (
             kwargs.pop("protocol", 4) != 4
             or kwargs.pop("graph_transport", "delta-v1") != "delta-v1"
