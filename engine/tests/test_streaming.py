@@ -192,3 +192,59 @@ def test_lying_byte_timeline_is_rejected():
     evidence["stream_capture"]["chunks"][-1][0] -= 1
     with pytest.raises(ValueError, match="coverage"):
         parse_generation_response(adapter("openai-responses"), evidence)
+
+
+def test_credential_split_across_stream_events_is_withheld(task, monkeypatch):
+    import httpx
+
+    from graybench.contracts import ModelSpec, Setting
+    from graybench.transport import Transport
+
+    secret = "sk-split-stream-credential"
+    monkeypatch.setenv("GRAYBENCH_STREAM_TEST_KEY", secret)
+    spec = ModelSpec(
+        adapter="openai-responses",
+        model="gpt-test",
+        base_url="https://api.openai.com/v1",
+        credential_env="GRAYBENCH_STREAM_TEST_KEY",
+        credential_scope_id="openai/project/test",
+        settings=(Setting(name="stream", value=True, support="documented", evidence="docs"),),
+    )
+    provider = adapter("openai-responses")
+    request = provider.prepare(spec, task, None)
+    head, tail = secret[:9], secret[9:]
+    response = {
+        "id": "resp_test",
+        "model": "gpt-test",
+        "status": "completed",
+        "output": [
+            {
+                "type": "message",
+                "role": "assistant",
+                "content": [{"type": "output_text", "text": head + tail}],
+            }
+        ],
+        "usage": {"input_tokens": 7, "output_tokens": 4},
+    }
+    # The terminal event repeats the text; JSON escaping hides it from the raw check.
+    escaped = secret.replace("-", "\\u002d")
+    terminal = json.dumps({"type": "response.completed", "response": response})
+    terminal = terminal.replace(secret, escaped)
+    body = "".join(
+        sse(
+            {"type": "response.created"},
+            {"type": "response.output_text.delta", "delta": head},
+            {"type": "response.output_text.delta", "delta": tail},
+        )
+    )
+    body += "data: " + terminal + "\r\n\r\n"
+
+    def respond(req):
+        return httpx.Response(200, headers={"content-type": "text/event-stream"}, content=body)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        result = Transport(spec, client).generate(request, provider)
+    assert result.kind == "ambiguous"
+    assert result.evidence["error_type"] == "CredentialEcho"
+    assert result.evidence["response_body"] is None
+    assert secret not in json.dumps(result.evidence)

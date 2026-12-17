@@ -372,6 +372,8 @@ class Transport:
                     # redacted evidence, but leave delivery and discovery unresolved.
                     evidence["error_type"] = "CredentialEcho"
                     evidence["error"] = "Successful provider response contained the credential"
+                elif streaming and self.secret and 200 <= status < 300:
+                    self._reject_split_stream_credential(provider, evidence)
         except (httpx.HTTPError, ValueError) as exc:
             # Never replay a timeout: the server may already have generated and charged an answer.
             evidence["error_type"] = type(exc).__name__
@@ -387,6 +389,21 @@ class Transport:
         evidence["wire_bytes"] = len(received) if wire_available else None
         evidence["response_bytes"] = len(decoded_received)
         return status, evidence
+
+    def _reject_split_stream_credential(self, provider: Adapter, evidence: dict) -> None:
+        """Catch a credential the model echoed across several stream events.
+
+        The raw-body check cannot see a secret split between deltas, and the
+        fragments would survive redaction, so the whole stream is withheld.
+        """
+        try:
+            projected = project_stream(provider.name, evidence, parse_provider_json).response
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError, RecursionError):
+            return
+        if contains_credential_value(projected, self.secret):
+            evidence["response_body"] = None
+            evidence["error_type"] = "CredentialEcho"
+            evidence["error"] = "Successful streamed response contained the credential"
 
     def generate(self, request: PreparedRequest, adapter: Adapter) -> Delivery:
         prepared_digest = request.digest
