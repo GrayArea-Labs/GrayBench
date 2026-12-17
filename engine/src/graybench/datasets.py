@@ -79,6 +79,10 @@ KNOWN_FINDINGS = {
         "Normal requests both XZ and Pauli YX while hard requests YX; "
         "both upstream judges require undisclosed qargs [0, 2]"
     ],
+    51: [
+        "Upstream accepts a teleportation circuit without its conditional receiver Z correction",
+        "An unseeded 1,024-shot upstream check can reject correct teleportation circuits",
+    ],
     62: [
         "Upstream accepts a fixed BB84 sender circuit that ignores state and basis",
         "Protected BB84 amplitude value-v1 omits valid inputs; a wrong answer passes its 124 cases",

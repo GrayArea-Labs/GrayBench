@@ -1,0 +1,137 @@
+{
+  "control_log_sha256": "57ca28cb70614a39977fe39c3a356ef1430e5fdc0b9ea24e9160b6385a638f49",
+  "control_plan_sha256": "0a68ebc24b8f81552cbf4a4f4e3390393ad5675cb9636891ae239d7a1f3a8dbb",
+  "current_findings_bound": 4,
+  "engine_source_digest": "f79dbff25f433e00e88231bb66a5b100aa713fee63096030b9dfdd1009023cb7",
+  "independent_review": false,
+  "packet_manifest_sha256": "effc0bebacd52324df5d9ab9d8fb7a16e9471fafa1d3c506ed52c41568c36fc0",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reference_controls_passed": 4,
+  "request_equivalence": {
+    "hard": {
+      "match_excluding_adapter_source_digest": 143,
+      "new_adapter_source_digest": "f23d9c165fb2f056dbcdf6233eca3816f2aa12165e5e98be4c4f6152c7558956"
+    },
+    "normal": {
+      "match_excluding_adapter_source_digest": 143,
+      "new_adapter_source_digest": "f23d9c165fb2f056dbcdf6233eca3816f2aa12165e5e98be4c4f6152c7558956"
+    }
+  },
+  "requirement_map_sha256": "e0f1d6589598bdb5bfb3f482d92e6108a495aa110ddd110929cc6dedef1b8c0a",
+  "requirements_bound": 22,
+  "target_digest": "e823bc2d0719fd40f6834ad603b92deb77d5795c7105d3598e36d9ba574e95e7",
+  "target_sha256": "e823bc2d0719fd40f6834ad603b92deb77d5795c7105d3598e36d9ba574e95e7",
+  "unsigned_notes_sha256": "9804bf174f66d8a0506fa243850a461702140af3c3f933924039088d6e6e2f09",
+  "verification": {
+    "hard/qiskitHumanEval/51/biased-resource": {
+      "oracle_reason": "Incorrect teleportation channel at 0",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/decomposed": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "hard/qiskitHumanEval/51/direct": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "hard/qiskitHumanEval/51/extra-classical-bit": {
+      "oracle_reason": "Incorrect quantum or classical width",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/extra-qubit": {
+      "oracle_reason": "Incorrect quantum or classical width",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/late-resource-link": {
+      "oracle_reason": "Resource interactions must precede sender and ancilla coupling",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/missing-z-correction": {
+      "oracle_reason": "Incorrect teleportation channel at 1",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/receiver-preparation": {
+      "oracle_reason": "Missing supplied data preparation on the sender",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/sender-operation-in-correction": {
+      "oracle_reason": "Invalid operation or wire in a unitary segment",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/sender-receiver-link": {
+      "oracle_reason": "Quantum gate connects sender and receiver",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/unconditional-correction": {
+      "oracle_reason": "Missing dynamic correction",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/wrong-receiver-bit": {
+      "oracle_reason": "Incorrect receiver measurement operand",
+      "outcome": "fail"
+    },
+    "hard/qiskitHumanEval/51/wrong-sender-bit": {
+      "oracle_reason": "Incorrect sender or ancillary measurement",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/biased-resource": {
+      "oracle_reason": "Incorrect teleportation channel at 0",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/decomposed": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "normal/qiskitHumanEval/51/direct": {
+      "oracle_reason": null,
+      "outcome": "pass"
+    },
+    "normal/qiskitHumanEval/51/extra-classical-bit": {
+      "oracle_reason": "Incorrect quantum or classical width",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/extra-qubit": {
+      "oracle_reason": "Incorrect quantum or classical width",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/late-resource-link": {
+      "oracle_reason": "Resource interactions must precede sender and ancilla coupling",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/missing-z-correction": {
+      "oracle_reason": "Incorrect teleportation channel at 1",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/receiver-preparation": {
+      "oracle_reason": "Missing supplied data preparation on the sender",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/sender-operation-in-correction": {
+      "oracle_reason": "Invalid operation or wire in a unitary segment",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/sender-receiver-link": {
+      "oracle_reason": "Quantum gate connects sender and receiver",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/unconditional-correction": {
+      "oracle_reason": "Missing dynamic correction",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/wrong-receiver-bit": {
+      "oracle_reason": "Incorrect receiver measurement operand",
+      "outcome": "fail"
+    },
+    "normal/qiskitHumanEval/51/wrong-sender-bit": {
+      "oracle_reason": "Incorrect sender or ancillary measurement",
+      "outcome": "fail"
+    }
+  },
+  "wrong_controls_rejected": 22,
+  "private_archive_sha256": "48c167c6ef9fb8ec1471c1c619ae753d7dd33a28594340fcd3f8e9d76ca0c72e",
+  "windows_replayed_all_controls": true,
+  "windows_reproduced_unsigned_notes": true,
+  "omitted_finding_rejected": true
+}

@@ -68,6 +68,35 @@ def test_pending_inventory_contains_exact_pinned_302_and_no_admission(cache):
     validate_inventory(inventory, cache)
 
 
+def test_task51_findings_are_required_for_both_current_suite_cards(cache, monkeypatch):
+    previous_registry = {key: value for key, value in KNOWN_FINDINGS.items() if key != 51}
+    with monkeypatch.context() as patch:
+        patch.setattr(admission, "KNOWN_FINDINGS", previous_registry)
+        previous = build_pending_inventory(cache)
+
+    validate_inventory(previous, cache)
+    with pytest.raises(ValueError, match="current finding registry"):
+        admission.require_current_finding_registry(previous)
+
+    current = admission.refresh_finding_registry(previous, cache)
+    admission.require_current_finding_registry(current)
+    updated = [
+        (before, after)
+        for before, after in zip(previous.cards, current.cards, strict=True)
+        if before != after
+    ]
+    assert [after.source_key for _, after in updated] == [
+        "normal/qiskitHumanEval/51",
+        "hard/qiskitHumanEval/51",
+    ]
+    for before, after in updated:
+        assert not before.known_findings
+        assert any("receiver Z correction" in finding for finding in after.known_findings)
+        assert any("unseeded 1,024-shot" in finding for finding in after.known_findings)
+        assert "known_findings_unresolved" in admission_blockers(after)
+        assert before == after.model_copy(update={"known_findings": ()})
+
+
 def test_v2_historical_findings_verify_but_new_registry_is_required_for_current_use(cache):
     current = build_pending_inventory(cache)
     legacy_cards = tuple(

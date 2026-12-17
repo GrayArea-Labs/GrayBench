@@ -1,0 +1,88 @@
+{
+  "source_inventory_digest": "829300bdfc231d9cc220d49913b3e5266f91f35ee1684a3e8641128bb5d99551",
+  "source_inventory_sha256": "829300bdfc231d9cc220d49913b3e5266f91f35ee1684a3e8641128bb5d99551",
+  "inventory_digest": "9632c178c70c2dba50e90512a367a4dae905fa4820dc70118ca96b3919537558",
+  "inventory_sha256": "0e7891338ebbab87c6c864390ab447c716c890042cfdd698e17d7ff2742cfb50",
+  "finding_registry_digest": "06be07d44024b5f99d3056e45d5dd0e19c764869b0d06670761e5661e716bf2d",
+  "source_digest": "f79dbff25f433e00e88231bb66a5b100aa713fee63096030b9dfdd1009023cb7",
+  "card_count": 302,
+  "changed_cards": {
+    "normal/qiskitHumanEval/51": {
+      "known_findings": [
+        "Upstream accepts a teleportation circuit without its conditional receiver Z correction",
+        "An unseeded 1,024-shot upstream check can reject correct teleportation circuits"
+      ],
+      "blockers": [
+        "requirements_missing",
+        "known_findings_unresolved",
+        "independent_review_missing"
+      ],
+      "public_contract_digest": "984f8c5d99253037ffc8434d49749adf442a3c9e681e3f93d89e3498ae92bcc2",
+      "protected_judge_digest": "b480220df226fccd8f105bf5c5323a17a1859f7a23410b051edc54e7a142e129"
+    },
+    "hard/qiskitHumanEval/51": {
+      "known_findings": [
+        "Upstream accepts a teleportation circuit without its conditional receiver Z correction",
+        "An unseeded 1,024-shot upstream check can reject correct teleportation circuits"
+      ],
+      "blockers": [
+        "requirements_missing",
+        "known_findings_unresolved",
+        "independent_review_missing"
+      ],
+      "public_contract_digest": "a57457471061ae42f3e35c901f6e19c18c106599330b47d1a53050947ae61e10",
+      "protected_judge_digest": "52d714b7d79baf0c0dd87db0b7f7235109f346e331c908e6f1133f862565ad5f"
+    }
+  },
+  "publication_eligible": false,
+  "fresh_protected_controls": [
+    {
+      "suite": "normal",
+      "control": "reference",
+      "outcome": "pass",
+      "previous_judge_digest": "b480220df226fccd8f105bf5c5323a17a1859f7a23410b051edc54e7a142e129",
+      "judge_digest": "83394f5b55e30aba47057fa1dee5d23e8b3ad26fa38e50a5745ba2d7881f0e7b",
+      "changed_manifest_fields": [
+        "source.digest",
+        "source.files.datasets.py"
+      ],
+      "completion_sha256": "26a75a788c0e71c50a35c986edb858f49f53747c7a76ad9287433a90be44ad96"
+    },
+    {
+      "suite": "normal",
+      "control": "identity-instead-of-z",
+      "outcome": "fail",
+      "previous_judge_digest": "b480220df226fccd8f105bf5c5323a17a1859f7a23410b051edc54e7a142e129",
+      "judge_digest": "83394f5b55e30aba47057fa1dee5d23e8b3ad26fa38e50a5745ba2d7881f0e7b",
+      "changed_manifest_fields": [
+        "source.digest",
+        "source.files.datasets.py"
+      ],
+      "completion_sha256": "51c68e9c0e77c58af9256b0ae5cd83b903d814986ae157beee92732437a0a20f"
+    },
+    {
+      "suite": "hard",
+      "control": "reference",
+      "outcome": "pass",
+      "previous_judge_digest": "52d714b7d79baf0c0dd87db0b7f7235109f346e331c908e6f1133f862565ad5f",
+      "judge_digest": "21b9188b2d35aa769b937b6f558cb3e4c240e56719b2702fae0bd8e128b10aa8",
+      "changed_manifest_fields": [
+        "source.digest",
+        "source.files.datasets.py"
+      ],
+      "completion_sha256": "33173090884a33fd89dc633f3a2456605292ba8bab965fe1551f2725895ed162"
+    },
+    {
+      "suite": "hard",
+      "control": "identity-instead-of-z",
+      "outcome": "fail",
+      "previous_judge_digest": "52d714b7d79baf0c0dd87db0b7f7235109f346e331c908e6f1133f862565ad5f",
+      "judge_digest": "21b9188b2d35aa769b937b6f558cb3e4c240e56719b2702fae0bd8e128b10aa8",
+      "changed_manifest_fields": [
+        "source.digest",
+        "source.files.datasets.py"
+      ],
+      "completion_sha256": "92bff79207a545ff896b5e40364e15c1a642d2a8f9f91e2da50be08521fc386c"
+    }
+  ]
+}

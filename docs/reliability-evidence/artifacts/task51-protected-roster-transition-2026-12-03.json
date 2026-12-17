@@ -1,0 +1,30 @@
+{
+  "cards_covered_by_retained_controls_only": 284,
+  "cards_with_new_frozen_controls": 2,
+  "changed_finding_cards": [
+    "hard/qiskitHumanEval/51",
+    "normal/qiskitHumanEval/51"
+  ],
+  "current_archive_sha256": "48c167c6ef9fb8ec1471c1c619ae753d7dd33a28594340fcd3f8e9d76ca0c72e",
+  "current_manifest_sha256": "effc0bebacd52324df5d9ab9d8fb7a16e9471fafa1d3c506ed52c41568c36fc0",
+  "current_source": "f79dbff25f433e00e88231bb66a5b100aa713fee63096030b9dfdd1009023cb7",
+  "current_worklist_sha256": "794c7423e735b9b5569b54b3daf3efb517fd5a7c0c8990a099f8fa46ddb8517d",
+  "identical_value_cards": 24,
+  "independently_reviewed_cards": 0,
+  "only_changed_engine_file": "datasets.py",
+  "pinned_source_records": 302,
+  "predecessor_archive_sha256": "c6532d94cc65ebaf78db60233b8bc1cd37b57b61df0e3e0f72d824feb3981b23",
+  "predecessor_manifest_sha256": "2aae3664bfec165ba0d4861019b36498bd4b66672d524ff11eef2543b85f95b7",
+  "predecessor_source": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+  "prior_worklist_sha256": "f3971daaeeb4d2eba39d7b78f0f5ed0a05672f99dc1aefad627b8d86beb22089",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "recipe_execution_projection_digest": "2cca928ac138d6fc287cea46ee4b0ea1e6136e8a9a304f9098c5a85693bdda7e",
+  "schema": "graybench_task51_protected_evidence_transition_v1",
+  "unchanged_recipe_execution_projections": 262,
+  "verification_reproduced_on": [
+    "Linux",
+    "Windows"
+  ],
+  "unrelated_module_edit_rejected": true
+}
