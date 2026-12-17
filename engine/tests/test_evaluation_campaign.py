@@ -4,13 +4,19 @@ import sqlite3
 import httpx
 import pytest
 
+from graybench import adapter_provenance
 from graybench.contracts import Generation
 from graybench.datasets import JudgeTask
-from graybench.evaluation_campaign import JudgmentRunner, UpstreamCampaign, cohort_identities
+from graybench.evaluation_campaign import (
+    JudgmentRunner,
+    UpstreamCampaign,
+    cohort_identities,
+    validate_cohort,
+)
 from graybench.judge import Judgment
 from graybench.ledger import StateError
 from graybench.provenance import source_manifest
-from graybench.providers import Ollama
+from graybench.providers import CapabilityError, Ollama
 from graybench.transport import Transport
 from graybench.upstream import UpstreamJudge
 
@@ -55,6 +61,65 @@ def saved_answer(ledger, protocol, task):
         ),
     )
     return run
+
+
+@pytest.fixture
+def frozen_request_cohort(protocol, task):
+    protocol, task, judge = configured(protocol, task)
+    tasks = tuple(
+        task.model_copy(
+            update={
+                "public": task.public.model_copy(
+                    update={"task_id": f"qiskitHumanEval/{number}", "prompt": f"Complete {number}"}
+                )
+            }
+        )
+        for number in range(4)
+    )
+    provider = Ollama()
+    requests = {
+        f"{item.public.suite}/{item.public.task_id}": provider.prepare(
+            protocol.model, item.public, protocol.system_prompt
+        ).digest
+        for item in tasks
+    }
+    binding = cohort_identities(tasks, judge)
+    protocol = protocol.model_copy(
+        update={
+            "task_keys": tuple(requests),
+            "request_digests": requests,
+            **{k: binding[k] for k in ("dataset_digest", "judge_digest", "runtime_digest")},
+        }
+    )
+    return protocol, tasks, judge, binding
+
+
+def test_request_cohort_validation_reads_builtin_source_twice(frozen_request_cohort, monkeypatch):
+    protocol, tasks, judge, binding = frozen_request_cohort
+    read_source = adapter_provenance.source_manifest
+    observed = []
+
+    def record_source():
+        manifest = read_source()
+        observed.append(manifest["digest"])
+        return manifest
+
+    monkeypatch.setattr(adapter_provenance, "source_manifest", record_source)
+    assert validate_cohort(protocol, tasks, judge) == binding
+    assert observed == [protocol.generation_code_digest] * 2
+
+
+def test_request_cohort_validation_rejects_source_change(frozen_request_cohort, monkeypatch):
+    protocol, tasks, judge, _ = frozen_request_cohort
+    original = adapter_provenance.source_manifest()
+    changed = {**original, "digest": "f" * 64}
+    snapshots = iter((original, changed, changed))
+    monkeypatch.setattr(adapter_provenance, "source_manifest", lambda: next(snapshots))
+
+    with pytest.raises(CapabilityError, match="Adapter code changed"):
+        validate_cohort(protocol, tasks, judge)
+    with pytest.raises(StateError, match="Frozen request"):
+        validate_cohort(protocol, tasks, judge)
 
 
 def test_interrupted_judgment_is_not_rerolled(ledger, protocol, task, monkeypatch):

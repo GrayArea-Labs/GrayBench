@@ -31,7 +31,7 @@ from graybench.native_cohort import (
 )
 from graybench.native_judge import NativeJudge
 from graybench.provenance import source_manifest
-from graybench.providers import adapter, prepared_discovery
+from graybench.providers import adapter, cohort_request_code, prepared_discovery
 
 
 class NativeCampaignSetup(Contract):
@@ -163,11 +163,12 @@ def build_native_setup(
     adapter_manifest = adapter_code_manifest(provider)
     adapter_digest = identity(adapter_manifest)
     requests = {}
-    for task in tasks:
-        request = provider.prepare(model, task.public, system_prompt)
-        if request.adapter_code_digest != adapter_digest:
-            raise StateError("Native adapter code changed during planning")
-        requests[task_key(task)] = request.digest
+    with cohort_request_code(provider, len(tasks)):
+        for task in tasks:
+            request = provider.prepare(model, task.public, system_prompt)
+            if request.adapter_code_digest != adapter_digest:
+                raise StateError("Native adapter code changed during planning")
+            requests[task_key(task)] = request.digest
     source = source_manifest()["digest"]
     protocol = Protocol(
         schema_version="3.3",

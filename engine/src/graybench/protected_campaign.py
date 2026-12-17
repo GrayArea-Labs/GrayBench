@@ -37,7 +37,7 @@ from graybench.protected_value_contract import (
 )
 from graybench.protected_value_runner import ValueRunner
 from graybench.provenance import source_manifest
-from graybench.providers import adapter, prepared_discovery
+from graybench.providers import adapter, cohort_request_code, prepared_discovery
 
 
 def task_key(task: ProtectedSemanticTask) -> str:
@@ -206,13 +206,14 @@ class ProtectedCampaignSetup(Contract):
             if getattr(self.protocol, field) != binding[field]:
                 raise StateError("Frozen protected cohort mismatch: " + field)
         provider = adapter(self.protocol.model.adapter)
-        for task in self.tasks:
-            key = task_key(task)
-            request = provider.prepare(
-                self.protocol.model, task.contract.public, self.protocol.system_prompt
-            )
-            if request.digest != self.protocol.request_digests[key]:
-                raise StateError("Protected request differs from revised public contract")
+        with cohort_request_code(provider, len(self.tasks)):
+            for task in self.tasks:
+                key = task_key(task)
+                request = provider.prepare(
+                    self.protocol.model, task.contract.public, self.protocol.system_prompt
+                )
+                if request.digest != self.protocol.request_digests[key]:
+                    raise StateError("Protected request differs from revised public contract")
         if self.protocol.generation_code_digest != source_manifest()["digest"]:
             raise StateError("Protected generation source changed")
         if self.protocol.extraction != self.tasks[0].contract.extraction or any(
@@ -300,11 +301,12 @@ def build_protected_setup(
     binding = cohort_identities(tasks, pinned, setup_stub.judge())
     adapter_digest = identity(adapter_manifest)
     requests = {}
-    for task in tasks:
-        request = provider.prepare(model, task.contract.public, system_prompt)
-        if request.adapter_code_digest != adapter_digest:
-            raise StateError("Protected adapter code changed during planning")
-        requests[task_key(task)] = request.digest
+    with cohort_request_code(provider, len(tasks)):
+        for task in tasks:
+            request = provider.prepare(model, task.contract.public, system_prompt)
+            if request.adapter_code_digest != adapter_digest:
+                raise StateError("Protected adapter code changed during planning")
+            requests[task_key(task)] = request.digest
     extraction = {task.contract.extraction for task in tasks}
     if len(extraction) != 1:
         raise ValueError("Protected cohort cannot mix extraction policies")

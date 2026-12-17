@@ -9,7 +9,7 @@ from graybench.datasets import JudgeTask
 from graybench.identity import canonical, identity
 from graybench.judgment_evidence import validate_judgment_result
 from graybench.ledger import Ledger, StateError
-from graybench.providers import adapter
+from graybench.providers import adapter, cohort_request_code
 from graybench.upstream import UpstreamJudge
 from graybench.upstream_evidence import count_holdout_returned_calls
 
@@ -49,11 +49,12 @@ def validate_cohort(protocol: Protocol, tasks: tuple[JudgeTask, ...], judge: Ups
         if getattr(protocol, key) != binding[key]:
             raise StateError("Frozen cohort mismatch: " + key)
     provider = adapter(protocol.model.adapter)
-    for task in tasks:
-        key = f"{task.public.suite}/{task.public.task_id}"
-        request = provider.prepare(protocol.model, task.public, protocol.system_prompt)
-        if request.digest != protocol.request_digests[key]:
-            raise StateError("Frozen request does not match the cohort's public task")
+    with cohort_request_code(provider, len(tasks)):
+        for task in tasks:
+            key = f"{task.public.suite}/{task.public.task_id}"
+            request = provider.prepare(protocol.model, task.public, protocol.system_prompt)
+            if request.digest != protocol.request_digests[key]:
+                raise StateError("Frozen request does not match the cohort's public task")
     return binding
 
 

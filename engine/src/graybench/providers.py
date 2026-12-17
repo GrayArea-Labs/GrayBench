@@ -5,6 +5,8 @@ Adapter support is extensible; it is not a claim that every endpoint/model has b
 
 import os
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
+from contextvars import ContextVar
 from copy import deepcopy
 from importlib.metadata import entry_points
 from typing import Any
@@ -98,6 +100,12 @@ class Adapter(ABC):
         reject_credential_value(body, secret, "prepared request body")
         if secret and any(secret in value for value in public_headers.values()):
             raise ValueError("Credential may not enter public request headers")
+        observed = _cohort_request_code.get()
+        code_digest = (
+            observed[1]
+            if observed is not None and observed[0] is self
+            else adapter_code_digest(self)
+        )
         return PreparedRequest(
             adapter=self.name,
             model=spec.model,
@@ -108,12 +116,33 @@ class Adapter(ABC):
             credential_header_names=freeze_credential_header_names(
                 self.credential_header_names if spec.credential_env else frozenset()
             ),
-            adapter_code_digest=adapter_code_digest(self),
+            adapter_code_digest=code_digest,
             capability_profile_digest=profile.digest if profile is not None else None,
         )
 
     def discovery_requests(self, spec: ModelSpec) -> tuple[tuple[str, str, dict | None], ...]:
         return ()
+
+
+_cohort_request_code: ContextVar[tuple[Adapter, str] | None] = ContextVar(
+    "cohort_request_code", default=None
+)
+
+
+@contextmanager
+def cohort_request_code(provider: Adapter, task_count: int):
+    """Bind one source observation to local built-in cohort preparation."""
+    if task_count < 2 or type(provider) is not BUILTINS.get(provider.name):
+        yield
+        return
+    digest = adapter_code_digest(provider)
+    token = _cohort_request_code.set((provider, digest))
+    try:
+        yield
+    finally:
+        _cohort_request_code.reset(token)
+    if adapter_code_digest(provider) != digest:
+        raise CapabilityError("Adapter code changed during cohort request preparation")
 
 
 def prepared_discovery(
