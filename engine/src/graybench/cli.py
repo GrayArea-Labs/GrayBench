@@ -67,6 +67,7 @@ from graybench.comparison import ComparisonPlan, compare_runs, frozen_public_tas
 from graybench.contracts import (
     BATCH_ADAPTERS,
     BATCH_MODEL_METADATA,
+    OPENAI_BATCH_PATHS,
     BatchGenerationCondition,
     BatchProtocol,
     ModelObservationTiming,
@@ -555,7 +556,7 @@ def _run_batch_command(args):
                     "items": len(shard.items),
                     **journal.status(args.run_id, shard.index),
                 }
-                if registration.protocol.generation.route == "openai-chat-jsonl-v1":
+                if registration.protocol.generation.route in OPENAI_BATCH_PATHS:
                     status["input"] = journal.input_status(args.run_id, shard.index)
                 if registration.protocol.generation.model_metadata_policy is not None:
                     status["model_metadata"] = read_batch_metadata(

@@ -594,9 +594,20 @@ class Protocol(Contract):
 
 
 ANTHROPIC_BATCH_ROUTE = "anthropic-messages-v1"
-BatchRoute = Literal["openai-chat-jsonl-v1", "gemini-inline-v1", "anthropic-messages-v1"]
+OPENAI_RESPONSES_BATCH_ROUTE = "openai-responses-jsonl-v1"
+BatchRoute = Literal[
+    "openai-chat-jsonl-v1",
+    "openai-responses-jsonl-v1",
+    "gemini-inline-v1",
+    "anthropic-messages-v1",
+]
+OPENAI_BATCH_PATHS = {
+    "openai-chat-jsonl-v1": "/chat/completions",
+    OPENAI_RESPONSES_BATCH_ROUTE: "/responses",
+}
 BATCH_ADAPTERS = {
     "openai-chat-jsonl-v1": ("openai-chat", "https://api.openai.com/v1"),
+    OPENAI_RESPONSES_BATCH_ROUTE: ("openai-responses", "https://api.openai.com/v1"),
     "gemini-inline-v1": ("gemini", "https://generativelanguage.googleapis.com/v1beta"),
     ANTHROPIC_BATCH_ROUTE: ("anthropic-messages", "https://api.anthropic.com/v1"),
 }
@@ -649,6 +660,8 @@ class BatchProtocol(Contract):
             raise ValueError("Batch evaluation requires one generation per sample")
         if self.generation.route == ANTHROPIC_BATCH_ROUTE and not model.credential_env:
             raise ValueError("Anthropic Message Batches require a workspace credential")
+        if self.generation.route == OPENAI_RESPONSES_BATCH_ROUTE and not model.credential_env:
+            raise ValueError("OpenAI Responses Batch requires a project credential")
         if self.generation.model_metadata_policy and (
             not model.credential_env or model.discovery_policy != "required"
         ):

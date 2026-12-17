@@ -29,7 +29,12 @@ from graybench.batch_results import (
     completed_batch_import,
     reconcile_batch,
 )
-from graybench.contracts import ANTHROPIC_BATCH_ROUTE, MAX_BATCH_RECEIPT_BYTES
+from graybench.contracts import (
+    ANTHROPIC_BATCH_ROUTE,
+    MAX_BATCH_RECEIPT_BYTES,
+    OPENAI_BATCH_PATHS,
+    OPENAI_RESPONSES_BATCH_ROUTE,
+)
 from graybench.identity import canonical
 from graybench.ledger import Ledger, StateError, now
 from graybench.providers import adapter
@@ -126,9 +131,11 @@ class BatchJournal:
             self._require_dispatch(registration)
             require_batch_metadata_before(self, registration, index)
             try:
-                if registration.protocol.generation.route == "openai-chat-jsonl-v1":
+                if registration.protocol.generation.route in OPENAI_BATCH_PATHS:
                     progress = self._openai_input(registration, index)
-                    if progress.steps:
+                    if progress.steps or (
+                        registration.protocol.generation.route == OPENAI_RESPONSES_BATCH_ROUTE
+                    ):
                         progress.require_verified(input_file_id, readback)
                 create, claim = bind_creation(
                     registration, index, input_file_id=input_file_id, file_read_sha256=readback
@@ -162,7 +169,8 @@ class BatchJournal:
             registration.shard(index)
             if (
                 registration.control_context is not None
-                or registration.protocol.generation.route == ANTHROPIC_BATCH_ROUTE
+                or registration.protocol.generation.route
+                in {ANTHROPIC_BATCH_ROUTE, OPENAI_RESPONSES_BATCH_ROUTE}
             ):
                 raise StateError("Guarded batch acceptance requires a captured provider request")
             claimed = self._step(run_id, index, "claimed")
@@ -316,14 +324,14 @@ class BatchJournal:
 
     def input_status(self, run_id: str, index: int) -> dict:
         registration = self._registration(run_id)
-        if registration.protocol.generation.route != "openai-chat-jsonl-v1":
+        if registration.protocol.generation.route not in OPENAI_BATCH_PATHS:
             raise StateError("Only OpenAI Batch uses an uploaded input file")
         return self._openai_input(registration, index).status()
 
     def prepare_input(self, run_id: str, index: int, transport: Transport) -> dict:
         """Upload once, then record one authenticated file readback per call as needed."""
         registration = self._registration(run_id)
-        if registration.protocol.generation.route != "openai-chat-jsonl-v1":
+        if registration.protocol.generation.route not in OPENAI_BATCH_PATHS:
             raise StateError("Only OpenAI Batch uses an uploaded input file")
         request = self._transport_request(registration, index, transport)
         with self.ledger.transaction():
@@ -362,7 +370,7 @@ class BatchJournal:
         registration = self._registration(run_id)
         request = self._transport_request(registration, index, transport)
         options = {}
-        if registration.protocol.generation.route == "openai-chat-jsonl-v1":
+        if registration.protocol.generation.route in OPENAI_BATCH_PATHS:
             progress = self._openai_input(registration, index)
             try:
                 progress.require_verified(progress.file_id, progress.shard.input_sha256)
@@ -420,7 +428,7 @@ class BatchJournal:
             raise StateError("Batch recovery requires the frozen credential")
         claimed = self._step(run_id, index, "claimed")
         claim = BatchCreationClaim.model_validate(self.ledger.blob(claimed["content"]))
-        if registration.protocol.generation.route == "openai-chat-jsonl-v1":
+        if registration.protocol.generation.route in OPENAI_BATCH_PATHS:
             try:
                 self._openai_input(registration, index).require_verified(
                     claim.input_file_id, claim.file_read_sha256
@@ -699,7 +707,7 @@ class BatchJournal:
             (run_id, index),
         )
         steps = dict(rows)
-        if "claimed" in steps and registration.protocol.generation.route == "openai-chat-jsonl-v1":
+        if "claimed" in steps and registration.protocol.generation.route in OPENAI_BATCH_PATHS:
             if self._openai_input(registration, index).conflict:
                 return {"state": "input_conflict"}
         if len(self._observed_job_ids(run_id, index, steps.get("accepted"))) > 1:

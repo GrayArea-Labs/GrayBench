@@ -40,8 +40,15 @@ from test_batch_anthropic import (
 from test_batch_campaign import frozen_judge
 from test_batch_journal import gemini_ack
 from test_batch_metadata import gemini_metadata
-from test_batch_openai_input import FILE_PATH, JOB_PATH, OUTPUT_PATH, accepted_job, uploaded
-from test_batch_plan import ROUTES, RUN_ID
+from test_batch_openai_input import (
+    FILE_PATH,
+    JOB_PATH,
+    OUTPUT_PATH,
+    accepted_job,
+    responses_body,
+    uploaded,
+)
+from test_batch_plan import RESPONSES_ROUTE, ROUTES, RUN_ID
 from test_batch_poll import gemini_status
 from test_batch_results import finish_gemini, gemini_row, planned
 
@@ -124,7 +131,7 @@ def batch_endpoint(serve):
             thread.join(timeout=5)
 
 
-def openai_rows(items, candidates):
+def openai_rows(items, candidates, *, responses=False):
     return b"".join(
         canonical(
             {
@@ -134,7 +141,9 @@ def openai_rows(items, candidates):
                 "response": {
                     "status_code": 200,
                     "request_id": f"req_{item.replicate}",
-                    "body": {
+                    "body": responses_body(item.replicate, content)
+                    if responses
+                    else {
                         "id": f"chatcmpl_{item.replicate}",
                         "model": "test-model",
                         "choices": [
@@ -160,6 +169,8 @@ def openai_rows(items, candidates):
         (ROUTES[1], "hard", "protected", False, False),
         (ROUTES[0], "hard", "protected", True, False),
         (ROUTES[0], "normal", "native", False, False),
+        (RESPONSES_ROUTE, "normal", "native", True, False),
+        (RESPONSES_ROUTE, "hard", "protected", True, False),
         (ROUTES[1], "normal", "native", True, True),
         (("anthropic-messages", CLAUDE_ORIGIN, CLAUDE_ROUTE), "normal", "native", True, False),
         (("anthropic-messages", CLAUDE_ORIGIN, CLAUDE_ROUTE), "hard", "protected", True, False),
@@ -171,7 +182,9 @@ def test_batch_cli_socket_to_sandbox_with_offline_replay(
     provider, origin, _ = route
     gemini = provider == "gemini"
     claude = provider == "anthropic-messages"
-    uses_file_upload = provider == "openai-chat"
+    responses = provider == "openai-responses"
+    uses_file_upload = provider == "openai-chat" or responses
+    openai_endpoint = "/v1/responses" if responses else "/v1/chat/completions"
     model = ModelSpec(
         adapter=provider,
         model="test-model",
@@ -255,7 +268,7 @@ def test_batch_cli_socket_to_sandbox_with_offline_replay(
         create_path = "/v1/batches"
         job_path = JOB_PATH
         terminal = {
-            **accepted_job(shard),
+            **accepted_job(shard, openai_endpoint),
             "status": "completed",
             "output_file_id": "file-verified-output",
             "error_file_id": None,
@@ -300,7 +313,7 @@ def test_batch_cli_socket_to_sandbox_with_offline_replay(
             if claude:
                 assert body == expected
                 return canonical(claude_job(len(shard.items)))
-            fields = accepted_job(shard)
+            fields = accepted_job(shard, openai_endpoint)
             assert json.loads(body) == {
                 k: v for k, v in fields.items() if k not in {"object", "id"}
             }
@@ -316,7 +329,7 @@ def test_batch_cli_socket_to_sandbox_with_offline_replay(
                 ]
             )
         assert method == "GET" and path == OUTPUT_PATH and uses_file_upload
-        return openai_rows(selected[::-1], candidates[:count][::-1])
+        return openai_rows(selected[::-1], candidates[:count][::-1], responses=responses)
 
     monkeypatch.setenv(ENV, SECRET)
     with batch_endpoint(serve) as url, httpx.Client(base_url=url, trust_env=False) as relay:

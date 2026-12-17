@@ -219,7 +219,7 @@ class Transport:
                 method != "POST"
                 or path != "/files"
                 or body is not None
-                or self.spec.adapter != "openai-chat"
+                or self.spec.adapter not in {"openai-chat", "openai-responses"}
                 or self.spec.base_url != "https://api.openai.com/v1"
             ):
                 raise ValueError("Batch file upload requires the frozen OpenAI Files endpoint")

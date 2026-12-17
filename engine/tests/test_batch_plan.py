@@ -13,10 +13,14 @@ ROUTES = (
     ("openai-chat", "https://api.openai.com/v1", "openai-chat-jsonl-v1"),
     ("gemini", "https://generativelanguage.googleapis.com/v1beta", "gemini-inline-v1"),
 )
+RESPONSES_ROUTE = ("openai-responses", "https://api.openai.com/v1", "openai-responses-jsonl-v1")
 RUN_ID = "a" * 32
 
 
 def frozen_inputs(provider, base_url, *, tasks=143, repeats=3, **model_fields):
+    if provider == "openai-responses":
+        model_fields.setdefault("credential_env", "GRAYBENCH_TEST_OPENAI_BATCH_KEY")
+        model_fields.setdefault("credential_scope_id", "openai/fixture-project")
     model = ModelSpec(adapter=provider, base_url=base_url, model="test-model", **model_fields)
     requests = {}
     for number in range(tasks):
@@ -60,7 +64,7 @@ def batch_contract(protocol, route, *, max_items=250, max_input_bytes=5_000_000,
     )
 
 
-@pytest.mark.parametrize("provider,base_url,route", ROUTES)
+@pytest.mark.parametrize("provider,base_url,route", (*ROUTES, RESPONSES_ROUTE))
 def test_roster_binds_every_task_and_replicate_to_an_exact_provider_body(provider, base_url, route):
     from graybench.batch_plan import BatchRoster, batch_payload, build_batch_roster
 
@@ -93,11 +97,12 @@ def test_roster_binds_every_task_and_replicate_to_an_exact_provider_body(provide
             ]
         else:
             rows = [json.loads(line) for line in body.splitlines()]
+            endpoint = "/v1/responses" if provider == "openai-responses" else "/v1/chat/completions"
             assert rows == [
                 {
                     "custom_id": item.key,
                     "method": "POST",
-                    "url": "/v1/chat/completions",
+                    "url": endpoint,
                     "body": requests[item.task_key].body,
                 }
                 for item in shard.items
@@ -106,7 +111,7 @@ def test_roster_binds_every_task_and_replicate_to_an_exact_provider_body(provide
     assert different_run.shards[0].items[0].key != items[0].key
 
 
-@pytest.mark.parametrize("provider,base_url,route", ROUTES)
+@pytest.mark.parametrize("provider,base_url,route", (*ROUTES, RESPONSES_ROUTE))
 def test_sharding_enforces_encoded_utf8_bytes_and_refuses_unverified_payloads(
     provider, base_url, route
 ):
@@ -131,6 +136,20 @@ def test_sharding_enforces_encoded_utf8_bytes_and_refuses_unverified_payloads(
     assert limits_changed.digest != batch.digest
     with pytest.raises(ValueError, match="protocol"):
         batch_payload(limits_changed, roster, requests, shard_index=0)
+
+
+@pytest.mark.parametrize("changed", ({"store": True}, {"tools": [{"type": "web_search"}]}))
+def test_responses_batch_rejects_extra_or_changed_request_controls(changed):
+    from graybench.batch_plan import build_batch_roster
+
+    provider, origin, route = RESPONSES_ROUTE
+    evaluation, requests = frozen_inputs(provider, origin, tasks=1, repeats=1)
+    ((key, request),) = requests.items()
+    changed_request = request.model_copy(update={"body": {**request.body, **changed}})
+    evaluation = evaluation.model_copy(update={"request_digests": {key: changed_request.digest}})
+    protocol = batch_contract(evaluation, route)
+    with pytest.raises(ValueError, match="frozen Responses input"):
+        build_batch_roster(protocol, {key: changed_request}, run_id=RUN_ID)
 
 
 def test_batch_contract_cannot_enter_the_synchronous_protocol_reader():

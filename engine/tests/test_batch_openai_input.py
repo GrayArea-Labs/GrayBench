@@ -9,8 +9,9 @@ from threading import Event
 
 import httpx
 import pytest
-from test_batch_plan import ROUTES, RUN_ID, batch_contract, frozen_inputs
+from test_batch_plan import RESPONSES_ROUTE, ROUTES, RUN_ID, batch_contract, frozen_inputs
 
+from graybench.batch_evidence import BatchAcceptance, bind_creation, bound_batch_id
 from graybench.batch_journal import BatchJournal
 from graybench.batch_plan import batch_payload, build_batch_roster
 from graybench.identity import canonical
@@ -26,10 +27,10 @@ OUTPUT_PATH = "/v1/files/file-verified-output/content"
 JOB_PATH = "/v1/batches/batch_verified"
 
 
-@pytest.fixture
-def setup(ledger, monkeypatch):
+@pytest.fixture(params=(ROUTES[0], RESPONSES_ROUTE), ids=("chat", "responses"))
+def setup(ledger, monkeypatch, request):
     monkeypatch.setenv(TEST_ENV, TEST_KEY)
-    provider, origin, route = ROUTES[0]
+    provider, origin, route = request.param
     evaluation, requests = frozen_inputs(
         provider,
         origin,
@@ -43,7 +44,8 @@ def setup(ledger, monkeypatch):
     journal = BatchJournal(ledger)
     journal.register(protocol, roster, requests)
     body = batch_payload(protocol, roster, requests, shard_index=0)
-    return journal, roster.shards[0], evaluation.model, body
+    endpoint = "/v1/responses" if provider == "openai-responses" else "/v1/chat/completions"
+    return journal, roster.shards[0], evaluation.model, body, endpoint
 
 
 def remote(status, content):
@@ -62,18 +64,38 @@ def uploaded(shard):
     )
 
 
-def accepted_job(shard):
+def accepted_job(shard, endpoint="/v1/chat/completions"):
     return {
         "object": "batch",
         "id": "batch_verified",
         "completion_window": "24h",
-        "endpoint": "/v1/chat/completions",
+        "endpoint": endpoint,
         "input_file_id": FILE_ID,
         "metadata": {"graybench_job": shard.name, "input_sha256": shard.input_sha256},
     }
 
 
-def output_rows(shard):
+def responses_body(replicate, text):
+    return {
+        "id": f"resp-{replicate}",
+        "model": "test-model",
+        "status": "completed",
+        "output": [
+            {
+                "type": "message",
+                "role": "assistant",
+                "phase": phase,
+                "content": [{"type": "output_text", "text": content}],
+            }
+            for phase, content in (
+                ("commentary", "I'll work through the task."),
+                ("final_answer", text),
+            )
+        ],
+    }
+
+
+def output_rows(shard, endpoint):
     return b"".join(
         canonical(
             {
@@ -83,7 +105,9 @@ def output_rows(shard):
                 "response": {
                     "status_code": 200,
                     "request_id": f"request-{item.replicate}",
-                    "body": {
+                    "body": responses_body(item.replicate, f"return {item.replicate}")
+                    if endpoint == "/v1/responses"
+                    else {
                         "id": f"chatcmpl-{item.replicate}",
                         "model": "test-model",
                         "choices": [
@@ -105,7 +129,7 @@ def output_rows(shard):
 
 
 def test_restart_reuses_upload_and_creates_only_after_exact_readback(ledger, setup, tmp_path):
-    journal, shard, model, body = setup
+    journal, shard, model, body, endpoint = setup
     calls = []
 
     def provider(request):
@@ -138,7 +162,7 @@ def test_restart_reuses_upload_and_creates_only_after_exact_readback(ledger, set
                 200,
                 canonical(
                     {
-                        **accepted_job(shard),
+                        **accepted_job(shard, endpoint),
                         "status": "completed",
                         "output_file_id": "file-verified-output",
                         "error_file_id": None,
@@ -148,7 +172,7 @@ def test_restart_reuses_upload_and_creates_only_after_exact_readback(ledger, set
             )
         if path == OUTPUT_PATH:
             assert method == "GET"
-            return remote(200, output_rows(shard))
+            return remote(200, output_rows(shard, endpoint))
         assert path == "/v1/batches" and method == "POST"
         with closing(Ledger(ledger.path, readonly=True)) as reader:
             saved = BatchJournal(reader)
@@ -157,11 +181,11 @@ def test_restart_reuses_upload_and_creates_only_after_exact_readback(ledger, set
         sent = json.loads(request.content)
         assert sent == {
             "completion_window": "24h",
-            "endpoint": "/v1/chat/completions",
+            "endpoint": endpoint,
             "input_file_id": FILE_ID,
             "metadata": {"graybench_job": shard.name, "input_sha256": shard.input_sha256},
         }
-        return remote(200, canonical(accepted_job(shard)))
+        return remote(200, canonical(accepted_job(shard, endpoint)))
 
     with httpx.Client(transport=httpx.MockTransport(provider)) as http:
         transport = Transport(model, client=http)
@@ -196,9 +220,35 @@ def test_restart_reuses_upload_and_creates_only_after_exact_readback(ledger, set
     assert TEST_KEY.encode() not in (package / "ledger.sqlite").read_bytes()
 
 
+def test_responses_claim_requires_verified_provider_upload(setup):
+    journal, _, _, body, endpoint = setup
+    if endpoint != "/v1/responses":
+        pytest.skip("Historical Chat Completions claims can use legacy file evidence")
+    with pytest.raises(StateError, match="verified provider upload"):
+        journal.claim_creation(RUN_ID, 0, input_file_id=FILE_ID, verified_file_bytes=body)
+    assert journal.status(RUN_ID, 0)["state"] == "ready"
+
+
+def test_openai_receipt_must_match_the_frozen_endpoint(setup):
+    journal, shard, _, _, endpoint = setup
+    registration = journal._registration(RUN_ID)
+    _, claim = bind_creation(
+        registration, 0, input_file_id=FILE_ID, file_read_sha256=shard.input_sha256
+    )
+    other = "/v1/chat/completions" if endpoint == "/v1/responses" else "/v1/responses"
+    receipt = BatchAcceptance(
+        method="POST",
+        path="/batches",
+        http_status=200,
+        body=canonical(accepted_job(shard, other)).decode(),
+    )
+    with pytest.raises(ValueError, match="does not match the frozen batch"):
+        bound_batch_id(registration, 0, claim, receipt)
+
+
 @pytest.mark.parametrize("mode", ("timeout", "wrong_file", "wrong_readback"))
 def test_uncertain_or_conflicting_upload_cannot_start_a_generation(ledger, setup, mode):
-    journal, shard, model, body = setup
+    journal, shard, model, body, _ = setup
     calls = []
 
     def provider(request):
@@ -237,7 +287,7 @@ def test_uncertain_or_conflicting_upload_cannot_start_a_generation(ledger, setup
 
 
 def test_late_inconsistent_readback_blocks_use_of_existing_job(ledger, setup):
-    journal, shard, model, body = setup
+    journal, shard, model, body, endpoint = setup
     started, release = Event(), Event()
 
     def slow_provider(request):
@@ -252,7 +302,7 @@ def test_late_inconsistent_readback_blocks_use_of_existing_job(ledger, setup):
         if request.url.path == FILE_PATH:
             return remote(200, body)
         assert request.method == "POST" and request.url.path == "/v1/batches"
-        return remote(200, canonical(accepted_job(shard)))
+        return remote(200, canonical(accepted_job(shard, endpoint)))
 
     def stale_read():
         with (

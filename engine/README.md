@@ -203,9 +203,10 @@ For a larger experiment, use the [full-suite and paired-run setup](../README.md)
 
 ## Run a provider batch
 
-Use an OpenAI Chat, Gemini, or Claude Messages campaign setup, its pinned dataset cache, and an
-authored pass and fail control for every task. The `gb` commands below use the
-locked engine and Qiskit dependencies from the workflow above.
+Use an OpenAI Chat Completions, OpenAI Responses, Gemini, or Claude Messages
+campaign setup, its pinned dataset cache, and an authored pass and fail control
+for every task. The `gb` commands below use the locked engine and Qiskit
+dependencies from the workflow above.
 
 ```sh
 gb sentinel-plan SETUP.json CACHE CONTROLS.json CONTROL_PLAN.json --checkpointed
@@ -221,6 +222,12 @@ the observation succeeded before `batch submit RUN.sqlite RUN_ID SHARD`. Read
 accepted jobs with `batch poll RUN.sqlite RUN_ID SHARD`. If a submission response is lost, use
 `batch recover RUN.sqlite RUN_ID SHARD JOB_ID` with an independently identified
 job ID. The recovery command only reads the provider's job.
+
+For OpenAI Responses, set the campaign adapter to `openai-responses` and the
+base URL to `https://api.openai.com/v1`. GrayBench freezes `/v1/responses` in
+the uploaded input and verifies that the provider job reports that endpoint.
+The collected answers use the same phase handling as direct Responses calls.
+[OpenAI Batch input and result formats](https://developers.openai.com/api/docs/guides/batch)
 
 Claude Message Batches use a workspace-scoped Anthropic API key. GrayBench
 submits the frozen Messages inputs directly and matches the downloaded JSONL

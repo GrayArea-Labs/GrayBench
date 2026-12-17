@@ -117,8 +117,8 @@ def test_gemini_recovery_checks_authentication_roster_and_exact_id_after_restart
 
 
 def test_openai_recovery_uses_the_verified_upload_and_never_resubmits(ledger, registered_openai):
-    journal, shard, model, body = registered_openai
-    job = accepted_job(shard)
+    journal, shard, model, body, endpoint = registered_openai
+    job = accepted_job(shard, endpoint)
     recovered_id = job["id"]
     calls = []
 

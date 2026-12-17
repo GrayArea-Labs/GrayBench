@@ -15,6 +15,8 @@ from graybench.contracts import (
     ANTHROPIC_BATCH_ROUTE,
     BATCH_MODEL_METADATA,
     MAX_BATCH_RECEIPT_BYTES,
+    OPENAI_BATCH_PATHS,
+    OPENAI_RESPONSES_BATCH_ROUTE,
     BatchProtocol,
     Contract,
     PreparedRequest,
@@ -130,7 +132,7 @@ def bind_creation(
     shard = registration.shard(index)
     protocol = registration.protocol
     route = protocol.generation.route
-    if route == "openai-chat-jsonl-v1":
+    if route in OPENAI_BATCH_PATHS:
         if (
             not isinstance(input_file_id, str)
             or not re.fullmatch(r"file-[A-Za-z0-9_-]{1,200}", input_file_id)
@@ -141,7 +143,7 @@ def bind_creation(
         body = canonical(
             {
                 "completion_window": "24h",
-                "endpoint": "/v1/chat/completions",
+                "endpoint": "/v1" + OPENAI_BATCH_PATHS[route],
                 "input_file_id": input_file_id,
                 "metadata": {"graybench_job": shard.name, "input_sha256": shard.input_sha256},
             }
@@ -173,7 +175,7 @@ def poll_path(registration: BatchRegistration, job_id: str) -> str:
     route = registration.protocol.generation.route
     if route == ANTHROPIC_BATCH_ROUTE:
         pattern, prefix = r"msgbatch_[A-Za-z0-9_-]{1,200}", "/messages/batches/"
-    elif route == "openai-chat-jsonl-v1":
+    elif route in OPENAI_BATCH_PATHS:
         pattern, prefix = r"batch_[A-Za-z0-9_-]{1,200}", "/batches/"
     else:
         pattern, prefix = r"batches/[A-Za-z0-9_-]{1,200}", "/"
@@ -219,12 +221,12 @@ def _bound_batch_document(registration, index, claim, acceptance) -> tuple[str, 
         _anthropic_batch_state(registration, value, counts)
     elif type(metadata) is not dict:
         raise ValueError("Invalid batch receipt")
-    elif route == "openai-chat-jsonl-v1":
+    elif route in OPENAI_BATCH_PATHS:
         job_id = value.get("id")
         if (
             value.get("object") != "batch"
             or value.get("input_file_id") != claim.input_file_id
-            or value.get("endpoint") != "/v1/chat/completions"
+            or value.get("endpoint") != "/v1" + OPENAI_BATCH_PATHS[route]
             or value.get("completion_window") != "24h"
             or metadata.get("graybench_job") != shard.name
             or metadata.get("input_sha256") != shard.input_sha256
@@ -903,7 +905,7 @@ class BatchReplay:
         if kind == "batch_input_step":
             from graybench.batch_input import OpenAIInputProgress
 
-            if registration.protocol.generation.route != "openai-chat-jsonl-v1":
+            if registration.protocol.generation.route not in OPENAI_BATCH_PATHS:
                 raise ValueError("OpenAI input evidence requires an OpenAI roster")
             progress = self.openai_inputs.get(key)
             if progress is None:
@@ -927,7 +929,7 @@ class BatchReplay:
             if key not in self.claims or key in self.creation_captures:
                 raise ValueError("Batch creation capture lacks a unique prior claim")
             row = records["batch_creation_captures"][0]
-            if registration.protocol.generation.route == "openai-chat-jsonl-v1":
+            if registration.protocol.generation.route in OPENAI_BATCH_PATHS:
                 if key not in self.openai_inputs:
                     raise ValueError("OpenAI creation capture requires recorded input evidence")
             capture = BatchRead.model_validate_json(self._artifact(row["content"]))
@@ -945,7 +947,7 @@ class BatchReplay:
             if key not in self.claims:
                 raise ValueError("Batch recovery requires a prior creation claim")
             if (
-                registration.protocol.generation.route == "openai-chat-jsonl-v1"
+                registration.protocol.generation.route in OPENAI_BATCH_PATHS
                 and key not in self.openai_inputs
             ):
                 raise ValueError("OpenAI recovery requires recorded input evidence")
@@ -1044,10 +1046,12 @@ class BatchReplay:
             )
             if claim != expected or row["provider_job_id"] is not None:
                 raise ValueError("Batch creation claim differs from the frozen request")
-            if key in self.openai_inputs:
-                self.openai_inputs[key].require_verified(
-                    claim.input_file_id, claim.file_read_sha256
-                )
+            progress = self.openai_inputs.get(key)
+            if progress is None:
+                if registration.protocol.generation.route == OPENAI_RESPONSES_BATCH_ROUTE:
+                    raise ValueError("OpenAI Batch submission requires a verified provider upload")
+            else:
+                progress.require_verified(claim.input_file_id, claim.file_read_sha256)
             self.claims[key] = claim
             return
 
@@ -1055,10 +1059,10 @@ class BatchReplay:
             raise ValueError("Batch acceptance lacks a unique prior creation claim")
         acceptance = BatchAcceptance.model_validate_json(payload)
         job_id = bound_batch_id(registration, index, self.claims[key], acceptance)
-        guarded = (
-            run_id in self.controls
-            or registration.protocol.generation.route == ANTHROPIC_BATCH_ROUTE
-        )
+        guarded = run_id in self.controls or registration.protocol.generation.route in {
+            ANTHROPIC_BATCH_ROUTE,
+            OPENAI_RESPONSES_BATCH_ROUTE,
+        }
         if self._observed_jobs(key) - {job_id}:
             raise ValueError("Batch acceptance follows conflicting job identities")
         if (

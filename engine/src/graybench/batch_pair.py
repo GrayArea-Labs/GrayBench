@@ -279,7 +279,7 @@ def compare_batch_bundles(
             if first := _first_dispatch(journal, run):
                 claims.append(datetime.fromisoformat(first))
             jobs = {
-                (registration.protocol.generation.route, row["provider_job_id"])
+                (registration.protocol.evaluation.model.base_url, row["provider_job_id"])
                 for row in journal.ledger.db.execute(
                     "SELECT provider_job_id FROM batch_job_steps "
                     "WHERE stage='accepted' AND run_id=?",

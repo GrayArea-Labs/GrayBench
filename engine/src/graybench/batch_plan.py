@@ -9,6 +9,8 @@ from pydantic import Field
 
 from graybench.contracts import (
     ANTHROPIC_BATCH_ROUTE,
+    OPENAI_BATCH_PATHS,
+    OPENAI_RESPONSES_BATCH_ROUTE,
     BatchProtocol,
     BatchRoute,
     Contract,
@@ -16,7 +18,7 @@ from graybench.contracts import (
     reject_model_credential,
 )
 from graybench.identity import canonical, identity
-from graybench.providers import ANTHROPIC_API_VERSION, AnthropicMessages
+from graybench.providers import ANTHROPIC_API_VERSION, AnthropicMessages, OpenAIResponses
 from graybench.request_headers import freeze_public_headers
 
 
@@ -50,7 +52,7 @@ class OpenAIUpload:
 
 def openai_upload(protocol, roster, requests, index) -> OpenAIUpload:
     """Render the multipart upload from registered public inputs for exact replay."""
-    if protocol.generation.route != "openai-chat-jsonl-v1":
+    if protocol.generation.route not in OPENAI_BATCH_PATHS:
         raise ValueError("Only OpenAI Batch uses a file upload")
     shard = roster.shards[index]
     if shard.input_bytes > protocol.generation.max_response_bytes:
@@ -113,8 +115,8 @@ def _validate_requests(protocol: BatchProtocol, requests: Mapping[str, PreparedR
     if set(requests) != set(evaluation.task_keys):
         raise ValueError("Prepared requests must cover the exact frozen batch task roster")
     route = protocol.generation.route
-    if route == "openai-chat-jsonl-v1":
-        expected_path = "/chat/completions"
+    if route in OPENAI_BATCH_PATHS:
+        expected_path = OPENAI_BATCH_PATHS[route]
     elif route == ANTHROPIC_BATCH_ROUTE:
         expected_path = "/messages"
     else:
@@ -136,6 +138,26 @@ def _validate_requests(protocol: BatchProtocol, requests: Mapping[str, PreparedR
             or request.body["n"] != 1
         ):
             raise ValueError("OpenAI batch requests require one non-streaming choice")
+        if route == OPENAI_RESPONSES_BATCH_ROUTE:
+            prompt = request.body.get("input")
+            if type(prompt) is not str or not prompt:
+                raise ValueError("OpenAI Responses Batch requires one public text input")
+            expected = {
+                "model": model.model,
+                "input": prompt,
+                "store": False,
+                "stream": False,
+                **OpenAIResponses().settings(model),
+            }
+            if evaluation.system_prompt is not None:
+                expected["instructions"] = evaluation.system_prompt
+            if (
+                canonical(request.body) != canonical(expected)
+                or request.setting_evidence != model.settings
+                or request.public_headers != freeze_public_headers({})
+                or request.credential_header_names != ("authorization",)
+            ):
+                raise ValueError("OpenAI batch request differs from the frozen Responses input")
         if route == ANTHROPIC_BATCH_ROUTE:
             messages = request.body.get("messages")
             if (
@@ -190,7 +212,7 @@ def _shards(
             )
             row = _provider_row(route, item, request)
             row_bytes = len(canonical(row))
-            separator = int(route == "openai-chat-jsonl-v1" or bool(rows))
+            separator = int(route in OPENAI_BATCH_PATHS or bool(rows))
             if items and (
                 len(items) >= limits.max_items_per_job
                 or bytes_used + row_bytes + separator > limits.max_input_bytes
@@ -200,7 +222,7 @@ def _shards(
                 name = "graybench-" + identity([protocol_digest, run_id, index])[:32]
                 bytes_used = len(_wire_bytes(route, name, []))
                 items, rows = [], []
-                separator = int(route == "openai-chat-jsonl-v1")
+                separator = int(route in OPENAI_BATCH_PATHS)
             bytes_used += row_bytes + separator
             if bytes_used > limits.max_input_bytes:
                 raise ValueError("A single prepared request exceeds the frozen batch input limit")
