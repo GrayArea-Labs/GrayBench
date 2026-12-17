@@ -34,6 +34,13 @@ qualification = [
 [project.scripts]
 graybench = "graybench.cli:main"
 
+[tool.uv]
+# Rebuild non-editable wheels when packaged engine source changes.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "src/graybench/**/*.py" },
+]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/graybench"]
 
