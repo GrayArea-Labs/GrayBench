@@ -37,6 +37,7 @@ remain open.
 [Development results and published comparisons](docs/COMPARISONS.md)
 
 For a first end-to-end run, follow the [one-task Ollama walkthrough](engine/README.md#one-task-ollama-run).
+For the four 151-task development views, follow the [Extended 151 runbook](docs/reliability-evidence/qhe-151.md).
 
 ## Prepare a plan
 

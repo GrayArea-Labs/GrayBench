@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+# Build from the pinned Qiskit 2.4.2 evaluator. Qualify this derivative separately.
+ARG BASE_IMAGE=graybench-evaluator:qualification-direct
+FROM ${BASE_IMAGE} AS extended-evaluator
+USER 0:0
+
+COPY engine/runtime/qhe-151-requirements.lock /tmp/qhe-151-requirements.lock
+RUN python -m pip install --no-cache-dir --no-deps --only-binary=:all: \
+        --require-hashes -r /tmp/qhe-151-requirements.lock \
+    && python -m pip check
+
+ENV HF_HUB_CACHE=/opt/graybench/hub \
+    HF_HUB_OFFLINE=1 \
+    HF_HUB_DISABLE_IMPLICIT_TOKEN=1 \
+    QISKIT_TRANSPILER_ROUTING_REVISION=94692bf58339c5c2b4cddd60f951bed9e8d0518c \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    RAYON_NUM_THREADS=1
+
+ADD --chmod=644 --checksum=sha256:59f9bb9389f7792df96cb34e93c55507a224e1d7e75f1a279e83ac23a557eb40 \
+    https://huggingface.co/qiskit/ai-transpiler_routing/resolve/94692bf58339c5c2b4cddd60f951bed9e8d0518c/config.json \
+    /opt/graybench/hub/models--qiskit--ai-transpiler_routing/snapshots/94692bf58339c5c2b4cddd60f951bed9e8d0518c/config.json
+ADD --chmod=644 --checksum=sha256:71862fc42d2dcf86d4132c276a18f4a0032192f3032d994fda886a34cbde93bb \
+    https://huggingface.co/qiskit/ai-transpiler_routing/resolve/94692bf58339c5c2b4cddd60f951bed9e8d0518c/routing_model.safetensors \
+    /opt/graybench/hub/models--qiskit--ai-transpiler_routing/snapshots/94692bf58339c5c2b4cddd60f951bed9e8d0518c/routing_model.safetensors
+
+RUN find /opt/graybench -type d -exec chmod 755 '{}' +
+
+USER 65534:65534
+RUN --network=none python -c "import os, qiskit, torch; from huggingface_hub import hf_hub_download; assert qiskit.__version__ == '2.4.2' and torch.version.cuda is None; hf_hub_download('qiskit/ai-transpiler_routing', 'routing_model.safetensors', revision=os.environ['QISKIT_TRANSPILER_ROUTING_REVISION'], local_files_only=True)"
+
+FROM extended-evaluator AS extended-parser
+USER 0:0
+COPY engine/parser/requirements.lock /tmp/parser-requirements.lock
+RUN python -m pip install --no-cache-dir --no-deps --force-reinstall \
+        --only-binary=:all: --require-hashes -r /tmp/parser-requirements.lock \
+    && python -m pip check
+USER 65534:65534
+
+FROM extended-evaluator AS runtime

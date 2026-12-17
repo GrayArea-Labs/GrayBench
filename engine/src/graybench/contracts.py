@@ -9,8 +9,8 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, model_validator
 
 from graybench.adapter_provenance import validate_adapter_code_manifest
-from graybench.identity import identity, reject_credential_value, reject_credentials
-from graybench.qhe_population import QheSuite, offline_task_keys
+from graybench.identity import canonical, identity, reject_credential_value, reject_credentials
+from graybench.qhe_population import QheSuite, full_task_keys, offline_task_keys
 from graybench.request_headers import (
     freeze_credential_header_names,
     freeze_public_headers,
@@ -398,7 +398,7 @@ class Protocol(Contract):
     native_suite: Literal["normal", "hard"] | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
-    native_population: Literal["offline_143", "custom_development"] | None = Field(
+    native_population: Literal["offline_143", "extended_151", "custom_development"] | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
     native_exception_policy: Literal["test_exception_is_failure_v1"] | None = Field(
@@ -428,6 +428,12 @@ class Protocol(Contract):
     )
     mixed_offline_suite: QheSuite | None = Field(
         default=None, exclude_if=lambda value: value is None
+    )
+    mixed_extended_suite: QheSuite | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    ibm_snapshot_digest: str | None = Field(
+        default=None, pattern="^[0-9a-f]{64}$", exclude_if=lambda value: value is None
     )
     task_keys: tuple[str, ...]
     request_digests: dict[str, str]
@@ -519,8 +525,20 @@ class Protocol(Contract):
         if self.mixed_offline_suite is not None and (
             self.task_conditions_digest is None
             or self.task_keys != offline_task_keys(self.mixed_offline_suite)
+            or self.ibm_snapshot_digest is not None
         ):
             raise ValueError("Mixed offline scope requires the exact 143 tasks in pinned order")
+        if self.mixed_extended_suite is not None and (
+            self.task_conditions_digest is None
+            or self.ibm_snapshot_digest is None
+            or self.task_keys != full_task_keys(self.mixed_extended_suite)
+        ):
+            raise ValueError("Mixed extended scope requires an IBM snapshot and all 151 tasks")
+        if self.ibm_snapshot_digest is not None and not (
+            self.native_population in {"extended_151", "custom_development"}
+            or self.task_conditions_digest is not None
+        ):
+            raise ValueError("IBM snapshots require a snapshot-aware Native or mixed cohort")
         native_fields = (
             self.native_cohort_digest,
             self.native_suite,
@@ -537,6 +555,11 @@ class Protocol(Contract):
                 raise ValueError("Native track requires protocol 3.3 and complete cohort identity")
             if any(not key.startswith(f"{self.native_suite}/") for key in self.task_keys):
                 raise ValueError("Native protocol cannot mix suites")
+            if self.native_population == "extended_151" and (
+                self.ibm_snapshot_digest is None
+                or self.task_keys != full_task_keys(self.native_suite)
+            ):
+                raise ValueError("Native extended scope requires an IBM snapshot and all 151 tasks")
         elif any(value is not None for value in native_fields):
             raise ValueError("Native cohort fields require the native track")
         if self.track != "qhe-pinned-native-v1" and self.native_exception_policy is not None:
@@ -589,7 +612,30 @@ class Protocol(Contract):
             raise ValueError("Holdout admission differs from the frozen campaign")
         return binding
 
+    @property
+    def extended_suite(self) -> QheSuite | None:
+        if self.native_population == "extended_151":
+            return self.native_suite
+        return self.mixed_extended_suite
+
+    def verified_ibm_snapshot(self, setup: dict | None):
+        owner = setup
+        if self.track == "qhe-pinned-native-v1" and isinstance(owner, dict):
+            owner = owner.get("cohort")
+        snapshot = owner.get("ibm_snapshot") if isinstance(owner, dict) else None
+        if snapshot is None and self.ibm_snapshot_digest is None:
+            return
+        if type(snapshot) is not dict or identity(snapshot) != self.ibm_snapshot_digest:
+            raise ValueError("IBM snapshot differs from the frozen protocol")
+        from graybench.ibm_snapshot import IbmSnapshot
+
+        normalized = IbmSnapshot.model_validate_json(canonical(snapshot))
+        if normalized.digest != self.ibm_snapshot_digest:
+            raise ValueError("IBM snapshot differs from its normalized record")
+        return normalized
+
     def verified_task_conditions(self, setup: dict | None) -> dict | None:
+        snapshot = self.verified_ibm_snapshot(setup)
         conditions = setup.get("task_conditions") if type(setup) is dict else None
         if conditions is None and self.task_conditions_digest is None:
             return None
@@ -599,6 +645,13 @@ class Protocol(Contract):
             or identity(conditions) != self.task_conditions_digest
         ):
             raise ValueError("Task condition map differs from the frozen protocol")
+        if snapshot is not None:
+            from graybench.mixed_task_conditions import (
+                TASK_CONDITIONS,
+                validate_ibm_task_conditions,
+            )
+
+            validate_ibm_task_conditions(TASK_CONDITIONS.validate_python(conditions), snapshot)
         return conditions
 
 

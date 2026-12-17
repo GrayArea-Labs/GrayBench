@@ -91,6 +91,9 @@ class BatchRegistration(Contract):
 
             for shard in self.roster.shards:
                 batch_metadata_path(self, shard.index)
+        snapshot_bound = self.protocol.evaluation.ibm_snapshot_digest is not None
+        if snapshot_bound and self.control_context is None:
+            raise ValueError("Snapshot batches require a frozen control context")
         if self.control_context is not None:
             from graybench.batch_controls import BatchControlProgress
 

@@ -250,6 +250,7 @@ def verify_records(db, events):
     observed = {table: Counter() for table in tables}
     abandoned = set()
     task_conditions_frozen = set()
+    ibm_snapshot_frozen = set()
     sentinel_plans, sentinel_progress = {}, {}
     checkpoint_receipts = defaultdict(list)
     pending_control_claims = set()
@@ -317,6 +318,11 @@ def verify_records(db, events):
                 and event_run not in task_conditions_frozen
             ):
                 raise ValueError("Mixed run lacks the frozen task condition map")
+            if (
+                protocols[event_run].ibm_snapshot_digest is not None
+                and event_run not in ibm_snapshot_frozen
+            ):
+                raise ValueError("Extended run lacks the frozen IBM snapshot")
             runs.add(event["run_id"])
         elif kind == "run_context_recorded":
             context = json.loads(
@@ -329,6 +335,10 @@ def verify_records(db, events):
                 if event_run in runs:
                     raise ValueError("Task conditions must be frozen at run creation")
                 task_conditions_frozen.add(event_run)
+            if protocols[event_run].ibm_snapshot_digest is not None:
+                if event_run in runs:
+                    raise ValueError("IBM snapshot must be frozen at run creation")
+                ibm_snapshot_frozen.add(event_run)
             if (
                 verified_native_cohort(protocols[event_run], setup, manifest_digests[event_run])
                 is not None

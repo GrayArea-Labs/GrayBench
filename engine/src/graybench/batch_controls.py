@@ -25,8 +25,10 @@ from graybench.campaign_setup import validate_host
 from graybench.contracts import reject_model_credential
 from graybench.identity import canonical
 from graybench.ledger import StateError, now
+from graybench.native_cohort import verified_native_cohort
 from graybench.protected_campaign import ProtectedCampaignSetup
 from graybench.provenance import source_manifest
+from graybench.qhe_population import extended_score
 
 SCORED_OUTCOMES = frozenset({"pass", "fail", "candidate_error", "timeout"})
 
@@ -41,6 +43,10 @@ class BatchControlProgress:
         self.plan = plan_from_context(self.protocol, self.context)
         if self.plan is None or self.plan.method not in CHECKPOINTED_METHODS:
             raise StateError("Batch scoring requires checkpointed pass and fail controls")
+        if self.protocol.ibm_snapshot_digest is not None:
+            setup = self.context["setup"]
+            self.protocol.verified_task_conditions(setup)
+            verified_native_cohort(self.protocol, setup, self.protocol.digest)
         reject_model_credential(self.protocol.model, self.context, "batch control context")
         self.host_digest = sentinel_host(self.protocol, self.context)
         self.outcomes = {"before": [], "after": []}
@@ -276,6 +282,12 @@ def _score_snapshot(journal, run_id):
         "pass_at_1": None,
         "publication_eligible": False,
     }
+    if protocol.ibm_snapshot_digest is not None:
+        report["ibm_snapshot_digest"] = protocol.ibm_snapshot_digest
+    if protocol.extended_suite is not None:
+        report["extended_qhe"] = extended_score(
+            protocol.extended_suite, protocol.repeats, None
+        )
     if registration.control_context is None:
         return {**report, "score_blockers": ["control_plan_missing"]}
     progress = read_batch_controls(journal, registration)
@@ -313,4 +325,8 @@ def _score_snapshot(journal, run_id):
                 for key in protocol.task_keys
             ],
         )
+        if protocol.extended_suite is not None:
+            report["extended_qhe"] = extended_score(
+                protocol.extended_suite, protocol.repeats, passes
+            )
     return report

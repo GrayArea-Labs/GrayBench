@@ -25,6 +25,7 @@ from graybench.judgment_evidence import POLICY
 from graybench.ledger import StateError
 from graybench.native_cohort import (
     NativeCohort,
+    revise_native_tasks,
     task_key,
     validate_native_binding,
     validate_native_cohort,
@@ -51,7 +52,12 @@ class NativeCampaignSetup(Contract):
     response_limit: int = Field(default=16777216, ge=1024, le=67108864)
 
     def tasks(self, cache: Path) -> tuple[JudgeTask, ...]:
-        pinned = {task_key(task): task for task in load_suite(self.cohort.suite, cache)}
+        pinned = {
+            task_key(task): task
+            for task in revise_native_tasks(
+                load_suite(self.cohort.suite, cache), self.cohort.ibm_snapshot
+            )
+        }
         if any(key not in pinned for key in self.cohort.task_keys):
             raise StateError("Native cohort contains a task absent from the pinned suite")
         tasks = tuple(pinned[key] for key in self.cohort.task_keys)
@@ -178,6 +184,7 @@ def build_native_setup(
         native_cohort_digest=cohort.digest,
         native_suite=cohort.suite,
         native_population=cohort.population,
+        ibm_snapshot_digest=cohort.ibm_snapshot.digest if cohort.ibm_snapshot is not None else None,
         native_exception_policy=(
             None
             if cohort.exception_policy == "conservative_unattributed_v1"

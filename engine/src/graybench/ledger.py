@@ -41,7 +41,7 @@ from graybench.native_cohort import (
 )
 from graybench.provenance import source_manifest
 from graybench.providers import adapter
-from graybench.qhe_population import describe_offline_population
+from graybench.qhe_population import describe_offline_population, extended_score
 from graybench.request_evidence import request_evidence_binding
 
 
@@ -481,8 +481,11 @@ class Ledger:
                 validate_native_creation_pin(native_cohort)
         except ValueError as exc:
             raise StateError(str(exc)) from exc
-        if protocol.native_population == "offline_143" and native_cohort is None:
-            raise StateError("New Native offline runs require the frozen cohort")
+        if native_cohort is None:
+            if protocol.native_population == "offline_143":
+                raise StateError("New Native offline runs require the frozen cohort")
+            if protocol.native_population == "extended_151":
+                raise StateError("New Native extended runs require the frozen cohort")
         probe_status = _probe_artifact_status(protocol, setup)
         if probe_status not in {"no_probe_claims", "verified_local_records"}:
             raise StateError("Capability probe artifacts are missing or invalid")
@@ -1457,6 +1460,16 @@ class Ledger:
                 "holdout_suites": suites,
             }
         native_cohort = verified_native_cohort(protocol, declared_setup, recorded_protocol_digest)
+        extended = (
+            {"ibm_snapshot_digest": protocol.ibm_snapshot_digest}
+            if protocol.ibm_snapshot_digest is not None
+            else {}
+        )
+        if protocol.extended_suite is not None:
+            passed = {row["task_key"]: row["passes"] for row in per_task} if complete else None
+            extended["extended_qhe"] = extended_score(
+                protocol.extended_suite, protocol.repeats, passed
+            )
         capability = protocol.model.capability_profile
         probe_status = _probe_artifact_status(protocol, declared_setup)
         return {
@@ -1467,6 +1480,7 @@ class Ledger:
             **({"task_conditions": task_conditions} if task_conditions is not None else {}),
             "track": protocol.track,
             **holdout_summary,
+            **extended,
             **({"generation_checkout": checkout} if checkout is not None else {}),
             "extraction_policy": protocol.extraction,
             **(

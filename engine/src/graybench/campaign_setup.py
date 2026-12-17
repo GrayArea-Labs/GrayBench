@@ -28,6 +28,7 @@ from graybench.evaluation_recipes import (
     revised_tasks,
 )
 from graybench.graph_limits import DENSE_GRAPH_OUTPUT_BYTES
+from graybench.ibm_snapshot import IbmSnapshot
 from graybench.identity import identity
 from graybench.judgment_evidence import POLICY
 from graybench.ledger import StateError
@@ -40,10 +41,17 @@ from graybench.mixed_task_conditions import (
     condition_output_limit,
     condition_record,
     task_key,
+    validate_ibm_task_conditions,
 )
 from graybench.provenance import environment, source_manifest
 from graybench.providers import adapter, prepared_discovery
-from graybench.qhe_population import OFFLINE_SOURCE_DIGESTS, QheSuite, offline_task_keys
+from graybench.qhe_population import (
+    FULL_SOURCE_DIGESTS,
+    OFFLINE_SOURCE_DIGESTS,
+    QheSuite,
+    full_task_keys,
+    offline_task_keys,
+)
 
 
 class CampaignSetup(Contract):
@@ -56,6 +64,7 @@ class CampaignSetup(Contract):
     task_conditions: dict[str, TaskCondition] | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
+    ibm_snapshot: IbmSnapshot | None = Field(default=None, exclude_if=lambda value: value is None)
     image: str = Field(pattern="^sha256:[0-9a-f]{64}$")
     parser_image: str | None = Field(default=None, pattern="^sha256:[0-9a-f]{64}$")
     judge_timeout: float = Field(default=120.0, gt=0, le=3600, allow_inf_nan=False)
@@ -70,13 +79,17 @@ class CampaignSetup(Contract):
         if (self.evaluation_recipe == MIXED_RECIPE) != (self.task_conditions is not None):
             raise ValueError("Mixed recipe requires explicit task conditions")
         if self.task_conditions is None:
+            if self.ibm_snapshot is not None:
+                raise ValueError("IBM snapshots require explicit mixed task conditions")
             self.protocol.verified_task_conditions(None)
             return self
         if not self.task_conditions or self.task_conditions.keys() != set(self.protocol.task_keys):
             raise ValueError("Task conditions must cover exactly the selected tasks")
-        self.protocol.verified_task_conditions(
-            {"task_conditions": condition_record(self.task_conditions)}
-        )
+        validate_ibm_task_conditions(self.task_conditions, self.ibm_snapshot)
+        frozen = {"task_conditions": condition_record(self.task_conditions)}
+        if self.ibm_snapshot is not None:
+            frozen["ibm_snapshot"] = self.ibm_snapshot.model_dump(mode="json")
+        self.protocol.verified_task_conditions(frozen)
         if self.output_limit != max(map(condition_output_limit, self.task_conditions.values())):
             raise ValueError("Mixed output limit must match the largest selected condition")
         return self
@@ -114,7 +127,7 @@ class CampaignSetup(Contract):
             extraction=self.protocol.extraction,
         )
         if self.task_conditions is not None:
-            return MixedTaskJudge(self.task_conditions, **options)
+            return MixedTaskJudge(self.task_conditions, ibm_snapshot=self.ibm_snapshot, **options)
         return recipe_judge(self.evaluation_recipe, output_limit=self.output_limit, **options)
 
     def tasks(self, cache: Path):
@@ -129,7 +142,7 @@ class CampaignSetup(Contract):
             != self.protocol.adapter_code_manifest
         ):
             raise StateError("Campaign adapter code differs from frozen plan")
-        suite_scope = self.protocol.mixed_offline_suite
+        suite_scope = self.protocol.mixed_offline_suite or self.protocol.mixed_extended_suite
         suites = (suite_scope,) if suite_scope is not None else ("normal", "hard")
         tasks = tuple(
             task
@@ -197,6 +210,8 @@ def freeze_campaign_protocol(
     capability_probes=(),
     task_conditions_digest=None,
     offline_suite=None,
+    extended_suite=None,
+    ibm_snapshot_digest=None,
     holdout_admission_digest=None,
 ):
     require_credential_scope_for_new_run(model, system_prompt=system_prompt)
@@ -239,6 +254,8 @@ def freeze_campaign_protocol(
         dataset_digest=binding["dataset_digest"],
         task_conditions_digest=task_conditions_digest,
         mixed_offline_suite=offline_suite,
+        mixed_extended_suite=extended_suite,
+        ibm_snapshot_digest=ibm_snapshot_digest,
         holdout_admission_digest=holdout_admission_digest,
         judge_digest=binding["judge_digest"],
         runtime_digest=binding["runtime_digest"],
@@ -261,6 +278,8 @@ def build_setup(
     evaluation_recipe: EvaluationRecipe | None = None,
     task_conditions: dict[str, TaskCondition] | None = None,
     offline_suite: QheSuite | None = None,
+    extended_suite: QheSuite | None = None,
+    ibm_snapshot: IbmSnapshot | None = None,
     parser_image: str | None = None,
     extraction: ExtractionPolicy = "raw_or_single_python_fence_v1",
     protocol_version: Literal["3.1", "3.2", "3.3"] | None = None,
@@ -279,6 +298,16 @@ def build_setup(
             offline_suite
         ):
             raise StateError("Mixed offline sources differ from the pinned suite")
+    if extended_suite is not None:
+        if task_conditions is None or ibm_snapshot is None:
+            raise StateError("Mixed extended scope needs explicit conditions and an IBM snapshot")
+        expected = full_task_keys(extended_suite)
+        if tuple(map(task_key, tasks)) != expected or set(task_conditions) != set(expected):
+            raise StateError("Mixed extended scope requires the exact 151 tasks in pinned order")
+        if identity({task_key(task): task.digest for task in tasks}) != FULL_SOURCE_DIGESTS[
+            extended_suite
+        ]:
+            raise StateError("Mixed extended sources differ from the pinned suite")
     options = dict(image=image, parser_image=parser_image, extraction=extraction)
     if task_conditions is None:
         protocol_version = "3.1" if protocol_version is None else protocol_version
@@ -295,7 +324,7 @@ def build_setup(
         protocol_version = "3.3"
         recipe = MIXED_RECIPE
         output_limit = max(map(condition_output_limit, task_conditions.values()))
-        judge = MixedTaskJudge(task_conditions, **options)
+        judge = MixedTaskJudge(task_conditions, ibm_snapshot=ibm_snapshot, **options)
     tasks = revised_tasks(tasks, judge)
     protocol = freeze_campaign_protocol(
         name,
@@ -312,6 +341,8 @@ def build_setup(
             identity(condition_record(task_conditions)) if task_conditions is not None else None
         ),
         offline_suite=offline_suite,
+        extended_suite=extended_suite,
+        ibm_snapshot_digest=ibm_snapshot.digest if ibm_snapshot is not None else None,
     )
     setup = CampaignSetup(
         protocol=protocol,
@@ -320,6 +351,7 @@ def build_setup(
         parser_image=parser_image,
         evaluation_recipe=recipe,
         task_conditions=task_conditions,
+        ibm_snapshot=ibm_snapshot,
         output_limit=output_limit,
     )
     reject_model_credential(model, setup.model_dump(mode="json"), "campaign setup")

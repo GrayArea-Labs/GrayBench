@@ -14,13 +14,21 @@ from graybench.contracts import (
     Protocol,
 )
 from graybench.datasets import PINS, JudgeTask, load_suite
+from graybench.extended_qhe import revised_extended_task
 from graybench.extraction import EXTRACTION_POLICIES
+from graybench.ibm_snapshot import IbmSnapshot
 from graybench.identity import canonical, identity
 from graybench.provenance import source_manifest
-from graybench.qhe_population import OFFLINE_SOURCE_DIGESTS, offline_exclusions, offline_task_keys
+from graybench.qhe_population import (
+    OFFLINE_SOURCE_DIGESTS,
+    external_task_keys,
+    full_task_keys,
+    offline_exclusions,
+    offline_task_keys,
+)
 
 Suite = Literal["normal", "hard"]
-Population = Literal["offline_143", "custom_development"]
+Population = Literal["offline_143", "extended_151", "custom_development"]
 IMAGE_DIGEST = re.compile(r"sha256:[0-9a-f]{64}\Z")
 HEX_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 NATIVE_EXCEPTION_POLICIES = (
@@ -34,7 +42,20 @@ def task_key(task: JudgeTask) -> str:
 
 
 def suite_keys(suite: Suite) -> set[str]:
-    return {f"{suite}/qiskitHumanEval/{number}" for number in range(151)}
+    return set(full_task_keys(suite))
+
+
+def revise_native_tasks(
+    tasks: tuple[JudgeTask, ...], snapshot: IbmSnapshot | None
+) -> tuple[JudgeTask, ...]:
+    if snapshot is None:
+        return tasks
+    return tuple(
+        revised_extended_task(task, snapshot, protected=False)
+        if task_key(task) in external_task_keys(task.public.suite)
+        else task
+        for task in tasks
+    )
 
 
 NATIVE_NAMESPACE_POLICIES = get_args(NativeNamespacePolicy)
@@ -51,6 +72,7 @@ class NativeCohort(Contract):
     task_digests: dict[str, str]
     excluded: dict[str, str]
     dataset_pin: dict[str, str]
+    ibm_snapshot: IbmSnapshot | None = Field(default=None, exclude_if=lambda value: value is None)
     image: str
     extraction: ExtractionPolicy
     exception_policy: NativeExceptionPolicy = Field(
@@ -96,6 +118,16 @@ class NativeCohort(Contract):
                 self.suite
             ) or self.excluded != offline_exclusions(self.suite):
                 raise ValueError("Offline cohort must be the exact 143-task pinned subset")
+        if self.ibm_snapshot is not None and not scheduled.intersection(
+            external_task_keys(self.suite)
+        ):
+            raise ValueError("Native IBM snapshot requires a scheduled service-dependent task")
+        if self.population == "extended_151":
+            if self.ibm_snapshot is None or self.task_keys != full_task_keys(self.suite):
+                raise ValueError("Extended Native cohort needs an IBM snapshot and all 151 tasks")
+            retained = {key: self.task_digests[key] for key in offline_task_keys(self.suite)}
+            if identity(retained) != OFFLINE_SOURCE_DIGESTS[self.suite]:
+                raise ValueError("Extended Native cohort changed the original offline tasks")
         if set(self.dataset_pin) != {"repo", "revision", "sha256"} or any(
             not value for value in self.dataset_pin.values()
         ):
@@ -109,6 +141,9 @@ def validate_native_binding(protocol: Protocol, cohort: NativeCohort) -> None:
         or protocol.native_cohort_digest != cohort.digest
         or protocol.native_suite != cohort.suite
         or protocol.native_population != cohort.population
+        or protocol.ibm_snapshot_digest != (
+            cohort.ibm_snapshot.digest if cohort.ibm_snapshot is not None else None
+        )
         or protocol.task_keys != cohort.task_keys
         or protocol.extraction != cohort.extraction
         or (protocol.native_exception_policy or "conservative_unattributed_v1")
@@ -162,7 +197,7 @@ def validate_native_cohort(
         raise ValueError("Pinned dataset revision changed")
     if cohort.source_digest != source_manifest()["digest"]:
         raise ValueError("Native engine source changed")
-    pinned = load_suite(cohort.suite, cache)
+    pinned = revise_native_tasks(load_suite(cohort.suite, cache), cohort.ibm_snapshot)
     indexed = {task_key(task): task for task in pinned}
     keys = tuple(task_key(task) for task in tasks)
     if keys != cohort.task_keys:
@@ -186,6 +221,7 @@ def freeze_native_cohort(
     namespace_policy: NativeNamespacePolicy = "shared_globals_v1",
     label: str,
     excluded: dict[str, str],
+    ibm_snapshot: IbmSnapshot | None = None,
 ) -> NativeCohort:
     """Freeze exact input and exclusions before any model generation."""
     cohort = NativeCohort(
@@ -196,6 +232,7 @@ def freeze_native_cohort(
         task_digests={task_key(task): task.digest for task in tasks},
         excluded=dict(excluded),
         dataset_pin=dict(PINS[suite]),
+        ibm_snapshot=ibm_snapshot,
         image=image,
         extraction=extraction,
         exception_policy=exception_policy,

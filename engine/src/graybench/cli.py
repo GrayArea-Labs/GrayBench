@@ -3,7 +3,9 @@
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
+import sys
 from collections import Counter
 from contextlib import ExitStack, closing
 from pathlib import Path
@@ -109,6 +111,7 @@ from graybench.holdout_review import (
     make_holdout_review_target,
     verify_holdout_reviews,
 )
+from graybench.ibm_snapshot import IbmSnapshot
 from graybench.identity import canonical, identity
 from graybench.ledger import Ledger, StateError
 from graybench.ledger_bundle import (
@@ -116,13 +119,15 @@ from graybench.ledger_bundle import (
     verified_ledger_bundle_snapshot,
     verify_ledger_bundle,
 )
-from graybench.mixed_task_conditions import TASK_CONDITIONS
+from graybench.mixed_task_conditions import TASK_CONDITIONS, extend_offline_conditions
 from graybench.model_discovery import observe_run
 from graybench.native_campaign import NativeCampaignSetup, build_native_setup
 from graybench.native_cohort import (
     NATIVE_EXCEPTION_POLICIES,
     NATIVE_NAMESPACE_POLICIES,
+    Population,
     freeze_native_cohort,
+    revise_native_tasks,
     task_key,
 )
 from graybench.oracle_review import inspect_oracle_review
@@ -224,6 +229,13 @@ def _sentinel_controls(path):
 
 def _read_task_conditions(path):
     return TASK_CONDITIONS.validate_json(canonical(load_binary_json(path.read_bytes())))
+
+
+def _read_ibm_snapshot(path):
+    if path is None:
+        return None
+    data = read_regular_file(path, limit=4 * 1024 * 1024, label="IBM snapshot")
+    return IbmSnapshot.model_validate_json(canonical(load_binary_json(data)))
 
 
 def _creation_context(setup, sentinel_path):
@@ -1352,6 +1364,18 @@ def main():
         choices=("normal", "hard"),
         help="Require an explicit mixed condition for all 143 offline tasks of one pinned suite",
     )
+    plan.add_argument(
+        "--extended-suite",
+        choices=("normal", "hard"),
+        help="Combine the 143 offline conditions with the eight IBM snapshot conditions",
+    )
+    plan.add_argument("--ibm-snapshot", type=Path)
+    capture_ibm = commands.add_parser(
+        "ibm-snapshot-capture", help="Capture Open Plan backend metadata using read-only calls"
+    )
+    capture_ibm.add_argument("output", type=Path)
+    capture_ibm.add_argument("--instance", help="Exact name or CRN of the Open Plan instance")
+    capture_ibm.add_argument("--key-env", help="Environment variable containing the IBM key")
     roster = commands.add_parser(
         "campaign-roster-audit",
         help="Audit explicit mixed conditions against one full pinned suite",
@@ -1462,8 +1486,9 @@ def main():
     native_plan.add_argument("--label", required=True)
     native_plan.add_argument("--suite", choices=("normal", "hard"), required=True)
     native_plan.add_argument(
-        "--population", choices=("offline_143", "custom_development"), default="offline_143"
+        "--population", choices=get_args(Population), default="offline_143"
     )
+    native_plan.add_argument("--ibm-snapshot", type=Path)
     native_plan.add_argument("--image", required=True)
     native_plan.add_argument(
         "--task", action="append", help="Exact suite/task key for a custom cohort"
@@ -2023,9 +2048,42 @@ def main():
             "qualifies_for_probe_accepted": qualification_error is None,
             "qualification_error": qualification_error,
         }
+    elif args.command == "ibm-snapshot-capture":
+        from getpass import getpass
+
+        import httpx
+
+        from graybench.ibm_snapshot import IbmSnapshotError, capture_ibm_snapshot
+
+        if args.output.exists():
+            parser.error("IBM snapshot output already exists")
+        if not args.key_env and not sys.stdin.isatty():
+            parser.error("Use a terminal for hidden key entry or supply --key-env")
+        key = os.getenv(args.key_env) if args.key_env else getpass("IBM Quantum API key: ")
+        if not key:
+            parser.error("IBM Quantum API key is unavailable")
+        try:
+            with httpx.Client(timeout=30, follow_redirects=False, trust_env=False) as client:
+                snapshot = capture_ibm_snapshot(key, client=client, instance=args.instance)
+        except IbmSnapshotError as exc:
+            parser.error(str(exc))
+        with args.output.open("xb") as output:
+            output.write(canonical(snapshot.model_dump(mode="json")))
+        result = {"snapshot_digest": snapshot.digest, "backends": len(snapshot.backends)}
     elif args.command == "campaign-plan":
         task_conditions = None
         version = args.protocol_version
+        if args.extended_suite is not None and (
+            args.offline_suite is not None
+            or args.task_conditions is None
+            or args.ibm_snapshot is None
+        ):
+            parser.error("Extended scope requires --task-conditions and --ibm-snapshot")
+        if args.ibm_snapshot is not None and (
+            args.task_conditions is None or args.offline_suite is not None
+        ):
+            parser.error("IBM snapshots require explicit service-task conditions")
+        ibm_snapshot = _read_ibm_snapshot(args.ibm_snapshot)
         if args.offline_suite is not None and args.task_conditions is None:
             parser.error("--offline-suite requires --task-conditions")
         if args.task_conditions is not None:
@@ -2034,13 +2092,16 @@ def main():
             task_conditions = _read_task_conditions(args.task_conditions)
             if args.offline_suite is not None:
                 task_conditions = select_offline_conditions(task_conditions, args.offline_suite)
+            if args.extended_suite is not None:
+                task_conditions = extend_offline_conditions(task_conditions, args.extended_suite)
             version = "3.3"
         if version != "3.3" and (
             args.max_pre_observation_age is not None or args.max_post_observation_delay is not None
         ):
             parser.error("Model-observation timing bounds require protocol 3.3")
         model = ModelSpec.model_validate_json(args.model_spec.read_bytes())
-        suites = (args.offline_suite,) if args.offline_suite is not None else ("normal", "hard")
+        scope = args.offline_suite or args.extended_suite
+        suites = (scope,) if scope is not None else ("normal", "hard")
         all_tasks = tuple(task for suite in suites for task in load_suite(suite, args.cache))
         if task_conditions is not None:
             available = {task_key(task): task for task in all_tasks}
@@ -2067,6 +2128,8 @@ def main():
             evaluation_recipe=args.evaluation_recipe,
             task_conditions=task_conditions,
             offline_suite=args.offline_suite,
+            extended_suite=args.extended_suite,
+            ibm_snapshot=ibm_snapshot,
             extraction=args.extraction,
             protocol_version=version,
             model_observation_timing=(
@@ -2102,6 +2165,11 @@ def main():
             **(
                 describe_offline_population(setup.protocol.mixed_offline_suite)
                 if setup.protocol.mixed_offline_suite is not None
+                else {}
+            ),
+            **(
+                {"population": "extended_151", "suite": setup.protocol.mixed_extended_suite}
+                if setup.protocol.mixed_extended_suite is not None
                 else {}
             ),
             "external_task_keys": [
@@ -2294,6 +2362,10 @@ def main():
     elif args.command == "native-plan":
         if args.population == "offline_143" and args.task:
             parser.error("The offline_143 population cannot have a custom task selection")
+        if args.population == "extended_151" and (args.task or args.ibm_snapshot is None):
+            parser.error("The extended_151 population requires --ibm-snapshot and the full suite")
+        if args.population == "offline_143" and args.ibm_snapshot is not None:
+            parser.error("Use an extended or custom population with an IBM snapshot")
         if args.population == "custom_development" and not args.task:
             parser.error("Custom native cohorts require at least one --task")
         all_tasks = load_suite(args.suite, args.cache)
@@ -2307,7 +2379,13 @@ def main():
                 for task in all_tasks
                 if int(task.public.task_id.rsplit("/", 1)[1]) not in EXTERNAL_IDS
             }
-        tasks = tuple(task for task in all_tasks if task_key(task) in selected)
+        if args.population == "extended_151":
+            selected = valid
+        ibm_snapshot = _read_ibm_snapshot(args.ibm_snapshot)
+        tasks = revise_native_tasks(
+            tuple(task for task in all_tasks if task_key(task) in selected),
+            ibm_snapshot,
+        )
         excluded = {
             task_key(task): (
                 "external_service"
@@ -2328,6 +2406,7 @@ def main():
             namespace_policy=args.namespace_policy,
             label=args.label,
             excluded=excluded,
+            ibm_snapshot=ibm_snapshot,
         )
         model = ModelSpec.model_validate_json(args.model_spec.read_bytes())
         setup = build_native_setup(

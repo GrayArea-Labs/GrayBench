@@ -69,6 +69,8 @@ def validate_plan(plan):
         "dataset_digest",
         "task_conditions_digest",
         "mixed_offline_suite",
+        "mixed_extended_suite",
+        "ibm_snapshot_digest",
         "judge_digest",
         "runtime_digest",
         "generation_code_digest",

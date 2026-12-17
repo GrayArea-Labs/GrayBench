@@ -1,5 +1,6 @@
-"""Pinned QHE offline population policy, independent of the dataset loader."""
+"""Pinned QHE populations, independent of the dataset loader."""
 
+from collections.abc import Mapping
 from typing import Literal
 
 QheSuite = Literal["normal", "hard"]
@@ -22,6 +23,18 @@ OFFLINE_SOURCE_DIGESTS = {
     "normal": "6826d56512c5577d45c8968e253a05b93c24df498ea665c5f64d54c06b924e74",
     "hard": "0db87b1bb93cb6c9f2d6fd41fe9e7315ff1261f668ebaefd15c5ecde1da8f6d5",
 }
+FULL_SOURCE_DIGESTS = {
+    "normal": "6264c4ee059afd8c412c4ea0729639aed67b14c57c60035e863fdf63be92829e",
+    "hard": "4aaceb7681255cb6b52bf9c253567baeba9283fd87a5006f438fa84d15116ff7",
+}
+
+
+def full_task_keys(suite: QheSuite) -> tuple[str, ...]:
+    return tuple(f"{suite}/qiskitHumanEval/{number}" for number in range(151))
+
+
+def external_task_keys(suite: QheSuite) -> frozenset[str]:
+    return frozenset(f"{suite}/qiskitHumanEval/{number}" for number in EXTERNAL_IDS)
 
 
 def offline_task_keys(suite: QheSuite) -> tuple[str, ...]:
@@ -49,3 +62,21 @@ def describe_offline_population(suite: QheSuite) -> dict:
         "offline_source_digest": OFFLINE_SOURCE_DIGESTS[suite],
         "excluded": offline_exclusions(suite),
     }
+
+
+def extended_score(suite: QheSuite, repeats: int, passes: Mapping[str, int] | None) -> dict:
+    groups = {
+        "offline_143": offline_task_keys(suite),
+        "revised_8": external_task_keys(suite),
+    }
+    report = {"suite": suite}
+    for name, keys in groups.items():
+        sample_count = len(keys) * repeats
+        passed = sum(passes.get(key, 0) for key in keys) if passes is not None else None
+        report[name] = {
+            "tasks": len(keys),
+            "planned_samples": sample_count,
+            "passes": passed,
+            "pass_at_1": passed / sample_count if passed is not None else None,
+        }
+    return report
