@@ -1,0 +1,182 @@
+{
+  "frozen_pilot_sha256": "6c5fd82991723aee134e03b8eb5faf8f3d31ceee2befe88679a591238c88d784",
+  "hard_opening": {
+    "astra": {
+      "exact_request_matches": 6,
+      "full_registration_digest": "5d5fa8f0af3ffca7f6b6674c8d58c163b6fbbdd546339bebf2c06f3e651ee48a",
+      "model": "gpt-6.2-astra",
+      "opening_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "provider_jobs": 0,
+      "registration_digest": "586a217b9b84753b6e3298275b0cb081b3303251b9329fe6b2513e9b1968a552",
+      "run_id": "6c4e4d885bc34d2997089ef23b38cb4e"
+    },
+    "carbon": {
+      "exact_request_matches": 6,
+      "full_registration_digest": "a3909bafe82392bd232e2b7a33481a3974a4b806b76bb85acb18664f28520e46",
+      "model": "gemini-4-carbon",
+      "opening_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "provider_jobs": 0,
+      "registration_digest": "a331c5e3dacc851ce1b0f41c6244f8db8410d7cb485317cc60652b6422836fa4",
+      "run_id": "22448bbf502d4cab98e8786e9eb15259"
+    },
+    "fable": {
+      "exact_request_matches": 6,
+      "full_registration_digest": "69aaa0cb0761e23e83bbb339a23fe29c37a4622105b71a5874add15d5c0656f5",
+      "model": "claude-fable-5-2",
+      "opening_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "provider_jobs": 0,
+      "registration_digest": "a1df68bc8c430104cae1b5f6adeff717cb8922e372342d1d419e9bbeffdac877",
+      "run_id": "64f726844bb4481d88fe252a48586db1"
+    }
+  },
+  "normal_pilot": {
+    "astra": {
+      "closing_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "closing_provider_requests": 0,
+      "estimated_batch_usd": "0.123292",
+      "exact_request_matches": 6,
+      "final_bundle_manifest_sha256": "c0c44af7ca02ac5a61c6b9f000c2fd8509d7fc7419fd082fa66bc3c98e343dab",
+      "final_chain_head": "d8e53571c7cd501139b22886e025351df35d5b92fe8056f30b8afdaa5896c7f2",
+      "finish_reasons": {
+        "completed": 6
+      },
+      "full_registration_digest": "2598bd85099a9136459bf07bdfd59599064de7fc4183d39ebc9f3fa82666be7c",
+      "import_digest": "2e8af6f5da3b59c8c96f16e78c1b01cbe90e3681a37425b41b18fea82783c191",
+      "initial_bundle_manifest_sha256": "e05fa40e74efc23cd91fca37596f5fbf3442061d73a7cba39f5ad0b9009ca534",
+      "model": "gpt-6.2-astra",
+      "opening_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "outcomes": {
+        "pass": 6
+      },
+      "pass_at_1": 1,
+      "provider_jobs": 1,
+      "registration_digest": "a5ac9b604a190d79f78bacd9def3c265f29f08b994084128be213fc290b5bc6e",
+      "run_id": "3b08ece34a9b41938ac692b3f58ff7f3",
+      "state": "scored",
+      "tokens": {
+        "input_tokens": 1518,
+        "output_tokens_including_reasoning": 5861
+      },
+      "independent_windows_replay": {
+        "exact_report_match": true,
+        "report_sha256": "c0a8f38a7463201bcc5494026e5113805dc596307e76cff08332bf5c8e7ee400"
+      }
+    },
+    "carbon": {
+      "closing_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "closing_provider_requests": 0,
+      "estimated_batch_usd": "0.923408",
+      "exact_request_matches": 6,
+      "final_bundle_manifest_sha256": "d3d2092f72b50e9fa631f0a2e6bcd3d76833434bc1db42d66773597856b02d9c",
+      "final_chain_head": "1bddeb366fe276735bf9863f5ebf309f2ce874c5e9a9d0e3cfe1141bd8294370",
+      "finish_reasons": {
+        "MAX_TOKENS": 2,
+        "STOP": 4
+      },
+      "full_registration_digest": "7b8a26ad6da7440833b9ca0df26848bdab140163a93d7d332c5c9387ea450e20",
+      "import_digest": "1e1d890c664da4e6c0cd7c5d8654d9a6b9d94538db54164431adb17a8900c435",
+      "initial_bundle_manifest_sha256": "93a2cca3a7a25aea0903f7ca764cfd76ffcecf588f0d0798aa5a9209933f6343",
+      "model": "gemini-4-carbon",
+      "opening_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "outcomes": {
+        "candidate_error": 2,
+        "pass": 4
+      },
+      "pass_at_1": 0.6666666666666666,
+      "provider_jobs": 1,
+      "registration_digest": "1ebee23c9908839384936f60611dc503db6057a6feb37c26d15f1100b31c3164",
+      "run_id": "5c04e1b6c2b9424ca127c41cebcfa3e8",
+      "state": "scored",
+      "tokens": {
+        "input_tokens": 1734,
+        "output_tokens_including_reasoning": 91994
+      },
+      "independent_windows_replay": {
+        "exact_report_match": true,
+        "report_sha256": "8be3302e1bf615544031c7d3691791e76ce7b514ec52ea3d1da1dd763c8a000e"
+      }
+    },
+    "fable": {
+      "closing_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "closing_provider_requests": 0,
+      "estimated_batch_usd": "0.490744",
+      "exact_request_matches": 6,
+      "final_bundle_manifest_sha256": "f7021f7597f9ecc5f765ba1952255a86e99ff1a495c52c17f413b84e24943b3c",
+      "final_chain_head": "f96b335a1750a735a2b2e499032b7631ff16cc73f5afd10ef044ce16d064b328",
+      "finish_reasons": {
+        "end_turn": 6
+      },
+      "full_registration_digest": "12148440567f04b262c5b2a85bf82411b191956e7c04068c88239037d0b0fbcc",
+      "import_digest": "24df7b0e800bde02f5af4ae08bd1f5027e0690c703765f759fe81a186a5a2f49",
+      "initial_bundle_manifest_sha256": "1cf467f7ec8d680df1c387d240d8e6885fbf46486ee532bb87f803750ada21b7",
+      "model": "claude-fable-5-2",
+      "opening_controls": {
+        "completed_controls": 12,
+        "state": "passed"
+      },
+      "outcomes": {
+        "fail": 1,
+        "pass": 5
+      },
+      "pass_at_1": 0.8333333333333334,
+      "provider_jobs": 1,
+      "registration_digest": "1b1a119b79ba800b5e6b2382c83f8e243f5f7124f9298cb66300d390f3354982",
+      "run_id": "fcfb5cf9648c40f6b92ff5705f6ac6ff",
+      "state": "scored",
+      "tokens": {
+        "input_tokens": 2466,
+        "output_tokens_including_reasoning": 24044
+      },
+      "independent_windows_replay": {
+        "exact_report_match": true,
+        "report_sha256": "a45659aaf629bf72759adb90f99cfdfe6325858d8f1b759ec3add8242a17482f"
+      }
+    }
+  },
+  "schema": "graybench_protected_frontier_pilot_v1",
+  "source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+  "task_ids_per_suite": [
+    0,
+    1,
+    2,
+    20,
+    66,
+    104
+  ],
+  "provenance": {
+    "analysis_checkout": "a1c64a23871f3e7a7f08802059b2638a914fb014",
+    "python": "3.12.14",
+    "windows_replay_provider_requests": 0
+  },
+  "output_token_cap_per_request": 32768,
+  "pricing": {
+    "openai": "https://developers.openai.com/api/docs/pricing",
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing#batch-processing",
+    "google": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+    "estimated_total_batch_usd": "1.537444"
+  }
+}

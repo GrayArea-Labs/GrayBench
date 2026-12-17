@@ -1,0 +1,106 @@
+{
+  "analysis_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "candidate_executions": 0,
+  "changed_selections": 3,
+  "date": "2026-12-08",
+  "matching_platform_report_sha256": "2cc7fa1ffba498ea45bcaf7a33d73bb31d04ef1b8d3f99f2741bcc837997632c",
+  "paired_under_alternate_selection": {
+    "hard": {
+      "astra_nonpass/fable_nonpass": 24,
+      "astra_nonpass/fable_pass": 18,
+      "astra_pass/fable_nonpass": 6,
+      "astra_pass/fable_pass": 95
+    },
+    "normal": {
+      "astra_nonpass/fable_nonpass": 12,
+      "astra_nonpass/fable_pass": 9,
+      "astra_pass/fable_pass": 122
+    }
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reused_saved_judgments": [
+    {
+      "alternate_outcome": "pass",
+      "archived_outcome": "candidate_error",
+      "generation_digest": "8aab91ed2247019c1e1272627aef23b16f41ecd297854fa5e8ade25fba3daf16",
+      "saved_block_judgment_sha256": "a33d8a4bee4d7a9baaca6d8c2a881910e5a985ac90dddaf172f5876ce438b059",
+      "selected_code_sha256": "7d9add8d28389176e259d1a1e1c95b4adac4b5faecd6a3d7d896546fb236df60",
+      "task_key": "hard/qiskitHumanEval/2"
+    },
+    {
+      "alternate_outcome": "fail",
+      "archived_outcome": "candidate_error",
+      "generation_digest": "70ae34973d94c8c828cf0aaf4756ccfa24f3ff611d5091293241d0352a78fa22",
+      "saved_block_judgment_sha256": "9dd935354ceafe2c741d912da34090a28c22b379aefcc1610fe4c927b3869cbc",
+      "selected_code_sha256": "93539a5c5ed96a70134a5fb3fa5d6d1a5768eb178112aa128acc9d2bec3df585",
+      "task_key": "hard/qiskitHumanEval/42"
+    },
+    {
+      "alternate_outcome": "pass",
+      "archived_outcome": "candidate_error",
+      "generation_digest": "4d12b830af6c1bd7f76be1a6b594637bbb29fb8452c93225c5b381b12819e351",
+      "saved_block_judgment_sha256": "c6e6f75dee36ae4cc81f24e6f7fab7d259e059976a75957b246df5425006689b",
+      "selected_code_sha256": "9a800f32fee10d5967326ef4716107233ac73637de5badc40c1d6d7c99c510d5",
+      "task_key": "hard/qiskitHumanEval/95"
+    }
+  ],
+  "runs": {
+    "astra-hard": {
+      "alternate_passes": 101,
+      "original_passes": 101,
+      "sample_count": 143,
+      "selection_comparison": {
+        "only_final_lf_compiles_identically": 143
+      },
+      "source_manifest_sha256": "48c929d6f3574f64535f8f5dd1d319d228df718f362f993d42ad57aa35c0ae69",
+      "source_replay_plan_sha256": "e6eeca4f66529a62c1c0172f761f19c6f6f99ac4c9f1e16e7d64536778ecf1d7"
+    },
+    "astra-normal": {
+      "alternate_passes": 122,
+      "original_passes": 122,
+      "sample_count": 143,
+      "selection_comparison": {
+        "only_final_lf_compiles_identically": 143
+      },
+      "source_manifest_sha256": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+      "source_replay_plan_sha256": "888da2528ed335bd908fd8a2e816e82d17f7d606ebf00cc0e1a055dee7a4f910"
+    },
+    "fable-hard": {
+      "alternate_passes": 113,
+      "original_passes": 111,
+      "sample_count": 143,
+      "selection_comparison": {
+        "only_final_lf_compiles_identically": 140,
+        "selected_only_by_published_rule": 3
+      },
+      "source_manifest_sha256": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606",
+      "source_replay_plan_sha256": "1b1040911cd6c3de0180399dee4d15dcd463d2d28e697a67a8ff9269d2741ffe"
+    },
+    "fable-normal": {
+      "alternate_passes": 131,
+      "original_passes": 131,
+      "sample_count": 143,
+      "selection_comparison": {
+        "only_final_lf_compiles_identically": 143
+      },
+      "source_manifest_sha256": "460e078e9a84bc4d0f48c8a2ddb0480fe9139691529bcb93f400dc9091254a0e",
+      "source_replay_plan_sha256": "bc191baa2e698acf7b27a207633f38bdd9b5573da90686b8460207e63d5a1479"
+    }
+  },
+  "same_compiled_programs": 569,
+  "saved_block_reference_sha256": "c737cb9d5551e7d635b7ed46e605838b8a1145753ed2a4ca325eab556e0d608d",
+  "schema": "graybench_uniform_frontier_parser_selection_verification_v1",
+  "scope": "Published fence selection followed by GrayBench validation and Native assembly",
+  "selection_method_sha256": "8bddb9a4c943e91353fd8322eda2219a86ab0da4f5fbe126bd60364ceb668a22",
+  "selection_source": {
+    "blob_sha1": "67ea817abfcd0924f57727bdc5d897628e547500",
+    "file_url": "https://github.com/samuellimabraz/quantum-assistant/blob/2db111f9f1f6d5a3d24cf8c5a45f8bdfe3e2a5f1/src/evaluate/runners/qiskit_humaneval.py",
+    "revision": "2db111f9f1f6d5a3d24cf8c5a45f8bdfe3e2a5f1",
+    "sha256": "d9e5254b94b997f06481f8b89e7e0b92412533db4429bb892b1cc2661e3bc05e"
+  },
+  "verification_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

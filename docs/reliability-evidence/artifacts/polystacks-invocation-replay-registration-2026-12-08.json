@@ -1,0 +1,40 @@
+{
+  "archived_models": 18,
+  "date": "2026-12-08",
+  "full_model": "claude-opus-4-7",
+  "full_model_archived_unit_test_labels": {
+    "null": 1,
+    "pass": 142
+  },
+  "full_model_offline_answers": 143,
+  "full_model_original_entry_points": 2,
+  "full_model_wrapped_programs": 141,
+  "input_files_verified": 21,
+  "offline_archive_rows_screened": 2574,
+  "offline_original_entry_points": 77,
+  "other_model_answers_scheduled": 75,
+  "plan_sha256": "670ad80c04fb51bdd538a6a10d694b2c5cd3cbac79cb6713952f3444169b82a8",
+  "planned_arms": 579,
+  "planned_candidate_answers": 218,
+  "planned_positive_reference_checks": 143,
+  "plan_verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "preflight": {
+    "correct": {
+      "archived_template": "pass",
+      "explicit_check": "pass"
+    },
+    "wrong_qubit_count": {
+      "archived_template": "pass",
+      "explicit_check": "assertion_failure"
+    }
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_revision": "1085666b2536daab287d92e9e5c94142ad36e4b3",
+  "runner_sha256": "1bae39daa2facf3942aea4281efcfb589120c7fc2e29a4d23cc3c0236759f599",
+  "schema": "graybench_polystacks_invocation_replay_registration_v1",
+  "state": "planned_and_started"
+}

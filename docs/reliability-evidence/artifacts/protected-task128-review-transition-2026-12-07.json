@@ -1,0 +1,108 @@
+{
+  "linux_qualification": {
+    "control_log_sha256": "a815105e09d22e6fdd65b60f3eefd762323ac384e7e2b92eb13831333256367b",
+    "current_source": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+    "independent_review": "pending",
+    "matched_previous_task_configurations": 284,
+    "model_requests": 0,
+    "packet_manifest_sha256": "d5ee3ef76f04031b88bd559655c7f637ed87303988b65cfcbd753579a3f0f549",
+    "plan_digests": {
+      "hard": "e2f9a0a41d27af2b96b26fa8a866edf292d37622f2805bcdd4615bc26ec1df76",
+      "normal": "2c14d98bc8c4d124ba8998af3834ddd677c5f2d2be900c89c3771fdca44ff299"
+    },
+    "publication_eligible": false,
+    "rebuilt_packet_files": 13,
+    "state": "verified",
+    "targeted_control_outcomes": {
+      "fail": 2,
+      "pass": 2
+    },
+    "targeted_controls": 4
+  },
+  "private_review_archive_sha256": "04fec2e583e7791266a558dd08c0e0277bb86e441d632e3dd8192e88633702cb",
+  "projection": {
+    "linux_proof": {
+      "new_model_requests": 0,
+      "projection_sha256": {
+        "current": "21310b44462b74ca79274c99ceefb32c327935425e6b54fd8aec4bfa6a8e9798",
+        "previous": "83be844900a63f0e39ce15ba24541005968b90cd0dd8fc5e852304e8e7559e6d"
+      },
+      "same_projection_counts": {
+        "recipe": 260,
+        "structured_value": 24
+      },
+      "source_digests": {
+        "current": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+        "previous": "2ba49c27252e01cdf82353b146a6173ff6ae8314a9009edbae5af73f3f6c8695"
+      },
+      "state": "verified",
+      "task_condition_changes": {
+        "hard/qiskitHumanEval/128": {
+          "fields": [
+            "condition",
+            "judge_digest",
+            "manifest_excluding_engine_source_digest",
+            "payload_digest",
+            "payload_fields",
+            "routed_task_digest"
+          ],
+          "new_judge": "7808e47b8f655570ce2187b396c3824629fd2ac12bb6f487d402fa4b64018574",
+          "old_judge": "67104d7c83fa377959cf52b7a133e58b13d8d81aaa425a47585acbfeb14aaa75",
+          "payload_fields": [
+            "graph_call_exception_policy"
+          ],
+          "public_contract_digest": "08427594c53e5d16f78644c49cf8a3215b89cea2bf012ac8de4f4003e1cda9b1"
+        },
+        "normal/qiskitHumanEval/128": {
+          "fields": [
+            "condition",
+            "judge_digest",
+            "manifest_excluding_engine_source_digest",
+            "payload_digest",
+            "payload_fields",
+            "routed_task_digest"
+          ],
+          "new_judge": "2d93d73b2a626cc794c4a8550eb441f426b902aba88ea8c7d07f94da7281cd01",
+          "old_judge": "b3157d5d463cf4d056f343062079a86897d871d3d814bd70ce4c640094f58707",
+          "payload_fields": [
+            "graph_call_exception_policy"
+          ],
+          "public_contract_digest": "ab39b664928b67329e5b19063bcbfbeb5f0653afad9e3ece01c8954650661b4f"
+        }
+      },
+      "value_contract_ast_match": true,
+      "value_contract_code_hashes": [
+        "eadfccdf7c2827a62f32edbf456eb48282deb692813866da1b0ca4a3104cd327",
+        "191f5f42431fd7df585e2c99fd58a3dfa0adf71c35861483dc72f922ae8c60b3"
+      ]
+    },
+    "new_model_requests": 0,
+    "state": "verified",
+    "windows": {
+      "current": {
+        "commit": "b668a0df6f3cf0bd9121bc1974cd238040b53de1",
+        "exact_linux_projection_match": true,
+        "projection_sha256": "21310b44462b74ca79274c99ceefb32c327935425e6b54fd8aec4bfa6a8e9798",
+        "setup_digests": [
+          "2c14d98bc8c4d124ba8998af3834ddd677c5f2d2be900c89c3771fdca44ff299",
+          "e2f9a0a41d27af2b96b26fa8a866edf292d37622f2805bcdd4615bc26ec1df76"
+        ]
+      },
+      "previous": {
+        "commit": "fec77341e5d490516a8fa917a2c4133288568d73",
+        "exact_linux_projection_match": true,
+        "projection_sha256": "83be844900a63f0e39ce15ba24541005968b90cd0dd8fc5e852304e8e7559e6d",
+        "setup_digests": [
+          "4cb249b9e82f5f1c65c3944c2c51070378feb4786e0dae3f694b78302beac31b",
+          "753ab0cdba99529848f71322e18d711573b669a0b15313956cfa1d9e06e1ed6c"
+        ]
+      }
+    }
+  },
+  "provider_requests": 0,
+  "schema": "graybench_current_protected_review_transition_v1",
+  "source_revision": "b668a0df6f3cf0bd9121bc1974cd238040b53de1",
+  "windows_exact_linux_bundle_report_match": true,
+  "windows_exact_linux_rebuild_report_match": true,
+  "windows_rebuilt_packet_files": 13
+}

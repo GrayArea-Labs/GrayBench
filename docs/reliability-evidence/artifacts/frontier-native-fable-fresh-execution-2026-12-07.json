@@ -1,0 +1,88 @@
+{
+  "engine_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+  "judged": 286,
+  "linux_windows_report_match": true,
+  "model": "claude-fable-5-2",
+  "new_model_requests": 0,
+  "schema": "graybench_frontier_fable_fresh_execution_v1",
+  "suites": {
+    "hard": {
+      "differences": [],
+      "new_model_requests": 0,
+      "original": {
+        "candidate_error": 9,
+        "fail": 23,
+        "pass": 111
+      },
+      "replay": {
+        "candidate_error": 9,
+        "fail": 23,
+        "pass": 111
+      },
+      "source_bundle": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606",
+      "verdicts_reproduced": 143,
+      "verification": {
+        "evidence_chain_head": "e5ee36cc4543d47ecec3726877ff229f012accf3ed27c3e39035c2a8aa30b3d0",
+        "evidence_complete": true,
+        "evidence_sha256": "b85cc49961d0630636f61fe0236d1b1fe93f60878232b130365fbc7d3bea8b73",
+        "judged_samples": 143,
+        "outcome_counts": {
+          "candidate_error": 9,
+          "fail": 23,
+          "pass": 111
+        },
+        "pending_sample": null,
+        "plan_digest": "1b1040911cd6c3de0180399dee4d15dcd463d2d28e697a67a8ff9269d2741ffe",
+        "planned_samples": 143,
+        "publication_eligible": false,
+        "returned_samples": 143,
+        "saved_answer_pass_fraction": 0.7762237762237763,
+        "verdict_transitions": {
+          "candidate_error -> candidate_error": 9,
+          "fail -> fail": 23,
+          "pass -> pass": 111
+        }
+      },
+      "windows_exact_linux_report_match": true
+    },
+    "normal": {
+      "differences": [],
+      "new_model_requests": 0,
+      "original": {
+        "candidate_error": 1,
+        "fail": 11,
+        "pass": 131
+      },
+      "replay": {
+        "candidate_error": 1,
+        "fail": 11,
+        "pass": 131
+      },
+      "source_bundle": "460e078e9a84bc4d0f48c8a2ddb0480fe9139691529bcb93f400dc9091254a0e",
+      "verdicts_reproduced": 143,
+      "verification": {
+        "evidence_chain_head": "c908344cf868754b72eeab184040ccab3ad3fb1184eb4bb854a8f01803bda760",
+        "evidence_complete": true,
+        "evidence_sha256": "29ab2534b513a1f9fd478d2651aee44aee0a99ff1df05c8b47241f959878de89",
+        "judged_samples": 143,
+        "outcome_counts": {
+          "candidate_error": 1,
+          "fail": 11,
+          "pass": 131
+        },
+        "pending_sample": null,
+        "plan_digest": "bc191baa2e698acf7b27a207633f38bdd9b5573da90686b8460207e63d5a1479",
+        "planned_samples": 143,
+        "publication_eligible": false,
+        "returned_samples": 143,
+        "saved_answer_pass_fraction": 0.916083916083916,
+        "verdict_transitions": {
+          "candidate_error -> candidate_error": 1,
+          "fail -> fail": 11,
+          "pass -> pass": 131
+        }
+      },
+      "windows_exact_linux_report_match": true
+    }
+  }
+}

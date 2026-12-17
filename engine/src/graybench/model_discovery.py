@@ -2,6 +2,7 @@
 
 import re
 from datetime import datetime
+from itertools import groupby
 
 from graybench.contracts import POSTDISPATCH_METADATA_POLICY
 from graybench.identity import identity
@@ -13,6 +14,12 @@ from graybench.response_evidence import verify_response_capture
 PREDISPATCH_METADATA_UNAVAILABLE = "predispatch_metadata_unavailable"
 HOSTED_MODEL_ADAPTERS = frozenset(
     {"openai-chat", "openai-responses", "gemini", "anthropic-messages"}
+)
+_OLLAMA_PARAMETER = re.compile(r"([A-Za-z0-9_]+)[ \t]+.*")
+_OLLAMA_MODELFILE_COMMAND = re.compile(
+    r"(?:PARAMETER (?P<parameter>[A-Za-z0-9_]+)|MESSAGE (?:system|user|assistant)"
+    r"|SYSTEM|TEMPLATE|LICENSE|ADAPTER|RENDERER|PARSER|REQUIRES|DRAFT|CAPABILITY) "
+    r"(?P<argument>.*)"
 )
 
 
@@ -104,7 +111,61 @@ def observe_run(ledger, run_id, transport, *, attempt_id=None, post_token=None):
     )
 
 
-def discovery_identity(spec, observations):
+def _ollama_modelfile_for_fingerprint(modelfile: str) -> str:
+    # Ollama serializes its option map in arbitrary key order. Keep all other
+    # command bytes, including quoted multiline text and order within each key.
+    if not modelfile.endswith("\n"):
+        return modelfile
+    commands: list[tuple[str, str]] = []
+    delimiter = ""
+    for line in modelfile.splitlines(keepends=True):
+        text = line.rstrip("\r\n")
+        if delimiter:
+            parameter, command = commands[-1]
+            commands[-1] = (parameter, command + line)
+            if text.rstrip(" \t").endswith(delimiter):
+                delimiter = ""
+            continue
+        if not text or text.startswith(("#", "FROM ")):
+            commands.append(("", line))
+            continue
+        match = _OLLAMA_MODELFILE_COMMAND.fullmatch(text)
+        if match is None:
+            return modelfile
+        commands.append((match["parameter"] or "", line))
+        argument = match["argument"].strip(" \t")
+        if argument.startswith('"'):
+            quote = '"""' if argument.startswith('"""') else '"'
+            if len(argument) < 2 * len(quote) or not argument.endswith(quote):
+                delimiter = quote
+    if delimiter:
+        return modelfile
+    ordered: list[str] = []
+    for is_parameter, block in groupby(commands, key=lambda command: bool(command[0])):
+        if is_parameter:
+            block = sorted(block, key=lambda command: command[0])
+        ordered.extend(text for _, text in block)
+    return "".join(ordered)
+
+
+def _ollama_show_for_fingerprint(show, *, legacy: bool):
+    stable = {key: value for key, value in show.items() if key != "modified_at"}
+    if legacy:
+        return stable
+    modelfile = stable.get("modelfile")
+    if isinstance(modelfile, str):
+        stable["modelfile"] = _ollama_modelfile_for_fingerprint(modelfile)
+    parameters = stable.get("parameters")
+    if isinstance(parameters, str) and parameters:
+        lines = parameters.split("\n")
+        if all(_OLLAMA_PARAMETER.fullmatch(line) for line in lines):
+            stable["parameters"] = "\n".join(
+                sorted(lines, key=lambda line: line.split(maxsplit=1)[0])
+            )
+    return stable
+
+
+def discovery_identity(spec, observations, *, legacy_ollama_fingerprint=False):
     if spec.metadata_identity is not None:
         return declared_identity(spec, observations)
     if len({o.name for o in observations}) != len(observations):
@@ -135,7 +196,7 @@ def discovery_identity(spec, observations):
         }
     if spec.adapter in HOSTED_MODEL_ADAPTERS:
         return hosted_identity(spec, observations)
-    if spec.adapter != "ollama":
+    if spec.adapter not in {"ollama", "ollama-completion"}:
         return {
             "status": "unavailable",
             "reason": "provider-specific identity extraction not implemented",
@@ -166,8 +227,10 @@ def discovery_identity(spec, observations):
     stable = {
         "server_version": version["version"],
         "model_digest": digest.removeprefix("sha256:"),
-        "show": {k: v for k, v in show.items() if k != "modified_at"},
+        "show": _ollama_show_for_fingerprint(show, legacy=legacy_ollama_fingerprint),
     }
+    if not legacy_ollama_fingerprint:
+        stable["fingerprint_policy"] = "ollama-option-key-order-v1"
     return {
         "status": "observed",
         "digest": identity(stable),

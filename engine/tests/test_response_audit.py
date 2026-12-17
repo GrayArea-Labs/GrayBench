@@ -3,7 +3,8 @@ import pytest
 from test_batch_plan import ROUTES, RUN_ID
 from test_batch_results import finish_gemini, gemini_row, planned
 
-from graybench.providers import Ollama
+from graybench.contracts import ModelSpec
+from graybench.providers import Ollama, OpenAIChat, OpenAIResponses
 from graybench.response_audit import report_responses
 from graybench.transport import Transport
 
@@ -62,16 +63,75 @@ def test_batch_partial_results_keep_every_frozen_slot_without_provider_io(ledger
     refused = gemini_row(shard.items[1].key, refused=True)
     capped = gemini_row(shard.items[0].key)
     capped["response"]["candidates"][0]["finishReason"] = "MAX_TOKENS"
+    capped["response"]["candidates"][0]["content"]["parts"] = []
+    capped["response"]["usageMetadata"]["thoughtsTokenCount"] = 32768
     finish_gemini(journal, shard, protocol.evaluation.model, [refused, capped])
     before = ledger.verify()
     first, second, third = report_responses(ledger, RUN_ID)["slots"]
     assert first["response_state"] == second["response_state"] == "returned"
     assert first["finish_class"] == "reported_limit"
+    assert first["answer_channel"] == "reasoning_only"
+    assert first["reported_reasoning_tokens"] == 32768
     assert second["finish_class"] == "other_finish"
     assert first["response_evidence"] == "replayed_batch_result"
     assert first["provider_row_digests"]
     assert third["response_state"] == "missing"
     assert third["finish_class"] == "unreturned"
+    assert ledger.verify() == before
+
+
+@pytest.mark.parametrize(
+    "provider,usage_field,body",
+    [
+        (
+            OpenAIResponses(),
+            "output_tokens_details",
+            {
+                "status": "incomplete",
+                "incomplete_details": {"reason": "max_output_tokens"},
+                "output": [],
+            },
+        ),
+        (
+            OpenAIChat(),
+            "completion_tokens_details",
+            {
+                "choices": [
+                    {"message": {"role": "assistant", "content": ""}, "finish_reason": "length"}
+                ]
+            },
+        ),
+    ],
+)
+def test_audit_reports_token_only_reasoning_without_guessing_missing_counts(
+    ledger, protocol, task, provider, usage_field, body
+):
+    model = ModelSpec(adapter=provider.name, model="test-model", base_url="https://api.openai.com/v1")
+    request = provider.prepare(model, task, None)
+    protocol = protocol.model_copy(
+        update={"model": model, "request_digests": {protocol.task_keys[0]: request.digest}, "repeats": 4}
+    )
+    run = ledger.create_run(protocol)
+    usage = [
+        {usage_field: {"reasoning_tokens": 2048}},
+        {usage_field: {"reasoning_tokens": 0}},
+        {usage_field: {"reasoning_tokens": True}},
+        {usage_field: "unsupported shape"},
+    ]
+    for slot, counts in zip(ledger.samples(run), usage, strict=True):
+        response = {**body, "model": model.model, "usage": counts}
+        transport = httpx.MockTransport(lambda _, body=response: httpx.Response(200, json=body))
+        with httpx.Client(transport=transport) as client:
+            delivery = Transport(model, client=client).generate(request, provider)
+        attempt = ledger.begin_attempt(slot["id"], request)
+        ledger.finish_attempt(attempt, delivery.kind, delivery.evidence, 200, delivery.generation)
+    before = ledger.verify()
+    report = report_responses(ledger, run)
+    assert report["method"] == "graybench_response_audit_v2"
+    assert report["answer_channels_by_finish"] == {
+        "reported_limit": {"reasoning_only": 1, "empty_final_answer": 3}
+    }
+    assert [slot["reported_reasoning_tokens"] for slot in report["slots"]] == [2048, 0, None, None]
     assert ledger.verify() == before
 
 

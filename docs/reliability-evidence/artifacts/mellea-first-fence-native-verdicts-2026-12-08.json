@@ -1,0 +1,327 @@
+{
+  "schema": "graybench_mellea_first_fence_native_verdict_comparison_v1",
+  "derived_replay": {
+    "candidate_executions": 0,
+    "controls": {
+      "after": {
+        "evidence_chain_head": "c8bbfdb5532477a36d137462279bf0a2172054dbc30b9e065bfea0f462454fab",
+        "evidence_sha256": "13889c18fe35b57721e6cc861f0947011751b8602ee38803b19c7a1da6bd13d9",
+        "outcomes": {
+          "pass": 122
+        },
+        "passed": true,
+        "phase": "after",
+        "planned": 122,
+        "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321"
+      },
+      "before": {
+        "evidence_chain_head": "af6b593c01eb803a5176ce59f9e43be7edbfabdf92573e86b471892c3c68a08d",
+        "evidence_sha256": "221486e322ef9fb256a99bb424018e61779638b8c2339b359236a632e4ef7806",
+        "outcomes": {
+          "pass": 122
+        },
+        "passed": true,
+        "phase": "before",
+        "planned": 122,
+        "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321"
+      }
+    },
+    "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "linux_state": "verified_development_replay",
+    "linux_terminal_sha256": "4f14df3a5a773c46bbdd0b21bca67c3206a48e7b79df642d8bf13507a6ac95ae",
+    "outcomes_by_strategy": {
+      "baseline": {
+        "multi_turn": {
+          "candidate_error": 46,
+          "fail": 27,
+          "infrastructure_error": 5,
+          "pass": 44
+        },
+        "repair_template": {
+          "candidate_error": 46,
+          "fail": 25,
+          "infrastructure_error": 5,
+          "pass": 46
+        }
+      },
+      "functional": {
+        "multi_turn": {
+          "candidate_error": 43,
+          "fail": 8,
+          "pass": 71
+        },
+        "repair_template": {
+          "candidate_error": 48,
+          "fail": 10,
+          "infrastructure_error": 2,
+          "pass": 62
+        }
+      }
+    },
+    "planned_tasks": 122,
+    "prior_replay_transitions": {
+      "baseline": {
+        "candidate_error -> candidate_error": 92,
+        "candidate_error -> fail": 38,
+        "candidate_error -> infrastructure_error": 4,
+        "candidate_error -> pass": 46,
+        "fail -> fail": 14,
+        "infrastructure_error -> infrastructure_error": 6,
+        "pass -> pass": 44
+      },
+      "functional": {
+        "candidate_error -> candidate_error": 91,
+        "candidate_error -> fail": 8,
+        "candidate_error -> infrastructure_error": 1,
+        "candidate_error -> pass": 63,
+        "fail -> fail": 10,
+        "infrastructure_error -> infrastructure_error": 1,
+        "pass -> pass": 70
+      }
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "reports": {
+      "baseline": {
+        "evidence_chain_head": "c9b36148c83dfd051e9cc9381ec45cf7449d8a70f08906072e575e7e0c172cd2",
+        "evidence_complete": true,
+        "evidence_sha256": "5b201169f22ceb5792c2c320b6b90f1c10bdf4769b793ae8fef0f1ba4a3a9824",
+        "export_sha256": "03b4fb8a46b2db62f1ef34302ce361e1f718354d04c69684cecbdca10787757c",
+        "external_answer_pass_fraction": null,
+        "generation_provenance": "exporter_declared",
+        "judged_samples": 244,
+        "model_label": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+        "outcome_counts": {
+          "candidate_error": 92,
+          "fail": 52,
+          "infrastructure_error": 10,
+          "pass": 90
+        },
+        "pending_sample": null,
+        "plan_digest": "9d2411c41c4257c8561ff42eeb6a2d7be32104a04eded4a4f2734963eca8a09a",
+        "planned_samples": 244,
+        "provider_requests": 0,
+        "publication_eligible": false,
+        "returned_samples": 244,
+        "source": "Derived from the Mellea public baseline archive by uniformly applying the authors' archived first-fence extraction. Input plan 49928b60357411ad81c31e3bb2f16e8cbe1ef5169fc4981fb2bf5de3ae38c0fc. Development-only parser comparison under the same frozen Native judge."
+      },
+      "functional": {
+        "evidence_chain_head": "ad276b43d856341e3bf9927c64742d4fe28e48555ac3157ba88b6b2f35b36ab3",
+        "evidence_complete": true,
+        "evidence_sha256": "3d22ddda1d7d796fca158d71672467f83d5c7f42a3af3b7e542794dcdbb9db6a",
+        "export_sha256": "3030cc177e92d1654cbdfc68c979be6e88909092417638f5f83556c9d9aa0c2e",
+        "external_answer_pass_fraction": null,
+        "generation_provenance": "exporter_declared",
+        "judged_samples": 244,
+        "model_label": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+        "outcome_counts": {
+          "candidate_error": 91,
+          "fail": 18,
+          "infrastructure_error": 2,
+          "pass": 133
+        },
+        "pending_sample": null,
+        "plan_digest": "0f9514b47a3a782d370f5080130f0d1841fd078142dd43aba7440f86ce2c11d3",
+        "planned_samples": 244,
+        "provider_requests": 0,
+        "publication_eligible": false,
+        "returned_samples": 244,
+        "source": "Derived from the Mellea public functional archive by uniformly applying the authors' archived first-fence extraction. Input plan bd91518522d2e87c0d3c41d6e7b51007868e0be53b143df6024d25920177fe44. Development-only parser comparison under the same frozen Native judge."
+      }
+    },
+    "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321",
+    "state": "independent_windows_verification",
+    "transformation_sha256": "782173a27c0ce874906a86cbd2a060ea724270c6e0e5ca825e2f7920a3adf267",
+    "transitions_by_strategy": {
+      "multi_turn": {
+        "candidate_error -> candidate_error": 20,
+        "candidate_error -> fail": 1,
+        "candidate_error -> pass": 25,
+        "fail -> candidate_error": 12,
+        "fail -> fail": 7,
+        "fail -> pass": 8,
+        "infrastructure_error -> candidate_error": 2,
+        "infrastructure_error -> pass": 3,
+        "pass -> candidate_error": 9,
+        "pass -> pass": 35
+      },
+      "repair_template": {
+        "candidate_error -> candidate_error": 21,
+        "candidate_error -> fail": 2,
+        "candidate_error -> infrastructure_error": 1,
+        "candidate_error -> pass": 22,
+        "fail -> candidate_error": 10,
+        "fail -> fail": 8,
+        "fail -> pass": 7,
+        "infrastructure_error -> candidate_error": 2,
+        "infrastructure_error -> infrastructure_error": 1,
+        "infrastructure_error -> pass": 2,
+        "pass -> candidate_error": 15,
+        "pass -> pass": 31
+      }
+    }
+  },
+  "original_replay": {
+    "reports": {
+      "baseline": {
+        "evidence_chain_head": "71c929a3548a84af9fab7af5b13987d2c07c2caef68f411e29c8b7e0a904abe8",
+        "evidence_complete": true,
+        "evidence_sha256": "8ca89a076c2ac176a2e2e937fac4d863c0cfc2635da19a52e48e56c2cd9429fc",
+        "export_sha256": "f74e5fd793bce0d3b89064812738db8e44e9999e7885a33a62aade0bea17c7b3",
+        "external_answer_pass_fraction": null,
+        "generation_provenance": "exporter_declared",
+        "judged_samples": 244,
+        "model_label": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+        "outcome_counts": {
+          "candidate_error": 180,
+          "fail": 14,
+          "infrastructure_error": 6,
+          "pass": 44
+        },
+        "pending_sample": null,
+        "plan_digest": "49928b60357411ad81c31e3bb2f16e8cbe1ef5169fc4981fb2bf5de3ae38c0fc",
+        "planned_samples": 244,
+        "provider_requests": 0,
+        "publication_eligible": false,
+        "returned_samples": 244,
+        "source": "Mellea public baseline retained generated_code, archive sha256 7d383a5308a2bc2bfb031d343307b1526b13d050526c9ca8e534e87b7130c2d9"
+      },
+      "functional": {
+        "evidence_chain_head": "774446b8ed0c85360ab79f2c716579a225287028a4494416edbf02c39b066c75",
+        "evidence_complete": true,
+        "evidence_sha256": "3a3183543ea2c2bd2529cbfa27d0af6a7c860623750f6bb61449251fb375e390",
+        "export_sha256": "f9025ee9ad54d6fbb6a3d93a2da884e09c1faaf714fb7387aeb6a7372d1debfb",
+        "external_answer_pass_fraction": null,
+        "generation_provenance": "exporter_declared",
+        "judged_samples": 244,
+        "model_label": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+        "outcome_counts": {
+          "candidate_error": 163,
+          "fail": 10,
+          "infrastructure_error": 1,
+          "pass": 70
+        },
+        "pending_sample": null,
+        "plan_digest": "bd91518522d2e87c0d3c41d6e7b51007868e0be53b143df6024d25920177fe44",
+        "planned_samples": 244,
+        "provider_requests": 0,
+        "publication_eligible": false,
+        "returned_samples": 244,
+        "source": "Mellea public functional retained generated_code, archive sha256 dea8073976c2cb39d0d764b45de09e6609171287d4432f089f4970cd22e5b1e0"
+      }
+    },
+    "controls": {
+      "after": {
+        "evidence_chain_head": "acac57ca95fd5fd84e7ceddf3203b017b7c67b632ee356c422275fc396bbc2b3",
+        "evidence_sha256": "128729c55b22b7f9a1acdbe42c34610925f1d7c8b6dc4d61bdbf1d47124c0759",
+        "outcomes": {
+          "pass": 122
+        },
+        "passed": true,
+        "phase": "after",
+        "planned": 122,
+        "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321"
+      },
+      "before": {
+        "evidence_chain_head": "adf5dabe7212a6b8caed002c9c37f90ac7ba13b1961b8a3d654b87120e4b9d57",
+        "evidence_sha256": "1db88c04ec7ba775c56eff840fb4f7359d2d6bd02e7383f50d4c38b244b12e88",
+        "outcomes": {
+          "pass": 122
+        },
+        "passed": true,
+        "phase": "before",
+        "planned": 122,
+        "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321"
+      }
+    }
+  },
+  "matched_bytes_analysis": {
+    "baseline": {
+      "by_byte_change": {
+        "changed_answer": {
+          "candidate_error -> candidate_error": 59,
+          "candidate_error -> fail": 38,
+          "candidate_error -> infrastructure_error": 4,
+          "candidate_error -> pass": 46,
+          "fail -> fail": 13,
+          "infrastructure_error -> infrastructure_error": 6,
+          "pass -> pass": 43
+        },
+        "unchanged_answer": {
+          "candidate_error -> candidate_error": 33,
+          "fail -> fail": 1,
+          "pass -> pass": 1
+        }
+      },
+      "derived_extraction_reasons": {
+        "Ambiguous fence delimiters": 24,
+        "Empty answer": 8
+      },
+      "derived_outcome_phase": {
+        "candidate_error/candidate": 2,
+        "candidate_error/extraction": 32,
+        "candidate_error/test": 58,
+        "fail/test": 52,
+        "infrastructure_error/test": 10,
+        "pass/test": 90
+      },
+      "derived_verdict_by_source_label": {
+        "source_success/candidate_error": 92,
+        "source_success/fail": 52,
+        "source_success/infrastructure_error": 10,
+        "source_success/pass": 90
+      },
+      "held_exceptions_by_type": {
+        "AttributeError": 4,
+        "KeyError": 2,
+        "QiskitError": 4
+      }
+    },
+    "functional": {
+      "by_byte_change": {
+        "changed_answer": {
+          "candidate_error -> candidate_error": 22,
+          "candidate_error -> fail": 8,
+          "candidate_error -> infrastructure_error": 1,
+          "candidate_error -> pass": 63,
+          "fail -> fail": 5,
+          "pass -> pass": 60
+        },
+        "unchanged_answer": {
+          "candidate_error -> candidate_error": 69,
+          "fail -> fail": 5,
+          "infrastructure_error -> infrastructure_error": 1,
+          "pass -> pass": 10
+        }
+      },
+      "derived_extraction_reasons": {
+        "Ambiguous fence delimiters": 33,
+        "Empty answer": 35,
+        "Expected one unambiguous entry-point Python code block": 1
+      },
+      "derived_outcome_phase": {
+        "candidate_error/candidate": 10,
+        "candidate_error/extraction": 69,
+        "candidate_error/test": 12,
+        "fail/test": 18,
+        "infrastructure_error/test": 2,
+        "pass/test": 133
+      },
+      "derived_verdict_by_source_label": {
+        "source_failure/candidate_error": 75,
+        "source_failure/fail": 18,
+        "source_failure/infrastructure_error": 2,
+        "source_failure/pass": 19,
+        "source_success/candidate_error": 16,
+        "source_success/pass": 114
+      },
+      "held_exceptions_by_type": {
+        "AttributeError": 1,
+        "TypeError": 1
+      }
+    }
+  },
+  "author_parser_git_blob": "9ef04a7305fbe2ea96d848b175102500a0e6b91b",
+  "author_checkout": "6889c1517c7cb1ebb1b8dafe6c34d8287648e45e",
+  "release_eligible": false
+}

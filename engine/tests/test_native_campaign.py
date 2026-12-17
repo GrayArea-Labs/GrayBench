@@ -693,6 +693,12 @@ def test_native_verifier_rejects_unclaimed_judgment(native_cache, ledger, monkey
             "judgment": {
                 "manifest": manifest,
                 **completion_binding(ledger.blob(generation)["text"]),
+                "native_container": "graybench-native-" + "a" * 32,
+                "native_payload_sha256": "a" * 64,
+                "native_worker_ready": True,
+                "native_payload_released": True,
+                "native_execution_started": True,
+                "native_cleanup_verified": True,
                 "worker_result": {"completed": True, "status": "pass", "phase": "test"},
                 "result_artifact": {
                     "name": "result.json",
@@ -778,3 +784,69 @@ def test_native_ledger_reference_and_wrong_control(suite, ledger):
     assert report["pass_at_1"] == 0.5
     assert report["publication_eligible"] is False
     assert ledger.verify()["integrity"] == "verified"
+
+
+def test_native_cli_binds_namespace_policy_without_changing_requests(
+    native_cache, tmp_path, monkeypatch, capsys, ledger
+):
+    model = tmp_path / "model.json"
+    model.write_text(MODEL.model_dump_json(), encoding="utf-8")
+    shared = tmp_path / "shared.json"
+    separate = tmp_path / "separate.json"
+    arguments = [
+        "graybench",
+        "native-plan",
+        str(model),
+        str(native_cache),
+        str(shared),
+        "--name",
+        "scope fixture",
+        "--label",
+        "scope fixture",
+        "--suite",
+        "hard",
+        "--population",
+        "custom_development",
+        "--task",
+        "hard/qiskitHumanEval/0",
+        "--image",
+        IMAGE,
+    ]
+    monkeypatch.setattr(sys, "argv", arguments)
+    main()
+    capsys.readouterr()
+    baseline = NativeCampaignSetup.model_validate_json(shared.read_bytes())
+    updated = arguments[:]
+    updated[4] = str(separate)
+    updated.extend(("--namespace-policy", "separate_globals_v1"))
+    monkeypatch.setattr(sys, "argv", updated)
+    main()
+    output = json.loads(capsys.readouterr().out)
+    chosen = NativeCampaignSetup.model_validate_json(separate.read_bytes())
+    assert output["namespace_policy"] == "separate_globals_v1"
+    assert chosen.cohort.namespace_policy == "separate_globals_v1"
+    assert chosen.protocol.native_namespace_policy == "separate_globals_v1"
+    assert "namespace_policy" not in baseline.cohort.model_dump(mode="json")
+    assert "native_namespace_policy" not in baseline.protocol.model_dump(mode="json")
+    assert chosen.protocol.request_digests == baseline.protocol.request_digests
+    assert chosen.protocol.dataset_digest == baseline.protocol.dataset_digest
+    assert chosen.protocol.judge_digest != baseline.protocol.judge_digest
+    with pytest.raises(StateError, match="run protocol"):
+        chosen.validate_for_run(native_cache, baseline.protocol)
+    tasks = chosen.tasks(native_cache)
+    _, manifest = chosen.judge(native_cache, tasks).configuration(tasks[0])
+    assert manifest["namespace_policy"] == "separate_globals_v1"
+    edited = chosen.model_copy(
+        update={"protocol": chosen.protocol.model_copy(update={"native_namespace_policy": None})}
+    )
+    with pytest.raises(StateError, match="cohort identities differ"):
+        edited.validate_for_run(native_cache, edited.protocol)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["graybench", "native-create", str(separate), str(native_cache), str(ledger.path)],
+    )
+    main()
+    registered = json.loads(capsys.readouterr().out)
+    assert registered["namespace_policy"] == "separate_globals_v1"
+    assert ledger.summary(registered["run_id"])["native_namespace_policy"] == "separate_globals_v1"

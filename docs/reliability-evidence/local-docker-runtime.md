@@ -124,6 +124,41 @@ diagnostic replay to investigate and a new comparison plan for a new trial.
 [WSL VM configuration](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) ·
 [Linux pressure stall information](https://docs.kernel.org/accounting/psi.html)
 
+### Native startup and execution deadlines
+
+The Native worker emits an execution-start marker after decoding the
+payload and before running candidate code. The host gives the launch and
+payload delivery their own 15-second limit. The grading deadline starts
+when the host observes the marker. Startup delays and output-limit
+violations before the marker produce infrastructure errors that hold the
+run's score. The scorer requires execution-start evidence to count a
+Native timeout as a candidate outcome under the new timing policy.
+
+The Linux and Windows test runs collected the same 168 cases. Linux
+passed all 168 with the pinned image. Windows passed 146 and skipped 22
+without Docker integration. The suite covered a delayed worker launch,
+output before the marker, a nonterminating candidate, and replay of an
+older timeout record. [Timing regression receipt](artifacts/native-execution-timing-regression-2026-12-08.json)
+
+### Native recheck before answer release
+
+The Native host waits for worker readiness before writing the saved
+answer. It can attempt startup once more if the first attempt released
+no answer bytes and Docker confirmed removal of its container. The
+judgment retains the first capture alongside the final capture. Its
+verifier checks the answer and payload digests, confirms that the two
+container names differ, and rejects a recheck claim after answer release.
+
+In a pinned Linux Docker fault test, a delayed first launch reached its
+startup limit before receiving the answer. GrayBench removed the first
+container and the second passed. In the paired control, the first
+worker reached readiness, received the same answer, and stalled before
+execution. GrayBench removed that container and held the judgment after
+one attempt. Linux and Windows collected the same 173 regression cases.
+Linux passed all 173. Windows passed 151 and skipped 22 cases. The
+tests made zero generation requests.
+[Recheck verification](artifacts/native-startup-recheck-verification-2026-12-08.json)
+
 ### Resource use in the current Protected controls
 
 The audit replayed the five current control logs in the 20-card Protected

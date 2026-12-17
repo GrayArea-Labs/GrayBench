@@ -190,6 +190,27 @@ def test_paired_audit_checks_gemini_and_responses_envelopes(protocol, task):
     assert audit.right.output_token_fields == {"maxOutputTokens": 256}
 
 
+def test_paired_audit_distinguishes_ollama_chat_and_raw_completion(protocol, task):
+    old, tasks = setup(protocol, task)
+    settings = (Setting(name="num_predict", value=128, support="documented", evidence="fixture"),)
+    left = ModelSpec(
+        adapter="ollama", model="fixture", base_url="http://localhost", settings=settings
+    )
+    right = left.model_copy(update={"adapter": "ollama-completion"})
+    one, two = (
+        configured_protocol(original, model, tasks)
+        for original, model in zip((old.left, old.right), (left, right), strict=True)
+    )
+    audit = make_plan(
+        one, two, tasks, seed=1, configuration_comparison="Chat and raw"
+    ).request_audit
+    assert audit.left.public_input == audit.right.public_input == "verified"
+    assert audit.left.generation_paths == ("/api/chat",)
+    assert audit.right.generation_paths == ("/api/generate",)
+    assert audit.right.output_token_fields == {"num_predict": 128}
+    assert audit.controls_comparison == "different_adapter_controls"
+
+
 @pytest.mark.parametrize("kind", ["tool", "header"])
 def test_comparison_rejects_extra_assistance_even_when_request_hashes_match(
     protocol, task, monkeypatch, kind
@@ -215,9 +236,7 @@ def test_comparison_rejects_extra_assistance_even_when_request_hashes_match(
         make_plan(left, right, tasks, seed=1, configuration_comparison="Fixture assistance")
 
 
-def test_comparison_checks_public_prompts_independently_of_the_adapter(
-    protocol, task, monkeypatch
-):
+def test_comparison_checks_public_prompts_independently_of_the_adapter(protocol, task, monkeypatch):
     old, tasks = setup(protocol, task)
 
     def append_hint(public, system):

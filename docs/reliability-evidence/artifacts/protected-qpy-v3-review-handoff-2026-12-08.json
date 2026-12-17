@@ -1,0 +1,91 @@
+{
+  "checked_on": [
+    "Linux",
+    "Windows"
+  ],
+  "checkpoint": "05ebc741cfcc32abbbeaba4df1552a134b9e254d",
+  "coverage_sha256": "c2e6f442b655698cbfc57a83988890af40361598031f14b63578b55bc4a7f83e",
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "excluded_external_service": 16,
+  "full_suite_reference_controls": "separate checkpoint; not part of this packet",
+  "hard_setup_sha256": "6290e25d7541124856c5a3be6726a8466ca79bd13184ec35f207f77bed49129f",
+  "independent_review_approvals": 0,
+  "manifest_sha256": "cb452708a6648b882b2fefb293a001c67f325fd65eee5657be6345dc3a7f0e6d",
+  "normal_setup_sha256": "257fcab744fd45e19e5e5b0bf081393f7e5c158d04b0bdae08930a9e8dd0be44",
+  "offline_task_cards": 286,
+  "packet_files": 13,
+  "predecessor_reference_extraction_parity": {
+    "candidate_executions": 0,
+    "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+    "predecessor_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e",
+    "provider_requests": 0,
+    "suites": {
+      "hard": {
+        "assembly_roster_matrix_sha256": "cf5fe344792578d73a1af4b9024a4fad5a54e2b081d1578f36236033eb1b2a0d",
+        "control_roster_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+        "controls": 286,
+        "exact_candidate_assembly_matches": 286,
+        "extraction_methods": {
+          "raw -> raw": 286
+        },
+        "predecessor_sentinel_plan": "355b26b26d267c85b446b30c4cdf40fb728048f42f97df5a28fd2834d07758e7"
+      },
+      "normal": {
+        "assembly_roster_matrix_sha256": "1d9f75096298e85c6e1c56984a4fd43223f2c343d712672125f83943b997b583",
+        "control_roster_sha256": "f96e526fe029d052feec57f1fb11debde0e2cbc99bede0a88a9bde75608f8d66",
+        "controls": 286,
+        "exact_candidate_assembly_matches": 286,
+        "extraction_methods": {
+          "raw -> raw": 254,
+          "raw+prompt -> raw+prompt": 32
+        },
+        "predecessor_sentinel_plan": "dc16c80dd8c3333060ba79bcbe4ed10fb8129ee2ff0bafb02f859ec54b0120d5"
+      }
+    }
+  },
+  "private_archive": {
+    "bytes": 5062081,
+    "file": "GrayBench-private-Protected-review-05ebc74.zip",
+    "files_verified": 518,
+    "manifest_sha256": "6b0523461c37f25435c696aa6fa1cef1851805f3492ba786f47355da44b78b00",
+    "sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+    "windows_fresh_extraction_packet_files_rebuilt": 13
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "recipe_task_cards": 262,
+  "schema": "graybench_current_protected_qpy_v3_handoff_v1",
+  "source_matched_control_log_sha256": "ebe9d1c1211e57580cbd123465bfeaaea6989b3721c53338936ac26c98347b5e",
+  "source_matched_task82_controls": 14,
+  "targets": {
+    "all-recipe": {
+      "cards": 262,
+      "digest": "93df0f870e4903faffa52f8aebd5b1670f4b2ae7f22eeb9a57a09065883e12e6",
+      "file_sha256": "93df0f870e4903faffa52f8aebd5b1670f4b2ae7f22eeb9a57a09065883e12e6"
+    },
+    "all-value": {
+      "cards": 24,
+      "digest": "4c0e4d3c900559147e009751870166412a5163c3895024c39caefef66b4b15ff",
+      "file_sha256": "4c0e4d3c900559147e009751870166412a5163c3895024c39caefef66b4b15ff"
+    },
+    "task-2-value": {
+      "cards": 2,
+      "digest": "831275acbecf8eb5d5371c65c50ae0d14236e8d9cae0fe9c77cdc2f56babe35b",
+      "file_sha256": "831275acbecf8eb5d5371c65c50ae0d14236e8d9cae0fe9c77cdc2f56babe35b"
+    },
+    "task-82-artifact": {
+      "cards": 2,
+      "digest": "a2293192875df720bcf9ff73a75a56fe4e7f0ac782976bc009e5be93d3e21a26",
+      "file_sha256": "a2293192875df720bcf9ff73a75a56fe4e7f0ac782976bc009e5be93d3e21a26"
+    }
+  },
+  "task82_judge_digests": {
+    "hard/qiskitHumanEval/82": "cb6cfc71d627f804c2b7ee3ee328a59b2c30c3a2170002acc539e5362f7a84f3",
+    "normal/qiskitHumanEval/82": "02fb7f1f8dc6fd922facd53c7022be6019f069891698495a6dfd5952961202c3"
+  },
+  "task82_requirement_links": 6,
+  "task82_requirement_notes_sha256": "ac84475d93f71ab51da2ad760db89d4582cab3a0bdf5afdc64da6aad1930c854",
+  "task82_requirements_sha256": "756782ad8d1f9e36b2dfa5bb64e4a4e5021944b7304fa98e1db57f30cdac8464",
+  "value_task_cards": 24,
+  "windows_rebuild_exact": true
+}

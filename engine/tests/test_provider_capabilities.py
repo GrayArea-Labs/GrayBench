@@ -269,7 +269,9 @@ def test_native_request_respects_the_frozen_output_limit(task, adapter_name, pat
             capability_profile=capability_profile,
             settings=(
                 Setting(
-                    name=name, value=cap, support="verified" if verified else "documented",
+                    name=name,
+                    value=cap,
+                    support="verified" if verified else "documented",
                     evidence=PROBE if verified else DOC,
                 ),
             ),

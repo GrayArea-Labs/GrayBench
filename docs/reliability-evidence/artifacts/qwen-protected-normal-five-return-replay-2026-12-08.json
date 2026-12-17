@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08",
+  "engine_checkpoint": "2274dff98dc2c77a4d25a789b18f2f2c405628c2",
+  "engine_source_digest": "883e3f2b4c05c8bb34fd17a9598ef55f8806649bfab6d6f7e066f3ad9b31a176",
+  "executed_platform": "Linux",
+  "focused_linux_receipt_sha256": "30211d392077f381bc25c708ca8da0b0a15e23ecb5782d7c4a20a5b7eeb4831a",
+  "previous_report_sha256": "0ef609b0090dd43de45ed70640147a07999c4c7aaf557f4d0fc592c545a4ab65",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "replay_plan_digest": "6fc1aaaed19ca396b9c58efae0c3440fd3d65df47b7e4ea6f31231d860ebbeaf",
+  "schema": "graybench_qwen_normal_v3_required_return_focused_replay_v1",
+  "scope": "The five formerly unsupported archived Qwen Normal replies",
+  "sealed_source_sha256": "37c3748e7461fc5ac630f6e8f6f6533b62b5a1d63bfa51744477072e22a258c2",
+  "target_setup_digest": "e67fa3aba82b9a53d275d5c42e7fe17907f89fc828871ab63a66c8e131cd18b3",
+  "transitions": [
+    {
+      "evidence_digest": "fe70b99715e056ce2157196e6b7dc86bc59e22e76137fee0cfb21ebaa4d9767c",
+      "generation_digest": "34eeb15ddb0424283e9fe6fc75ce8beabc21c01203f18973bca9146de2cfcbb3",
+      "judge_digest": "d220b72bb9afdba2310cf6604258623940dd29080dc8d3efc2a8ea306d142eb1",
+      "observed_outcome": "candidate_error",
+      "previous_outcome": "unsupported",
+      "task_key": "normal/qiskitHumanEval/33"
+    },
+    {
+      "evidence_digest": "13d13a000c726ab2b9993d21b38bb839e6e2bae7d17c4377686f89140b750227",
+      "generation_digest": "523a567133293d9cbfa0ecee5e777a364003f8f3b7237cde3cddd1173a7c67b1",
+      "judge_digest": "edfa306e334bcad476a8952fffbc21a48a667fc791f53ebeb14c389edd4d45d8",
+      "observed_outcome": "candidate_error",
+      "previous_outcome": "unsupported",
+      "task_key": "normal/qiskitHumanEval/48"
+    },
+    {
+      "evidence_digest": "20db64ee9cd659626a65826610efa44aff35b88a3acf8e6735c31781bc132e09",
+      "generation_digest": "ed4f8caa74f3960eff725a678bced013e3961abc090c183675d7170d27dea749",
+      "judge_digest": "fedb24abc588a08b577692c42cb897f954d93f5eef7eef568408f8aa94a37e1f",
+      "observed_outcome": "candidate_error",
+      "previous_outcome": "unsupported",
+      "task_key": "normal/qiskitHumanEval/77"
+    },
+    {
+      "evidence_digest": "910e95cd50daca49cf2d84296e15ad6f468d740dda62546b8232161fbb094b59",
+      "generation_digest": "00f2871b237606c5bf448bda27db09cb29cdb75885b17e701592178fbb1f220c",
+      "judge_digest": "08f8e757648fc982df655c6b22465c4a54890d48257ab3043179aff7c1017f8d",
+      "observed_outcome": "candidate_error",
+      "previous_outcome": "unsupported",
+      "task_key": "normal/qiskitHumanEval/81"
+    },
+    {
+      "evidence_digest": "4b1cbfe7fa26c5688c314d16a379f8e02381601b3432185cb63d46e33c66e1b6",
+      "generation_digest": "efb5cf4597f92c1bdb521817cc9ffeb630e02978bdfbd31c48e73b3b14e26157",
+      "judge_digest": "1066dbaed8a1f86a474f05b4b46292886603d0138462479efa3bffe9fd3487da",
+      "observed_outcome": "candidate_error",
+      "previous_outcome": "unsupported",
+      "task_key": "normal/qiskitHumanEval/9"
+    }
+  ],
+  "verified_platform": "Windows"
+}

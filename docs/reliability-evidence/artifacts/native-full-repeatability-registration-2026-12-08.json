@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-08",
+  "execution_host": "Linux",
+  "launch_receipt_sha256": "f2dfa0b577477907cba24972f4660fe54596cb4acc5e30489a8469610996af5f",
+  "plan_precheck_sha256": "5a2a1fc3f4f82eed5ad0ec3d084f3fa04876179379dac7d0d380084d776cb6c2",
+  "plan_sha256": "e4766dae8b3622145d4215c3fba9527f3e5f35d8fbbcd698cb02d8152186fb00",
+  "plan_verified_on": "Windows",
+  "planned_executions": 5720,
+  "planned_round_scans": 40,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "runner_sha256": "b3547f205a77c54e632f7d65c27f5b70da12add15a407623e8407eb5480c8ea0",
+  "sampling_signal_inventory_sha256": "8b4cc84fef7c281c123ea70774f85b73f313fcf1210839514c2513a2d6e96a89",
+  "schema": "graybench_native_repeatability_registration_receipt_v1",
+  "scope": "Observed canonical verdict repeatability; no population or independence claim",
+  "settings": {
+    "exception_policy": "test_exception_is_failure_v1",
+    "extraction": "unique_entrypoint_fence_v7",
+    "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "namespace_policy": "shared_globals_v1"
+  },
+  "source": {
+    "archive_sha256": "a0acf33b06bd618ad1db4bd78d92ff07cc05c937bf0a83d9c6dcfc1e8bcda41f",
+    "checkpoint": "4e6a252c5b085f3aecf46562fab0ba2c29a5575f",
+    "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+    "engine_tree": "0697913ad01e75fdd3f6ddcbc2802b4a1a38da90",
+    "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+    "python": "Python 3.12.14",
+    "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+    "repo_tree": "977b3f1f7f5748344ea6110dbf3b6d9060cb5480",
+    "verified_engine_files": 475,
+    "verified_repository_files": 1853
+  },
+  "source_receipt_sha256": "66295612012e7b2271fa23aeb208882daff2704eefa01d87e3b76c8446ca4a89",
+  "state": "locally_preregistered_and_queued",
+  "suites": {
+    "hard": {
+      "canonical_tasks": 143,
+      "cohort_digest": "cdee306229a54797ec03094f5c7ab7b8793c0d692e92aafc23e06dc9be88407c",
+      "repeat_rounds": 20,
+      "screening_flags": 51
+    },
+    "normal": {
+      "canonical_tasks": 143,
+      "cohort_digest": "45c6c83951ce5ca1335e9fe0d11c2a1fe115bde7b6613eebd8f9aa3bd0b3402f",
+      "repeat_rounds": 20,
+      "screening_flags": 51
+    }
+  },
+  "verifier_sha256": "311695c832d35705972788713e1220c5fa5449e988308caa68cdd404cd6e3a14"
+}

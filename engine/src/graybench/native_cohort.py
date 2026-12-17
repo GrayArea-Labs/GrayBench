@@ -2,11 +2,17 @@
 
 import re
 from pathlib import Path
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import Field, model_validator
 
-from graybench.contracts import Contract, ExtractionPolicy, NativeExceptionPolicy, Protocol
+from graybench.contracts import (
+    Contract,
+    ExtractionPolicy,
+    NativeExceptionPolicy,
+    NativeNamespacePolicy,
+    Protocol,
+)
 from graybench.datasets import PINS, JudgeTask, load_suite
 from graybench.extraction import EXTRACTION_POLICIES
 from graybench.identity import canonical, identity
@@ -31,6 +37,9 @@ def suite_keys(suite: Suite) -> set[str]:
     return {f"{suite}/qiskitHumanEval/{number}" for number in range(151)}
 
 
+NATIVE_NAMESPACE_POLICIES = get_args(NativeNamespacePolicy)
+
+
 class NativeCohort(Contract):
     """Content identity only; task admission and publication are separate gates."""
 
@@ -47,6 +56,9 @@ class NativeCohort(Contract):
     exception_policy: NativeExceptionPolicy = Field(
         default="conservative_unattributed_v1",
         exclude_if=lambda value: value == "conservative_unattributed_v1",
+    )
+    namespace_policy: NativeNamespacePolicy = Field(
+        default="shared_globals_v1", exclude_if=lambda value: value == "shared_globals_v1"
     )
     source_digest: str
     certification: Literal["development_only"] = "development_only"
@@ -80,10 +92,9 @@ class NativeCohort(Contract):
         if any(not reason.strip() for reason in self.excluded.values()):
             raise ValueError("Native exclusions require explicit reasons")
         if self.population == "offline_143":
-            if (
-                self.task_keys != offline_task_keys(self.suite)
-                or self.excluded != offline_exclusions(self.suite)
-            ):
+            if self.task_keys != offline_task_keys(
+                self.suite
+            ) or self.excluded != offline_exclusions(self.suite):
                 raise ValueError("Offline cohort must be the exact 143-task pinned subset")
         if set(self.dataset_pin) != {"repo", "revision", "sha256"} or any(
             not value for value in self.dataset_pin.values()
@@ -102,6 +113,7 @@ def validate_native_binding(protocol: Protocol, cohort: NativeCohort) -> None:
         or protocol.extraction != cohort.extraction
         or (protocol.native_exception_policy or "conservative_unattributed_v1")
         != cohort.exception_policy
+        or (protocol.native_namespace_policy or "shared_globals_v1") != cohort.namespace_policy
         or protocol.dataset_digest != identity(cohort.task_digests)
         or protocol.runtime_digest != cohort.image.removeprefix("sha256:")
         or protocol.generation_code_digest != cohort.source_digest
@@ -171,6 +183,7 @@ def freeze_native_cohort(
     image: str,
     extraction: ExtractionPolicy,
     exception_policy: NativeExceptionPolicy = "conservative_unattributed_v1",
+    namespace_policy: NativeNamespacePolicy = "shared_globals_v1",
     label: str,
     excluded: dict[str, str],
 ) -> NativeCohort:
@@ -186,6 +199,7 @@ def freeze_native_cohort(
         image=image,
         extraction=extraction,
         exception_policy=exception_policy,
+        namespace_policy=namespace_policy,
         source_digest=source_manifest()["digest"],
     )
     validate_native_cohort(cohort, tasks, cache=cache)

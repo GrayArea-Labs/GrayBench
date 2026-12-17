@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "326e9432777ea39cba6183b77999a262fbfbe428814136ad5bc9ab39f93c320b",
+  "completion_sha256": "2aa6803f91334e54970a223591697c5e514a9ec7fdeb59e0e41626e1cd7edc13",
+  "exact_archived_requests": 143,
+  "extracted_code_sha256": "23deeca10f7f54d30c282ad1e28f07be97b8435d649a416e1a4298e33844ed5c",
+  "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "model_requests": 0,
+  "original_judgment_sha256": "6df483006b518f58cf0f760c88c64af495a559aa714a0c8f3b4775889082309c",
+  "original_outcome": "unsupported",
+  "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+  "plan_digest": "4ff3443c35ca271ae7acd70dd7710d96cdf5736ef42d30b790a94b4f9fd8d876",
+  "planned": 143,
+  "public_task_digest": "120015cc8db4439dabca516ac1c822971f127f4e64da91ef68edd1d0613d766e",
+  "revised_outcome": "candidate_error",
+  "run_id": "685a634fa0d64b44b7d77a67a823bbeb",
+  "source": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+  "state": "verified",
+  "task": "normal/qiskitHumanEval/131"
+}

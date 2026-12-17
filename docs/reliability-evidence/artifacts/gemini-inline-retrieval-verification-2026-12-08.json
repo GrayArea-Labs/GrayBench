@@ -1,0 +1,25 @@
+{
+  "archived_response_bytes": 22281974,
+  "archived_response_sha256": "bd3f0dffc5425b3d598ba11081b86f251004bcc400df96ad36de10743365483f",
+  "date": "2026-12-08",
+  "dispatch_adapter_code_digest": "19f9f2643115599eb517b88821991919ee384c5e7207f370fcd63c066c9bdf92",
+  "frozen_response_limit_bytes": 16777216,
+  "live_provider_requests": 0,
+  "model_label": "Gemini 4 Carbon",
+  "new_generations": 0,
+  "offline_capture_verification_matched": true,
+  "platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "publication_eligible": false,
+  "recovered_answers_per_platform": 143,
+  "recovered_prompts_and_completions_matched_prior_archive": true,
+  "retrieval_adapter_code_digest": "800f96608a3f4496ac58607b3ae013fd6127028762c0009ad05f8f26f642a27a",
+  "retrieval_response_limit_bytes": 33554432,
+  "schema": "graybench_gemini_inline_retrieval_verification_v1",
+  "source_ledger_unchanged": true,
+  "source_suite": "Hard",
+  "transport": "httpx_mock_transport_with_retained_provider_body",
+  "transport_gets_per_platform": 1
+}

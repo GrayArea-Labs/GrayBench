@@ -1,0 +1,57 @@
+{
+  "auditor_sha256": "41541af17ab5f86fbce13291f90269d76ffecd30148ad78c757a7d909dbf5f5d",
+  "control_log_sha256": "961e91257f296346b3c5c99ff36da97c1e2f70456574e5eff44aa7e917908de9",
+  "controls": 14,
+  "development_map_sha256": "a8c44376351603013dd52939d7197ca5df2c5f32995c7ea4a7c2ba46a7e90540",
+  "engine_implementation_commit": "ab1df850adb76440d5b6d0bc063ea96148841dd5",
+  "executed_on": "Linux",
+  "grading_phases": {
+    "artifact_header": 6,
+    "capture": 2,
+    "oracle": 6
+  },
+  "judges": {
+    "hard/qiskitHumanEval/82": "91b82f166f16f1ca9eec9a49e5aca3bc7971f3b8fa692535a3962526ff0c1f82",
+    "normal/qiskitHumanEval/82": "1addf7e5d417ed599b2d50210b42b8079f7b77eb17a3e3fcc344d91fd4552545"
+  },
+  "model_request_check": {
+    "changed_conditions": [
+      "hard/qiskitHumanEval/82",
+      "normal/qiskitHumanEval/82"
+    ],
+    "provider_requests": 0,
+    "suites": {
+      "hard": {
+        "current_judge_digest": "ba63f62dcd68bcaa021c2211ce4c9d31151a0dc0ae9ff8a28cf26b005356f1ea",
+        "previous_judge_digest": "bf49d9b174286b4daad0f14edbc18846283da1848a77437905394863adc86a16",
+        "request_roster_digest": "59c72104cfa830aeff377bb9c7650e71498b6ed8bffe46c4f8fc62427265088a",
+        "requests": 143,
+        "v3_setup_sha256": "6f872b24fcec4cd7f1d6931a1af640b0c23f6d688b9b953ef1b7048e70d4216d"
+      },
+      "normal": {
+        "current_judge_digest": "0d5516851d8590b296c898408eaa60560f7640351f45ad46270b64d16002a53d",
+        "previous_judge_digest": "0e8b520a2ef7fe6a4a207a05cab35b36672bc24146340df58f48d54c04ae6281",
+        "request_roster_digest": "be9172f29e9ed5ec4c30ba00be3045aa7e36d039996a33af0c2a093c5c2cdf7c",
+        "requests": 143,
+        "v3_setup_sha256": "7708487749c4a8b653b4f83459bc6150fbd074aeb2f87c8c3b1869dede67ffd3"
+      }
+    }
+  },
+  "outcomes": {
+    "fail": 10,
+    "pass": 4
+  },
+  "previous_controls": {
+    "hard/qiskitHumanEval/82": "0d0b02373165165fdb79d7e03b57d4b26a81880e39f9f5be6d68659eb6268909",
+    "normal/qiskitHumanEval/82": "1b5eac3b6947a187b5b64d560c96b1d2f02e8c54f528c7b17d0fda1fe99aa95f"
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "requirements_sha256": "756782ad8d1f9e36b2dfa5bb64e4a4e5021944b7304fa98e1db57f30cdac8464",
+  "schema": "graybench_current_qpy_recipe_controls_v1",
+  "source_digest": "4fbdef35a2a4ee2cb3abd081eaead7e259912c352c6fb20e2613cff206ae1b99",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

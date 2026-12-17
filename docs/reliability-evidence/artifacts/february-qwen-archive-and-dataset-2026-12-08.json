@@ -1,0 +1,147 @@
+{
+  "archived_entrypoint_matches_pre_february_public_revision": {
+    "168f3f7ad40b": 151,
+    "bbb8b311b8ba": 151
+  },
+  "archived_runs": {
+    "168f3f7ad40b": {
+      "archived_numpy": "2.4.2",
+      "archived_passes_on_offline_ids": 38,
+      "archived_programs_recovered": 151,
+      "archived_python": "3.12.3 (main, Jan 22 2026, 20:57:42) [GCC 13.3.0]",
+      "archived_qiskit": "2.3.0",
+      "entrypoint_matches": 142,
+      "entrypoint_mismatches": [
+        {
+          "archived": "backend_with_lowest_complexity",
+          "current": "backend_with_highest_complexity",
+          "task_id": "qiskitHumanEval/104"
+        }
+      ],
+      "extraction_comparison_all_ids": {
+        "changed_ast": 1,
+        "neither_compiles": 1,
+        "same_ast": 141
+      },
+      "extraction_comparison_matching_entrypoint": {
+        "changed_ast": 1,
+        "neither_compiles": 1,
+        "same_ast": 140
+      },
+      "offline_task_ids": 143,
+      "raw_responses_recovered": 151
+    },
+    "bbb8b311b8ba": {
+      "archived_numpy": "2.4.2",
+      "archived_passes_on_offline_ids": 38,
+      "archived_programs_recovered": 151,
+      "archived_python": "3.12.3 (main, Jan 22 2026, 20:57:42) [GCC 13.3.0]",
+      "archived_qiskit": "2.3.0",
+      "entrypoint_matches": 142,
+      "entrypoint_mismatches": [
+        {
+          "archived": "backend_with_lowest_complexity",
+          "current": "backend_with_highest_complexity",
+          "task_id": "qiskitHumanEval/104"
+        }
+      ],
+      "extraction_comparison_all_ids": {
+        "archived_compiles_current_rejected": 1,
+        "changed_ast": 1,
+        "neither_compiles": 1,
+        "same_ast": 140
+      },
+      "extraction_comparison_matching_entrypoint": {
+        "archived_compiles_current_rejected": 1,
+        "changed_ast": 1,
+        "neither_compiles": 1,
+        "same_ast": 139
+      },
+      "offline_task_ids": 143,
+      "raw_responses_recovered": 151
+    }
+  },
+  "archived_task_and_model_revision": "unknown",
+  "between_archived_runs": {
+    "all_151_ids": {
+      "same_archived_extracted_program": 89,
+      "same_historical_verdict": 151,
+      "same_raw_response_bytes": 60
+    }
+  },
+  "candidate_executions": 0,
+  "candidate_historical_qhe_parquet_sha256": "d6175b35d51b9c966a8ac426924f88371325242b1d48829025f4da535a784c89",
+  "candidate_historical_qhe_revision": "f163138db43184802d149154728b2669570d1a69",
+  "current_hard_dataset_pin": {
+    "repo": "Qiskit/qiskit_humaneval_hard",
+    "revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+    "sha256": "3809e1faa0d9bd3b2a366f2c25b36084705602d91318f30acffbd7e0b76df8c9"
+  },
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "format": "graybench_february_qwen_archive_recovery_v1",
+  "historical_release_evidence": "newest_public_revision_before_both_runs_with_matching_entrypoints; not recorded by the source database",
+  "modern_extraction": "unique_entrypoint_fence_v7",
+  "native_test_shape": {
+    "current_public_revision": {
+      "matching_native_runner_check_shape": 151,
+      "mismatch_ids": []
+    },
+    "pre_february_public_revision": {
+      "matching_native_runner_check_shape": 151,
+      "mismatch_ids": []
+    }
+  },
+  "private_offline_fixture_sha256": "9d0323f9882117746ff27fcfac63608cc8a5f13286848b41fe433b73c9ca8449",
+  "provider_requests": 0,
+  "public_dataset_revision_comparison": {
+    "all_ids": {
+      "changed_prompt_or_entrypoint_ids": [
+        "qiskitHumanEval/14",
+        "qiskitHumanEval/40",
+        "qiskitHumanEval/41",
+        "qiskitHumanEval/43",
+        "qiskitHumanEval/56",
+        "qiskitHumanEval/102",
+        "qiskitHumanEval/104",
+        "qiskitHumanEval/112",
+        "qiskitHumanEval/137",
+        "qiskitHumanEval/139",
+        "qiskitHumanEval/141"
+      ],
+      "matched_prompt_and_identical_test_ast": 14,
+      "matched_prompt_and_identical_test_bytes": 14,
+      "matched_prompt_and_test_ast_ignoring_assert_messages": 127,
+      "prompt_and_entrypoint_identical": 140,
+      "raw_tests_identical": 16,
+      "task_ids": 151,
+      "test_asts_identical": 16,
+      "test_asts_match_ignoring_assert_messages": 133
+    },
+    "current_offline_ids": {
+      "changed_prompt_or_entrypoint_ids": [
+        "qiskitHumanEval/14",
+        "qiskitHumanEval/40",
+        "qiskitHumanEval/41",
+        "qiskitHumanEval/56",
+        "qiskitHumanEval/102",
+        "qiskitHumanEval/104",
+        "qiskitHumanEval/112",
+        "qiskitHumanEval/137",
+        "qiskitHumanEval/139",
+        "qiskitHumanEval/141"
+      ],
+      "matched_prompt_and_identical_test_ast": 11,
+      "matched_prompt_and_identical_test_bytes": 11,
+      "matched_prompt_and_test_ast_ignoring_assert_messages": 122,
+      "prompt_and_entrypoint_identical": 133,
+      "raw_tests_identical": 13,
+      "task_ids": 143,
+      "test_asts_identical": 13,
+      "test_asts_match_ignoring_assert_messages": 128
+    }
+  },
+  "publication_eligible": false,
+  "source_database_unchanged": true,
+  "source_db_sha256": "a3710d04b607a78371399b2aca2b25c8bde8aaac90d6a895dd8590dfa32f8de7",
+  "task_roster_digest": "a9722ccd90cd28ce68a7a1a435c7f30083fe3f0dcf8bd775fb10676ae369be1d"
+}

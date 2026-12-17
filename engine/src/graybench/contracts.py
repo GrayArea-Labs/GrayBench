@@ -358,6 +358,10 @@ NativeExceptionPolicy = Literal[
 ]
 
 
+NativeNamespacePolicy = Literal["shared_globals_v1", "separate_globals_v1"]
+NATIVE_TIMING_POLICY = "begin_at_native_worker_marker_v1"
+
+
 class ModelObservationTiming(Contract):
     max_pre_age_seconds: float = Field(default=30.0, gt=0, le=3600, allow_inf_nan=False)
     max_post_delay_seconds: float = Field(default=120.0, gt=0, le=3600, allow_inf_nan=False)
@@ -398,6 +402,9 @@ class Protocol(Contract):
         default=None, exclude_if=lambda value: value is None
     )
     native_exception_policy: Literal["test_exception_is_failure_v1"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    native_namespace_policy: Literal["separate_globals_v1"] | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
     protected_cohort_digest: str | None = Field(
@@ -534,6 +541,8 @@ class Protocol(Contract):
             raise ValueError("Native cohort fields require the native track")
         if self.track != "qhe-pinned-native-v1" and self.native_exception_policy is not None:
             raise ValueError("Native exception policy requires the native track")
+        if self.track != "qhe-pinned-native-v1" and self.native_namespace_policy is not None:
+            raise ValueError("Native namespace policy requires the native track")
         if self.track == "graybench-protected-semantic-v1":
             if self.schema_version != "3.3" or any(value is None for value in protected_fields):
                 raise ValueError(
@@ -614,6 +623,7 @@ BATCH_ADAPTERS = {
 DEFAULT_BATCH_RESPONSE_BYTES = 16 * 1024 * 1024
 MAX_BATCH_RECEIPT_BYTES = 64 * 1024 * 1024
 BATCH_MODEL_METADATA = "batch-model-metadata-v1"
+GEMINI_BATCH_COUNTS = "gemini-batch-counts-v1"
 
 
 class BatchGenerationCondition(Contract):
@@ -631,11 +641,16 @@ class BatchGenerationCondition(Contract):
     model_metadata_policy: Literal["batch-model-metadata-v1"] | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
+    gemini_terminal_count_policy: Literal["gemini-batch-counts-v1"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def provider_input_limit(self) -> "BatchGenerationCondition":
         if self.route == "gemini-inline-v1" and self.max_input_bytes >= 20_000_000:
             raise ValueError("Gemini inline input must be smaller than 20 MB")
+        if self.gemini_terminal_count_policy is not None and self.route != "gemini-inline-v1":
+            raise ValueError("Gemini batch counts require the Gemini inline route")
         return self
 
 

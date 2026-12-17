@@ -1,0 +1,191 @@
+{
+  "answer_archive_git_object": "14b7cc0de5cec36d56d47406709e8e0defadac40",
+  "dataset_git_object": "84f680849732f8e7f7792894cd0555be519e8db8",
+  "evidence_chain_head": "b1e66db42813ce53bfc02ab021a00a7e5358257f69f2d7b9573423b94e34266f",
+  "evidence_sha256": "60d383de91f78600e734bac76f71a3623b47db5313868fa0bf9e0fbecd636c57",
+  "executed_on": "Linux",
+  "image": "sha256:8e3bfa0b5439b4eb4169234b98991df6c1ffdc8a57738976a1b7bc85e000d339",
+  "models": {
+    "Claude Fable 5.1": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "Claude Opus 4.6": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "GPT-5": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 3,
+      "published_missing_name": 3,
+      "published_passes": 0,
+      "replay_candidate_error": 2,
+      "replay_pass": 3,
+      "replay_pass_among_missing_names": 3
+    },
+    "GPT-6 Astra": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "Gemini 3 Flash": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "Gemini 3.1 Pro Preview": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "Gemini 3.6 Flash": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "Gemma-3-4B-IT": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 0,
+      "published_missing_name": 0,
+      "published_passes": 0,
+      "replay_candidate_error": 5,
+      "replay_pass_among_missing_names": 0
+    },
+    "Granite-3.2-8B-Qiskit": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 2,
+      "published_missing_name": 2,
+      "published_passes": 0,
+      "replay_candidate_error": 2,
+      "replay_fail": 1,
+      "replay_pass": 2,
+      "replay_pass_among_missing_names": 2
+    },
+    "LLaMA-3.1-8B": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 0,
+      "published_missing_name": 0,
+      "published_passes": 0,
+      "replay_candidate_error": 5,
+      "replay_pass_among_missing_names": 0
+    },
+    "Mistral-3.2-24B-Qiskit": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 3,
+      "published_missing_name": 3,
+      "published_passes": 0,
+      "replay_fail": 2,
+      "replay_pass": 3,
+      "replay_pass_among_missing_names": 3
+    },
+    "Mistral-7B-Instruct-v0.3": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 0,
+      "published_missing_name": 0,
+      "published_passes": 0,
+      "replay_candidate_error": 5,
+      "replay_pass_among_missing_names": 0
+    },
+    "Muse-Glimmer-30B": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 5,
+      "published_missing_name": 5,
+      "published_passes": 0,
+      "replay_pass": 5,
+      "replay_pass_among_missing_names": 5
+    },
+    "Quantum RAG": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 1,
+      "published_missing_name": 1,
+      "published_passes": 0,
+      "replay_candidate_error": 4,
+      "replay_pass": 1,
+      "replay_pass_among_missing_names": 1
+    },
+    "Qwen2.5-Coder-14B-Qiskit": {
+      "answers": 5,
+      "missing_name_with_top_level_entry": 2,
+      "published_missing_name": 2,
+      "published_passes": 0,
+      "replay_candidate_error": 2,
+      "replay_fail": 1,
+      "replay_pass": 2,
+      "replay_pass_among_missing_names": 2
+    }
+  },
+  "models_with_published_missing_name": 12,
+  "normal_context": {
+    "answers": 75,
+    "passes": 53,
+    "per_model_published_normal_passes": {
+      "Claude Fable 5.1": 5,
+      "Claude Opus 4.6": 5,
+      "GPT-5": 2,
+      "GPT-6 Astra": 5,
+      "Gemini 3 Flash": 5,
+      "Gemini 3.1 Pro Preview": 5,
+      "Gemini 3.6 Flash": 5,
+      "Gemma-3-4B-IT": 5,
+      "Granite-3.2-8B-Qiskit": 3,
+      "LLaMA-3.1-8B": 0,
+      "Mistral-3.2-24B-Qiskit": 3,
+      "Mistral-7B-Instruct-v0.3": 0,
+      "Muse-Glimmer-30B": 5,
+      "Quantum RAG": 0,
+      "Qwen2.5-Coder-14B-Qiskit": 5
+    },
+    "published_normal_git_object": "396b572ae273e2d5c6e24f38e3a2736b5996be34"
+  },
+  "opening_controls": {
+    "opening/invalid-value": "fail",
+    "opening/reference": "pass"
+  },
+  "paper_release": "1c4a349094524b15e99171fa57c10a05d09e3f71",
+  "plan_sha256": "8e18d083516d5d986a026038db0f95c4294187acee934fffecf9c78b23c5ccd2",
+  "portable_audit": {
+    "filename": "GrayBench-Quantum-Leap-Hard-Task125-audit.zip",
+    "manifest_sha256": "79c85931e68a443e1030263757bd1e676781c650b90ab13e1f99100833156315",
+    "sha256": "b150b92d09d1a786da790400f7fc998485ef513fbc3d7006153b88adae7e4674"
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_test_sha256": "f55347ba8586b5b75a31fb6931c5914dad96c394bf21a6d556b7eb65f71ebd54",
+  "schema": "graybench_quantum_leap_hard_task125_audit_receipt_v1",
+  "source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "totals": {
+    "answers": 75,
+    "missing_name_with_top_level_entry": 46,
+    "published_missing_name": 46,
+    "published_passes": 0,
+    "replay_candidate_error": 25,
+    "replay_fail": 4,
+    "replay_pass": 46,
+    "replay_pass_among_missing_names": 46
+  },
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "verifier_sha256": "27d19391f1d1e9c5bd518a740e6015e95a3b7926428bf500378ebabfe91b52d2"
+}

@@ -12,7 +12,13 @@ from graybench.providers import ANTHROPIC_API_VERSION, BUILTINS, CAP_PATHS, adap
 from graybench.request_headers import BASE_PUBLIC_HEADERS, freeze_credential_header_names
 
 CHAT_ADAPTERS = {"openai-chat", "openai-compatible-chat"}
-KNOWN_ENVELOPES = CHAT_ADAPTERS | {"openai-responses", "gemini", "ollama", "anthropic-messages"}
+KNOWN_ENVELOPES = CHAT_ADAPTERS | {
+    "openai-responses",
+    "gemini",
+    "ollama",
+    "ollama-completion",
+    "anthropic-messages",
+}
 
 
 class ModelRequestAudit(Contract):
@@ -62,16 +68,21 @@ def _expected_request(spec, task, system, controls):
             body["instructions"] = system
         return "/responses", {**body, **controls}
 
-    declared = [] if system is None else [{"role": "system", "content": system}]
-    body["messages"] = [*declared, {"role": "user", "content": task.prompt}]
-    if spec.adapter in CHAT_ADAPTERS:
-        return "/chat/completions", {**body, "n": 1, **controls}
+    if spec.adapter == "ollama-completion":
+        if system is not None:
+            raise StateError("Ollama raw completion has no system instruction field")
+        body.update(prompt=task.prompt, raw=True)
+    else:
+        declared = [] if system is None else [{"role": "system", "content": system}]
+        body["messages"] = [*declared, {"role": "user", "content": task.prompt}]
+        if spec.adapter in CHAT_ADAPTERS:
+            return "/chat/completions", {**body, "n": 1, **controls}
 
     body.update({key: value for key, value in controls.items() if key in {"think", "keep_alive"}})
     options = {key: value for key, value in controls.items() if key not in body}
     if options:
         body["options"] = options
-    return "/api/chat", body
+    return ("/api/generate" if spec.adapter == "ollama-completion" else "/api/chat"), body
 
 
 def _audit_side(protocol, public_tasks):

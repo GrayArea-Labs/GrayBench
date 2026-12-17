@@ -102,7 +102,17 @@ def replay_model_observations(ledger, run_id, protocol, provider):
                         raise ValueError("Parsed observation differs from its retained bytes")
                 except (ValueError, TypeError, RecursionError) as exc:
                     raise StateError("Could not replay captured model discovery") from exc
-        if canonical(discovery_identity(model, observations)) != canonical(record["identity"]):
+        saved = record["identity"]
+        stable = saved.get("identity")
+        # Historical records contain the complete raw Show fingerprint. New
+        # Ollama observations identify the normalization they used explicitly.
+        replayed = discovery_identity(
+            model,
+            observations,
+            legacy_ollama_fingerprint=isinstance(stable, dict)
+            and "fingerprint_policy" not in stable,
+        )
+        if canonical(replayed) != canonical(saved):
             raise StateError("Saved model discovery identity differs from captured observations")
     return [dict(row) for row in rows]
 

@@ -1,0 +1,50 @@
+{
+  "archive_controls_and_answers_preserved": true,
+  "candidate_executions_at_registration": 0,
+  "compared_sdk_versions": {
+    "matched-legacy": "2.0.0",
+    "matched-modern": "2.4.2"
+  },
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "images": {
+    "matched-legacy": "sha256:f401220d6f63712c5d48d5f9e941e2cbf040733336bb9e45835f853a23e311bc",
+    "matched-modern": "sha256:dcfed72e7f10906b3ea970661895afd3a97fb95f3758536b0ad33a222920ed36"
+  },
+  "matched_runtime_packages_sha256": "cc54b3c1abbacbf862b0736a2128c8eb71c746bca65828a4f092631a00f514b2",
+  "new_model_generations": 0,
+  "plan_sha256": "0541246432960b712e377dc1fb39d77a49a4ac03f26b7dc06c884404ccac928f",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reference_gate": "Each suite requires every expected reference verdict under both SDKs before saved-answer replay.",
+  "schema": "graybench_qwen_full_sdk_replay_registration_v1",
+  "selection": "all 143 offline task keys per suite, in pinned dataset order",
+  "status": "frozen_before_execution",
+  "suites": {
+    "hard": {
+      "exception_policy": "test_exception_is_failure_v1",
+      "extraction": "unique_entrypoint_fence_v7",
+      "namespace_policy": "shared_globals_v1",
+      "offline_task_and_answer_schedule_sha256": "ea8b25c9eb9f57b05ddc28740355d138fd64ce2674c0d3ff79e3e1d18ec990d5",
+      "planned_answers_per_image": 143,
+      "positive_and_negative_controls_per_image": 286,
+      "run_id": "e5c33f414ed34933a83ddbc5b5f120d8",
+      "source_bundle_manifest_sha256": "d6dc17199b175cc918a1f15474e8ed3dbc5c43ff625a53a8c8fd9eb392d912b4",
+      "source_chain_head": "5ebdd2a5b9e3977e2ed0d353b5a588c183c4da25510bb045368344d1a02cc0dc",
+      "source_setup": "685c10b5869c742fdcf109dd84ee92c7abc2a808b0b0ae82d66a95b7aefb6f08"
+    },
+    "normal": {
+      "exception_policy": "test_exception_is_failure_v1",
+      "extraction": "unique_entrypoint_fence_v7",
+      "namespace_policy": "shared_globals_v1",
+      "offline_task_and_answer_schedule_sha256": "df502da33acf582a0a9e8227f65d37c3ccc608c2c66c0ca736433c4b630433ca",
+      "planned_answers_per_image": 143,
+      "positive_and_negative_controls_per_image": 286,
+      "run_id": "27ded8b0411f457bb1f35641d9c91419",
+      "source_bundle_manifest_sha256": "7d9721c75a157c8759b4e4613b0ea15376ea4fc9afabbc1e23f6d701e726ed8a",
+      "source_chain_head": "c989619ead7c845695e7277a227f25a95d62de33ab9963a70a378d45c5ff54db",
+      "source_setup": "9089768232a6849dd62b223dc38f5f1d287c6640ac67415691d60875cfb15d62"
+    }
+  },
+  "windows_verifier_sha256": "2ae4db1b616923653923a3fe36620bce3d314ac046c13fd71d56eda450f523da",
+  "worker_sha256": "c61baeb27c7edd0924108ca9a7bdd4159b40fdaba6c166e118a5ea19eb7e6d57"
+}

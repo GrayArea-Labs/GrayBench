@@ -3,10 +3,12 @@ import json
 import httpx
 import pytest
 
-from graybench.budget_ladder import classify_finish
+from graybench.budget_ladder import classify_finish, make_budget_ladder, report_budget_ladder
 from graybench.campaign import GenerationRunner
+from graybench.campaign_setup import build_setup, execution_context
 from graybench.comparison_requests import audit_paired_requests
 from graybench.contracts import CapabilityProfile, ControlSupport, ModelSpec, Setting
+from graybench.datasets import JudgeTask
 from graybench.model_discovery import discovery_identity
 from graybench.provenance import source_manifest
 from graybench.providers import CapabilityError, ResponseError, adapter
@@ -207,6 +209,107 @@ def test_claude_valid_empty_answer_is_a_returned_generation(reason):
     assert result.text == ""
     assert result.finish_reason == reason
     assert classify_finish(provider.name, result, response)["finish_class"] == "other_finish"
+
+
+@pytest.mark.parametrize(
+    "upper_reason,upper_content,expected_class",
+    [
+        ("end_turn", [{"type": "text", "text": "return x + 1"}], "ordinary_stop"),
+        ("end_turn", [], "other_finish"),
+        ("model_context_window_exceeded", [{"type": "text", "text": "return x"}], "other_finish"),
+        ("refusal", [], "other_finish"),
+    ],
+)
+def test_claude_budget_report_replays_single_dispatches(
+    ledger, task, monkeypatch, upper_reason, upper_content, expected_class
+):
+    settings = (spec_with((cap(64),)), spec_with((cap(128),)))
+    monkeypatch.setenv(settings[0].credential_env, SECRET)
+    tasks = (
+        JudgeTask(
+            public=task,
+            canonical_solution="private reference fixture",
+            upstream_test="def check(candidate): pass",
+            upstream_difficulty="fixture",
+        ),
+    )
+    setups = tuple(
+        build_setup(
+            f"claude-cap-{limit}", spec, tasks, "sha256:" + "a" * 64, protocol_version="3.3"
+        )
+        for limit, spec in zip((64, 128), settings, strict=True)
+    )
+    plan = make_budget_ladder(tuple((setup, tasks) for setup in setups), max_limit_finishes=0)
+    assert plan.adapter == "anthropic-messages" and plan.setting == "max_tokens"
+    assert [condition.cap for condition in plan.conditions] == [64, 128]
+    provider = adapter(plan.adapter)
+    requests = []
+
+    def respond(http_request):
+        assert http_request.headers["x-api-key"] == SECRET
+        if http_request.method == "GET":
+            assert http_request.url.path == f"/v1/models/{MODEL}"
+            return httpx.Response(
+                200,
+                json={
+                    "type": "model",
+                    "id": MODEL,
+                    "created_at": "2025-10-01T00:00:00Z",
+                    "max_tokens": 64000,
+                },
+            )
+        assert http_request.method == "POST" and http_request.url.path == "/v1/messages"
+        body = json.loads(http_request.content)
+        requests.append(body)
+        if body["max_tokens"] == 64:
+            return httpx.Response(
+                200,
+                json=envelope(
+                    stop_reason="max_tokens",
+                    content=[{"type": "thinking", "thinking": "Reasoning fixture"}],
+                    usage={"input_tokens": 72, "output_tokens": 64},
+                ),
+            )
+        return httpx.Response(200, json=envelope(stop_reason=upper_reason, content=upper_content))
+
+    cases = []
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        for setup, spec in zip(setups, settings, strict=True):
+            run = ledger.create_run(setup.protocol, execution_context(setup))
+            (key,) = setup.protocol.task_keys
+            request = provider.prepare(spec, task, None)
+            GenerationRunner(ledger, run, {key: request}, Transport(spec, client)).step()
+            cases.append((setup, tasks, ledger, run))
+    report = report_budget_ladder(plan, cases)
+    assert report == report_budget_ladder(plan, cases)
+    low_body, high_body = requests
+    assert low_body.pop("max_tokens") == 64 and high_body.pop("max_tokens") == 128
+    assert (
+        low_body
+        == high_body
+        == {
+            "model": MODEL,
+            "messages": [{"role": "user", "content": task.prompt}],
+        }
+    )
+    lower, upper = report["stages"]
+    assert lower["finish_counts"]["reported_limit"] == 1
+    assert lower["slots"][0]["empty_answer"] is True
+    assert lower["slots"][0]["reported_usage"]["output_tokens"] == 64
+    assert upper["finish_counts"]["reported_limit"] == 0
+    assert upper["finish_counts"][expected_class] == 1
+    assert upper["slots"][0]["finish_reason"] == upper_reason
+    assert upper["slots"][0]["empty_answer"] is (not upper_content)
+    if expected_class == "ordinary_stop":
+        assert report["status"] == "observed_diagnostic"
+        assert report["lowest_tested_cap_meeting_rule"] == 128
+    else:
+        assert report["status"] == "inconclusive"
+        assert report["lowest_tested_cap_meeting_rule"] is None
+        assert "unclassified_finishes" in upper["blockers"]
+    assert report["publication_eligible"] is False
+    assert SECRET not in json.dumps(report)
+    assert "Reasoning fixture" not in json.dumps(report)
 
 
 @pytest.mark.parametrize(

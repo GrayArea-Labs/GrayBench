@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-08",
+  "engine_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "experiment_scripts_sha256": {
+    "generate.py": "b236c5559df0c559f2aa08f5993e689a290d5c5b82f1482b0439a296110b16ca",
+    "judge-connect.py": "0f01f598d76f751674d2c8fab8657b78179f64ddd540e4b4e15c6a71e0161ee8",
+    "judge.py": "a94cf6a5cc0bfcf520f9f10011efc7d38c221e70ba3fea4929e054f172fb0296",
+    "preflight.py": "d239f78b89aaa65821f580b5f53bf393cc6dad07b27fe67118ad35579edfc710"
+  },
+  "full_native_cohort_digest": "9deed5a54fe82386cad93067905a15beb86b1744d5081be479b59d0913d8d0a7",
+  "hosted_generation_requests": 0,
+  "local_settings": {
+    "arms": [
+      "base",
+      "adapter"
+    ],
+    "attention_implementation": "eager",
+    "explicit_system_prompt": false,
+    "greedy": true,
+    "library": "Transformers",
+    "max_new_tokens": 512,
+    "peft": "0.18.1",
+    "quantization": "none",
+    "runtime": "Windows CUDA with CPU offload if needed",
+    "template": "from pinned base tokenizer with one user message and generation marker",
+    "tokenizer": "base",
+    "transformers": "5.5.4",
+    "weights_dtype": "bfloat16"
+  },
+  "model_files": {
+    "adapter": {
+      "files": {
+        "qwen2.5-7b/qwen25_quantum_v1_grpo/README.md": {
+          "git_blob_sha1": "1db42ac20f8985c791910341814448b50db310bc",
+          "size": 3089
+        },
+        "qwen2.5-7b/qwen25_quantum_v1_grpo/adapter_config.json": {
+          "git_blob_sha1": "2518ae85105ec204bbb3961287f0961cd1ab4794",
+          "size": 1090
+        },
+        "qwen2.5-7b/qwen25_quantum_v1_grpo/adapter_model.safetensors": {
+          "git_blob_sha1": "a59f83c89d82b366444c279ddd1cedbdc462d65c",
+          "sha256": "aab7b28f6cf389f6077ed03e2398c62417d526a0cdf2f3fbd31018dee1ce1efa",
+          "size": 323014168
+        },
+        "qwen2.5-7b/qwen25_quantum_v1_grpo/chat_template.jinja": {
+          "git_blob_sha1": "bdf7919a96cfe43d50914a007b9c0877bd0ec27e",
+          "size": 2507
+        },
+        "qwen2.5-7b/qwen25_quantum_v1_grpo/tokenizer.json": {
+          "git_blob_sha1": "6bb43aa3fafaacfea9636c757f74d4262392e9e4",
+          "sha256": "4f1bd9bf67bdd2e951e840f44bf2d9c00611c636c21b7773a5e0da25d9540689",
+          "size": 11422158
+        },
+        "qwen2.5-7b/qwen25_quantum_v1_grpo/tokenizer_config.json": {
+          "git_blob_sha1": "9fd0fb48e73786f54fb04e98892f5f5a0ebeebdb",
+          "size": 664
+        }
+      },
+      "repo": "pavan01729/adaptive-minds-loras",
+      "revision": "9fd248f7d6afe30bce9fccbc915f8f582686b268",
+      "subfolder": "qwen2.5-7b/qwen25_quantum_v1_grpo"
+    },
+    "base": {
+      "files": {
+        "config.json": {
+          "git_blob_sha1": "0178295f88afc3c7f279ed284f961f8c1be00654",
+          "size": 663
+        },
+        "generation_config.json": {
+          "git_blob_sha1": "0eb3c536657dcd12626e09eca4b6198c0cbcde1e",
+          "size": 243
+        },
+        "merges.txt": {
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+          "size": 1671839
+        },
+        "model-00001-of-00004.safetensors": {
+          "git_blob_sha1": "5e68dcea92e3696ddd4e1d44d9b420a31fe5622c",
+          "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+          "size": 3945441440
+        },
+        "model-00002-of-00004.safetensors": {
+          "git_blob_sha1": "e07e23d4595678a717aaad11eef9bc22056c284a",
+          "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+          "size": 3864726352
+        },
+        "model-00003-of-00004.safetensors": {
+          "git_blob_sha1": "114c07bb791bac8d2b32109b7729ef2f9a489dfe",
+          "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+          "size": 3864726424
+        },
+        "model-00004-of-00004.safetensors": {
+          "git_blob_sha1": "f4841c787f178938010ce784a3ec99e5568524b5",
+          "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+          "size": 3556377672
+        },
+        "model.safetensors.index.json": {
+          "git_blob_sha1": "14d037fdda5a1311dcc0275003a7a370d84114e6",
+          "size": 27752
+        },
+        "tokenizer.json": {
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+          "size": 7031645
+        },
+        "tokenizer_config.json": {
+          "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+          "size": 7305
+        },
+        "vocab.json": {
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "size": 2776833
+        }
+      },
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    }
+  },
+  "pilot_native_cohort_digest": "e48ae02c7e54635c708c342f1ff54a47b1cba67f60b3f1b0435c1f262a6fce8c",
+  "plan_sha256": "56dafb72aaed7f9abe2614ef99aa2ebbff799232a3d081b749bc28b3027ccaae",
+  "preflight": {
+    "evidence_sha256": "a6156e84d5ca2d9ec93c9735fbfac4f604f0d64b887120b32d05f74b8775bc7f",
+    "executed": "Linux",
+    "matched": 12,
+    "negative": 6,
+    "positive": 6,
+    "verified": "Windows"
+  },
+  "public_source_records": {
+    "hard_tasks": 151,
+    "leaderboard": "https://www.sota2.com/research/sota/quantum-code-generation-on-qiskit-humaneval-hard",
+    "strict_accuracy_percent": {
+      "adapter": 15.2,
+      "base": 10.6,
+      "router": 15.0
+    },
+    "training_guide": "https://github.com/qpiai/adaptive-minds/blob/2199c0c2d485f079e13ca79409d76c929c81d5f1/training/README.md#paper-table-2--benchmark-mapping",
+    "unknown": [
+      "original base revision",
+      "original frozen Hard revision",
+      "original strict scorer",
+      "original request settings",
+      "original per-task verdicts"
+    ]
+  },
+  "publication_eligible": false,
+  "schema": "graybench_adaptive_minds_hard_paired_pilot_registration_v1",
+  "selection": {
+    "domain": "graybench-adaptive-minds-hard-paired-pilot-v1",
+    "eligible_tasks": 143,
+    "method": "sort SHA-256 of the UTF-8 domain, line break, and task key",
+    "pilot_keys": [
+      "hard/qiskitHumanEval/30",
+      "hard/qiskitHumanEval/49",
+      "hard/qiskitHumanEval/110",
+      "hard/qiskitHumanEval/7",
+      "hard/qiskitHumanEval/131",
+      "hard/qiskitHumanEval/61"
+    ]
+  },
+  "snapshot": {
+    "receipt_sha256": "c3756ee89060217b5552dbad41966bbdc8e9ae92314645225169024f90a7c21b",
+    "total_bytes": 15577231844,
+    "verified_files": 17
+  },
+  "status": "registered_and_preflight_passed"
+}

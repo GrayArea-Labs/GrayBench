@@ -1,0 +1,72 @@
+{
+  "archive": "GrayBench-private-Protected-review-handoff-v2-2026-12-08.zip",
+  "archive_bytes": 35166139,
+  "archive_sha256": "1a30406635901f74e4ac4513f035921bef8f132975e352d27663af7a39b6fa67",
+  "candidate_executions": 0,
+  "components": {
+    "recipes": {
+      "bytes": 5706681,
+      "sha256": "394b072d75bc2fe8a895b94ad3faecb88a7b1b3b6d72fa839071fd776d5d4f5a"
+    },
+    "references": {
+      "bytes": 12766597,
+      "sha256": "6d80d84d26116520c8b6bfb0fa232b17f10d2ddc78b13c6807cb430d483cd169"
+    },
+    "review": {
+      "bytes": 5062081,
+      "sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d"
+    },
+    "task63": {
+      "bytes": 2527620,
+      "sha256": "e219edbbccbb6f1dacbc1f87a99ee12ceb0373f0ef7e4c5dfbe50fa49e179f0d"
+    },
+    "task9": {
+      "bytes": 229652,
+      "sha256": "ad45d52fe05120fc80fde38a30d09e9d3bdd2fa38e94b5a5f1be07e9b05e693d"
+    },
+    "values": {
+      "bytes": 8798323,
+      "sha256": "fa21282b480e68d156f35436d0f720546a60cf8fe444b5d95248875e41a717d6"
+    }
+  },
+  "manifest_sha256": "a366432a8d93260b467879ba4e1709b4026bd0a5bed38b3456207420c89c1804",
+  "model_requests": 0,
+  "previous_archive_sha256": "e63f2fd7e7915031704efec443913e781018737af813ef147a9bbcf7b61b8756",
+  "previous_archive_verified_with_same_verifier": true,
+  "previous_summary": {
+    "cards_with_draft_notes": 20,
+    "cards_with_known_findings": 106,
+    "distinct_task_requirements": 96,
+    "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+    "excluded_external_service_tasks": 16,
+    "independent_assessments": 0,
+    "known_findings_with_draft_links": 6,
+    "note_requirement_rows": 98,
+    "offline_cards": 286,
+    "publication_eligible": false,
+    "reference_controls": 572
+  },
+  "rehashed_value_note_with_wrong_case_rejected": true,
+  "schema": "graybench_current_protected_consolidated_private_review_v2",
+  "state": "verified_private_handoff_pending_independent_review",
+  "summary": {
+    "cards_with_draft_notes": 36,
+    "cards_with_known_findings": 106,
+    "distinct_task_requirements": 164,
+    "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+    "excluded_external_service_tasks": 16,
+    "independent_assessments": 0,
+    "known_findings_with_draft_links": 18,
+    "note_requirement_rows": 166,
+    "offline_cards": 286,
+    "publication_eligible": false,
+    "reference_controls": 572
+  },
+  "value_supplement_verdicts": 170,
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "verifier_sha256": "4113dd5709bf668464a1e892512e3479d31db0155082a910912f72674a9e7446",
+  "worklist_sha256": "f9a9fa4c1b104437489b7affe0ab15592a86f05bc9704fb2adbb4d0090cf5f8a"
+}

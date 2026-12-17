@@ -1,0 +1,53 @@
+{
+  "Linux": {
+    "engine_source_digest": "65a60f2fe9ec0dc20a780ab96f4e0851f5ab2b4f22fe7bfbd5048fb37c62352f",
+    "exit": 0,
+    "junit_sha256": "b7da7a46ebdb65c6196129b7f7a978ea8cc8cba6b85e374ef910554155bb37d7",
+    "outcomes": {
+      "passed": 198,
+      "skipped": 1
+    }
+  },
+  "Windows": {
+    "engine_source_digest": "65a60f2fe9ec0dc20a780ab96f4e0851f5ab2b4f22fe7bfbd5048fb37c62352f",
+    "exit": 0,
+    "junit_sha256": "5d6878d9a861dcf653e57f93ebf47dee03b833b466141b71343618cef9bb109f",
+    "outcomes": {
+      "passed": 173,
+      "skipped": 26
+    }
+  },
+  "baseline_full_checkpoint": "4e6a252c5b085f3aecf46562fab0ba2c29a5575f",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_focused_checkpoint_delta_verification_v1",
+  "source": {
+    "archive_sha256": "57bf766b6929fbbe34b022812dad1199f5e9351153d54f86230042d5fcf56763",
+    "checkpoint": "2805a3f98d53a417561b047ec0111d9e4e622a21",
+    "engine_tree": "f78da45af62a30d85fded3d60565288845001f66",
+    "git_object_format": "sha1",
+    "schema": "graybench_qualification_checkout_v1",
+    "tree": "f6d76428bb562a213151dd8619da41871419ef4f",
+    "verified_engine_files": 477,
+    "verified_repository_files": 1895
+  },
+  "test_files": [
+    "tests/test_batch_anthropic.py",
+    "tests/test_batch_campaign.py",
+    "tests/test_batch_cli.py",
+    "tests/test_batch_journal.py",
+    "tests/test_batch_metadata.py",
+    "tests/test_batch_openai_input.py",
+    "tests/test_batch_pair.py",
+    "tests/test_batch_plan.py",
+    "tests/test_batch_poll.py",
+    "tests/test_batch_recovery.py",
+    "tests/test_batch_results.py",
+    "tests/test_batch_submission.py",
+    "tests/test_anthropic_messages.py",
+    "tests/test_qualification_checkout.py",
+    "tests/test_reference_scan.py",
+    "tests/test_response_audit.py",
+    "tests/test_saved_answer_judging.py"
+  ]
+}

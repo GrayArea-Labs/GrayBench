@@ -88,3 +88,79 @@ not a sound blanket exception-attribution policy. The companion
 ambiguity across both offline suites. A later
 [explicit development scoring condition](native-exception-policy.md) has its
 own source-bound calibration and control chains.
+
+## Twenty offline rounds per suite
+
+The frozen repeatability plan executed every offline canonical solution
+20 times in fresh containers on Linux. It alternated the suite order by
+round. Windows reloaded the pinned dataset, rebuilt both cohorts, and
+verified all 40 evidence chains against the reference code, exact judge
+manifests, and per-task verdicts.
+
+| Suite | Offline tasks | Repeats per task | Canonical passes |
+| --- | ---: | ---: | ---: |
+| Native Normal | 143 | 20 | 2,860/2,860 |
+| Native Hard | 143 | 20 | 2,860/2,860 |
+
+The source checkpoint was `4e6a252`, before the Native startup timing
+change. The runtime image pins Python 3.12.14 and Qiskit 2.4.2.
+Both suites used the v7 extraction rule, shared globals, and the
+test-exception-as-failure policy. The run made zero model requests.
+Twenty observations per task give limited coverage of rare failures.
+The targeted Task 66 diagnostic observed a false rejection in each
+suite and its evidence still applies. [Repeatability receipt](artifacts/native-20-round-reference-repeatability-4e6a252-2026-12-08.json) ·
+[Task 66: 600 trial results](task66-sampling-diagnostic.md#fresh-container-native-replay-on-november-29-2026)
+
+## Current startup policy calibration
+
+A fresh calibration on `1d73640` repeated one full round for each suite.
+Linux executed all 286 canonical answers in the pinned image using the
+current Native startup handshake and execution deadline. Windows
+independently rebuilt the cohorts and verified every answer and worker
+verdict against the frozen evidence chains.
+
+Native Normal and Native Hard each passed all 143 canonical answers.
+The scans used the v7 extractor, shared globals, and the
+test-exception-as-failure policy. They made zero model requests.
+The 20-round results above remain tied to their earlier checkpoint.
+[Current calibration receipt](artifacts/native-current-reference-pair-1d73640-2026-12-08.json) ·
+[Startup recovery verification](artifacts/native-startup-recheck-verification-2026-12-08.json)
+
+## Current standard-image Native control registration
+
+The December 8 registration fixes four local opening-control runs.
+Each pairs one authored passing answer and one authored failing answer
+for every offline task. Normal and Hard both use 143 tasks, with separate
+runs for the shared-globals and separate-globals settings. All 1,144
+controls use the pinned Python 3.12.14 and Qiskit 2.4.2 evaluator image,
+version 7 extraction, and the same exception policy.
+
+The codes and public prompts match the earlier preflight controls.
+Windows rebuilt all four registrations against the current source.
+The setup files match after line-ending normalization and the
+checkpointed control plans match byte for byte. Execution started
+with the model dispatch gate closed. All four ledgers were empty of
+generation attempts at registration. A separate verifier is queued to
+replay the sealed ledgers after execution.
+[Standard-image Native registration](artifacts/current-native-standard-1144-control-registration-2026-12-08.json)
+
+## Verified standard-image results on the current engine
+
+Linux completed all four opening-control ledgers. Each Native condition
+recorded 143 passes for the authored correct answers and 143 failures for
+the authored wrong answers. The shared-globals and separate-globals
+conditions agreed on every paired control in both suites.
+
+| Native condition | Normal | Hard |
+| --- | ---: | ---: |
+| Shared globals | 286/286 expected verdicts | 286/286 expected verdicts |
+| Separate globals | 286/286 expected verdicts | 286/286 expected verdicts |
+
+Windows independently verified the four sealed bundles. It paired each
+stored outcome with its case ID using the frozen sentinel order and
+compared every verdict to the executed report and preregistered
+expectation. The ledgers contained zero generation attempts and zero model
+judgments. These authored outcomes establish the observed calibration on
+the current evaluator. Release admission and independent task review
+remain open.
+[Verified Native control receipt](artifacts/current-native-standard-1144-controls-verified-2026-12-08.json)

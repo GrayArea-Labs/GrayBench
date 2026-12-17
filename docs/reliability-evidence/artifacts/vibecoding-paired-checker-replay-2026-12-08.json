@@ -1,0 +1,249 @@
+{
+  "aligned_tasks": 127,
+  "archived_answers": 254,
+  "comparison": {
+    "claude-opus-4-6": {
+      "between_checker_outcome_changes": [
+        {
+          "pinned_checker": "pass",
+          "study_checker": "fail",
+          "task_id": "qiskitHumanEval/71",
+          "test_relation": "other_code_changed"
+        },
+        {
+          "pinned_checker": "timeout",
+          "study_checker": "fail",
+          "task_id": "qiskitHumanEval/110",
+          "test_relation": "assertion_messages_only"
+        }
+      ],
+      "pass_status_transitions": {
+        "published -> pinned_checker": {
+          "nonpass -> nonpass": 34,
+          "nonpass -> pass": 6,
+          "pass -> pass": 87
+        },
+        "published -> study_checker": {
+          "nonpass -> nonpass": 35,
+          "nonpass -> pass": 5,
+          "pass -> pass": 87
+        },
+        "study_checker -> pinned_checker": {
+          "nonpass -> nonpass": 34,
+          "nonpass -> pass": 1,
+          "pass -> pass": 92
+        }
+      },
+      "passes": {
+        "pinned_checker": 93,
+        "published": 87,
+        "study_checker": 92
+      },
+      "tasks": 127
+    },
+    "gemini-3-flash-preview": {
+      "between_checker_outcome_changes": [
+        {
+          "pinned_checker": "pass",
+          "study_checker": "fail",
+          "task_id": "qiskitHumanEval/71",
+          "test_relation": "other_code_changed"
+        }
+      ],
+      "pass_status_transitions": {
+        "published -> pinned_checker": {
+          "nonpass -> nonpass": 35,
+          "nonpass -> pass": 6,
+          "pass -> nonpass": 1,
+          "pass -> pass": 85
+        },
+        "published -> study_checker": {
+          "nonpass -> nonpass": 36,
+          "nonpass -> pass": 5,
+          "pass -> nonpass": 1,
+          "pass -> pass": 85
+        },
+        "study_checker -> pinned_checker": {
+          "nonpass -> nonpass": 36,
+          "nonpass -> pass": 1,
+          "pass -> pass": 90
+        }
+      },
+      "passes": {
+        "pinned_checker": 91,
+        "published": 86,
+        "study_checker": 90
+      },
+      "tasks": 127
+    }
+  },
+  "date": "2026-12-08",
+  "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "evidence": {
+    "after": {
+      "chain_head": "45de2434c670482c3723ff727f669bd3f9beb80eb7da8eda0911bad608111bf2",
+      "complete": true,
+      "file_sha256": "11576431bce77dc31a57d87a20b34ed8cabd06d1957a93293a4a922170af2774",
+      "pending_task": null,
+      "planned": 12,
+      "purpose": "Compare two Normal checker revisions on identical saved answers"
+    },
+    "answers": {
+      "chain_head": "f5db4626fe6ae3692b856a15563d92495301533317d66e6ae6c92ec85fcc66f9",
+      "complete": true,
+      "file_sha256": "70555e8476d298a19f786fb0689c4b335e519905cd7d4d58bcdfdcfaa7539c32",
+      "pending_task": null,
+      "planned": 508,
+      "purpose": "Compare two Normal checker revisions on identical saved answers"
+    },
+    "before": {
+      "chain_head": "1439d776736adad4234e063b04e4c4b3824e0b312d452102bb77f772cdaddde8",
+      "complete": true,
+      "file_sha256": "0dfad46c9c57bae02ed6afeb3b7be703dd69513595552dad208b358a5fec1555",
+      "pending_task": null,
+      "planned": 12,
+      "purpose": "Compare two Normal checker revisions on identical saved answers"
+    }
+  },
+  "executions": {
+    "after": 12,
+    "answers": 508,
+    "before": 12
+  },
+  "independent_candidate_executions": 0,
+  "independent_windows_receipt_sha256": "495944c5dcf7042532413dde5b19febb3ff39116cc08fc57587b04b9531fcdbf",
+  "per_model_and_test_relation": {
+    "claude-opus-4-6": {
+      "assertion_messages_only": {
+        "historical_labels": {
+          "fail": 33,
+          "pass": 75
+        },
+        "paired_transitions": {
+          "candidate_error -> candidate_error": 13,
+          "fail -> fail": 17,
+          "fail -> timeout": 1,
+          "pass -> pass": 77
+        },
+        "pinned_checker": {
+          "candidate_error": 13,
+          "fail": 17,
+          "pass": 77,
+          "timeout": 1
+        },
+        "study_checker": {
+          "candidate_error": 13,
+          "fail": 18,
+          "pass": 77
+        }
+      },
+      "exact_bytes": {
+        "historical_labels": {
+          "fail": 4,
+          "pass": 7
+        },
+        "paired_transitions": {
+          "fail -> fail": 2,
+          "pass -> pass": 9
+        },
+        "pinned_checker": {
+          "fail": 2,
+          "pass": 9
+        },
+        "study_checker": {
+          "fail": 2,
+          "pass": 9
+        }
+      },
+      "other_code_changed": {
+        "historical_labels": {
+          "fail": 3,
+          "pass": 5
+        },
+        "paired_transitions": {
+          "fail -> fail": 1,
+          "fail -> pass": 1,
+          "pass -> pass": 6
+        },
+        "pinned_checker": {
+          "fail": 1,
+          "pass": 7
+        },
+        "study_checker": {
+          "fail": 2,
+          "pass": 6
+        }
+      }
+    },
+    "gemini-3-flash-preview": {
+      "assertion_messages_only": {
+        "historical_labels": {
+          "fail": 36,
+          "pass": 72
+        },
+        "paired_transitions": {
+          "candidate_error -> candidate_error": 19,
+          "fail -> fail": 14,
+          "pass -> pass": 75
+        },
+        "pinned_checker": {
+          "candidate_error": 19,
+          "fail": 14,
+          "pass": 75
+        },
+        "study_checker": {
+          "candidate_error": 19,
+          "fail": 14,
+          "pass": 75
+        }
+      },
+      "exact_bytes": {
+        "historical_labels": {
+          "fail": 3,
+          "pass": 8
+        },
+        "paired_transitions": {
+          "candidate_error -> candidate_error": 2,
+          "pass -> pass": 9
+        },
+        "pinned_checker": {
+          "candidate_error": 2,
+          "pass": 9
+        },
+        "study_checker": {
+          "candidate_error": 2,
+          "pass": 9
+        }
+      },
+      "other_code_changed": {
+        "historical_labels": {
+          "fail": 2,
+          "pass": 6
+        },
+        "paired_transitions": {
+          "fail -> fail": 1,
+          "fail -> pass": 1,
+          "pass -> pass": 6
+        },
+        "pinned_checker": {
+          "fail": 1,
+          "pass": 7
+        },
+        "study_checker": {
+          "fail": 2,
+          "pass": 6
+        }
+      }
+    }
+  },
+  "plan_digest": "0d8255bcbe6308943c82d2befdfa61131086eaf0b9ab75ce1ddb93765728d7f4",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "runtime_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "schema": "graybench_vibecoding_paired_checker_replay_receipt_v1",
+  "state": "paired_diagnostic_completed",
+  "study_commit": "08396a50516dc9ed0d4a329a061a7d717c1d36e4",
+  "study_harness_sha256": "6d47b6edc55d34e882249b6fae59cf8bb42114dd6de5d787e64844dfe365382a",
+  "terminal_sha256": "23b8fe32e4cecd311ff678a682ed8f07951406b2e1db6f5b0ff7303f368c9eb6",
+  "unresolved_answer_pairs": 0
+}

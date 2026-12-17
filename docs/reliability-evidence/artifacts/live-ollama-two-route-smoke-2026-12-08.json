@@ -1,0 +1,68 @@
+{
+  "cohort_sha256": "9c8cc873047b6e6ab6d54d3e77406da13b7e85e434fc71f765cda581a54dbd98",
+  "date": "2026-12-08",
+  "engine_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "execution": {
+    "capture_and_judgment_verifier": "Windows",
+    "dispatch": "Windows",
+    "native_judge": "Linux"
+  },
+  "extraction": "unique_entrypoint_fence_v7",
+  "judge_digest": "d23090ba8c687661d365a36827520039aad3b38601e6d1b189aee645328c613d",
+  "local_compatible_probe": {
+    "finish_reason": "length",
+    "reported_completion_tokens": 1,
+    "requested_max_tokens": 1
+  },
+  "model": "qwen3:8b",
+  "model_tag_manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "negative_control": "fail",
+  "plan_sha256": "0ab6221882497573f848bdab28cd3d3ab4a10b9b42571785fa5a164ca455a450",
+  "positive_control_after": "pass",
+  "positive_control_before": "pass",
+  "public_messages_digest": "19711dfb6d5e5c8c4d3fa9abdcc8be2515065d7b5aaa5e52c0c092926517dddf",
+  "publication_eligible": false,
+  "requested_settings": {
+    "max_output_tokens": 2048,
+    "seed": 42,
+    "temperature": 0
+  },
+  "requests": {
+    "hosted_provider": 0,
+    "local_cap_probe": 1,
+    "local_task": 2
+  },
+  "routes": {
+    "ollama": {
+      "endpoint_path": "/api/chat",
+      "final_answer_nonempty": true,
+      "finished_with": "stop",
+      "generation_digest": "1f13f8d53dd589784753feec3f944b55b109a2c0a79ef1eb82557411a8c05c7c",
+      "http_status": 200,
+      "native_outcome": "pass",
+      "native_stage": "test",
+      "reported_completion_tokens": 1285,
+      "request_digest": "e744a498c0d35ebea57976d2dcb447097932ac4b4aa0d9403a35ed18eb1f5c9c",
+      "response_body_sha256": "a3ae600f1bdbdd0c2a04021457bd380c46fe9f41589742588c2cda32aa8ddef1"
+    },
+    "openai-compatible-chat": {
+      "endpoint_path": "/v1/chat/completions",
+      "final_answer_nonempty": false,
+      "finished_with": "length",
+      "generation_digest": "14f6effa9a3ac5e2a8f84c929cc232c43a9ca080e3c9bce0d3371f21e854c687",
+      "http_status": 200,
+      "native_outcome": "candidate_error",
+      "native_stage": "extraction",
+      "reported_completion_tokens": 2048,
+      "request_digest": "b711cf574199ebf68e8f3f22196e729feafdeb8581891868a8577b1a5e649364",
+      "response_body_sha256": "0624a9376a36a8e64df99e721b5981a6583d284eb3669d307fefebb5fb7d18ff"
+    }
+  },
+  "schema": "graybench_live_local_provider_route_receipt_v1",
+  "scope": "One pinned Native Hard task per live endpoint",
+  "server": "Ollama",
+  "server_version": "0.40.21",
+  "task_key": "hard/qiskitHumanEval/0",
+  "task_sha256": "5bb9b760586b42bc2c497b7ced9df8854d3ffd608cae402369d2dda30ec36e94"
+}

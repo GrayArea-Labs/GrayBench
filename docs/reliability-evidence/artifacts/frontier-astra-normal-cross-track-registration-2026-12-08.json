@@ -1,0 +1,44 @@
+{
+  "arms_by_judge": {
+    "native": {
+      "answer_track": "protected",
+      "engine_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+      "extraction": "unique_entrypoint_fence_v7",
+      "judge_digest": "194055af21aad8b4377144bf72328d861210085bfb7a211eee2832238c84963b",
+      "judge_setup_digest": "8400e3ac369cbe27d17f759548aa70bce83d3ed1ace468debee52b3565330e24",
+      "judge_track": "native",
+      "native_export_sha256": "2f925ec3ed595964a56563d786f254aefd3b34ed29007309f44da3a972ec0598",
+      "opening_sha256": "0bf4e65de5cb05d7bfa5d79bf4f3f21775e6415ed034ebfd29d770e2eb1f9968",
+      "original_answer_archive_sha256": "326e9432777ea39cba6183b77999a262fbfbe428814136ad5bc9ab39f93c320b",
+      "protected_export_sha256": "194be68bd73d30276d7d58b6338d14902290acc5567d4faeb29429141f7a052b",
+      "receiving_judge_original_evidence_sha256": "263b9bbebf819579a3815d8979d136de7ea052746aa5607097b2e8b5e2a07f7a",
+      "runtime_digest": "0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "worker_script_sha256": "edd4734fab25e19b979a56b1a20352be9eb5f95e71ac04e2a2d50e2cf0016122"
+    },
+    "protected": {
+      "answer_track": "native",
+      "engine_source_digest": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+      "extraction": "unique_entrypoint_fence_v7",
+      "judge_digest": "0da0d7534acb4b483d4775eeea602cb378b14f61eac6f322b80972a3f56fc4d2",
+      "judge_setup_digest": "adb036d7652d8243718b58c6f628701f2d615e24e22b0b5b4e8f5be0c98b1cec",
+      "judge_track": "protected",
+      "native_export_sha256": "2f925ec3ed595964a56563d786f254aefd3b34ed29007309f44da3a972ec0598",
+      "opening_sha256": "482042cbe8002fa91a28725581e0a49ff8b72cac2a811bcd0eff6d27ddc9522d",
+      "original_answer_archive_sha256": "5bb2b476ae13f2fb38657350b0e8ba89c511feb0ebfc2382f822cc54a31ad3c5",
+      "protected_export_sha256": "194be68bd73d30276d7d58b6338d14902290acc5567d4faeb29429141f7a052b",
+      "receiving_judge_original_evidence_sha256": "1e47633951afc929af3e3d78ea4e93349c20ff5825dc166c232181d36f8d5c8b",
+      "runtime_digest": "0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "worker_script_sha256": "edd4734fab25e19b979a56b1a20352be9eb5f95e71ac04e2a2d50e2cf0016122"
+    }
+  },
+  "model": "gpt-6.2-astra",
+  "planned_judgments": 286,
+  "prior_audit_sha256": "0e1a4dfce08205df5b2d3eb22a999e002500b375adcb617d5ee6b47c5a9ea62c",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "purpose": "development answer compatibility diagnostic",
+  "schema": "graybench_astra_normal_cross_track_registration_v1",
+  "state": "started",
+  "suite": "normal",
+  "tasks_per_arm": 143
+}

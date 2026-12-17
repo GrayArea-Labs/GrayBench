@@ -23,6 +23,7 @@ from graybench.batch_pair import (
     make_batch_pair_plan,
 )
 from graybench.batch_plan import build_batch_roster
+from graybench.batch_recovered_answers import recovered_inline_export, retrieve_inline
 from graybench.binary_comparison import (
     BinaryComparisonPlan,
     BinaryContrast,
@@ -67,6 +68,7 @@ from graybench.comparison import ComparisonPlan, compare_runs, frozen_public_tas
 from graybench.contracts import (
     BATCH_ADAPTERS,
     BATCH_MODEL_METADATA,
+    GEMINI_BATCH_COUNTS,
     OPENAI_BATCH_PATHS,
     BatchGenerationCondition,
     BatchProtocol,
@@ -117,7 +119,12 @@ from graybench.ledger_bundle import (
 from graybench.mixed_task_conditions import TASK_CONDITIONS
 from graybench.model_discovery import observe_run
 from graybench.native_campaign import NativeCampaignSetup, build_native_setup
-from graybench.native_cohort import NATIVE_EXCEPTION_POLICIES, freeze_native_cohort, task_key
+from graybench.native_cohort import (
+    NATIVE_EXCEPTION_POLICIES,
+    NATIVE_NAMESPACE_POLICIES,
+    freeze_native_cohort,
+    task_key,
+)
 from graybench.oracle_review import inspect_oracle_review
 from graybench.prompt_study import (
     DEFAULT_METHOD as PROMPT_STUDY_DEFAULT_METHOD,
@@ -324,6 +331,29 @@ def _batch_arguments(commands):
     replay.add_argument("bundle", type=Path)
     replay.add_argument("run_id")
     replay.add_argument("--manifest-sha256", required=True)
+    retrieve = actions.add_parser(
+        "retrieve-inline", help="Save or verify a bounded read of an accepted Gemini job"
+    )
+    retrieve.add_argument("ledger", type=Path)
+    retrieve.add_argument("run_id")
+    retrieve.add_argument("shard", type=int)
+    retrieve.add_argument("directory", type=Path)
+    mode = retrieve.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--max-response-bytes", type=int)
+    mode.add_argument("--check", action="store_true", help="Verify a saved read offline")
+    recover_inline = actions.add_parser(
+        "recover-inline", help="Bind retained Gemini inline bodies to an offline replay export"
+    )
+    recover_inline.add_argument("ledger", type=Path)
+    recover_inline.add_argument("run_id")
+    recover_inline.add_argument("output", type=Path)
+    recover_inline.add_argument(
+        "--response", action="append", nargs=2, default=[], metavar=("SHARD", "RETAINED_BODY")
+    )
+    recover_inline.add_argument(
+        "--capture", action="append", nargs=2, default=[], metavar=("SHARD", "CAPTURE_DIR")
+    )
+    recover_inline.add_argument("--check", action="store_true", help="Verify an existing export")
     pair = actions.add_parser("pair-plan", help="Freeze a matched comparison before dispatch")
     for side in ("left", "right"):
         pair.add_argument(f"{side}_ledger", type=Path)
@@ -362,7 +392,10 @@ def _create_batch(args):
     protocol = BatchProtocol(
         evaluation=setup.protocol,
         generation=BatchGenerationCondition(
-            route=route, model_metadata_policy=BATCH_MODEL_METADATA, **limits
+            route=route,
+            model_metadata_policy=BATCH_MODEL_METADATA,
+            gemini_terminal_count_policy=GEMINI_BATCH_COUNTS if model.adapter == "gemini" else None,
+            **limits,
         ),
     )
     provider = adapter(model.adapter)
@@ -372,9 +405,21 @@ def _create_batch(args):
     }
     context = _creation_context(setup, args.sentinel_plan)
     run_id = uuid4().hex if args.run_id is None else args.run_id
-    roster = build_batch_roster(protocol, requests, run_id=run_id)
     with closing(Ledger(args.ledger)) as ledger:
         journal = BatchJournal(ledger)
+        if (
+            model.adapter == "gemini"
+            and args.run_id is not None
+            and ledger.db.execute(
+                "SELECT 1 FROM batch_registrations WHERE run_id=?", (run_id,)
+            ).fetchone()
+        ):
+            prior = journal._registration(run_id).protocol.generation
+            generation = protocol.generation.model_copy(
+                update={"gemini_terminal_count_policy": prior.gemini_terminal_count_policy}
+            )
+            protocol = protocol.model_copy(update={"generation": generation})
+        roster = build_batch_roster(protocol, requests, run_id=run_id)
         journal.register(
             protocol, roster, requests, control_context=context, peer_run_id=args.peer_run_id
         )
@@ -390,13 +435,17 @@ def _create_batch(args):
     }
 
 
-def _batch_transport(registration):
+def _batch_transport(registration, *, max_response_bytes=None):
     context = registration.control_context
     timeout = context["setup"]["http_timeout"] if context else 600
     return Transport(
         registration.protocol.evaluation.model,
         timeout_seconds=timeout,
-        max_response_bytes=registration.protocol.generation.max_response_bytes,
+        max_response_bytes=(
+            registration.protocol.generation.max_response_bytes
+            if max_response_bytes is None
+            else max_response_bytes
+        ),
     )
 
 
@@ -532,6 +581,45 @@ def _run_batch_command(args):
         return _create_batch(args)
     if action in {"pair-plan", "pair-commit", "compare"}:
         return _batch_pair_command(args)
+    if action == "retrieve-inline":
+        try:
+            return retrieve_inline(
+                args.ledger,
+                args.run_id,
+                args.shard,
+                args.directory,
+                limit=args.max_response_bytes,
+                transport_factory=_batch_transport,
+            )
+        except (OSError, ValueError, sqlite3.Error) as exc:
+            raise StateError(str(exc)) from exc
+    if action == "recover-inline":
+        if not args.ledger.is_file():
+            raise StateError("Batch ledger must already exist")
+        try:
+            paths = {int(index): Path(path) for index, path in args.response}
+            captures = {int(index): Path(path) for index, path in args.capture}
+            if (
+                len(paths) != len(args.response)
+                or len(captures) != len(args.capture)
+                or paths.keys() & captures.keys()
+            ):
+                raise ValueError("Supply at most one retained body per shard")
+            encoded, proof = recovered_inline_export(args.ledger, args.run_id, paths, captures)
+            if args.check:
+                if (
+                    read_regular_file(
+                        args.output, limit=len(encoded), label="Recovered answer export"
+                    )
+                    != encoded
+                ):
+                    raise ValueError("Recovered answer export differs from the bound result")
+            else:
+                with args.output.open("xb") as stream:
+                    stream.write(encoded)
+            return proof
+        except (OSError, ValueError, sqlite3.Error) as exc:
+            raise StateError(str(exc)) from exc
     if action == "replay":
         with (
             verified_ledger_bundle_snapshot(
@@ -1090,8 +1178,16 @@ def main():
         choices=NATIVE_EXCEPTION_POLICIES,
         default="conservative_unattributed_v1",
     )
+    native_reference.add_argument(
+        "--namespace-policy",
+        choices=NATIVE_NAMESPACE_POLICIES,
+        default="shared_globals_v1",
+    )
     native_reference.add_argument("--task", action="append", default=[])
     native_reference.add_argument("--include-external", action="store_true")
+    native_reference.add_argument(
+        "--resume-from", type=Path, help="Continue an interrupted scan into a new evidence file"
+    )
     inspect_scan = commands.add_parser(
         "reference-inspect", help="Verify reference evidence and identify incomplete invocations"
     )
@@ -1382,6 +1478,11 @@ def main():
         "--exception-policy",
         choices=NATIVE_EXCEPTION_POLICIES,
         default="conservative_unattributed_v1",
+    )
+    native_plan.add_argument(
+        "--namespace-policy",
+        choices=NATIVE_NAMESPACE_POLICIES,
+        default="shared_globals_v1",
     )
     native_plan.add_argument("--repeats", type=int, default=1)
     native_plan.add_argument("--system-prompt", type=Path)
@@ -1842,7 +1943,7 @@ def main():
             "comparison": report["comparison"],
         }
     elif args.command == "reference-inspect":
-        result = inspect_reference_scan(args.path)
+        result = inspect_reference_scan(args.path, allow_resume=True)
     elif args.command == "oracle-review-inspect":
         result = inspect_oracle_review(args.path, args.cache)
     elif args.command == "reference-scan":
@@ -1874,9 +1975,11 @@ def main():
             image=args.image,
             extraction=args.extraction,
             exception_policy=args.exception_policy,
+            namespace_policy=args.namespace_policy,
             task_keys=tuple(args.task),
             include_external=args.include_external,
             docker=args.docker,
+            resume_from=args.resume_from,
         )
     elif args.command == "campaign-observe":
         if not args.ledger.is_file():
@@ -2222,6 +2325,7 @@ def main():
             image=args.image,
             extraction=args.extraction,
             exception_policy=args.exception_policy,
+            namespace_policy=args.namespace_policy,
             label=args.label,
             excluded=excluded,
         )
@@ -2250,6 +2354,7 @@ def main():
             "population": cohort.population,
             "extraction_policy": cohort.extraction,
             "exception_policy": cohort.exception_policy,
+            "namespace_policy": cohort.namespace_policy,
             "planned_samples": len(tasks) * args.repeats,
             "publication_eligible": False,
             "output": str(args.output),
@@ -2267,6 +2372,7 @@ def main():
                 "population": setup.cohort.population,
                 "extraction_policy": setup.cohort.extraction,
                 "exception_policy": setup.cohort.exception_policy,
+                "namespace_policy": setup.cohort.namespace_policy,
                 "publication_eligible": False,
             }
         finally:

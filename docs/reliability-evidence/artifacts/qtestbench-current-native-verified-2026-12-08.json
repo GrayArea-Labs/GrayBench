@@ -1,0 +1,94 @@
+{
+  "archived_programs": 199,
+  "arms": {
+    "graybench_native": {
+      "all_outcomes": {
+        "candidate_error": 65,
+        "fail": 15,
+        "pass": 129
+      },
+      "label_transitions": {
+        "nonpass -> candidate_error": 65,
+        "nonpass -> fail": 15,
+        "pass -> pass": 119
+      },
+      "reference_outcomes": {
+        "pass": 10
+      },
+      "scorable": true
+    },
+    "pinned_checker_raw": {
+      "all_outcomes": {
+        "candidate_error": 65,
+        "fail": 15,
+        "pass": 129
+      },
+      "label_transitions": {
+        "nonpass -> candidate_error": 65,
+        "nonpass -> fail": 15,
+        "pass -> pass": 119
+      },
+      "reference_outcomes": {
+        "pass": 10
+      },
+      "scorable": true
+    },
+    "released_checker_raw": {
+      "all_outcomes": {
+        "candidate_error": 65,
+        "fail": 15,
+        "pass": 129
+      },
+      "label_transitions": {
+        "nonpass -> candidate_error": 65,
+        "nonpass -> fail": 15,
+        "pass -> pass": 119
+      },
+      "reference_outcomes": {
+        "pass": 10
+      },
+      "scorable": true
+    }
+  },
+  "candidate_executions_by_verifiers": 0,
+  "checker_only_public_receipt_sha256": "94a7389ea8a1b30c92fd0b4de719baf9ff73889c53629838851298348cb7b2af",
+  "checker_only_subset_comparison": {
+    "candidate_transitions": {
+      "candidate_error -> candidate_error": 8,
+      "fail -> fail": 8,
+      "pass -> pass": 2
+    },
+    "outcome_changes": [],
+    "reference_transitions": {
+      "pass -> pass": 10
+    }
+  },
+  "combined_comparison_receipt_sha256": "fe7cb82467732789a7f669753dd26c616deda6d963a3d76c88a2718b7639b1c0",
+  "engine_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "evidence_chain_head": "47ad0841642a4e42ba994a5676d69a892a99490a3943d6a2388a904ee66ffacf",
+  "evidence_sha256": "81a7222802911f93e2da5cfbc253379ba99c7824d3f41923a1625c1237a8bfe7",
+  "execution_host": "Linux",
+  "identical_outcome_phase_and_exception_per_main_pair_including_references": {
+    "pinned_checker_raw -> graybench_native": 209,
+    "released_checker_raw -> pinned_checker_raw": 209
+  },
+  "judgments": 627,
+  "matched_tasks": 10,
+  "missing_archived_programs": 1,
+  "plan_sha256": "f22f67f1da211ac96842879707ba0b288d3a25ed17f59f33f7d59b74915468fb",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_commit": "7b7063fa509dae1108180b69d8c29fe9d000ec4f",
+  "purpose": "archived program and pinned Native evaluator agreement",
+  "references_passed_across_main_arms": 30,
+  "registration_sha256": "5442a826fb1f4e4f64274e813f70e63de9116b341d1ad2e786680703e9b3610a",
+  "schema": "graybench_qtestbench_current_native_verified_v1",
+  "separately_verified_checker_only_judgments": 28,
+  "state": "verified",
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ],
+  "verified_receipt_sha256": "820f3721c70f28ebfec2b266fdcf852e2ebe0a08e2a60223394a2d6bede29796"
+}

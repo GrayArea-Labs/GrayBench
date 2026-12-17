@@ -1,0 +1,47 @@
+{
+  "schema": "graybench_portable_protected_review_verification_v1",
+  "date": "2026-12-08",
+  "engine_commit": "2496e1679c26ef61326a48fbd6983c5389cda1f2",
+  "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "portable_archive": {
+    "bytes": 17442136,
+    "sha256": "413a0ae28b29dda77495064be85b15978b66b01905ffdb1bfc87b8be8ca0ae2f",
+    "files": 515,
+    "manifest_sha256": "94d8ac20a6bbaa49df4a242cd6a7aefcd00a08b36e270987bc4830ac42dc5e90"
+  },
+  "verification_platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "byte_identical_verification": true,
+  "verified_after_fresh_extraction": true,
+  "verification": {
+    "archive_files_verified": 515,
+    "archive_sha256": "413a0ae28b29dda77495064be85b15978b66b01905ffdb1bfc87b8be8ca0ae2f",
+    "candidate_executions": 0,
+    "control_matches": 572,
+    "model_requests": 0,
+    "reference_matrix_sha256": "55881889e0c370d4ec6a1f71fa8938d2857b19002569098a686d05df207c7eb7",
+    "reference_summary_sha256": "4f282c3726e65c914d7b5a98c1be9183b669804a30147b7958652b331a4a3392",
+    "signed_approvals": 0,
+    "task2_target_sha256": "636e91ecbec8effe19b0d03bcc7733de84232bde7b4b1ffb88b70a65ce3b7144",
+    "task82_target_sha256": "50d5821a4120a8978287a57e50af49ff7c997ef68d41dd686e213f3ef07604b0"
+  },
+  "offline_cards": 286,
+  "reference_controls_by_suite": {
+    "normal": 286,
+    "hard": 286
+  },
+  "initial_review_targets": {
+    "bell_state_value": [
+      "normal/qiskitHumanEval/2",
+      "hard/qiskitHumanEval/2"
+    ],
+    "qpy_file_artifact": [
+      "normal/qiskitHumanEval/82",
+      "hard/qiskitHumanEval/82"
+    ]
+  },
+  "publication_eligible": false,
+  "windows_locked_module_entrypoint_verified": true
+}

@@ -3,9 +3,9 @@
 import ast
 import hashlib
 
-from graybench.contracts import ExtractionPolicy
+from graybench.contracts import ExtractionPolicy, NativeNamespacePolicy
 from graybench.datasets import JudgeTask
-from graybench.extraction import Extracted, extract
+from graybench.extraction import Extracted, extract, public_prompt_prefix
 
 
 def check_test_shape(task: JudgeTask) -> None:
@@ -38,7 +38,13 @@ def check_test_shape(task: JudgeTask) -> None:
             raise ValueError("Pinned hard check must invoke the declared entry point once")
 
 
-def native_payload(task: JudgeTask, completion: str, extraction: ExtractionPolicy) -> dict:
+def native_payload(
+    task: JudgeTask,
+    completion: str,
+    extraction: ExtractionPolicy,
+    *,
+    namespace_policy: NativeNamespacePolicy = "shared_globals_v1",
+) -> dict:
     """Prepare exact candidate/test bytes; never include a canonical solution."""
     check_test_shape(task)
     try:
@@ -63,6 +69,11 @@ def native_payload(task: JudgeTask, completion: str, extraction: ExtractionPolic
         result["completion_digest_encoding"] = digest_encoding
     if extracted.error:
         return {**result, "extraction_error": extracted.error}
+    if namespace_policy == "separate_globals_v1":
+        result["namespace_policy"] = namespace_policy
+        result["test_prefix"] = (
+            public_prompt_prefix(task.public) if task.public.suite == "normal" else ""
+        )
     return {
         **result,
         "code": extracted.code,

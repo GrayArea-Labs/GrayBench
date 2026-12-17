@@ -1,0 +1,89 @@
+{
+  "frozen_requests_checked": 572,
+  "frozen_runs": {
+    "astra-hard": {
+      "adapter": "openai-responses",
+      "generation_settings": {
+        "max_output_tokens": 32768,
+        "reasoning": {
+          "effort": "high"
+        },
+        "store": false,
+        "stream": false
+      },
+      "model": "gpt-6.2-astra",
+      "public_task_digests_sha256": "0b8d59606e2d311bf9ad4fc3c25f2dcf1d20806e2830e6225ade169af75088ce",
+      "request_path": "/responses",
+      "requests": 143,
+      "sampling_values_sent": false,
+      "source_registration_digest": "56ca840c44b460f153ebc474437e33913ef6644e6687c3800d3308c3e7499163",
+      "system_prompt_added": false,
+      "task_text_matches_exact_wire_input": true,
+      "tools_requested": false,
+      "wire_body_digests_sha256": "a6baf5d4725150707350669b8b2649bee44a7cde842aeba1c7bcf6592e498d5c"
+    },
+    "astra-normal": {
+      "adapter": "openai-responses",
+      "generation_settings": {
+        "max_output_tokens": 32768,
+        "reasoning": {
+          "effort": "high"
+        },
+        "store": false,
+        "stream": false
+      },
+      "model": "gpt-6.2-astra",
+      "public_task_digests_sha256": "ce5207a0941b2af122459117c628402a1c2f2c083d9420711ac7b1a2ab531a4d",
+      "request_path": "/responses",
+      "requests": 143,
+      "sampling_values_sent": false,
+      "source_registration_digest": "2598bd85099a9136459bf07bdfd59599064de7fc4183d39ebc9f3fa82666be7c",
+      "system_prompt_added": false,
+      "task_text_matches_exact_wire_input": true,
+      "tools_requested": false,
+      "wire_body_digests_sha256": "5045c7c0d33c499d1a83758807877c80e4ea914da28a27ec109f7224f9f66116"
+    },
+    "fable-hard": {
+      "adapter": "anthropic-messages",
+      "generation_settings": {
+        "max_tokens": 32768
+      },
+      "model": "claude-fable-5-2",
+      "public_task_digests_sha256": "0b8d59606e2d311bf9ad4fc3c25f2dcf1d20806e2830e6225ade169af75088ce",
+      "request_path": "/messages",
+      "requests": 143,
+      "sampling_values_sent": false,
+      "source_registration_digest": "8a495eb742f38c8dbf5c49d551f4ce51aa3c55230da3612bbb3ee897808c8154",
+      "system_prompt_added": false,
+      "task_text_matches_exact_wire_input": true,
+      "tools_requested": false,
+      "wire_body_digests_sha256": "a12ae24ebbd35822e1c05ebd2709013e248c8678ab38a868a0efbf27c66f2c7d"
+    },
+    "fable-normal": {
+      "adapter": "anthropic-messages",
+      "generation_settings": {
+        "max_tokens": 32768
+      },
+      "model": "claude-fable-5-2",
+      "public_task_digests_sha256": "ce5207a0941b2af122459117c628402a1c2f2c083d9420711ac7b1a2ab531a4d",
+      "request_path": "/messages",
+      "requests": 143,
+      "sampling_values_sent": false,
+      "source_registration_digest": "50484f6148aefd86efca4886f5993e52d942b015cd1cf28e946541958d88bb25",
+      "system_prompt_added": false,
+      "task_text_matches_exact_wire_input": true,
+      "tools_requested": false,
+      "wire_body_digests_sha256": "8d54a3423b34fafab9164c4a373de429f671adfb4d82cc3529c1cf4a343904e9"
+    }
+  },
+  "interpretation": "Numeric output limits match. The applied reasoning options are provider-specific.",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_matched_frontier_request_settings_v1",
+  "scope": "Archived Astra Normal responses and the registered Astra Hard, Fable Normal, and Fable Hard batches",
+  "source_engine_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

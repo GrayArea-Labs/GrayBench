@@ -1,0 +1,78 @@
+{
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "hard_pair_sha256": "f8cbfdbaca9345242ec476fe552b6218f483eec508d2c371e7e4db1ea92d9e9e",
+  "independent_preparation_check": {
+    "hard_pair_sha256": "f8cbfdbaca9345242ec476fe552b6218f483eec508d2c371e7e4db1ea92d9e9e",
+    "prepared_request_counts": {
+      "astra-hard": 143,
+      "fable-hard": 143,
+      "fable-normal": 143
+    },
+    "provider_requests": 0,
+    "total_prepared_requests": 429,
+    "verified_on": "Windows"
+  },
+  "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "request_delta": "Only adapter_code_digest changed in the archived prepared request comparison.",
+  "runs": {
+    "astra-hard": {
+      "adapter": "openai-responses",
+      "controls_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+      "frozen_request_matches": 143,
+      "judge_digest": "faa315c38352c78c6a1197115def441795139e73d9a4d40a557ff73a62c112ba",
+      "ledger_chain_head": "a1ef4fe9786629b3a0837850b4674e9742359f34be9aa1db68daaa31a6fd855b",
+      "model": "gpt-6.2-astra",
+      "planned_controls_per_phase": 286,
+      "requests_with_new_adapter_source_digest": 143,
+      "roster_digest": "2dbbb2c8b08c8f753b655a832e03c0ef10efd7bae06410d90d60f28209d685dd",
+      "run_id": "c34012ae6e4d402685480f2a54007924",
+      "setup_sha256": "52f4753445ea628c622d8463ab3d4223ebd6753b4d05f6afd49c48c99f834f49",
+      "shards": [
+        48,
+        48,
+        47
+      ]
+    },
+    "fable-hard": {
+      "adapter": "anthropic-messages",
+      "controls_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+      "frozen_request_matches": 143,
+      "judge_digest": "faa315c38352c78c6a1197115def441795139e73d9a4d40a557ff73a62c112ba",
+      "ledger_chain_head": "d055e84665f33c4109f1b0b8f1a306fe43d40b592ba87ebdd3cc0ccdba5d15eb",
+      "model": "claude-fable-5-2",
+      "planned_controls_per_phase": 286,
+      "requests_with_new_adapter_source_digest": 143,
+      "roster_digest": "a759b87321e9b27fa876217b5e9df85b903cece8801e811617d7a5a27a575a8e",
+      "run_id": "36bffc531ccf4119accf0a19798652bc",
+      "setup_sha256": "71a82b7486a4091036b3c177fa834345293d9e360fb6b665427beea325170bf0",
+      "shards": [
+        48,
+        48,
+        47
+      ]
+    },
+    "fable-normal": {
+      "adapter": "anthropic-messages",
+      "controls_sha256": "f96e526fe029d052feec57f1fb11debde0e2cbc99bede0a88a9bde75608f8d66",
+      "frozen_request_matches": 143,
+      "judge_digest": "0ccb0ef21520761f5b10b96e43b2fb290e582b1d67bab817ec7b4211c390b77b",
+      "ledger_chain_head": "c7dbff50660d87ed7cc6335f22245184985e9ff5c330e60e736c05680563330b",
+      "model": "claude-fable-5-2",
+      "planned_controls_per_phase": 286,
+      "requests_with_new_adapter_source_digest": 143,
+      "roster_digest": "52e0cfc87827c527d852bcd3f579f87e12cb0bcac58bf27a4b8eac626627004d",
+      "run_id": "19d332d69b2344cca923f3902c0edf9b",
+      "setup_sha256": "01024e9ff3544d6e264158f9560aef6c461aed530a4e857cf64b326e86784e1b",
+      "shards": [
+        48,
+        48,
+        47
+      ]
+    }
+  },
+  "schema": "graybench_openai_anthropic_protected_registration_v1",
+  "state": "preregistered"
+}

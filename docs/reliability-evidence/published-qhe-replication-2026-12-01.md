@@ -189,8 +189,14 @@ with that direct entry-point call in either suite.
 
 I replayed those 46 candidates in the pinned image with identical
 candidate and test bytes. The shared-namespace worker passed all 46.
-Giving the test function a separate globals dictionary reproduced the
-published error on all 46. The five Gemini 3.6 Flash payload hashes match
+Giving the test `exec` call distinct globals and locals mappings
+reproduced the published error on all 46. GrayBench's supported
+separate-globals mode gives the checker a single namespace of its own
+and binds the submitted function in it. In a follow-up pilot, the
+supported mode passed all five Gemini answers on Task 125. The split
+`exec` diagnostic reproduced their errors and also broke three answers
+that passed in the paper.
+[Namespace pilot](published-baseline-audit.md#two-checker-namespace-conditions-on-the-masked-image) The five Gemini 3.6 Flash payload hashes match
 the five task 125 records in the combined Hard discrepancy audit. Together
 with the 48 dependency cases, this accounts for all 53 published error
 signatures in controlled replays.
@@ -358,6 +364,15 @@ same dependency-removal image and no-check worker as the Gemini experiment.
 Linux executed 715 isolated calls, and Linux and Windows verified the
 plan and receipts. No model API calls were made.
 [Gemma joint replay](artifacts/published-qhe-replication-2026-12-01/gemma-normal-joint-invocation-replay.json)
+
+The December 8 follow-up checked the public leaderboard branch and its
+complete Git tree. The branch still points to the revision used in this
+replay. Its `scoring_v2` code documents the QuanBench-117 replay, while
+the preprint describes later release of the original experiment scripts.
+The exact Gemma label match remains evidence for the diagnostic condition.
+Historical attribution requires the original Qiskit HumanEval runner
+and its environment. [Public source tree](https://github.com/QSCSoftwareEcosystem/quantum-leaderboard/tree/1c4a349094524b15e99171fa57c10a05d09e3f71) ·
+[Preprint reproducibility statement](https://arxiv.org/html/2610.28678v1)
 
 ```sh
 python docs/reliability-evidence/replay_qhe_normal_invocation.py verify \
@@ -555,6 +570,64 @@ cleared that import. Six still failed during loading, ten failed after
 reaching the tests and eight passed. The worker, candidate code and
 test bytes stayed fixed across both runtime conditions.
 [SDK version replay](artifacts/native-loading-sdk-replay-2026-12-01/README.md)
+
+## Claude Fable 5.1 on matched Normal tasks
+
+The published export contains five saved code answers for each of 127
+offline Normal tasks whose public prompt text and entry point match the
+GrayBench dataset. The paper recorded **494/635 passes (77.80%)** on those
+answers. GrayBench’s pinned Native evaluator recorded **539/635 (84.88%)**.
+Linux executed the saved code and Windows reproduced the report from the
+archived evidence. This replay made zero model requests.
+[Matched replay and test-source receipt](artifacts/published-fable-5-1-matched-normal-2026-12-07.json)
+
+| Relationship between released and pinned tests | Answers | Published passes | GrayBench passes | Gained passes | Lost passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Identical test bytes | 55 | 45 | 45 | 5 | 5 |
+| Only assertion messages differ in the parsed test source | 540 | 409 | 464 | 115 | 60 |
+| Other changes in the parsed test source | 40 | 40 | 30 | 0 | 10 |
+
+The matching counts in the first row conceal ten verdict changes. The five
+published Task 96 answers logged a missing `qiskit_ibm_runtime` import, then
+passed in GrayBench's pinned environment. The five Task 138 answers were
+recorded as passes in the released outcomes. The pinned test rejected all
+five for returning 100 density matrices where it expected 10. Those two
+tasks have identical test bytes across the releases. The historical cause
+of the Task 138 verdicts remains unresolved.
+
+Task 138's prompt gives no list length. Its Native test requires exactly ten
+matrices at three tolerances. A paired diagnostic reran all five saved
+answers with the original test and with only the length check changed to
+require a nonempty list. All five failed the original test, returning 98
+or 100 matrices where ten were expected. With the diagnostic check, one
+answer passed and four returned an empty list at a tested tolerance. The
+diagnostic used the same pinned sandbox and made zero model requests. The
+reported scores still use the original Native test.
+[Cardinality diagnostic](artifacts/fable-5-1-task138-cardinality-diagnostic-2026-12-07.json) ·
+[Task 138 oracle review](task137-138-density-oracle-review.md)
+
+## Claude Fable 5.1 on matched Hard tasks
+
+The published prompt and entry point match 133 of the 143 offline Hard
+tasks. The paper recorded **409/665 passes (61.50%)** on the five saved
+answers per matched task. GrayBench recorded **438/665 (65.86%)** on the
+same answers, a difference of **4.36 percentage points**. The replay resumed
+from its validated evidence prefix after the Linux host restarted. Windows
+independently verified the complete evidence. The replay made zero model
+requests.
+[Matched Hard replay receipt](artifacts/published-fable-5-1-matched-hard-2026-12-07.json)
+
+| Relationship between released and pinned tests | Answers | Published passes | GrayBench passes | Gained passes | Lost passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Identical test bytes | 55 | 33 | 33 | 0 | 0 |
+| Only assertion messages differ in the parsed test source | 555 | 354 | 378 | 39 | 15 |
+| Other changes in the parsed test source | 55 | 22 | 27 | 10 | 5 |
+
+All 55 verdicts agreed on tasks with identical test bytes. Of the 69
+disagreements, 54 occurred where the tests' parsed source differed only
+in assertion message expressions. This comparison measures agreement on
+saved answers and leaves the contribution of the historical SDK, code
+assembly, and runner unresolved.
 
 ## Reproduce the audit
 

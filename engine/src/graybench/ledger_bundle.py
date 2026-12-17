@@ -185,7 +185,8 @@ def _result(manifest, raw, anchor):
         **({"batch_rosters": manifest["batch_rosters"]} if "batch_rosters" in manifest else {}),
         **(
             {"batch_judgments": manifest["batch_judgments"]}
-            if "batch_judgments" in manifest else {}
+            if "batch_judgments" in manifest
+            else {}
         ),
         "integrity": "verified",
         "external_anchor": "matched_manifest_digest" if anchor is not None else "not_checked",

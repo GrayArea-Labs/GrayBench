@@ -40,3 +40,24 @@ These authored controls are public and do not constitute an unseen holdout or
 independent Qiskit review. The task card remains pending, release eligibility
 is false, and no protected model score follows. Admission needs separate domain
 review, frozen case review, and independent reproduction.
+
+## Review controls on the current Protected judge
+
+The December 8 replay bound all 18 controls to the exact current Normal
+and Hard judge digests. Ten reused the previous study's authored code.
+Eight added an independent Qiskit construction, a normalized product
+state, and two amplitudes that bracket the stated tolerance.
+
+Each suite accepted a Qiskit construction and both legitimate global
+phases. Each rejected the relative-phase change, normalized product
+state, and unnormalized state. Missing an amplitude pair produced a
+candidate error. With the other components held fixed, changing a zero
+amplitude to 5 × 10⁻¹¹ passed and changing it to 2 × 10⁻¹⁰ failed. The
+public absolute tolerance is 1 × 10⁻¹⁰.
+
+Windows verified all 18 Linux judgments and recreated ten unsigned
+requirement links. The two Task 2 notes connect the upstream
+wrong-amplitude finding to the current host-side value check. The
+focused review packet preserves the base task and judge identities.
+Independent assessment remains pending.
+[Current Task 2 review receipt](artifacts/protected-task2-current-value-review-2026-12-08.json)

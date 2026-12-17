@@ -1,0 +1,29 @@
+{
+  "adapter": "ollama-completion",
+  "engine_source_digest": "b0c2d551136a3450d696423aec887273e8389c0126a4177a0b7415e97bbb13b6",
+  "evidence_scope": "loopback HTTP and real pinned Qiskit sandbox, authored suffixes",
+  "generation_path": "/api/generate",
+  "hosted_generation_requests": 0,
+  "junit_sha256": {
+    "historical-fixture-recheck.xml": "7018a51a2f227102a02a935f5b3cd7f80023f6696ae54a0dea6d7369cf990bb7",
+    "raw-completion-regression.xml": "d43a70ed3c3f0c7ddec9f4b69415e473d9f4d1f9368a2e82e831f8375df85a42"
+  },
+  "linux_regression": {
+    "initial_missing_fixture_failure": "test_historical_comparison_plan_identity_remains_readable",
+    "passed": 194,
+    "passed_after_fixture_restoration": 1
+  },
+  "live_model_generation_requests": 0,
+  "native_extraction": "exact_prompt_suffix_v1",
+  "observed_native_outcomes": [
+    "pass",
+    "fail"
+  ],
+  "publication_eligible": false,
+  "python": "3.12.14",
+  "test_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "windows_regression": {
+    "passed": 192,
+    "skipped": 2
+  }
+}

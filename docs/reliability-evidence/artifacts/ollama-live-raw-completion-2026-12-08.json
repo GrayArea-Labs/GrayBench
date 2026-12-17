@@ -1,0 +1,56 @@
+{
+  "adapter": "ollama-completion",
+  "answer_sha256": "2aa543a93c8b31c6abac6cd83a72f89ec1b67c1c9d2b0db534dcac1227d33570",
+  "bundle_sha256": "6da6033ec631abcd1f2dbf7d5de545dacd15de5d9d592594abccfed4e75f61f4",
+  "engine_source_digest": "9e6fdad995ef7c6c41b87b5b1ab74284208c649c4a346d836abae29813ae5532",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "executed_source_line_endings": {
+    "difference_from_git": [
+      "providers.py"
+    ],
+    "linux_grading_used_exact_windows_dispatch_source": true,
+    "same_source_after_crlf_normalization": true
+  },
+  "execution_platform": "Linux",
+  "extraction": "exact_prompt_suffix_v1",
+  "extraction_method": "exact_prompt_suffix_v1",
+  "finish_reason": "length",
+  "hosted_generation_requests": 0,
+  "judgment": "fail",
+  "ledger_verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "local_generation_requests": 1,
+  "model": "qwen3:8b",
+  "observed_ollama_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "offline_provider_requests": 0,
+  "ollama_version": "0.40.21",
+  "public_prompt_sha256": "203b6287035f57a6e0953d19c49460d41524f501b2826baca32264bc8d4e70fc",
+  "publication_eligible": false,
+  "request_content_sha256": "9d5f154d43a38e1a76dbc02e6d4a3734e40ea7741abb68f649b64a0137e4f204",
+  "request_settings": {
+    "keep_alive": "45s",
+    "num_ctx": 1024,
+    "num_gpu": 0,
+    "num_predict": 32,
+    "num_thread": 4,
+    "seed": 42,
+    "temperature": 0,
+    "think": false
+  },
+  "run_id": "d48d79d6710342a9999af0ffa3fba6ea",
+  "runtime_size_vram_bytes": 0,
+  "scope": "one-task development verification of local raw completion",
+  "sealed_manifest_sha256": "d2a6719bf8f8ec6652354c8c381bd20e44e8ec6f70ce06f012a976f13ef9e075",
+  "source_digest": "9e6fdad995ef7c6c41b87b5b1ab74284208c649c4a346d836abae29813ae5532",
+  "staged_git_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "task": "normal/qiskitHumanEval/0",
+  "usage": {
+    "eval_count": 32,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 40
+  },
+  "worker_exception": "AssertionError",
+  "worker_phase": "test"
+}

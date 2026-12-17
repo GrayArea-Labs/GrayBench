@@ -1,0 +1,132 @@
+{
+  "actual_sandbox_executions": 78,
+  "archive_verification_platform": "Windows",
+  "candidate_judgment_records": 40,
+  "checker_control_records": {
+    "closing_expected": 20,
+    "closing_observed": 20,
+    "opening_expected": 20,
+    "opening_observed": 20
+  },
+  "checker_effects_by_parser": {
+    "archived_extracted": {
+      "by_checker_difference": {
+        "assertion_messages": {
+          "pairs": 2,
+          "pass->pass": 2
+        },
+        "different_test_ast": {
+          "different_outcomes": 2,
+          "different_pass_status": 2,
+          "pairs": 2,
+          "pass->fail": 2
+        },
+        "identical_test_bytes": {
+          "candidate_error->candidate_error": 5,
+          "fail->fail": 1,
+          "pairs": 6
+        }
+      },
+      "total": {
+        "candidate_error->candidate_error": 5,
+        "different_outcomes": 2,
+        "different_pass_status": 2,
+        "fail->fail": 1,
+        "pairs": 10,
+        "pass->fail": 2,
+        "pass->pass": 2
+      }
+    },
+    "current_extractor": {
+      "by_checker_difference": {
+        "assertion_messages": {
+          "pairs": 2,
+          "pass->pass": 2
+        },
+        "different_test_ast": {
+          "different_outcomes": 2,
+          "different_pass_status": 2,
+          "pairs": 2,
+          "pass->fail": 2
+        },
+        "identical_test_bytes": {
+          "candidate_error->candidate_error": 5,
+          "fail->fail": 1,
+          "pairs": 6
+        }
+      },
+      "total": {
+        "candidate_error->candidate_error": 5,
+        "different_outcomes": 2,
+        "different_pass_status": 2,
+        "fail->fail": 1,
+        "pairs": 10,
+        "pass->fail": 2,
+        "pass->pass": 2
+      }
+    }
+  },
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "events_sha256": "c0b68d9dee6cb1cc8e90343923d7aa978afaf07665aa42df64267c0ebb17c68a",
+  "gate_passed": true,
+  "holds": {},
+  "mode": "pilot",
+  "parser_effects_by_checker": {
+    "current": {
+      "candidate_error->candidate_error": 5,
+      "different_execution_stage": 1,
+      "fail->fail": 3,
+      "pairs": 10,
+      "pass->pass": 2
+    },
+    "pre_february": {
+      "candidate_error->candidate_error": 5,
+      "different_execution_stage": 1,
+      "fail->fail": 1,
+      "pairs": 10,
+      "pass->pass": 4
+    }
+  },
+  "plan_sha256": "d668e27514c3e0aaf6caeae25eb0ebf1ef6c3839dc3ec23c30c2613ad3f801de",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "registered_execution_slots": 60,
+  "sandbox_platform": "Linux",
+  "schema": "graybench_february_qwen_independent_paired_replay_verification_v1",
+  "state": "finished",
+  "tasks": 5,
+  "terminal_sha256": "6c7f11faff72ebbe23c15e63d4cdd36c4b2c3864563478b090d773a39f138d09",
+  "verdicts_per_condition": {
+    "current/archived_extracted": {
+      "candidate_error": 5,
+      "fail": 3,
+      "pass": 2
+    },
+    "current/current_extractor": {
+      "candidate_error": 5,
+      "fail": 3,
+      "pass": 2
+    },
+    "pre_february/archived_extracted": {
+      "candidate_error": 5,
+      "fail": 1,
+      "pass": 4
+    },
+    "pre_february/current_extractor": {
+      "candidate_error": 5,
+      "fail": 1,
+      "pass": 4
+    }
+  },
+  "verified_event_chain": "01e69daa545154ff800d4ad3ea3943fd9e0768ec3b7d019308b06f6af4ffdfc3",
+  "task9_checker_change": {
+    "task_id": "qiskitHumanEval/9",
+    "saved_answers": 2,
+    "distinct_archived_programs": 1,
+    "archived_code_sha256": "8c40915a3b738ee15dd6143baad5a4e7d16b32e41f28e535bf31752fc3c7416a",
+    "previous_checker": "pass",
+    "current_checker": "fail",
+    "assertion": "requires_at_least_one_barrier"
+  }
+}

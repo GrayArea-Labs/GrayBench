@@ -1,0 +1,91 @@
+{
+  "candidate_executions_by_verifier": 0,
+  "comparisons_by_original_answer_source": {
+    "native": {
+      "both_recorded_code_hashes": 130,
+      "fixed_answer_transitions": {
+        "fail -> candidate_error": 8,
+        "fail -> fail": 8,
+        "fail -> pass": 4,
+        "fail -> unsupported": 1,
+        "pass -> candidate_error": 35,
+        "pass -> fail": 13,
+        "pass -> pass": 71,
+        "pass -> unsupported": 3
+      },
+      "matching_recorded_code_hashes": 130,
+      "original_same_track_outcomes": {
+        "fail": 21,
+        "pass": 122
+      }
+    },
+    "protected": {
+      "both_recorded_code_hashes": 130,
+      "fixed_answer_transitions": {
+        "candidate_error -> candidate_error": 1,
+        "fail -> candidate_error": 1,
+        "fail -> fail": 2,
+        "fail -> pass": 1,
+        "pass -> candidate_error": 6,
+        "pass -> fail": 45,
+        "pass -> pass": 87
+      },
+      "matching_recorded_code_hashes": 129,
+      "original_same_track_outcomes": {
+        "candidate_error": 1,
+        "fail": 4,
+        "pass": 138
+      }
+    }
+  },
+  "cross_track_by_receiving_judge": {
+    "native": {
+      "answer_source": "protected",
+      "evidence_sha256": "eb52a217f68637058abc3ff58981edef412510297e68dcafc6dc5e06d3ecf671",
+      "judge_digest": "194055af21aad8b4377144bf72328d861210085bfb7a211eee2832238c84963b",
+      "judged_tasks": 143,
+      "outcomes": {
+        "candidate_error": 8,
+        "fail": 47,
+        "pass": 88
+      },
+      "result_sha256": "05825a430c8406973b7ec1fdc9851006458319aa950b9c1923f0bea63f105b69",
+      "state": "verified",
+      "unsupported": {}
+    },
+    "protected": {
+      "answer_source": "native",
+      "evidence_sha256": "55d18017a3fbdff05af3c4f460038c0687fa07e90e16de5e2042615c0550f7dd",
+      "judge_digest": "0da0d7534acb4b483d4775eeea602cb378b14f61eac6f322b80972a3f56fc4d2",
+      "judged_tasks": 143,
+      "outcomes": {
+        "candidate_error": 43,
+        "fail": 21,
+        "pass": 75,
+        "unsupported": 4
+      },
+      "result_sha256": "11468fc47ecc8c600956ec00767a26cd586cc6d137fc8e5e69910064f9b0c120",
+      "state": "held_unscored",
+      "unsupported": {
+        "normal/qiskitHumanEval/119": "WireError: Unsupported graph object: CDKMRippleCarryAdder",
+        "normal/qiskitHumanEval/148": "WireError: Exception metadata or class requires a further graph capability",
+        "normal/qiskitHumanEval/17": "WireError: Exception metadata or class requires a further graph capability",
+        "normal/qiskitHumanEval/35": "WireError: Unsupported graph object: LocalRuntimeJob"
+      }
+    }
+  },
+  "execution_host": "Linux",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "purpose": "fixed-answer compatibility across two distinct benchmark protocols",
+  "registration_sha256": "d0b3c8d7ceb578fbbe73ff474feabc2e93fe677c37c2e46a0a2954623d2893f1",
+  "schema": "graybench_astra_normal_cross_track_verified_evidence_v1",
+  "state": "complete_evidence_with_held_protected_cell",
+  "task_count_per_arm": 143,
+  "total_verified_judgments": 286,
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ],
+  "windows_verifier_sha256": "05b008b10ad2104afff5a306e44f694754845a648549d69cff39abfccb96f59d"
+}

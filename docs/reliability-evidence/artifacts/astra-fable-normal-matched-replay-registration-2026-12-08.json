@@ -1,0 +1,36 @@
+{
+  "comparison_scope": "A retrospective comparison of saved Astra answers and new Fable answers on the same Protected Normal evaluator.",
+  "fable_setup_sha256": "01024e9ff3544d6e264158f9560aef6c461aed530a4e857cf64b326e86784e1b",
+  "hashed_public_population": "ce5207a0941b2af122459117c628402a1c2f2c083d9420711ac7b1a2ab531a4d",
+  "matched_judge_digest": "0ccb0ef21520761f5b10b96e43b2fb290e582b1d67bab817ec7b4211c390b77b",
+  "matched_provider_run": "fable-normal",
+  "matched_public_task_hashes": 143,
+  "matched_runtime_digest": "0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "model": "gpt-6.2-astra",
+  "original_bundle_manifest_sha256": "8cb255d42db20c0a11abbe3e156b345f87c80cafcdb0cd546bdcdf68856b29f1",
+  "original_ledger_sha256": "326e9432777ea39cba6183b77999a262fbfbe428814136ad5bc9ab39f93c320b",
+  "original_run_id": "685a634fa0d64b44b7d77a67a823bbeb",
+  "planned_analysis": {
+    "confidence": 0.95,
+    "family_bootstrap_resamples": 10000,
+    "paired_tasks": 143,
+    "seed": 20261208
+  },
+  "planned_saved_answers": 143,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "replay_plan_sha256": "f7393e53040ee86e698ee216d725ef9d86e6ea101082cbc8ab25d3fa9aec5b58",
+  "schema": "graybench_astra_fable_normal_saved_answer_comparison_preflight_v1",
+  "source_chain_head": "97f5328e6f98f82dec6634e8fdbb245e75c3fdc04815da2a32ccba4124c9e1d9",
+  "source_engine_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "source_import_digest": "d5937c2995c3f210e68d3e65de3b798c6bcd065c2f2ba73464c432bf3bbea6b5",
+  "state": "registered_pending_normal_opening_controls",
+  "target_setup_sha256": "f9c6831a615b57979f8845bdc1e7ed48edbba5dc728faa26d0233d0285375509",
+  "windows_verification": {
+    "matched_public_tasks": 143,
+    "planned_saved_answers": 143,
+    "provider_requests": 0,
+    "rebuild_plan_sha256": "f7393e53040ee86e698ee216d725ef9d86e6ea101082cbc8ab25d3fa9aec5b58",
+    "verified_on": "Windows"
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "diagnostic_runner_sha256": "81f91d8d596fd839c27e7164b2903e6e68d0cf99d189f25600459cb8a6a1429b",
+  "groups": {
+    "opus": {
+      "changed": [],
+      "error_classes": {
+        "AttributeError": 5,
+        "CircuitError": 1,
+        "ImportError": 2,
+        "NameError": 42,
+        "TypeError": 5,
+        "unclassified": 3,
+        "zero_argument_wrapper_call": 53
+      },
+      "same_outcome": 111,
+      "same_stderr_sha256": 111
+    },
+    "reference": {
+      "changed": [],
+      "error_classes": {
+        "AssertionError": 2,
+        "NameError": 2,
+        "TypeError": 1
+      },
+      "same_outcome": 5,
+      "same_stderr_sha256": 5
+    }
+  },
+  "plan_sha256": "670ad80c04fb51bdd538a6a10d694b2c5cd3cbac79cb6713952f3444169b82a8",
+  "provider_requests": 0,
+  "records": [
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_0",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_2",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_3",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_6",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_8",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_9",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_10",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_11",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_12",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_13",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_16",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_17",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_18",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_19",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_20",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_21",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_22",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_24",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_25",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_26",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_27",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_28",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_29",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_30",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_33",
+      "error_class": "TypeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_35",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_36",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_37",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_38",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_39",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_40",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_41",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_42",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_45",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_46",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_48",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_49",
+      "error_class": "unclassified",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_50",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_51",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_52",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_53",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_54",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_55",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_56",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_62",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_63",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_64",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_65",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_66",
+      "error_class": "AttributeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_68",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_72",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_73",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_74",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_75",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_76",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_77",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_78",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_79",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_80",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_81",
+      "error_class": "unclassified",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_82",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_83",
+      "error_class": "TypeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_85",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_86",
+      "error_class": "AttributeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_88",
+      "error_class": "CircuitError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_89",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_91",
+      "error_class": "AttributeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_92",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_93",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_94",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_95",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_96",
+      "error_class": "unclassified",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_99",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_100",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_103",
+      "error_class": "ImportError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_105",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_106",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_107",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_108",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_110",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_112",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_113",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_114",
+      "error_class": "AttributeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_115",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_116",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_117",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_118",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_119",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_120",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_123",
+      "error_class": "ImportError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_124",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_125",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_128",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_130",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_131",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_132",
+      "error_class": "AttributeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_135",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_136",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_137",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_138",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_139",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_140",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_141",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_142",
+      "error_class": "TypeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_143",
+      "error_class": "TypeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_144",
+      "error_class": "TypeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_145",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_147",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_148",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_149",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "claude-opus-4-7/qiskitHumanEval_150",
+      "error_class": "zero_argument_wrapper_call",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "reference/qiskitHumanEval_9",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "reference/qiskitHumanEval_41",
+      "error_class": "AssertionError",
+      "repeat_outcome": "assertion_failure",
+      "same_stderr_sha256": true,
+      "source_outcome": "assertion_failure"
+    },
+    {
+      "case": "reference/qiskitHumanEval_71",
+      "error_class": "AssertionError",
+      "repeat_outcome": "assertion_failure",
+      "same_stderr_sha256": true,
+      "source_outcome": "assertion_failure"
+    },
+    {
+      "case": "reference/qiskitHumanEval_104",
+      "error_class": "NameError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    },
+    {
+      "case": "reference/qiskitHumanEval_112",
+      "error_class": "TypeError",
+      "repeat_outcome": "execution_error",
+      "same_stderr_sha256": true,
+      "source_outcome": "execution_error"
+    }
+  ],
+  "repeated_executions": 116,
+  "schema": "graybench_polystacks_invocation_error_attribution_v1",
+  "source_verdicts_sha256": "3e7aa86994a90dea7292c81396d28ee4da8813bc0382b9bd05c280906505f56d"
+}

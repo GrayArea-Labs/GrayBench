@@ -186,6 +186,8 @@ def test_startup_recovery_keeps_a_single_payload_release(authored_worker, cleanu
     assert len(launches) == 2
     first, second = launches
     assert first["name"] != second["name"]
+    assert all("--rm" not in launch["command"] for launch in launches)
+    assert outcome.evidence["manifest"]["container_cleanup_policy"] == "host_managed_removal_v1"
     assert cleanups == [first["name"], second["name"]]
     assert "payload" not in first
     assert second["released_after_marker"]
@@ -221,6 +223,7 @@ def test_startup_recovery_stops_after_unverified_cleanup_or_one_recheck(authored
     [
         ((0, "removed"), "raise ValueError(n)", "candidate_error"),
         ((0, "timeout"), "return n", "infrastructure_error"),
+        ((0, "unverified"), "return n", "infrastructure_error"),
     ],
     indirect=["authored_worker"],
 )
@@ -546,6 +549,13 @@ def test_frozen_judgment_rejects_changed_case_receipt(authored_worker, extractio
             "infrastructure_error", partial, judgment.judge_digest, completion=completion
         )
     if case_execution == STARTUP_RECOVERY:
+        altered_cleanup = copy.deepcopy(judgment.evidence)
+        capture = altered_cleanup["candidate_execution"]["case_receipts"][0]["capture"]
+        capture["worker_cleanup"] = "unverified"
+        with pytest.raises(ValueError, match="worker cleanup"):
+            validate_judgment_result(
+                "pass", altered_cleanup, judgment.judge_digest, completion=completion
+            )
         for field, value in (
             ("payload_writer_started", True),
             ("worker_cleanup", "unverified"),

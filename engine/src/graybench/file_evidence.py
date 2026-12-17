@@ -10,6 +10,12 @@ FILE_EVIDENCE_FIELD = "file_evidence_policy"
 FILE_EVIDENCE = "bound-qpy-artifact-v1"
 FILE_NAME = "bell.qpy"
 ORACLE_ID = "task82-bell-file-state-v1"
+FILE_HEADER_POLICIES = {
+    "task82-file-semantic-v1": None,
+    "task82-file-semantic-v2": "qpy-six-byte-magic-v1",
+    "task82-file-semantic-v3": "qpy-required-file-header-v1",
+}
+FILE_RECIPES = frozenset(FILE_HEADER_POLICIES)
 HASH = re.compile(r"[0-9a-f]{64}")
 ARTIFACT_PHASES = {"artifact_captured", "artifact_header", "parser", "oracle"}
 PHASE_OUTCOMES = {
@@ -25,6 +31,21 @@ PHASE_OUTCOMES = {
 
 def _digest(value):
     return type(value) is str and HASH.fullmatch(value) is not None
+
+
+def qpy_header_error(track: str, data: bytes) -> str | None:
+    policy = FILE_HEADER_POLICIES[track]
+    if policy is None:
+        return None
+    if not data.startswith(b"QISKIT"):
+        return "missing QPY magic"
+    # Six magic bytes, four version bytes, then an eight-byte circuit count.
+    # Documented QPY versions 10 through 17 add one symbolic-encoding byte.
+    if track == "task82-file-semantic-v3" and (
+        len(data) < 18 or (10 <= data[6] <= 17 and len(data) < 19)
+    ):
+        return "truncated QPY file header"
+    return None
 
 
 def _verified_artifact(manifest, evidence, phase):
@@ -44,11 +65,14 @@ def _verified_artifact(manifest, evidence, phase):
         or actual != expected
     ):
         raise ValueError("Saved QPY artifact differs from its captured file bytes")
-    checks_header = manifest["track"] == "task82-file-semantic-v2"
-    has_magic = data.startswith(b"QISKIT")
-    if phase == "artifact_header" and (not checks_header or has_magic):
-        raise ValueError("Unexpected QPY artifact header rejection")
-    if phase in {"parser", "oracle"} and checks_header and not has_magic:
+    track = manifest["track"]
+    header_error = qpy_header_error(track, data)
+    if phase == "artifact_header":
+        if header_error is None or (
+            track == "task82-file-semantic-v3" and evidence.get("detail") != header_error
+        ):
+            raise ValueError("Unexpected QPY artifact header rejection")
+    if phase in {"parser", "oracle"} and header_error is not None:
         raise ValueError("Saved QPY artifact header differs from the recorded phase")
     return expected["sha256"]
 
@@ -99,7 +123,8 @@ def verify_file_judgment(outcome, manifest, evidence):
     frozen = manifest.get("oracle")
     if (
         manifest[FILE_EVIDENCE_FIELD] != FILE_EVIDENCE
-        or manifest.get("track") not in ("task82-file-semantic-v1", "task82-file-semantic-v2")
+        or type(manifest.get("track")) is not str
+        or manifest["track"] not in FILE_RECIPES
         or not _digest(manifest.get("task_digest"))
         or manifest.get("source_task_digest") != manifest["task_digest"]
         or not _digest(manifest.get("public_contract_digest"))
@@ -109,6 +134,11 @@ def verify_file_judgment(outcome, manifest, evidence):
         or frozen.get("oracle") != ORACLE_ID
     ):
         raise ValueError("Invalid bound QPY file judgment manifest")
+    if (
+        manifest["track"] == "task82-file-semantic-v3"
+        and manifest.get("artifact_header_policy") != FILE_HEADER_POLICIES[manifest["track"]]
+    ):
+        raise ValueError("Invalid QPY artifact header policy")
     phase = evidence.get("phase")
     if type(phase) is not str or outcome not in PHASE_OUTCOMES.get(phase, ()):
         raise ValueError("Invalid QPY judgment phase or outcome")

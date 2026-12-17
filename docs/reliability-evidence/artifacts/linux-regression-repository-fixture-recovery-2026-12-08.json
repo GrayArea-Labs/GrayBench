@@ -1,0 +1,65 @@
+{
+  "complete_checkout": {
+    "fixture_smoke": {
+      "exit": 0,
+      "junit_sha256": "e9bfa45992773f40f60e557149620209c5651cf89b2bf55c0360792310a13f30",
+      "log_sha256": "8a324774c05358b42d4b8266928dc6677218aafe1b8adc883caff67b06f77aab",
+      "outcomes": {
+        "passed": 4
+      },
+      "tests": 4
+    },
+    "queue_sha256": "b0abfe8b378ed8b151ec8c0f4af4901f632c0f279cb0a8618925586a7a9beba6",
+    "source": {
+      "archive_sha256": "a0acf33b06bd618ad1db4bd78d92ff07cc05c937bf0a83d9c6dcfc1e8bcda41f",
+      "checkpoint": "4e6a252c5b085f3aecf46562fab0ba2c29a5575f",
+      "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+      "engine_tree": "0697913ad01e75fdd3f6ddcbc2802b4a1a38da90",
+      "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+      "python": "Python 3.12.14",
+      "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+      "repo_tree": "977b3f1f7f5748344ea6110dbf3b6d9060cb5480",
+      "verified_engine_files": 475,
+      "verified_repository_files": 1853
+    },
+    "state": "fixture_smoke_passed_full_suite_queued"
+  },
+  "date": "2026-12-08",
+  "earlier_engine_only_attempt": {
+    "canonical_reference_passes": {
+      "hard": 143,
+      "normal": 143
+    },
+    "checkpoint": "934c9aa843b73dd4c8accbefe894f47d28a1285f",
+    "failure_attribution": {
+      "assertion_for_missing_repository_fixture": 85,
+      "missing_repository_fixture_file": 225,
+      "missing_repository_fixture_module": 1
+    },
+    "receipt_sha256": "48f0afa236141f8d88b5c6a15f03ccb610fb4d12b56fd7163e7df309050d9401",
+    "regression": {
+      "counts": {
+        "errors": 35,
+        "failures": 276,
+        "skipped": 17,
+        "tests": 4529,
+        "xfailed": 6
+      },
+      "exit": 1,
+      "junit_sha256": "ae99b0e58c9e9190a4babfa60fe58d27aeb02ee935a8656ec1323af7ab9d0aef",
+      "log_sha256": "bd874a06202a529a09c0e461b0e8a1927bf4befe5efb630fc7c786781996c042",
+      "outcomes": {
+        "error": 35,
+        "failed": 276,
+        "passed": 4195,
+        "skipped": 17,
+        "xfailed": 6
+      }
+    }
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_exact_linux_source_fixture_recovery_v1"
+}

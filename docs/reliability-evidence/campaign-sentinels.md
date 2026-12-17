@@ -114,6 +114,39 @@ their existing gates until the corresponding phase passes.
 
 Version 3 records contain receipts and use their original replay rules.
 
+## Monitor batch controls
+
+Use the same engine environment that created the run. From a second terminal
+in the engine directory, inspect the ledger without submitting a provider
+job or starting another checker.
+
+```sh
+graybench batch report RUN.sqlite RUN_ID
+graybench batch status RUN.sqlite RUN_ID
+```
+
+During a checkpointed phase, `controls.before` or `controls.after` can
+read `unresolved` between the current control's claim and receipt.
+Check whether the original command is still running on the evaluator
+host. The same state can persist after an interruption, so confirm the
+worker's identity and execution state before taking recovery action.
+The lock filename stays on disk after its lock is released.
+
+A shard marked `ready` has no submission claim. Dispatch still requires
+the complete opening control phase and its other recorded gates.
+The planned count is the number of control answers. One control can
+exercise many layouts before its single receipt is recorded. The
+[Task 62 BB84 judge](protected-task62-bb84-value.md#current-sandbox-qualification-plan)
+checks 1,364 inputs for a valid full control.
+
+To stop at a planned control boundary, start a phase with
+`--max-steps`. Continue from that boundary with the same ledger, phase
+and controls. An interruption after a claim leaves the phase unresolved
+and preserves the existing evidence. Use a separate ledger for a
+replacement run. If a provider submission was already claimed, resolve
+it through the [batch recovery procedure](../../engine/README.md#run-a-provider-batch)
+before making another submission.
+
 ## Verification with local HTTP and Docker
 
 The four Normal and Hard rehearsals ran Native and Protected Value

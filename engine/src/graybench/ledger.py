@@ -1487,6 +1487,11 @@ class Ledger:
                     "excluded": native_cohort.excluded if native_cohort else None,
                     "native_exception_policy": protocol.native_exception_policy
                     or "conservative_unattributed_v1",
+                    **(
+                        {"native_namespace_policy": protocol.native_namespace_policy}
+                        if protocol.native_namespace_policy is not None
+                        else {}
+                    ),
                     "denominator": len(expected),
                 }
                 if protocol.track == "qhe-pinned-native-v1"

@@ -73,6 +73,46 @@ assert out['bits'] is x._definition._data.qubits
     )
 
 
+@pytest.mark.parametrize("gate_kwargs", [{}, {"label": "open control", "ctrl_state": 5}])
+def test_four_controlled_x_retains_its_operator_and_binding(gate_kwargs):
+    wire = sender(f"""
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import C4XGate
+
+circuit = QuantumCircuit(6)
+gate = C4XGate(**{gate_kwargs!r})
+circuit.sdg(4)
+circuit.append(gate, range(5), copy=False)
+circuit.s(4)
+roots = {{'circuit': circuit, 'gate': gate}}
+""")
+    assert receiver(
+        f"""
+import numpy as np
+from qiskit.circuit.library import C4XGate
+from qiskit.quantum_info import Operator
+
+out = b.commit(b.prepare(wire, sequence=1))
+circuit, gate = out['circuit'], out['gate']
+assert circuit.data[1].operation is gate
+expected_state = {gate_kwargs.get('ctrl_state', 15)!r}
+assert gate.ctrl_state == expected_state
+assert gate.label == {gate_kwargs.get('label')!r}
+if not {gate_kwargs!r}:
+    assert gate is C4XGate()
+else:
+    assert type(gate) is C4XGate
+
+expected = np.eye(64, dtype=complex)
+for column in range(expected_state, 64, 16):
+    expected[column, column] = 0
+    expected[column ^ 16, column] = -1j if column & 16 else 1j
+np.testing.assert_allclose(Operator(circuit).data, expected, atol=1e-10, rtol=0)
+""",
+        wire,
+    )
+
+
 def test_equal_replacement_is_distinct_and_unpassed_factory_not_reset():
     wire = sender("""
 x = XGate()

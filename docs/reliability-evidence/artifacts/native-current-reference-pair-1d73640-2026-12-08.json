@@ -1,0 +1,45 @@
+{
+  "calibration_driver_sha256": "d205af7513e2c488156bf1d79511fa2cbd237839d1822c0aac7ba7cb5545017a",
+  "cohort_digests": {
+    "hard": "0d24ca4b482b96e8e4bcbcb475dcf3a69afcbadde93b42d07221e928f568843e",
+    "normal": "6cb7425deecb0dcc488b152f0631d9f5c00a9f76d0cda8157eb652cf3eedcdf7"
+  },
+  "engine_checkout": "1d736401f2715f23e271d005b16ddac23bc7f93b",
+  "engine_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e",
+  "engine_tree": "e82496e1a5ed2406f29dfc033146e243ea7c2a75",
+  "linux_execution": true,
+  "plan_sha256": "db3ddce9f04a95c16ecaa757b7ffc2d55f16d86edb001f7dd995b89363c224be",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "scope": "One full Native Normal and Hard offline reference scan on the exact source with the host startup and execution deadline split.",
+  "settings": {
+    "exception_policy": "test_exception_is_failure_v1",
+    "extraction": "unique_entrypoint_fence_v7",
+    "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "namespace_policy": "shared_globals_v1"
+  },
+  "state": "calibration_passed",
+  "suites": {
+    "hard": {
+      "chain_head": "e24d9715f5927858afc5dbc11c13d7755eb49a635faceb3c2b8c1358b83f4e55",
+      "executions": 143,
+      "file_sha256": "dbc3bccf4f1952eca73d53a848beb4c47d38bb8517bceaf07867c322689cfe11",
+      "nonpasses": {},
+      "outcomes": {
+        "pass": 143
+      }
+    },
+    "normal": {
+      "chain_head": "47ab0eb19e97d9d3f8bda29255a30f04016b50305d732bc8383442173abff183",
+      "executions": 143,
+      "file_sha256": "bde4d2b523064706727a6aac719c4e70fab10f6b2330426945a23166f5001af5",
+      "nonpasses": {},
+      "outcomes": {
+        "pass": 143
+      }
+    }
+  },
+  "terminal_sha256": "f994ebf1f7aaefb9e023ff32b141e9a43865b36f11f33ce73a45ee7b083dfa58",
+  "verified_executions": 286,
+  "windows_offline_verifier": "3.12.14"
+}

@@ -1,0 +1,37 @@
+{
+  "linux": {
+    "changed_conditions": [
+      "hard/qiskitHumanEval/131",
+      "normal/qiskitHumanEval/131"
+    ],
+    "control_log_sha256": "40eebb6192ca5adbc696d2519be4a1456ad932ffe45332bf37d29202d0ecda6d",
+    "control_outcomes": {
+      "candidate_error": 2,
+      "fail": 2,
+      "pass": 4
+    },
+    "current_source": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+    "identical_public_tasks": 286,
+    "independent_review": "pending",
+    "model_requests": 0,
+    "packet_manifest_sha256": "94e7538d8b751eb4b9bf1be791b6db61eb26681cade0f0605bd3e7a3f63fe60e",
+    "plan_digests": {
+      "hard": "85f60fff71333164305f58f753b0cd95115f7616505abe1350d8f8d50e5485c7",
+      "normal": "09c6d9de2a76cb040ac8da64f27028f6a60414865ef7d9b34d596f0d3f51f397"
+    },
+    "publication_eligible": false,
+    "rebuilt_packet_files": 13,
+    "state": "verified",
+    "targeted_controls": 8
+  },
+  "schema": "graybench_protected_review_transition_v1",
+  "tested_checkout": "2536bbb21c25be4be644d456fd6449883dce63eb",
+  "windows": {
+    "files_verified": 13,
+    "manifest_sha256": "94e7538d8b751eb4b9bf1be791b6db61eb26681cade0f0605bd3e7a3f63fe60e",
+    "model_requests": 0,
+    "publication_eligible": false,
+    "source": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+    "state": "verified"
+  }
+}

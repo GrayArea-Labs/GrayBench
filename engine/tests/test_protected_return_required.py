@@ -10,7 +10,12 @@ from pydantic import ValidationError
 from graybench.campaign_setup import CampaignSetup, build_setup
 from graybench.datasets import load_suite
 from graybench.evaluation_recipes import recipe_judge
-from graybench.mixed_task_conditions import MixedTaskJudge, RecipeCondition, task_key
+from graybench.mixed_task_conditions import (
+    TASK_CONDITIONS,
+    MixedTaskJudge,
+    RecipeCondition,
+    task_key,
+)
 
 CACHE = os.environ.get("GRAYBENCH_TEST_CACHE")
 RUNTIME_IMAGE = os.environ.get("GRAYBENCH_TEST_IMAGE")
@@ -48,15 +53,27 @@ CASES = (
         "if cls is not base and issubclass(cls, base) and operation_name in cls().operation_names]",
     ),
 )
+QHE_REQUIRED_RETURN_RECIPES = (
+    (9, "qhe9-efficient-su2-layers-graph-v1"),
+    (16, "qhe16-cairo-physical-compilation-graph-v1"),
+    (33, "qhe33-trusted-seeded-circuit-batch-graph-v1"),
+    (48, "qhe48-trusted-random-bytes-graph-v1"),
+    (77, "qhe77-distribution-state-graph-v1"),
+    (81, "qhe81-qasm2-bell-conversion-graph-v1"),
+)
 MIXED_CASES = (
+    *QHE_REQUIRED_RETURN_RECIPES,
     (1, "qhe1-trusted-bell-counts-graph-v1"),
     (26, "qhe26-bell-wire-dag-graph-v1"),
     (27, "qhe27-hadamard-append-dag-graph-v1"),
+    (31, "qhe31-trusted-seeded-bell-counts-graph-v1"),
     (40, "qhe40-trusted-vector-counts-graph-v1"),
     (45, "qhe45-seeded-clifford-tableau-graph-v1"),
+    (47, "qhe47-trusted-coin-flips-graph-v1"),
     (50, "qhe50-remove-position-graph-v1"),
     (51, "qhe51-teleportation-channel-graph-v1"),
     (55, "qhe55-reversible-or-graph-v1"),
+    (63, "qhe63-explicit-bases-v2"),
     (74, "qhe74-split-barriers-graph-v1"),
     (75, "qhe75-trusted-shot-bools-graph-v1"),
     (76, "qhe76-hxh-wire-rewrite-graph-v1"),
@@ -73,6 +90,7 @@ MIXED_CASES = (
     (120, "qhe120-diagonal-graph-v2"),
     (121, "qhe121-conditional-correction-graph-v1"),
     (125, "qhe125-gate-action-graph-v1"),
+    (128, "qhe128-parity-preparation-graph-v1"),
     (135, "qhe135-readout-probabilities-graph-v1"),
     (147, "qhe147-controlled-y-graph-v1"),
 )
@@ -143,6 +161,19 @@ return qc""",
         """from qiskit.circuit.library import UnitaryGate
 from qiskit.quantum_info import Operator
 return UnitaryGate(Operator(circ).data)""",
+    ),
+    128: (
+        "",
+        """from qiskit import QuantumCircuit
+from qiskit.circuit.classical import expr
+circuit = QuantumCircuit(4, 4)
+circuit.h(range(3))
+circuit.measure(range(3), range(3))
+left, middle, right = circuit.clbits[:3]
+with circuit.if_test(expr.bit_xor(expr.bit_xor(left, middle), right)):
+    circuit.x(3)
+circuit.measure(3, 3)
+return circuit""",
     ),
 }
 RANKING_CASES = (
@@ -228,6 +259,24 @@ def test_required_return_condition_grades_the_candidate_call(
     assert revised_judge.evaluate(task, answer).outcome == "pass"
 
 
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+@pytest.mark.parametrize(
+    "number,recipe",
+    (
+        (31, "qhe31-trusted-seeded-bell-counts-graph-v1"),
+        (47, "qhe47-trusted-coin-flips-graph-v1"),
+        (63, "qhe63-explicit-bases-v2"),
+        (128, "qhe128-parity-preparation-graph-v1"),
+    ),
+)
+def test_default_condition_requires_a_return(suite, number, recipe):
+    path = Path(__file__).parents[1] / "examples/qhe-protected-development-conditions.json"
+    conditions = TASK_CONDITIONS.validate_json(path.read_bytes())
+    condition = conditions[f"{suite}/qiskitHumanEval/{number}"]
+    assert condition.recipe == recipe
+    assert condition.graph_call_exception_policy == "return-required-v1"
+
+
 def test_mixed_return_policy_refuses_unreviewed_recipes():
     with pytest.raises(ValidationError, match="explicit return requirement"):
         RecipeCondition(
@@ -239,6 +288,53 @@ def test_mixed_return_policy_refuses_unreviewed_recipes():
             image=PLAN_IMAGE,
             graph_call_exception_policy="return-required-v1",
         )
+
+
+@pytest.mark.skipif(not CACHE or not RUNTIME_IMAGE, reason="Pinned image and dataset required")
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+def test_backend_info_preserves_expected_value_error_and_grades_unexpected_exceptions(suite, model):
+    cache = Path(CACHE)
+    source = load_suite(suite, cache)[131]
+    defaults = Path(__file__).parents[1] / "examples/qhe-protected-development-conditions.json"
+    current = TASK_CONDITIONS.validate_json(defaults.read_bytes())[task_key(source)]
+    assert current.recipe == "qhe131-fake-backend-info-graph-v2"
+    old, new = (
+        build_setup(
+            "backend-info-exception-contract",
+            model,
+            (source,),
+            RUNTIME_IMAGE,
+            extraction="raw_or_single_python_fence_v1",
+            task_conditions={task_key(source): condition},
+        )
+        for condition in (RecipeCondition(recipe="qhe131-fake-backend-info-graph-v1"), current)
+    )
+    (old_task,) = old.tasks(cache)
+    (new_task,) = new.tasks(cache)
+    assert old_task.revised == new_task.revised
+    assert old.protocol.request_digests == new.protocol.request_digests
+    assert old.protocol.judge_digest != new.protocol.judge_digest
+
+    header = "" if suite == "normal" else "def backend_info(backend_name):\n"
+    incorrect = header + "    raise AttributeError('candidate lookup error')\n"
+    assert old.judge().evaluate(old_task, incorrect).outcome == "unsupported"
+    judge = new.judge()
+    assert judge.evaluate(new_task, incorrect).outcome == "candidate_error"
+    assert judge.evaluate(new_task, header + "    return object()\n").outcome == "unsupported"
+
+    reference = new_task.revised.canonical_solution
+    assert judge.evaluate(new_task, reference).outcome == "pass"
+    chained_subclass = reference.replace(
+        "    raise ValueError(backend_name)",
+        "    class UnknownBackend(ValueError):\n"
+        "        pass\n"
+        "    raise UnknownBackend(backend_name) from LookupError(backend_name)",
+    )
+    assert chained_subclass != reference
+    assert judge.evaluate(new_task, chained_subclass).outcome == "pass"
+    wrong_exception = reference.replace("raise ValueError(backend_name)", "raise LookupError")
+    assert wrong_exception != reference
+    assert judge.evaluate(new_task, wrong_exception).outcome == "candidate_error"
 
 
 def test_ranking_return_contract_refuses_the_wrong_recipe():
@@ -253,6 +349,18 @@ def test_ranking_return_contract_refuses_the_wrong_recipe():
             image=PLAN_IMAGE,
             graph_call_return_policy="backend-ranking-name-v1",
         )
+
+
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+@pytest.mark.parametrize("number,recipe", QHE_REQUIRED_RETURN_RECIPES)
+def test_development_conditions_require_the_declared_successful_return(suite, number, recipe):
+    examples = Path(__file__).resolve().parents[1] / "examples"
+    conditions = TASK_CONDITIONS.validate_json(
+        (examples / "qhe-protected-development-conditions.json").read_bytes()
+    )
+    condition = conditions[f"{suite}/qiskitHumanEval/{number}"]
+    assert condition.recipe == recipe
+    assert condition.graph_call_exception_policy == "return-required-v1"
 
 
 @pytest.mark.skipif(not CACHE, reason="Pinned dataset required")

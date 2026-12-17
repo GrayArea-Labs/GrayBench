@@ -11,7 +11,15 @@ from graybench.candidate_exit import EXIT_CAPTURE, EXIT_CAPTURE_FIELD
 from graybench.contracts import ExtractionPolicy
 from graybench.docker_runtime import bind_local_docker
 from graybench.extraction import EXTRACTION_POLICIES, extract
-from graybench.file_evidence import FILE_EVIDENCE, FILE_EVIDENCE_FIELD, FILE_NAME, ORACLE_ID
+from graybench.file_evidence import (
+    FILE_EVIDENCE,
+    FILE_EVIDENCE_FIELD,
+    FILE_HEADER_POLICIES,
+    FILE_NAME,
+    FILE_RECIPES,
+    ORACLE_ID,
+    qpy_header_error,
+)
 from graybench.identity import identity
 from graybench.judge import Judgment, ProtectedJudge
 from graybench.provenance import source_manifest
@@ -39,7 +47,7 @@ class QpyFileJudge:
         output_limit=1048576,
         extraction: ExtractionPolicy = "raw_or_single_python_fence_v1",
     ):
-        if track not in ("task82-file-semantic-v1", "task82-file-semantic-v2"):
+        if not isinstance(track, str) or track not in FILE_RECIPES:
             raise ValueError("Unknown task 82 file semantic track")
         if extraction not in EXTRACTION_POLICIES:
             raise ValueError("Unknown extraction policy")
@@ -84,8 +92,9 @@ class QpyFileJudge:
             "return_value": "ignored as in upstream check",
             "release_eligible": False,
         }
-        if self.track == "task82-file-semantic-v2":
-            manifest["artifact_header_policy"] = "qpy-six-byte-magic-v1"
+        header_policy = FILE_HEADER_POLICIES[self.track]
+        if header_policy is not None:
+            manifest["artifact_header_policy"] = header_policy
         return {}, manifest
 
     def evaluate(self, task, completion):
@@ -131,11 +140,10 @@ class QpyFileJudge:
                         artifact_bytes_base64=base64.b64encode(artifact.data).decode(),
                     )
                     phase = "artifact_captured"
-                if self.track == "task82-file-semantic-v2" and not artifact.data.startswith(
-                    b"QISKIT"
-                ):
+                header_error = qpy_header_error(self.track, artifact.data)
+                if header_error is not None:
                     phase = "artifact_header"
-                    return finish("fail", detail="missing QPY magic")
+                    return finish("fail", detail=header_error)
                 phase = "parser"
                 wire, parser_evidence = decode_qpy(
                     artifact.data,

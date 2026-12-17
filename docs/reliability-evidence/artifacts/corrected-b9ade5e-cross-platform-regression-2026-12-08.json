@@ -1,0 +1,54 @@
+{
+  "checkout": "b9ade5e8f5371e7f74bc5c06c3f21b855e99b30b",
+  "combined_private_verification_sha256": "2afe9b9c189665e376f4713970c034772f223f26ee5f527c3f4a60bcc5e15d6c",
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "engine_tree": "7f80c1dfa71d9ef91e82f7365d4ccad2698fb639",
+  "git_archive_sha256": "f6c0f7d4452d6ec73108ec73ee4a1f11874444f4eabbe7f494857ef42a03b298",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "python": "3.12.14",
+  "repository_tree": "ec0adc1fbf87183e836b0056287bb9f0a2d42d0f",
+  "schema": "graybench_corrected_b9ade5e_cross_platform_regression_v1",
+  "tested_platforms": {
+    "Linux": {
+      "corrected_route_cases": [
+        "test_backend_routes_freeze_both_suites[hard]",
+        "test_backend_routes_freeze_both_suites[normal]"
+      ],
+      "fixture_smoke_cases": 7,
+      "fixture_smoke_junit_sha256": "7e01ba7e73a75d8864cd4d84361dfc641752c5f2c6756ccbbbff7ea8a98c60bf",
+      "junit_sha256": "7d0a7282cac49d759ab865d3bca99a21b6fca4bfde4458b1218734fed7e7353c",
+      "log_sha256": "4e8c66f9a16aba7da76b47055bfe00c1e4d15e994e85679d58ff705fc2ec4ddc",
+      "outcomes": {
+        "passed": 4495,
+        "skipped": 19,
+        "xfailed": 6
+      },
+      "sandbox_images": {
+        "GRAYBENCH_TEST_IMAGE": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+        "GRAYBENCH_TEST_PARSER_IMAGE": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356"
+      },
+      "suite_test_count": 4520,
+      "unexpected_errors_or_failures": 0
+    },
+    "Windows": {
+      "corrected_route_cases": [
+        "test_backend_routes_freeze_both_suites[hard]",
+        "test_backend_routes_freeze_both_suites[normal]"
+      ],
+      "fixture_smoke_cases": 7,
+      "fixture_smoke_junit_sha256": "f351bb31cfee799454dd46eb86091f6fdc28580353e13c206d186299e3188493",
+      "junit_sha256": "25ee05b8428271bb9a406f4a5d25cf2e120d1165a56c86accee5fc9992df0e13",
+      "log_sha256": "62dde1db7add3d579d00c25576ef9cf0b4fca7690ae2528a018d6a11093b215d",
+      "outcomes": {
+        "passed": 4077,
+        "skipped": 443
+      },
+      "sandbox_images": {},
+      "suite_test_count": 4520,
+      "unexpected_errors_or_failures": 0
+    }
+  },
+  "verified_tracked_engine_files": 475,
+  "verified_tracked_repository_files": 1801
+}

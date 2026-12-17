@@ -1,0 +1,65 @@
+{
+  "linux": {
+    "control_log_sha256": "7af8cd69980935500a9a0f587b7147f3c3b340aa0d7179b54b046d219b5a31fe",
+    "control_outcomes": {
+      "candidate_error": 8,
+      "fail": 8,
+      "pass": 10
+    },
+    "controlled_task_cards": 8,
+    "identical_public_tasks": 286,
+    "independent_review": "pending",
+    "packet_manifest_sha256": "0e8ec824547b8332d3a2ddfde641f558b5f6ca48d1f1a840cbf14c34c2008ebc",
+    "plan_digests": {
+      "hard": "754c890745229cb46546c6e3a7f1bdc836d0201b38defbf07c5f3f7e5a844472",
+      "normal": "00e860762210c79c4f7995e99288a7ce9e7bc456c9d83c7f09c706a693f59a90"
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "rebuilt_packet_files": 13,
+    "revised_conditions": [
+      "hard/qiskitHumanEval/31",
+      "hard/qiskitHumanEval/47",
+      "hard/qiskitHumanEval/63",
+      "normal/qiskitHumanEval/31",
+      "normal/qiskitHumanEval/47",
+      "normal/qiskitHumanEval/63"
+    ],
+    "source": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "state": "verified",
+    "targeted_controls": 26
+  },
+  "private_archive_sha256": "e3e93b9b261a05a4057cd0c31be5043d2610a7c4482fb13fea2f83f0ec3e8739",
+  "schema": "graybench_protected_required_return_review_v1",
+  "tested_checkout": "a5e48fb1f64d230ae52e1fedc1da9175e4633c83",
+  "unsigned_review_verification": {
+    "audit_sha256": "8fc0756855eef56efe736c8f48b2c3a27b7df384d5305c6efd00a382a4c584ea",
+    "bundle_manifest_sha256": "0e8ec824547b8332d3a2ddfde641f558b5f6ca48d1f1a840cbf14c34c2008ebc",
+    "bundle_target_reconstructed": true,
+    "candidate_executions": 0,
+    "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "inventory_cards": 302,
+    "inventory_digest": "0a539cb855290f1617376d3b01369ee6b7ef0d3c586da3b5f86ac7145c3e14e9",
+    "matched_receipt_sha256": "a7b5a440772288eab4d4a039d3e5d8fbe0f17e823d76346a6617e3d44c80ee3e",
+    "oracle_roster_sha256": "b06b52f132f4a5643d664932c4aba6eed1d7104cdfeb0ec09b98f0925b00d5ad",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "selected_review_cards": 24,
+    "signed_reviews_supplied": 0,
+    "state": "unsigned_review_rejected",
+    "target_digest": "6bb136a7a177020ca1715cce85cb02cbcc47f82a101eb6ce804442db01e19f6a",
+    "verification_hosts": [
+      "Linux",
+      "Windows"
+    ],
+    "verifier_rejection": "Supply one to 32 signed review statements"
+  },
+  "windows": {
+    "files_verified": 13,
+    "manifest_sha256": "0e8ec824547b8332d3a2ddfde641f558b5f6ca48d1f1a840cbf14c34c2008ebc",
+    "model_requests": 0,
+    "publication_eligible": false,
+    "source": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "state": "verified"
+  }
+}

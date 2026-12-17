@@ -1,0 +1,409 @@
+{
+  "archive_reader_sha256": "5bb8c2a09fe3c2e881a7f525e76a7e631b37a602f2ce66ad8bd468cca78f2173",
+  "candidate_executions": 0,
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "native_replay_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "runs": {
+    "0bd29dab": {
+      "archive_outcomes": {
+        "api_error": 143
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {},
+      "new_plan_digest": "f7ca4035a3700b66dbcd757f982be4709f3eecffa0934297630dc12a8f349e74",
+      "preflight": {
+        "api_error": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "7d2a0542a358e09247fafc5a007232a3dded5eac238a06be434d5f2e4b112d58",
+      "source_attempts_sha256": "58f0f6e1a5d8f0541efacb2b87276471715740bf06a3674af804b0c554fb13d9",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "6126730d3572ddc5dfb2d443ac81dfbee8b0b4b385ab9de2a98aa4c877c74d5c",
+      "source_model": "gemini-2.5-flash",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "google",
+      "source_run": "0bd29dab",
+      "source_status": "invalid",
+      "source_suite": "normal"
+    },
+    "169b51cc": {
+      "archive_outcomes": {
+        "fail_assertion": 28,
+        "fail_attribute_error": 11,
+        "fail_import": 47,
+        "fail_index_error": 1,
+        "fail_module_not_found": 4,
+        "fail_name_error": 2,
+        "fail_runtime": 2,
+        "fail_type_error": 2,
+        "fail_value_error": 4,
+        "no_function_found": 28,
+        "pass": 14
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "both_rejected": 3,
+        "same_program": 140
+      },
+      "new_plan_digest": "111f4d6628ffb665955e9ec5982b4a40e9a8c913ad2e15d772c5e0b1fd079f0b",
+      "preflight": {
+        "rejudge_ready": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "f9cfc31476f84f7e3d5f25e47d1fe4135a1b55a821535fb4e514071d29175951",
+      "source_attempts_sha256": "a85236ddee5309c381db38b083a2edde88baa15c84ca2cb2a29713a1215a95d0",
+      "source_dataset_hash": "f9c445e95b1719a5d08f220b7d881ad6d885f562810de606178d77371c1b7777",
+      "source_dataset_revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+      "source_metadata_sha256": "bbf0c9c24fb6580f863d4b79d21807b77b276d47bcaf3e92962b95a71ffc306b",
+      "source_model": "gpt-4o-mini-2024-07-18",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "openai",
+      "source_run": "169b51cc",
+      "source_status": "completed",
+      "source_suite": "hard"
+    },
+    "2bd71a69": {
+      "archive_outcomes": {
+        "fail_assertion": 25,
+        "fail_attribute_error": 12,
+        "fail_import": 16,
+        "fail_index_error": 1,
+        "fail_key_error": 1,
+        "fail_module_not_found": 1,
+        "fail_name_error": 1,
+        "fail_runtime": 11,
+        "fail_syntax": 1,
+        "fail_type_error": 26,
+        "fail_value_error": 6,
+        "pass": 42
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "same_program": 143
+      },
+      "new_plan_digest": "75e6312dca5702eaacd13204c78362d6dfb3439f45df6e9334f008e3bbbec36d",
+      "preflight": {
+        "rejudge_ready": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "9b773fc8b5c934690b8bb81d81c9815b89e203b91bc9605001e7c8716f2440c8",
+      "source_attempts_sha256": "f2fae453c7f884c6e078c580ffa780e097aa16705c2f2249263c13b4cca86c72",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "b03fcda464ebeb605abd6f1262a6cf6f906a2b6276f08b064637170a20b5ed92",
+      "source_model": "gpt-4o-mini-2024-07-18",
+      "source_prompt_policy": "environment_declared",
+      "source_provider": "openai",
+      "source_run": "2bd71a69",
+      "source_status": "completed",
+      "source_suite": "normal"
+    },
+    "46b1a390": {
+      "archive_outcomes": {
+        "fail_assertion": 18,
+        "fail_attribute_error": 10,
+        "fail_import": 37,
+        "fail_indentation": 1,
+        "fail_index_error": 1,
+        "fail_key_error": 1,
+        "fail_name_error": 1,
+        "fail_runtime": 6,
+        "fail_syntax": 1,
+        "fail_type_error": 23,
+        "fail_value_error": 4,
+        "pass": 40
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "both_rejected": 3,
+        "same_program": 140
+      },
+      "new_plan_digest": "33ac054341e9aa5366a0feee9a7ab6bda7d77297281ea38061f5182aaf0d0dc4",
+      "preflight": {
+        "rejudge_ready": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "49bfbbb5b3b6e859b1457192a083075ce992de1b1d07cf6fb6c6ce17edf48bed",
+      "source_attempts_sha256": "c32e2f81b3fa0af9b54e167f8f60c46cd73140fd951607585a48d1abc435e210",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "f506db69e32f9b581cc4f50975ed969e23663044c5b8b504ebb8bcd5403e66f8",
+      "source_model": "gpt-4o-mini-2024-07-18",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "openai",
+      "source_run": "46b1a390",
+      "source_status": "completed",
+      "source_suite": "normal"
+    },
+    "7e3bfe21": {
+      "archive_outcomes": {
+        "fail_assertion": 15,
+        "fail_attribute_error": 14,
+        "fail_import": 4,
+        "fail_indentation": 3,
+        "fail_index_error": 1,
+        "fail_key_error": 1,
+        "fail_name_error": 1,
+        "fail_runtime": 6,
+        "fail_syntax": 15,
+        "fail_type_error": 12,
+        "fail_value_error": 1,
+        "pass": 69,
+        "timeout": 1
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "same_program": 143
+      },
+      "new_plan_digest": "8c01daaffd53f9637a3e466b48a33540c2dc5f73d0b6841d95a6d8dbe093deb3",
+      "preflight": {
+        "rejudge_ready": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "b9e651cc39857fd1c2d1cae69da31e4fa4618cf43fe74cbdd5e783dfc99e87f2",
+      "source_attempts_sha256": "651704912ceca1a6fde01f334605557f533975d4eb752726945be5adfce58498",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "3d709bd5bbf7d85808e3c73bf413b5efdb7902b337bc001d90cf14694b5f5eba",
+      "source_model": "o3-2025-04-16",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "openai",
+      "source_run": "7e3bfe21",
+      "source_status": "completed",
+      "source_suite": "normal"
+    },
+    "897c688f": {
+      "archive_outcomes": {
+        "api_error": 1,
+        "fail_assertion": 18,
+        "fail_attribute_error": 7,
+        "fail_runtime": 2,
+        "fail_type_error": 4,
+        "pass": 109,
+        "timeout": 2
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "both_rejected": 3,
+        "same_program": 139
+      },
+      "new_plan_digest": "856ed6b32227ddb03658894ba34952c2150730e10567d27ef1a03056846ff051",
+      "preflight": {
+        "api_error": 1,
+        "rejudge_ready": 142
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "cce90754315865e3a2404a4f6989c0995aba631396053f23ba54f29081598dc2",
+      "source_attempts_sha256": "ec3f718a133b14d3efa76a90d48907150aa2648475fc2a7de34261f44df04552",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "932cf4d9900785e783f93b3c7bc674255be376bf22fbcd4f8154edb561e5b0d5",
+      "source_model": "gemini-3.6-flash",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "google",
+      "source_run": "897c688f",
+      "source_status": "invalid",
+      "source_suite": "normal"
+    },
+    "c50e96b0": {
+      "archive_outcomes": {
+        "api_error": 2,
+        "no_archived_verdict": 141
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {},
+      "new_plan_digest": "11681bf4c565d5a57a63141f12e0b75beb01408a91641f2f0419f6f52e9da4be",
+      "preflight": {
+        "api_error": 2,
+        "no_returned_answer": 141
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "c40929277b3f89821a4c28530eabd5cc90235bf3c210c1cd9a97568f313ba39a",
+      "source_attempts_sha256": "cad970adb1383f72f3f3ea7ea0e77b6373622cf7eafb07d43cdd8d125e69049b",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "c370a7bfc04abc2634972dcc29da93d1cf14163bb21b05633cbe8cc4455016ca",
+      "source_model": "gemini-3.6-flash",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "google",
+      "source_run": "c50e96b0",
+      "source_status": "invalid",
+      "source_suite": "normal"
+    },
+    "cc783a0c": {
+      "archive_outcomes": {
+        "pass": 1
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 1,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "same_program": 1
+      },
+      "new_plan_digest": "fead49ec50bdbf5f35e5eed8fe3008183fd11f40c8db9c42158172cafe3f1077",
+      "preflight": {
+        "rejudge_ready": 1
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "313adc35106cd1bc0397f47d605c36e44b53ba4024d23fccd8926eb74511f8a6",
+      "source_attempts_sha256": "f7537508fee292d9f989f49f2c66cdccefb7b723ccecba727174339f23c5d3b8",
+      "source_dataset_hash": "4633426b4436af8f13c9d7b2302e79dbbe035e1481185297dad6149cd5c0758f",
+      "source_dataset_revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "source_metadata_sha256": "107d38b5b8cd6933e395bc4fa67deec57418ebdd2e8f881bbcf24aedb11b672e",
+      "source_model": "gemini-3.6-flash",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "google",
+      "source_run": "cc783a0c",
+      "source_status": "completed",
+      "source_suite": "normal"
+    },
+    "d0c71f39": {
+      "archive_outcomes": {
+        "fail_assertion": 32,
+        "fail_attribute_error": 8,
+        "fail_import": 5,
+        "fail_key_error": 1,
+        "fail_module_not_found": 1,
+        "fail_runtime": 3,
+        "fail_type_error": 4,
+        "fail_value_error": 2,
+        "pass": 87
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "same_program": 143
+      },
+      "new_plan_digest": "eba7f569b30c83da1e78f89e3583c199c18c6dc7e707cce9cb976aeae86946f1",
+      "preflight": {
+        "rejudge_ready": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "2a9f4acff40fb12c290a49f9cd3043ebface31cd908237d5699e90d7cbcc6b8d",
+      "source_attempts_sha256": "4fc01c8424f33f572106539ada5e2e9fff6843251127cc5d1d884e45e339bdbb",
+      "source_dataset_hash": "f9c445e95b1719a5d08f220b7d881ad6d885f562810de606178d77371c1b7777",
+      "source_dataset_revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+      "source_metadata_sha256": "bae50bc0a4d92fa23f46ddd3a06ecdbfe9b6c0e273358331e94a89fb4e1c2493",
+      "source_model": "gemini-3.6-flash",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "google",
+      "source_run": "d0c71f39",
+      "source_status": "completed",
+      "source_suite": "hard"
+    },
+    "d5a1e4aa": {
+      "archive_outcomes": {
+        "fail_assertion": 25,
+        "fail_attribute_error": 12,
+        "fail_import": 75,
+        "fail_module_not_found": 3,
+        "fail_name_error": 2,
+        "fail_runtime": 4,
+        "fail_type_error": 2,
+        "fail_value_error": 1,
+        "pass": 19
+      },
+      "dataset_matches_pin": true,
+      "declared_sample_count": 143,
+      "declared_schedule_available": true,
+      "format_comparison": {
+        "same_program": 143
+      },
+      "new_plan_digest": "eb8b124002690bc32f0ecd922d0c188953b5b35108d278f1360e9cc30f589ccd",
+      "preflight": {
+        "rejudge_ready": 143
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "a0cd1a52556dd463ae46272a409a2bbd2687246ef7f2f98de91e6cca99a99f4c",
+      "source_attempts_sha256": "3b61e7a17010f4ba5dc005e634dae490867abd38f0c163c2cd53378aad48ccfa",
+      "source_dataset_hash": "f9c445e95b1719a5d08f220b7d881ad6d885f562810de606178d77371c1b7777",
+      "source_dataset_revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+      "source_metadata_sha256": "173e9d654fdf7142bffaa2f5c7279561f86d33b4b2859e96d17b2717aa2dc064",
+      "source_model": "gpt-4o-mini-2024-07-18",
+      "source_prompt_policy": "environment_declared",
+      "source_provider": "openai",
+      "source_run": "d5a1e4aa",
+      "source_status": "completed",
+      "source_suite": "hard"
+    },
+    "e86b3315": {
+      "archive_outcomes": {
+        "error_other": 34,
+        "fail_assertion": 15,
+        "fail_attribute_error": 5,
+        "fail_import": 19,
+        "fail_key_error": 1,
+        "fail_module_not_found": 1,
+        "fail_name_error": 1,
+        "fail_runtime": 4,
+        "fail_syntax": 4,
+        "fail_type_error": 3,
+        "fail_value_error": 3,
+        "no_function_found": 3,
+        "pass": 58
+      },
+      "dataset_matches_pin": false,
+      "declared_sample_count": null,
+      "declared_schedule_available": false,
+      "format_comparison": {},
+      "new_plan_digest": "534c4e34d9c008bcf72946784f0bc3e9ff2fdd28b1bbfdd5a4d854c2ea1edcf0",
+      "preflight": {
+        "outside_verified_offline_scope": 151
+      },
+      "previous_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+      "prior_plan_sha256": "093d8c5a449c79f14c1e03a4e9fa79e45c240e64ec854dc5690d069bcdba8595",
+      "source_attempts_sha256": "1633a1b16ef471959746f49a52866a25201fe0d6c41a569cc5736841b6865b3e",
+      "source_dataset_hash": "24c891ceeedb",
+      "source_dataset_revision": "cb9930bc4ff5",
+      "source_metadata_sha256": "886749f909abc52833024aab459e5e5dab7edb0260fc544f018165df8214eb3e",
+      "source_model": "kimi-k2.5",
+      "source_prompt_policy": null,
+      "source_provider": "moonshot",
+      "source_run": "e86b3315",
+      "source_status": "completed",
+      "source_suite": "hard"
+    }
+  },
+  "schema": "graybench_september_v2_current_native_preflight_v1",
+  "source_records_untouched": true,
+  "verification_platform": "Windows",
+  "preflight_totals": {
+    "api_error": 146,
+    "rejudge_ready": 1001,
+    "no_returned_answer": 141,
+    "outside_verified_offline_scope": 151
+  },
+  "format_totals": {
+    "both_rejected": 9,
+    "same_program": 992
+  },
+  "linux_registration": {
+    "registration_sha256": "0681a4f54e06ddcc0b999b28fa4d2e32ce859a6e081dc01f25435046718e948b",
+    "program_sha256": "e9db2aaa249e4426f25f0387323ecf86634988a7beb0eec6a22eaf2ada5e3b88",
+    "answer_slots": 1001,
+    "cohort_groups": 3,
+    "state": "byte_verified_queued_for_sandbox"
+  },
+  "windows_result_verification": {
+    "scheduled": true,
+    "execute_candidate_code": false
+  }
+}

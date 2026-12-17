@@ -8,6 +8,10 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from provider_fixtures import fixture_settings
+from pydantic import ValidationError
+from test_protected_task116 import TrustedFixtureRunner
+
 from graybench.contracts import ModelSpec
 from graybench.datasets import load_suite
 from graybench.probability_values import TASK140_ORACLE, check_probability_vectors
@@ -20,10 +24,6 @@ from graybench.protected_campaign import (
 from graybench.protected_oracle_review import protected_probes
 from graybench.protected_semantic_judge import ProtectedSemanticJudge, ProtectedSemanticTask
 from graybench.protected_task_registry import revised_value_task
-from provider_fixtures import fixture_settings
-from pydantic import ValidationError
-from test_protected_task116 import TrustedFixtureRunner
-
 from graybench.providers import BUILTINS, adapter
 
 

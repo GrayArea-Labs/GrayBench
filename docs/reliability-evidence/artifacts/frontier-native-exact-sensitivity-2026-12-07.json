@@ -1,0 +1,111 @@
+{
+  "analysis_source_sha256": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "assumption": "Conditional binomial calibration assumes independent exchangeable discordant directions within each suite. The public task roster does not establish that sampling assumption.",
+  "byte_identical_cross_platform_sha256": "f198c23bcee938c82b7dedc68b59b645f1541c88101f25e8469b663e1492cc11",
+  "candidate_executions": 0,
+  "conditional_null_test": "two-sided exact McNemar",
+  "input_sha256": "fb97b69dba7853d43df58311f5d0eec2b0b89358ea7e9ea5c637fe7dfa637628",
+  "multiplicity": "Holm across the four reported contrasts",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "rows": {
+    "hard/astra/carbon": {
+      "both_pass": 87,
+      "difference_percentage_points": 2.797202797202797,
+      "holm_adjusted_p": {
+        "denominator_hex": "0x400000",
+        "float_underflow": false,
+        "float_value": 0.5412561893463135,
+        "numerator_hex": "0x22a3f1"
+      },
+      "left": "astra",
+      "left_only": 14,
+      "neither_pass": 32,
+      "paired_tasks": 143,
+      "raw_p": {
+        "denominator_hex": "0x400000",
+        "float_underflow": false,
+        "float_value": 0.5412561893463135,
+        "numerator_hex": "0x22a3f1"
+      },
+      "right": "carbon",
+      "right_only": 10,
+      "suite": "hard"
+    },
+    "hard/fable/astra": {
+      "both_pass": 94,
+      "difference_percentage_points": 6.993006993006993,
+      "holm_adjusted_p": {
+        "denominator_hex": "0x400000",
+        "float_underflow": false,
+        "float_value": 0.12782931327819824,
+        "numerator_hex": "0x82e5b"
+      },
+      "left": "fable",
+      "left_only": 17,
+      "neither_pass": 25,
+      "paired_tasks": 143,
+      "raw_p": {
+        "denominator_hex": "0x800000",
+        "float_underflow": false,
+        "float_value": 0.06391465663909912,
+        "numerator_hex": "0x82e5b"
+      },
+      "right": "astra",
+      "right_only": 7,
+      "suite": "hard"
+    },
+    "hard/fable/carbon": {
+      "both_pass": 90,
+      "difference_percentage_points": 9.79020979020979,
+      "holm_adjusted_p": {
+        "denominator_hex": "0x4000000",
+        "float_underflow": false,
+        "float_value": 0.037622854113578796,
+        "numerator_hex": "0x26869b"
+      },
+      "left": "fable",
+      "left_only": 21,
+      "neither_pass": 25,
+      "paired_tasks": 143,
+      "raw_p": {
+        "denominator_hex": "0x4000000",
+        "float_underflow": false,
+        "float_value": 0.012540951371192932,
+        "numerator_hex": "0xcd789"
+      },
+      "right": "carbon",
+      "right_only": 7,
+      "suite": "hard"
+    },
+    "normal/fable/astra": {
+      "both_pass": 122,
+      "difference_percentage_points": 6.293706293706293,
+      "holm_adjusted_p": {
+        "denominator_hex": "0x40",
+        "float_underflow": false,
+        "float_value": 0.015625,
+        "numerator_hex": "0x1"
+      },
+      "left": "fable",
+      "left_only": 9,
+      "neither_pass": 12,
+      "paired_tasks": 143,
+      "raw_p": {
+        "denominator_hex": "0x100",
+        "float_underflow": false,
+        "float_value": 0.00390625,
+        "numerator_hex": "0x1"
+      },
+      "right": "astra",
+      "right_only": 0,
+      "suite": "normal"
+    }
+  },
+  "schema": "graybench-frontier-posthoc-exact-sensitivity-v1",
+  "scope": "All four matched comparisons from the saved Native sensitivity report. Normal and Hard remain separate within each test.",
+  "verified_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

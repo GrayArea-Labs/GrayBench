@@ -23,12 +23,14 @@ _CHAT_CAP_PATHS = {
     "max_completion_tokens": ("max_completion_tokens",),
     "max_tokens": ("max_tokens",),
 }
+_OLLAMA_CAP_PATHS = {"num_predict": ("options", "num_predict")}
 CAP_PATHS = {
     "openai-chat": _CHAT_CAP_PATHS,
     "openai-compatible-chat": _CHAT_CAP_PATHS,
     "openai-responses": {"max_output_tokens": ("max_output_tokens",)},
     "gemini": {"maxOutputTokens": ("generationConfig", "maxOutputTokens")},
-    "ollama": {"num_predict": ("options", "num_predict")},
+    "ollama": _OLLAMA_CAP_PATHS,
+    "ollama-completion": _OLLAMA_CAP_PATHS,
     "anthropic-messages": {"max_tokens": ("max_tokens",)},
 }
 
@@ -45,6 +47,7 @@ class Adapter(ABC):
     name: str
     supported_settings: frozenset[str] = frozenset()
     credential_header_names: frozenset[str] = frozenset({"authorization"})
+    supports_system_prompt = True
 
     def auth_headers(self, secret: str) -> dict[str, str]:
         """Trusted native plugins may implement their endpoint's authentication scheme."""
@@ -325,21 +328,32 @@ class Ollama(Adapter):
             "seed",
             "num_predict",
             "num_ctx",
+            "num_gpu",
+            "num_thread",
             "stop",
             "think",
             "keep_alive",
         }
     )
 
-    def prepare(self, spec, task, system):
+    def _generation_settings(self, spec):
         settings = self.settings(spec)
-        body = {"model": spec.model, "messages": messages(task, system), "stream": False}
-        for top_level in ("think", "keep_alive"):
-            if top_level in settings:
-                body[top_level] = settings.pop(top_level)
+        controls = {key: settings.pop(key) for key in ("think", "keep_alive") if key in settings}
         if settings:
-            body["options"] = settings
-        return self.request(spec, "/api/chat", body)
+            controls["options"] = settings
+        return controls
+
+    def prepare(self, spec, task, system):
+        return self.request(
+            spec,
+            "/api/chat",
+            {
+                "model": spec.model,
+                "messages": messages(task, system),
+                "stream": False,
+                **self._generation_settings(spec),
+            },
+        )
 
     def parse(self, response):
         if response.get("done") is not True:
@@ -347,6 +361,15 @@ class Ollama(Adapter):
         message = response.get("message", {})
         if message.get("role") != "assistant" or not isinstance(message.get("content"), str):
             raise ResponseError("Missing assistant message")
+        return self._generation(
+            response,
+            text=message["content"],
+            thinking=message.get("thinking"),
+            tool_calls=message.get("tool_calls"),
+        )
+
+    @staticmethod
+    def _generation(response, *, text, thinking, tool_calls=None):
         usage = {
             k: response.get(k)
             for k in ("prompt_eval_count", "prompt_eval_cached_count", "eval_count")
@@ -364,12 +387,12 @@ class Ollama(Adapter):
         metadata.update(
             {
                 "duration_unit": "nanoseconds",
-                "thinking": message.get("thinking"),
-                "tool_calls": message.get("tool_calls"),
+                "thinking": thinking,
+                "tool_calls": tool_calls,
             }
         )
         return Generation(
-            text=message["content"],
+            text=text,
             returned_model=response.get("model"),
             response_id=None,
             finish_reason=response.get("done_reason"),
@@ -384,6 +407,36 @@ class Ollama(Adapter):
             ("POST", "/api/show", {"model": spec.model}),
             ("GET", "/api/ps", None),
         )
+
+
+class OllamaCompletion(Ollama):
+    """Continue the exact public text without Ollama's prompt template."""
+
+    name = "ollama-completion"
+    supports_system_prompt = False
+
+    def prepare(self, spec, task, system):
+        if system is not None:
+            raise CapabilityError("Ollama raw completion does not accept a system prompt")
+        return self.request(
+            spec,
+            "/api/generate",
+            {
+                "model": spec.model,
+                "prompt": task.prompt,
+                "raw": True,
+                "stream": False,
+                **self._generation_settings(spec),
+            },
+        )
+
+    def parse(self, response):
+        if response.get("done") is not True:
+            raise ResponseError("Ollama response is incomplete")
+        text = response.get("response")
+        if not isinstance(text, str):
+            raise ResponseError("Missing Ollama completion text")
+        return self._generation(response, text=text, thinking=response.get("thinking"))
 
 
 class Gemini(Adapter):
@@ -581,6 +634,7 @@ BUILTINS = {
         OpenAICompatibleChat,
         OpenAIResponses,
         Ollama,
+        OllamaCompletion,
         Gemini,
         AnthropicMessages,
     )

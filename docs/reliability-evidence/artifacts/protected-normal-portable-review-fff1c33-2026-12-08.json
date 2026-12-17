@@ -1,0 +1,26 @@
+{
+  "candidate_executions": 0,
+  "coverage": {
+    "controls": 286,
+    "matching_verdicts": 286,
+    "suite": "normal",
+    "tasks": 143
+  },
+  "engine_commit": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "files_verified": 11,
+  "ledger_bundle_manifest_sha256": "9bd8b4ad8df482af61daa12f38b642136f5c1467721250d5861cecdcdc5b98cf",
+  "package_manifest_sha256": "dc1cbfa276fa87ac8b57df45342448f937d1d0932fa832d8908ca02a599c5a97",
+  "portable_archive_bytes": 9393262,
+  "portable_archive_sha256": "8cd349e4b9216ed2717dd23a4daa0af597f626deb2c2b1979052c526e9f4c30a",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reference_ledger_chain_head": "9d5138f17c1c2fb03f639cba2c5640e14b9340fe656f45fb2d5a6dc6666dd4af",
+  "reference_plan_digest": "16c973438707b84b109e4df11768a961313d646bff1bf794e64e33f40b23b980",
+  "reviewer_approvals": 0,
+  "schema": "graybench_protected_normal_portable_review_verification_v1",
+  "verification_platforms": [
+    "Windows",
+    "Linux"
+  ]
+}

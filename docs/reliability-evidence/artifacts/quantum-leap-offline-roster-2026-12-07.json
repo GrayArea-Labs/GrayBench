@@ -1,0 +1,1204 @@
+{
+  "candidate_executions": 0,
+  "comparisons": [
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/qiskit/granite-8b-qiskit/qiskit_humaneval_standard/results_20251216_154711.json"
+      ],
+      "model_id": "qiskit/granite-8b-qiskit",
+      "offline_pass_counts": [
+        153
+      ],
+      "paper_percent": "20.5",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/qiskit/granite-8b-qiskit/qiskit_humaneval_hard/results_20251216_142427.json",
+        "data/results/qiskit/granite-8b-qiskit/qiskit_humaneval_hard/results_20260324_125130.json"
+      ],
+      "model_id": "qiskit/granite-8b-qiskit",
+      "offline_pass_counts": [
+        86
+      ],
+      "paper_percent": "11.4",
+      "state": "ambiguous_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/qwen2.5-coder-14b-qiskit/qiskit_humaneval_standard/results_20260212_131551.json"
+      ],
+      "model_id": "qwen2.5-coder-14b-qiskit",
+      "offline_pass_counts": [
+        406
+      ],
+      "paper_percent": "53.8",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/qwen2.5-coder-14b-qiskit/qiskit_humaneval_hard/results_20260327_225103.json"
+      ],
+      "model_id": "qwen2.5-coder-14b-qiskit",
+      "offline_pass_counts": [
+        168
+      ],
+      "paper_percent": "22.3",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/mistral-small-3.2-24b-qiskit/qiskit_humaneval_standard/results_20260209_204020.json"
+      ],
+      "model_id": "mistral-small-3.2-24b-qiskit",
+      "offline_pass_counts": [
+        507
+      ],
+      "paper_percent": "67.2",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/mistral-small-3.2-24b-qiskit/qiskit_humaneval_hard/results_20260210_074529.json"
+      ],
+      "model_id": "mistral-small-3.2-24b-qiskit",
+      "offline_pass_counts": [
+        177
+      ],
+      "paper_percent": "23.4",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/quantum-rag/qiskit_humaneval_standard/results_20260213_044107.json"
+      ],
+      "model_id": "quantum-rag",
+      "offline_pass_counts": [
+        312
+      ],
+      "paper_percent": "41.3",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/quantum-rag/qiskit_humaneval_hard/results_20260213_054602.json"
+      ],
+      "model_id": "quantum-rag",
+      "offline_pass_counts": [
+        64
+      ],
+      "paper_percent": "8.5",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/meta-llama/Llama-3.1-8B/qiskit_humaneval_standard/results_20260106_174811.json"
+      ],
+      "model_id": "meta-llama/Llama-3.1-8B",
+      "offline_pass_counts": [
+        43
+      ],
+      "paper_percent": "5.7",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/meta-llama/Llama-3.1-8B/qiskit_humaneval_hard/results_20260106_151614.json"
+      ],
+      "model_id": "meta-llama/Llama-3.1-8B",
+      "offline_pass_counts": [
+        1
+      ],
+      "paper_percent": "0.1",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/mistralai/Mistral-7B-Instruct-v0.3/qiskit_humaneval_standard/results_20260112_142813.json"
+      ],
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "offline_pass_counts": [
+        70
+      ],
+      "paper_percent": "9.4",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/mistralai/Mistral-7B-Instruct-v0.3/qiskit_humaneval_hard/results_20260112_202524.json"
+      ],
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "offline_pass_counts": [
+        3
+      ],
+      "paper_percent": "0.4",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/google/gemma-3-4b-it/qiskit_humaneval_standard/results_20260114_130329.json"
+      ],
+      "model_id": "google/gemma-3-4b-it",
+      "offline_pass_counts": [
+        492
+      ],
+      "paper_percent": "65.2",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/google/gemma-3-4b-it/qiskit_humaneval_hard/results_20260115_110850.json"
+      ],
+      "model_id": "google/gemma-3-4b-it",
+      "offline_pass_counts": [
+        1
+      ],
+      "paper_percent": "0.1",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/meta-models/Muse-Glimmer-30B/qiskit_humaneval_standard/results_20260921_091424.json"
+      ],
+      "model_id": "meta-models/Muse-Glimmer-30B",
+      "offline_pass_counts": [
+        683
+      ],
+      "paper_percent": "95.1",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/meta-models/Muse-Glimmer-30B/qiskit_humaneval_hard/results_20260921_091530.json"
+      ],
+      "model_id": "meta-models/Muse-Glimmer-30B",
+      "offline_pass_counts": [
+        214
+      ],
+      "paper_percent": "28.3",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gpt-5/qiskit_humaneval_standard/results_20251217_020511.json"
+      ],
+      "model_id": "gpt-5",
+      "offline_pass_counts": [
+        351
+      ],
+      "paper_percent": "46.5",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gpt-5/qiskit_humaneval_hard/results_20251216_170947.json"
+      ],
+      "model_id": "gpt-5",
+      "offline_pass_counts": [
+        182
+      ],
+      "paper_percent": "24.1",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gemini-3-flash-preview/qiskit_humaneval_standard/results_20260209_161757.json"
+      ],
+      "model_id": "gemini-3-flash-preview",
+      "offline_pass_counts": [
+        474
+      ],
+      "paper_percent": "62.8",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gemini-3-flash-preview/qiskit_humaneval_hard/results_20260209_181625.json"
+      ],
+      "model_id": "gemini-3-flash-preview",
+      "offline_pass_counts": [
+        246
+      ],
+      "paper_percent": "32.6",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gemini-3.6-flash/qiskit_humaneval_standard/results_20260909_123801.json"
+      ],
+      "model_id": "gemini-3.6-flash",
+      "offline_pass_counts": [
+        483
+      ],
+      "paper_percent": "64.0",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gemini-3.6-flash/qiskit_humaneval_hard/results_20260909_142431.json"
+      ],
+      "model_id": "gemini-3.6-flash",
+      "offline_pass_counts": [
+        308
+      ],
+      "paper_percent": "40.8",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/claude-opus-4-6/qiskit_humaneval_standard/results_20260209_154603.json"
+      ],
+      "model_id": "claude-opus-4-6",
+      "offline_pass_counts": [
+        541
+      ],
+      "paper_percent": "71.7",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/claude-opus-4-6/qiskit_humaneval_hard/results_20260209_180320.json"
+      ],
+      "model_id": "claude-opus-4-6",
+      "offline_pass_counts": [
+        333
+      ],
+      "paper_percent": "44.1",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260909_214245.json",
+        "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260909_222815.json",
+        "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260909_224648.json",
+        "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260910_090144.json"
+      ],
+      "model_id": "claude-fable-5-1",
+      "offline_pass_counts": [
+        534
+      ],
+      "paper_percent": "70.7",
+      "state": "ambiguous_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/claude-fable-5-1/qiskit_humaneval_hard/results_20260910_001028.json",
+        "data/results/claude-fable-5-1/qiskit_humaneval_hard/results_20260910_090152.json"
+      ],
+      "model_id": "claude-fable-5-1",
+      "offline_pass_counts": [
+        423
+      ],
+      "paper_percent": "56.0",
+      "state": "ambiguous_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gemini-3.1-pro-preview/qiskit_humaneval_standard/results_20260910_090149.json"
+      ],
+      "model_id": "gemini-3.1-pro-preview",
+      "offline_pass_counts": [
+        702
+      ],
+      "paper_percent": "97.6",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gemini-3.1-pro-preview/qiskit_humaneval_hard/results_20260910_090155.json"
+      ],
+      "model_id": "gemini-3.1-pro-preview",
+      "offline_pass_counts": [
+        439
+      ],
+      "paper_percent": "58.1",
+      "state": "verified_from_release",
+      "suite": "hard"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gpt-6-astra/qiskit_humaneval_standard/results_20260922_192103.json"
+      ],
+      "model_id": "gpt-6-astra",
+      "offline_pass_counts": [
+        710
+      ],
+      "paper_percent": "98.7",
+      "state": "verified_from_release",
+      "suite": "normal"
+    },
+    {
+      "distinct_matching_flag_sets": 1,
+      "matching_run_paths": [
+        "data/results/gpt-6-astra/qiskit_humaneval_hard/results_20260922_210142.json"
+      ],
+      "model_id": "gpt-6-astra",
+      "offline_pass_counts": [
+        482
+      ],
+      "paper_percent": "63.8",
+      "state": "verified_from_release",
+      "suite": "hard"
+    }
+  ],
+  "excluded_ids": {
+    "hard": [
+      "qiskitHumanEval/122",
+      "qiskitHumanEval/129",
+      "qiskitHumanEval/133",
+      "qiskitHumanEval/134",
+      "qiskitHumanEval/146",
+      "qiskitHumanEval/43",
+      "qiskitHumanEval/97",
+      "qiskitHumanEval/98"
+    ],
+    "normal": [
+      "qiskitHumanEval/122",
+      "qiskitHumanEval/129",
+      "qiskitHumanEval/133",
+      "qiskitHumanEval/134",
+      "qiskitHumanEval/146",
+      "qiskitHumanEval/43",
+      "qiskitHumanEval/97",
+      "qiskitHumanEval/98"
+    ]
+  },
+  "graybench_offline_source_digests": {
+    "hard": "0db87b1bb93cb6c9f2d6fd41fe9e7315ff1261f668ebaefd15c5ecde1da8f6d5",
+    "normal": "6826d56512c5577d45c8968e253a05b93c24df498ea665c5f64d54c06b924e74"
+  },
+  "new_model_requests": 0,
+  "paper_samples_per_task": 5,
+  "release_revision": "1c4a349094524b15e99171fa57c10a05d09e3f71",
+  "release_runs": [
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 423,
+      "full_percent_1dp": "56.0",
+      "git_blob": "5419934d9816f4e0f878859cb3f8d44e850edd7f",
+      "model_id_in_release": "claude-fable-5-1",
+      "offline_passes": 423,
+      "offline_percent_2dp": "59.16",
+      "paper_table_model_id": "claude-fable-5-1",
+      "per_task_pass_flags_sha256": "a38f394e3d2b9fa4739058d63d9967a32c76be008b2b816509a72eecbc6bc9ec",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "11386da675c91b887f1147af448c3a7bcbef6a58e98d5c68250a8e48b9fd22bc",
+      "source_path": "data/results/claude-fable-5-1/qiskit_humaneval_hard/results_20260910_001028.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-09-10T00:10:28.894006"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 423,
+      "full_percent_1dp": "56.0",
+      "git_blob": "29a52b3ba3c622a10085c155dc1ef7055c1189c8",
+      "model_id_in_release": "claude-fable-5-1",
+      "offline_passes": 423,
+      "offline_percent_2dp": "59.16",
+      "paper_table_model_id": "claude-fable-5-1",
+      "per_task_pass_flags_sha256": "a38f394e3d2b9fa4739058d63d9967a32c76be008b2b816509a72eecbc6bc9ec",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "f41a0f6bb70a3e6149f04ccff58a3756626ed2a9939df3097de59cd57669c12d",
+      "source_path": "data/results/claude-fable-5-1/qiskit_humaneval_hard/results_20260910_090152.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-09-10T09:01:52.010304"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 534,
+      "full_percent_1dp": "70.7",
+      "git_blob": "238bee293cdfd7576183d2110c66a486b0f129f2",
+      "model_id_in_release": "claude-fable-5-1",
+      "offline_passes": 534,
+      "offline_percent_2dp": "74.69",
+      "paper_table_model_id": "claude-fable-5-1",
+      "per_task_pass_flags_sha256": "38bcacfc439849adf6558dcdf07749e413973f693b991d95c8d189dc91b97722",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "e8720d02bc8d58b7a3a31f3415b7df5b29cb8c2bdafc97d08eca2bd93be41a9c",
+      "source_path": "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260909_214245.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-09T21:42:45.541976"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 534,
+      "full_percent_1dp": "70.7",
+      "git_blob": "ccae6e02fc5eba2727903633f28b397494dcf39a",
+      "model_id_in_release": "claude-fable-5-1",
+      "offline_passes": 534,
+      "offline_percent_2dp": "74.69",
+      "paper_table_model_id": "claude-fable-5-1",
+      "per_task_pass_flags_sha256": "38bcacfc439849adf6558dcdf07749e413973f693b991d95c8d189dc91b97722",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "b4bcabc998b3ffdc91cc5363686ce17852926b9bb2379c77ed612e75af5167dd",
+      "source_path": "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260909_222815.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-09T22:28:15.827020"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 534,
+      "full_percent_1dp": "70.7",
+      "git_blob": "7b60c35d587b40173557e3bcb02ae84da651dda3",
+      "model_id_in_release": "claude-fable-5-1",
+      "offline_passes": 534,
+      "offline_percent_2dp": "74.69",
+      "paper_table_model_id": "claude-fable-5-1",
+      "per_task_pass_flags_sha256": "38bcacfc439849adf6558dcdf07749e413973f693b991d95c8d189dc91b97722",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "1345abaf35018b2898c8c4dfe7aae87b091ac1138f2849f340661b3328339364",
+      "source_path": "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260909_224648.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-09T22:46:48.053546"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 534,
+      "full_percent_1dp": "70.7",
+      "git_blob": "09895ecf955cc580c7ad0e4c30ec6cfd79857c94",
+      "model_id_in_release": "claude-fable-5-1",
+      "offline_passes": 534,
+      "offline_percent_2dp": "74.69",
+      "paper_table_model_id": "claude-fable-5-1",
+      "per_task_pass_flags_sha256": "38bcacfc439849adf6558dcdf07749e413973f693b991d95c8d189dc91b97722",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "d4e16f8f7de1ef4e08ee7bd5b10bf1605eeca26945cb4b46848bd47178206866",
+      "source_path": "data/results/claude-fable-5-1/qiskit_humaneval_standard/results_20260910_090144.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-10T09:01:44.432514"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 333,
+      "full_percent_1dp": "44.1",
+      "git_blob": "410f7d7f90b35d16b68a1ed50aa093277c5f4f5d",
+      "model_id_in_release": "claude-opus-4-6",
+      "offline_passes": 333,
+      "offline_percent_2dp": "46.57",
+      "paper_table_model_id": "claude-opus-4-6",
+      "per_task_pass_flags_sha256": "9a4105452bfd44acdc62e386a89fef8161e886f04435122a72f51791ee464d74",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "a81992285bf51369b9f1b8d1bc9cae68b82c24ad849c70921a7ab2fb67327ff2",
+      "source_path": "data/results/claude-opus-4-6/qiskit_humaneval_hard/results_20260209_180320.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-02-09T18:03:20.989843"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 541,
+      "full_percent_1dp": "71.7",
+      "git_blob": "ba404c1f0b147bc5d1aa880d828a049a41915c82",
+      "model_id_in_release": "claude-opus-4-6",
+      "offline_passes": 541,
+      "offline_percent_2dp": "75.66",
+      "paper_table_model_id": "claude-opus-4-6",
+      "per_task_pass_flags_sha256": "ecb726fa3b9bfecf4481120d8829c4bf8a7ccc4a9e5e470c05ffddfa4a4472bc",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "ad22793e8b633e951b87ceb23a7d2eba9fbd1a5f39d4a690cd6608b0638200c7",
+      "source_path": "data/results/claude-opus-4-6/qiskit_humaneval_standard/results_20260209_154603.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-02-09T15:46:03.943662"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 246,
+      "full_percent_1dp": "32.6",
+      "git_blob": "b9d8419886dc27d61f5bf4f748ec71ea87b0b133",
+      "model_id_in_release": "gemini-3-flash-preview",
+      "offline_passes": 246,
+      "offline_percent_2dp": "34.41",
+      "paper_table_model_id": "gemini-3-flash-preview",
+      "per_task_pass_flags_sha256": "cb40218a53061f884bd7d0e691e14fade4a1cdcadeb347ca08c4b11ceb83657d",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "31e502c7bb7d68735849d3ee501a47dc8bf7db854be3bb335c752eab66d114bf",
+      "source_path": "data/results/gemini-3-flash-preview/qiskit_humaneval_hard/results_20260209_181625.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-02-09T18:16:25.011594"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 474,
+      "full_percent_1dp": "62.8",
+      "git_blob": "b537b225790e4b81a4cedecf1ef5f6c648d37cbd",
+      "model_id_in_release": "gemini-3-flash-preview",
+      "offline_passes": 474,
+      "offline_percent_2dp": "66.29",
+      "paper_table_model_id": "gemini-3-flash-preview",
+      "per_task_pass_flags_sha256": "907eddc536277f3fd6743560a4f1fa05847eed3e1a16ad9c60b55eadfe438be2",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "01835885415278ef9897dd64f3bd108abd6f21ee3b315acdaa870163c7c6e0a4",
+      "source_path": "data/results/gemini-3-flash-preview/qiskit_humaneval_standard/results_20260209_161757.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-02-09T16:17:57.422371"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 439,
+      "full_percent_1dp": "58.1",
+      "git_blob": "746fd14931c5a9cb894245e467e75cb9ee3a5faf",
+      "model_id_in_release": "gemini-3.1-pro-preview",
+      "offline_passes": 439,
+      "offline_percent_2dp": "61.40",
+      "paper_table_model_id": "gemini-3.1-pro-preview",
+      "per_task_pass_flags_sha256": "d9022b138459e9254399ea3d992afc1690af81abc2d9b19b7332d73599436d2d",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "e92ada3acec427a60b913d06ec9edc9ed4cff9ecdfecd1d7912e266186336b20",
+      "source_path": "data/results/gemini-3.1-pro-preview/qiskit_humaneval_hard/results_20260910_090155.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-09-10T09:01:55.646873"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 737,
+      "full_percent_1dp": "97.6",
+      "git_blob": "60cced060530b739b08ac6b27444b71c4766e54b",
+      "model_id_in_release": "gemini-3.1-pro-preview",
+      "offline_passes": 702,
+      "offline_percent_2dp": "98.18",
+      "paper_table_model_id": "gemini-3.1-pro-preview",
+      "per_task_pass_flags_sha256": "1affc9c323396796aeda8e9e2f655854e95be07e2896a2d622ce278fe4c79eac",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 35,
+      "sha256": "aa07640b0c867c75e44896adf0caa5520374e93bab6bf158fb95ae499c7227db",
+      "source_path": "data/results/gemini-3.1-pro-preview/qiskit_humaneval_standard/results_20260910_090149.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-10T09:01:49.894568"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 308,
+      "full_percent_1dp": "40.8",
+      "git_blob": "993069aeb54799f4420deb90367a176397e5ceb7",
+      "model_id_in_release": "gemini-3.6-flash",
+      "offline_passes": 308,
+      "offline_percent_2dp": "43.08",
+      "paper_table_model_id": "gemini-3.6-flash",
+      "per_task_pass_flags_sha256": "9f87fb015ccc26572ab9f45b922ff0666caf688765d70184ca7a473baa11ec28",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "daf7867787e1c784ddd453848c3173144c4af08a91995ece21e676b720bf8140",
+      "source_path": "data/results/gemini-3.6-flash/qiskit_humaneval_hard/results_20260909_142431.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-09-09T14:24:31.900285"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 483,
+      "full_percent_1dp": "64.0",
+      "git_blob": "638b82a145336ab50050d2c60b1e9fe590c67d68",
+      "model_id_in_release": "gemini-3.6-flash",
+      "offline_passes": 483,
+      "offline_percent_2dp": "67.55",
+      "paper_table_model_id": "gemini-3.6-flash",
+      "per_task_pass_flags_sha256": "2d4d56bd4f2593f276f18bebfa167895ab10f6d935a1c22e997675da626f1eaf",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "56e952aa0ba50cc106e6d584554269baedd880c416305ec4371637906f9dfaa1",
+      "source_path": "data/results/gemini-3.6-flash/qiskit_humaneval_standard/results_20260909_123801.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-09T12:38:01.350255"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 1,
+      "full_percent_1dp": "0.1",
+      "git_blob": "598b9fabb87ae814f136627cd4edd6921869dc83",
+      "model_id_in_release": "google/gemma-3-4b-it",
+      "offline_passes": 1,
+      "offline_percent_2dp": "0.14",
+      "paper_table_model_id": "google/gemma-3-4b-it",
+      "per_task_pass_flags_sha256": "957a692e825f988e9a81af80ed172180247fd31d194ff32e5f0330d2ee68c498",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "4db5a23a93a70c2f78d93a44daa94ba51ed7ebc79a4be2ad3121c5226904cdd3",
+      "source_path": "data/results/google/gemma-3-4b-it/qiskit_humaneval_hard/results_20260115_110850.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-01-15T11:08:50.978920"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 492,
+      "full_percent_1dp": "65.2",
+      "git_blob": "7aa945e83f6cdb5dad11e94b40b6488996d84cbb",
+      "model_id_in_release": "google/gemma-3-4b-it",
+      "offline_passes": 492,
+      "offline_percent_2dp": "68.81",
+      "paper_table_model_id": "google/gemma-3-4b-it",
+      "per_task_pass_flags_sha256": "f8bf12589da88a414dd711ae557b57fd2319b4403156ce9c2bf09e2f753d3e08",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "c242333921ab88744b902a8a8ec114a6cbbcfa168b4613140733c3d37a0f8488",
+      "source_path": "data/results/google/gemma-3-4b-it/qiskit_humaneval_standard/results_20260114_130329.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-01-14T13:03:29.900119"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 182,
+      "full_percent_1dp": "24.1",
+      "git_blob": "cbee771c3980f488b1dabd28253a86fda027d530",
+      "model_id_in_release": "gpt-5",
+      "offline_passes": 182,
+      "offline_percent_2dp": "25.45",
+      "paper_table_model_id": "gpt-5",
+      "per_task_pass_flags_sha256": "fd39b6506c8260fa517499516266e2f01b07aabb3da40a3aa74200eacc8414e7",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "e4a5ca37a853ca6ef6fbd1395191b744c50e7b7c630a2f59c0ebeb13b22f3c6d",
+      "source_path": "data/results/gpt-5/qiskit_humaneval_hard/results_20251216_170947.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2025-12-16T17:09:47.479416"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 351,
+      "full_percent_1dp": "46.5",
+      "git_blob": "4af8e0e18118c464e089d8f825bdb208ff636241",
+      "model_id_in_release": "gpt-5",
+      "offline_passes": 351,
+      "offline_percent_2dp": "49.09",
+      "paper_table_model_id": "gpt-5",
+      "per_task_pass_flags_sha256": "85d159ad2f1f5b78546e7af0fb176b3ed5c70f688f5bbb2f2f1c9e4ee8552518",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "5591be8af025940dcd8d245c4404b5b7baef6f9f6e071b0c5e7065bdabfa97c5",
+      "source_path": "data/results/gpt-5/qiskit_humaneval_standard/results_20251217_020511.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2025-12-17T02:05:11.267429"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 482,
+      "full_percent_1dp": "63.8",
+      "git_blob": "701db19f66a62d7d25d1e1d70fc78b1cb76e9a0e",
+      "model_id_in_release": "gpt-6-astra",
+      "offline_passes": 482,
+      "offline_percent_2dp": "67.41",
+      "paper_table_model_id": "gpt-6-astra",
+      "per_task_pass_flags_sha256": "4cbd7bfad912425d8b9941c6beb463ac8809181e8373c9edccf3e13ebbf2659d",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "18dcbc88cec37ec8223f094dc2f0f8337f23ae4f2865c5f921948f3baff780e1",
+      "source_path": "data/results/gpt-6-astra/qiskit_humaneval_hard/results_20260922_210142.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-09-22T21:01:42.433236"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 745,
+      "full_percent_1dp": "98.7",
+      "git_blob": "1d76f98be70cca1613d29c58f16f13601680dcfd",
+      "model_id_in_release": "gpt-6-astra",
+      "offline_passes": 710,
+      "offline_percent_2dp": "99.30",
+      "paper_table_model_id": "gpt-6-astra",
+      "per_task_pass_flags_sha256": "0de170f67e3d63a47d3b3c56c4157f95999df5c99000da1f11e28163c006a0d9",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 35,
+      "sha256": "fa6b890175bb3c95ce9e9040dd06e25582936511ebc01ca202db31c9544e83d4",
+      "source_path": "data/results/gpt-6-astra/qiskit_humaneval_standard/results_20260922_192103.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-22T19:21:03.651530"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 1,
+      "full_percent_1dp": "0.1",
+      "git_blob": "6bbd9dd74dfaadb65193250776b9415d9a782b1c",
+      "model_id_in_release": "meta-llama/Llama-3.1-8B",
+      "offline_passes": 1,
+      "offline_percent_2dp": "0.14",
+      "paper_table_model_id": "meta-llama/Llama-3.1-8B",
+      "per_task_pass_flags_sha256": "51026aefdca1561b22ce566bc50221b013740e842ce09711d7a7d7cb867fe2f8",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "9b60f0d655845be2e713a33302fe196f5908631d947db4165706098c97b0ae65",
+      "source_path": "data/results/meta-llama/Llama-3.1-8B/qiskit_humaneval_hard/results_20260106_151614.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-01-06T15:16:14.682887"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 43,
+      "full_percent_1dp": "5.7",
+      "git_blob": "6a76e06517683c55885266d85c81e1a4b9eacb50",
+      "model_id_in_release": "meta-llama/Llama-3.1-8B",
+      "offline_passes": 43,
+      "offline_percent_2dp": "6.01",
+      "paper_table_model_id": "meta-llama/Llama-3.1-8B",
+      "per_task_pass_flags_sha256": "a6ecef524a38386503e150a055916d9de1c4aec85638f75fdf9d0e9e29e6bbe0",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "2d9326be8f4e301fe4fb6a5a66a401166f0d3a3f61cdb8fd8a29eb8bfec73bc3",
+      "source_path": "data/results/meta-llama/Llama-3.1-8B/qiskit_humaneval_standard/results_20260106_174811.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-01-06T17:48:11.864024"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 214,
+      "full_percent_1dp": "28.3",
+      "git_blob": "d1e44feee58fdc805f2eeff2a86992f71b2eb5c4",
+      "model_id_in_release": "meta-models/Muse-Glimmer-30B",
+      "offline_passes": 214,
+      "offline_percent_2dp": "29.93",
+      "paper_table_model_id": "meta-models/Muse-Glimmer-30B",
+      "per_task_pass_flags_sha256": "9ca8885236d6996117361217075e58dce94b4ce9acd9f4784bbb54565bd4e7ba",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "edd98ea92d579601e1d9fc2117a768ade6f4d3a6e62502a2e20f680718e0eed6",
+      "source_path": "data/results/meta-models/Muse-Glimmer-30B/qiskit_humaneval_hard/results_20260921_091530.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-09-21T09:15:30.521484"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 1.0
+      },
+      "full_passes": 718,
+      "full_percent_1dp": "95.1",
+      "git_blob": "49694bcc30696b4532c207280b1e0c548209e941",
+      "model_id_in_release": "meta-models/Muse-Glimmer-30B",
+      "offline_passes": 683,
+      "offline_percent_2dp": "95.52",
+      "paper_table_model_id": "meta-models/Muse-Glimmer-30B",
+      "per_task_pass_flags_sha256": "83d08bab525ab6811e3ffaea65df0e5142a79f9c4b32ff121a961e80b3c0bf96",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 35,
+      "sha256": "9fe6f4de21789c44582836064f4ce7c41d948486950a3e9c7dec685834ba3838",
+      "source_path": "data/results/meta-models/Muse-Glimmer-30B/qiskit_humaneval_standard/results_20260921_091424.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-09-21T09:14:24.965094"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 177,
+      "full_percent_1dp": "23.4",
+      "git_blob": "10d3821508583d5a02a68912af66a8772ed4f12f",
+      "model_id_in_release": "mistral-small-3.2-24b-qiskit",
+      "offline_passes": 177,
+      "offline_percent_2dp": "24.76",
+      "paper_table_model_id": "mistral-small-3.2-24b-qiskit",
+      "per_task_pass_flags_sha256": "876bfc63412acecb6d6be6bf75f0a59d5d90e9f1276cf83abf13d596d3ffa624",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "39c2f27541b3357f10834f9ba29633c4ca0d2b497f3d42ec34c5b6ffd340ece2",
+      "source_path": "data/results/mistral-small-3.2-24b-qiskit/qiskit_humaneval_hard/results_20260210_074529.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-02-10T07:45:29.656520"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 507,
+      "full_percent_1dp": "67.2",
+      "git_blob": "1b2040767c3c7299f9f3e1d8cff3329610ac5324",
+      "model_id_in_release": "mistral-small-3.2-24b-qiskit",
+      "offline_passes": 507,
+      "offline_percent_2dp": "70.91",
+      "paper_table_model_id": "mistral-small-3.2-24b-qiskit",
+      "per_task_pass_flags_sha256": "aad2150a3ecf5606f14485e6f63abb44cae016581528ae24fa93958d8bc9f0f7",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "84b045cc52ae5b68e25652c46d953eac7c7ad4854df1a393d206549b47fcd8ac",
+      "source_path": "data/results/mistral-small-3.2-24b-qiskit/qiskit_humaneval_standard/results_20260209_204020.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-02-09T20:40:20.350561"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 3,
+      "full_percent_1dp": "0.4",
+      "git_blob": "e76c7b4bb84c58d3e49bed95edb76b7e7ad65a12",
+      "model_id_in_release": "mistralai/Mistral-7B-Instruct-v0.3",
+      "offline_passes": 3,
+      "offline_percent_2dp": "0.42",
+      "paper_table_model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "per_task_pass_flags_sha256": "7c9d855eb189f11b278ff122758fbf11ee43e1dfa3da458be52ad2dc18041ec3",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "bd628c961a631850bf5684683141772a1918ec21316ea08fd91e47a4e425dfab",
+      "source_path": "data/results/mistralai/Mistral-7B-Instruct-v0.3/qiskit_humaneval_hard/results_20260112_202524.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-01-12T20:25:24.618777"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 71,
+      "full_percent_1dp": "9.4",
+      "git_blob": "0cd8cfd7ea39f638997bb4c0187d805bb2889527",
+      "model_id_in_release": "mistralai/Mistral-7B-Instruct-v0.3",
+      "offline_passes": 70,
+      "offline_percent_2dp": "9.79",
+      "paper_table_model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "per_task_pass_flags_sha256": "fbb2ea2da874460046b46d3547d82c6a28d1e973033c4e247ba3ccb25ca8ae84",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 1,
+      "sha256": "ee2f7b32444c301eb16fdc3d938faa21f6ef4433da64b0e35324131bc7e56278",
+      "source_path": "data/results/mistralai/Mistral-7B-Instruct-v0.3/qiskit_humaneval_standard/results_20260112_142813.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-01-12T14:28:13.523928"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 86,
+      "full_percent_1dp": "11.4",
+      "git_blob": "a14288d2178b56c0aa27bd122e251b4f008a78ba",
+      "model_id_in_release": "qiskit/granite-8b-qiskit",
+      "offline_passes": 86,
+      "offline_percent_2dp": "12.03",
+      "paper_table_model_id": "qiskit/granite-8b-qiskit",
+      "per_task_pass_flags_sha256": "04780a5ac1a4a639c1de9a84e5b1b983e88db4f662946c472e6b90110d8619ac",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "725260f7a8e214a8924e310642f062dd3e85ea3770e94881282cef985c8db40c",
+      "source_path": "data/results/qiskit/granite-8b-qiskit/qiskit_humaneval_hard/results_20251216_142427.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2025-12-16T14:24:27.958555"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 86,
+      "full_percent_1dp": "11.4",
+      "git_blob": "ddedd39f311de70538bcdc10e195d1c2a95cd64c",
+      "model_id_in_release": "qiskit/granite-8b-qiskit",
+      "offline_passes": 86,
+      "offline_percent_2dp": "12.03",
+      "paper_table_model_id": "qiskit/granite-8b-qiskit",
+      "per_task_pass_flags_sha256": "04780a5ac1a4a639c1de9a84e5b1b983e88db4f662946c472e6b90110d8619ac",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "48f732b9d2817c3df26bd7c16cf38031ec5adf8ef80a83e0622bc12906b39342",
+      "source_path": "data/results/qiskit/granite-8b-qiskit/qiskit_humaneval_hard/results_20260324_125130.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-03-24T12:51:30.345983"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 155,
+      "full_percent_1dp": "20.5",
+      "git_blob": "dafd8b0bcdc44f796daf23f0eeb29d4bf96429f4",
+      "model_id_in_release": "qiskit/granite-8b-qiskit",
+      "offline_passes": 153,
+      "offline_percent_2dp": "21.40",
+      "paper_table_model_id": "qiskit/granite-8b-qiskit",
+      "per_task_pass_flags_sha256": "6c17aea2537ddc862650772423b1da5940f399b417b264f34f307591c3e0feef",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 2,
+      "sha256": "e3ddefe648c2d3f59c61c495b418f1a9a190bfbb3f6d9ab1a03cef37733f44f5",
+      "source_path": "data/results/qiskit/granite-8b-qiskit/qiskit_humaneval_standard/results_20251216_154711.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2025-12-16T15:47:11.583262"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 64,
+      "full_percent_1dp": "8.5",
+      "git_blob": "af7719bdf0c09a4cd19b1f844a19aa62fc28a2d7",
+      "model_id_in_release": "quantum-rag",
+      "offline_passes": 64,
+      "offline_percent_2dp": "8.95",
+      "paper_table_model_id": "quantum-rag",
+      "per_task_pass_flags_sha256": "f5d7a2f79c1e489143c44ef85b904da61d33655b60e6d849d2eb42f82b31f168",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "6569cdca5efd7cbd90f6faef9fa2cc425e9205532fa09152aa375afc00286b60",
+      "source_path": "data/results/quantum-rag/qiskit_humaneval_hard/results_20260213_054602.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-02-13T05:46:02.396310"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 312,
+      "full_percent_1dp": "41.3",
+      "git_blob": "3e4dd662b8111b4a2cc6733ec208dd2d77d92223",
+      "model_id_in_release": "quantum-rag",
+      "offline_passes": 312,
+      "offline_percent_2dp": "43.64",
+      "paper_table_model_id": "quantum-rag",
+      "per_task_pass_flags_sha256": "8d528dd3928d4091d4d33262d8c128a32d6bd53c9c504ad07d5ae0b966158707",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "33c582c105f82a758ab6f31a024dc806d13e080f0de0a76ca39a5d78583d45f1",
+      "source_path": "data/results/quantum-rag/qiskit_humaneval_standard/results_20260213_044107.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-02-13T04:41:07.284683"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 168,
+      "full_percent_1dp": "22.3",
+      "git_blob": "040a9a074774de7e30750281679b85e1a5e0b38a",
+      "model_id_in_release": "qwen2.5-coder-14b-qiskit",
+      "offline_passes": 168,
+      "offline_percent_2dp": "23.50",
+      "paper_table_model_id": "qwen2.5-coder-14b-qiskit",
+      "per_task_pass_flags_sha256": "3ef8a0f61c62387052a20d674589e86dcfedf7a495b29c5312b3a4588bfb8008",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "63ca2eeff6c0f14bf99c9f4d65e5fc886c9abf04356cc7b9a8bee416934a3e70",
+      "source_path": "data/results/qwen2.5-coder-14b-qiskit/qiskit_humaneval_hard/results_20260327_225103.json",
+      "state": "complete_roster",
+      "suite": "hard",
+      "timestamp_in_release": "2026-03-27T22:51:03.801667"
+    },
+    {
+      "config_in_release": {
+        "num_samples": 5,
+        "temperature": 0.8
+      },
+      "full_passes": 406,
+      "full_percent_1dp": "53.8",
+      "git_blob": "a35ee71302fd698d914572ef9ff8cade9c04f7ff",
+      "model_id_in_release": "qwen2.5-coder-14b-qiskit",
+      "offline_passes": 406,
+      "offline_percent_2dp": "56.78",
+      "paper_table_model_id": "qwen2.5-coder-14b-qiskit",
+      "per_task_pass_flags_sha256": "8d4883844d6db37d51a51322ccd79f2e84358fcf02badd73cd416fc0ae260799",
+      "recorded_sample_count": 755,
+      "recorded_task_count": 151,
+      "removed_passes": 0,
+      "sha256": "2722003426692645facd8404168520842a46bbc1249bd77c50311f1680b31e43",
+      "source_path": "data/results/qwen2.5-coder-14b-qiskit/qiskit_humaneval_standard/results_20260212_131551.json",
+      "state": "complete_roster",
+      "suite": "normal",
+      "timestamp_in_release": "2026-02-12T13:15:51.369107"
+    }
+  ],
+  "retained_task_count_per_suite": 143,
+  "schema": "graybench_quantum_leap_roster_comparison_v1",
+  "source_table": "https://arxiv.org/html/2610.28678v1#S4.T2"
+}

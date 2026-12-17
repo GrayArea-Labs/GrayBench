@@ -1,0 +1,79 @@
+{
+  "changed_or_incomplete_evidence_rejected": true,
+  "date": "2026-12-08",
+  "engine_source_digest": "65a60f2fe9ec0dc20a780ab96f4e0851f5ab2b4f22fe7bfbd5048fb37c62352f",
+  "historical_native_passes_on_shared_roster": 362,
+  "images": {
+    "after": {
+      "numpy": true,
+      "qiskit": true,
+      "qiskit_aer": true,
+      "qiskit_ibm_runtime": false,
+      "qiskit_qasm3_import": false,
+      "scipy": true
+    },
+    "before": {
+      "numpy": true,
+      "qiskit": true,
+      "qiskit_aer": true,
+      "qiskit_ibm_runtime": true,
+      "qiskit_qasm3_import": true,
+      "scipy": true
+    },
+    "dockerfile_sha256": "776eb7fb48bb5ac2a90e90f9efedcb07abe7d265037adae63c2d81401830a63d",
+    "healthy": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "masked": "sha256:8e3bfa0b5439b4eb4169234b98991df6c1ffdc8a57738976a1b7bc85e000d339",
+    "same_base_layers": true,
+    "same_distribution_versions": true,
+    "same_runtime_config": true,
+    "schema": "graybench_hard_joint_runtime_image_v1"
+  },
+  "matching_published_prompt_after_whitespace_normalization": 665,
+  "paper_revision": "1c4a349094524b15e99171fa57c10a05d09e3f71",
+  "pilot": {
+    "019-0": {
+      "healthy": "pass",
+      "masked": "candidate_error",
+      "masked_exception": "ImportError"
+    },
+    "094-0": {
+      "healthy": "pass",
+      "masked": "fail",
+      "masked_exception": "MissingOptionalLibraryError"
+    }
+  },
+  "plan_reproduced_on": [
+    "Linux",
+    "Windows"
+  ],
+  "plan_sha256": "96ae0929f71d948ea04a20cfd3781a86bc3f117573895a9a4ebbaf45cbaf6303",
+  "planned_container_judgments": 1422,
+  "planned_judgments": 1430,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_passes_on_shared_roster": 308,
+  "released_entry_point_differs_from_native": [
+    "104-0",
+    "104-1",
+    "104-2",
+    "104-3",
+    "104-4"
+  ],
+  "runner_sha256": "918d3f0ab86a3644de1f2e7749009edf0790e6f4a089ce7ee4ebd0ee69a2b394",
+  "scheduled_answers": 715,
+  "schema": "graybench_quantum_leap_hard_environment_registration_v1",
+  "settings": {
+    "exceptions": "test_exception_is_failure_v1",
+    "extraction": "unique_entrypoint_fence_v4",
+    "namespace": "shared_globals_v1",
+    "timeout_seconds": 120.0
+  },
+  "source_hashes": {
+    "comparison-judgments.jsonl": "a772c0cce690a1c4933f20032dff937f58085ff1c0e64ee4f143653e69e2f19d",
+    "published-dataset.json": "d6bacd0504e3bcc46384bcfa111dd72fb28e151ad0e22a56cb0f03285dc42bd5",
+    "published-problem-content.json": "29623997a1cee388c00242ff7f2123766ea9aa638880292e948d5a4e9639d8cd",
+    "published-run.json": "daf7867787e1c784ddd453848c3173144c4af08a91995ece21e676b720bf8140"
+  },
+  "state": "planned_and_started",
+  "study": "Quantum Leap Gemini 3.6 Flash Hard saved-answer replay"
+}

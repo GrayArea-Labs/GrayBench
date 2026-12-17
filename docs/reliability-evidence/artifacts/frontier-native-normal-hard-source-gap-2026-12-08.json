@@ -1,0 +1,119 @@
+{
+  "all_family_scores": {
+    "astra": {
+      "both_pass": 101,
+      "hard_only": 0,
+      "hard_pass": 101,
+      "neither": 21,
+      "net_normal_passes": 21,
+      "normal_only": 21,
+      "normal_pass": 122
+    },
+    "fable": {
+      "both_pass": 110,
+      "hard_only": 1,
+      "hard_pass": 111,
+      "neither": 11,
+      "net_normal_passes": 20,
+      "normal_only": 21,
+      "normal_pass": 131
+    }
+  },
+  "candidate_executions": 0,
+  "date": "2026-12-08",
+  "different_source_cases": [
+    {
+      "check_function_ast_match": false,
+      "check_function_ast_match_without_imports": true,
+      "check_module_match_without_hard_call": false,
+      "check_module_match_without_hard_call_or_imports": true,
+      "family": "qhe/9",
+      "models": {
+        "astra": {
+          "hard_pass": 0,
+          "normal_pass": 1
+        },
+        "fable": {
+          "hard_pass": 0,
+          "normal_pass": 1
+        }
+      },
+      "requirement_lines_match": true,
+      "same_requirement_lines_and_check_function_ast": false,
+      "task_id": "qiskitHumanEval/9"
+    },
+    {
+      "check_function_ast_match": true,
+      "check_function_ast_match_without_imports": true,
+      "check_module_match_without_hard_call": false,
+      "check_module_match_without_hard_call_or_imports": true,
+      "family": "qhe/41",
+      "models": {
+        "astra": {
+          "hard_pass": 0,
+          "normal_pass": 1
+        },
+        "fable": {
+          "hard_pass": 1,
+          "normal_pass": 1
+        }
+      },
+      "requirement_lines_match": false,
+      "same_requirement_lines_and_check_function_ast": false,
+      "task_id": "qiskitHumanEval/41"
+    }
+  ],
+  "matched_source_subset_scores": {
+    "astra": {
+      "both_pass": 101,
+      "hard_only": 0,
+      "hard_pass": 101,
+      "neither": 21,
+      "net_normal_passes": 19,
+      "normal_only": 19,
+      "normal_pass": 120
+    },
+    "fable": {
+      "both_pass": 109,
+      "hard_only": 1,
+      "hard_pass": 110,
+      "neither": 11,
+      "net_normal_passes": 19,
+      "normal_only": 20,
+      "normal_pass": 129
+    }
+  },
+  "matched_verdict_analysis_sha256": "02b037428fce505063b676322951a1597c386b09b1d8ffc7d54aa44b72021de0",
+  "matching_calculation_sha256": "7ad89175a97b9a817ef7c8ed444a50fcd877e2877cc2e4d721198fe04ed48969",
+  "offline_families": 143,
+  "original_source_pair_artifact_sha256": "c393ab8c364ae7a460b03bdd0db5eb27b83572396c2f26c4ba15cca306721471",
+  "pinned_datasets": {
+    "hard": {
+      "repo": "Qiskit/qiskit_humaneval_hard",
+      "revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+      "sha256": "3809e1faa0d9bd3b2a366f2c25b36084705602d91318f30acffbd7e0b76df8c9"
+    },
+    "normal": {
+      "repo": "Qiskit/qiskit_humaneval",
+      "revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "sha256": "1fb8d49195a08c023cc93b489b5d2ae0c2118047a5306f6fd374e3b4e95a94e6"
+    }
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "same_requirement_and_check_subset_size": 141,
+  "schema": "graybench_native_cross_suite_frontier_gap_v1",
+  "source_and_verdict_rows_sha256": "61f5c5a4889eba331a97506e85cf3ff79f3dc8a88c72813c9916ba4d30e43153",
+  "source_match_counts": {
+    "check_function_ast_match": 142,
+    "check_function_ast_match_without_imports": 143,
+    "check_module_match_without_hard_call": 1,
+    "check_module_match_without_hard_call_or_imports": 143,
+    "requirement_lines_match": 142,
+    "same_requirement_lines_and_check_function_ast": 141
+  },
+  "verified_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

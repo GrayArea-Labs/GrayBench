@@ -1,0 +1,157 @@
+{
+  "analysis_source_digest": "f1098feb4199cb6dcfddd8eb593464e3366420106c571e283aa35c839828c697",
+  "arms": [
+    {
+      "archived_summary_sha256": "53dc1062063ae653fe9639cc983edda86050c950331bcc74ed9f160d8e8bc9b6",
+      "bundle_manifest_sha256": "59b7419d0e443bbd9dc416cffcfade77509eca73502608a366519b0ac0fa3e33",
+      "judged": 429,
+      "judgment_counts": {
+        "candidate_error": 37,
+        "fail": 110,
+        "pass": 282
+      },
+      "ledger_chain_head": "142e5958eaa08a1ed865838ad3d2ce8f0dc64f9a414e5c0a3eb1efd8aeb3d667",
+      "passes": 282,
+      "provider": "gemini",
+      "registration_digest": "a54153b5ed002ff7f4a670e3d79b6c9f61e054b79251621ff69d7cc232ba7b2f",
+      "requested_model": "gemini-3.8-flash",
+      "result_import_digest": "5447277497e58509d7490ba2ba4def814b7df4f6ceab495f06a9a0126955c520",
+      "returned_model_counts": {
+        "gemini-3.8-flash": 429
+      },
+      "run_id": "f41040cd8f2e47d195240316ab0f9b7b",
+      "shards": [
+        {
+          "model_discovery": [
+            {
+              "identity_digest": "658c3024f3dcde43ca1ad8d1dd822ac4f0fa1daee2fef4efdc16704c0dadf755",
+              "observation_digest": "a4221da350cf76d72d1cf9943e70c1f7b466902ad186cd315f16bfc850518b1f",
+              "phase": "before",
+              "reported_fields": {
+                "name": "models/gemini-3.8-flash",
+                "version": "3.0"
+              }
+            },
+            {
+              "identity_digest": "658c3024f3dcde43ca1ad8d1dd822ac4f0fa1daee2fef4efdc16704c0dadf755",
+              "observation_digest": "0efb3af2f0ce281269e5357da7f5d3c3edd24f5c8be7390b272055a8c3bff15f",
+              "phase": "after",
+              "reported_fields": {
+                "name": "models/gemini-3.8-flash",
+                "version": "3.0"
+              }
+            }
+          ],
+          "returned_model_counts": {
+            "gemini-3.8-flash": 250
+          },
+          "shard": 0,
+          "terminal_receipt": "ba9bab41d48c2a139a7394c9c5f04fa1e92d15b95be7fb2825e790b83ff84803"
+        },
+        {
+          "model_discovery": [
+            {
+              "identity_digest": "658c3024f3dcde43ca1ad8d1dd822ac4f0fa1daee2fef4efdc16704c0dadf755",
+              "observation_digest": "0a46010ad856108c34b3f5affef3ff8910e75602af7fcdc9b1ad72bfc0153688",
+              "phase": "before",
+              "reported_fields": {
+                "name": "models/gemini-3.8-flash",
+                "version": "3.0"
+              }
+            },
+            {
+              "identity_digest": "658c3024f3dcde43ca1ad8d1dd822ac4f0fa1daee2fef4efdc16704c0dadf755",
+              "observation_digest": "dd9fa6120765bd8362720327dd6ca4728c076d57a9323bb4ed03ca03acc11c66",
+              "phase": "after",
+              "reported_fields": {
+                "name": "models/gemini-3.8-flash",
+                "version": "3.0"
+              }
+            }
+          ],
+          "returned_model_counts": {
+            "gemini-3.8-flash": 179
+          },
+          "shard": 1,
+          "terminal_receipt": "beefcc5e89ba6e03a07dba640ad89ef27e4dbeff14842ed9570f0a516feecf74"
+        }
+      ]
+    },
+    {
+      "archived_summary_sha256": "cac8ac2e4b8739850360b9477ceb54be3ae5d67c6c8dd795ba2bdf079ae5a181",
+      "bundle_manifest_sha256": "dff31b9006ac51572f21fcbb305c1457b0a9da5f067f321d3b92df60d548eacd",
+      "judged": 429,
+      "judgment_counts": {
+        "candidate_error": 298,
+        "fail": 84,
+        "pass": 45,
+        "timeout": 2
+      },
+      "ledger_chain_head": "f7dd79622545dc1bc90a2cca5acc8df46a4c51d7f75d5e9fa82fa3ce42d2a141",
+      "passes": 45,
+      "provider": "openai",
+      "registration_digest": "b0d9a8b3ea5f25f6e7b816b10e2ef2f41bedb89023d89b30ec206ee63c8a817f",
+      "requested_model": "gpt-4o-mini-2024-07-18",
+      "result_import_digest": "d553f640151cb7f602da41ed7aab25ad21c44c4589f310df1559d2121554d09c",
+      "returned_model_counts": {
+        "gpt-4o-mini-2024-07-18": 429
+      },
+      "run_id": "754075af5f4143148de37a34d1421356",
+      "shards": [
+        {
+          "model_discovery": [
+            {
+              "identity_digest": "f5aa9f6074e382235b711cb5c8d830f65d91b41c477c6abb6534aa5cf0890e21",
+              "observation_digest": "f9e056bce969fbb9ec7b0608019252d21a75637b1d72382d9d7b7010e30d9230",
+              "phase": "before",
+              "reported_fields": {
+                "id": "gpt-4o-mini-2024-07-18"
+              }
+            },
+            {
+              "identity_digest": "f5aa9f6074e382235b711cb5c8d830f65d91b41c477c6abb6534aa5cf0890e21",
+              "observation_digest": "73f9a52ecabd95a11b8e1cf1b535c425f9e2089d55c4a80a88827a715f18cec9",
+              "phase": "after",
+              "reported_fields": {
+                "id": "gpt-4o-mini-2024-07-18"
+              }
+            }
+          ],
+          "returned_model_counts": {
+            "gpt-4o-mini-2024-07-18": 250
+          },
+          "shard": 0,
+          "terminal_receipt": "022653d35b32624463e450c54b2ade164dbb5bcfc3ee451ba4cbe8b0a5f60208"
+        },
+        {
+          "model_discovery": [
+            {
+              "identity_digest": "f5aa9f6074e382235b711cb5c8d830f65d91b41c477c6abb6534aa5cf0890e21",
+              "observation_digest": "60b6dee728b88da1542b2e8169a00e13cf4adf5fba439de12e4e1608d3638457",
+              "phase": "before",
+              "reported_fields": {
+                "id": "gpt-4o-mini-2024-07-18"
+              }
+            },
+            {
+              "identity_digest": "f5aa9f6074e382235b711cb5c8d830f65d91b41c477c6abb6534aa5cf0890e21",
+              "observation_digest": "030ea5fda3f0f8278a71b62711e7a3f8c238ca67a87bad2f65b7649d813a0c5b",
+              "phase": "after",
+              "reported_fields": {
+                "id": "gpt-4o-mini-2024-07-18"
+              }
+            }
+          ],
+          "returned_model_counts": {
+            "gpt-4o-mini-2024-07-18": 179
+          },
+          "shard": 1,
+          "terminal_receipt": "acc90333691ed1f3fcead4d81d47ba390ca18b7b3c84790f63d3096d61c4aab7"
+        }
+      ]
+    }
+  ],
+  "format": "graybench.native-hard-archived-provider-identity.v1",
+  "identity_scope": "Provider-reported model fields and response labels. No independent weights attestation.",
+  "scope": "Historical Native Hard paired development results. Offline archive verification."
+}

@@ -1,0 +1,199 @@
+{
+  "audit_script_sha256": "624cb6006ebe069bc91a8edea5c41e5e1eece9cc4897a1d6bf54c6687c8e7356",
+  "candidate_executions": 0,
+  "canonical_recomputation_sha256": "3646cd741336299987381976815d00880017add8030d08b62e63293617405d11",
+  "dataset_pins": {
+    "hard": {
+      "repo": "Qiskit/qiskit_humaneval_hard",
+      "revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+      "sha256": "3809e1faa0d9bd3b2a366f2c25b36084705602d91318f30acffbd7e0b76df8c9"
+    },
+    "normal": {
+      "repo": "Qiskit/qiskit_humaneval",
+      "revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+      "sha256": "1fb8d49195a08c023cc93b489b5d2ae0c2118047a5306f6fd374e3b4e95a94e6"
+    }
+  },
+  "date": "2026-12-08",
+  "provider_requests": 0,
+  "schema": "graybench_pinned_native_sampling_signal_inventory_v1",
+  "scope": "Bounded static syntax screen of explicit API names in pinned checkers and reference source",
+  "suites": {
+    "hard": {
+      "checker_flagged": 21,
+      "flagged_tasks": {
+        "checker_indicators": [
+          "qiskitHumanEval/34",
+          "qiskitHumanEval/51",
+          "qiskitHumanEval/52",
+          "qiskitHumanEval/62",
+          "qiskitHumanEval/63",
+          "qiskitHumanEval/64",
+          "qiskitHumanEval/66",
+          "qiskitHumanEval/72",
+          "qiskitHumanEval/73",
+          "qiskitHumanEval/88",
+          "qiskitHumanEval/93",
+          "qiskitHumanEval/96",
+          "qiskitHumanEval/100",
+          "qiskitHumanEval/109",
+          "qiskitHumanEval/110",
+          "qiskitHumanEval/117",
+          "qiskitHumanEval/121",
+          "qiskitHumanEval/127",
+          "qiskitHumanEval/128",
+          "qiskitHumanEval/139",
+          "qiskitHumanEval/148"
+        ],
+        "reference_source_indicators": [
+          "qiskitHumanEval/1",
+          "qiskitHumanEval/14",
+          "qiskitHumanEval/15",
+          "qiskitHumanEval/24",
+          "qiskitHumanEval/28",
+          "qiskitHumanEval/31",
+          "qiskitHumanEval/32",
+          "qiskitHumanEval/33",
+          "qiskitHumanEval/34",
+          "qiskitHumanEval/35",
+          "qiskitHumanEval/37",
+          "qiskitHumanEval/40",
+          "qiskitHumanEval/45",
+          "qiskitHumanEval/46",
+          "qiskitHumanEval/47",
+          "qiskitHumanEval/48",
+          "qiskitHumanEval/53",
+          "qiskitHumanEval/54",
+          "qiskitHumanEval/55",
+          "qiskitHumanEval/56",
+          "qiskitHumanEval/63",
+          "qiskitHumanEval/68",
+          "qiskitHumanEval/75",
+          "qiskitHumanEval/93",
+          "qiskitHumanEval/96",
+          "qiskitHumanEval/110",
+          "qiskitHumanEval/127",
+          "qiskitHumanEval/132",
+          "qiskitHumanEval/136",
+          "qiskitHumanEval/137",
+          "qiskitHumanEval/138",
+          "qiskitHumanEval/140",
+          "qiskitHumanEval/141",
+          "qiskitHumanEval/142",
+          "qiskitHumanEval/143",
+          "qiskitHumanEval/144"
+        ]
+      },
+      "flagged_union": 51,
+      "indicator_counts": {
+        "checker_indicators": {
+          "explicit_seed_expression": 4,
+          "random_api": 10,
+          "sample_collection": 11,
+          "simulator_or_sampler_constructor": 10
+        },
+        "reference_source_indicators": {
+          "explicit_seed_expression": 5,
+          "random_api": 17,
+          "sample_collection": 17,
+          "simulator_or_sampler_constructor": 22
+        }
+      },
+      "offline_roster_sha256": "d8a03f7b0779874689bb9f3c335e8561310ad6d2863d78b3b08eeeb6ed090657",
+      "reference_flagged": 36,
+      "reference_source_parse_unavailable": [],
+      "rows_sha256": "4172843eb92a2380f2342557203293c6337ab70d8c26c82b726124cd496c2cff",
+      "tasks": 143
+    },
+    "normal": {
+      "checker_flagged": 21,
+      "flagged_tasks": {
+        "checker_indicators": [
+          "qiskitHumanEval/34",
+          "qiskitHumanEval/51",
+          "qiskitHumanEval/52",
+          "qiskitHumanEval/62",
+          "qiskitHumanEval/63",
+          "qiskitHumanEval/64",
+          "qiskitHumanEval/66",
+          "qiskitHumanEval/72",
+          "qiskitHumanEval/73",
+          "qiskitHumanEval/88",
+          "qiskitHumanEval/93",
+          "qiskitHumanEval/96",
+          "qiskitHumanEval/100",
+          "qiskitHumanEval/109",
+          "qiskitHumanEval/110",
+          "qiskitHumanEval/117",
+          "qiskitHumanEval/121",
+          "qiskitHumanEval/127",
+          "qiskitHumanEval/128",
+          "qiskitHumanEval/139",
+          "qiskitHumanEval/148"
+        ],
+        "reference_source_indicators": [
+          "qiskitHumanEval/1",
+          "qiskitHumanEval/14",
+          "qiskitHumanEval/15",
+          "qiskitHumanEval/24",
+          "qiskitHumanEval/28",
+          "qiskitHumanEval/31",
+          "qiskitHumanEval/32",
+          "qiskitHumanEval/33",
+          "qiskitHumanEval/34",
+          "qiskitHumanEval/35",
+          "qiskitHumanEval/37",
+          "qiskitHumanEval/40",
+          "qiskitHumanEval/45",
+          "qiskitHumanEval/46",
+          "qiskitHumanEval/47",
+          "qiskitHumanEval/48",
+          "qiskitHumanEval/53",
+          "qiskitHumanEval/54",
+          "qiskitHumanEval/55",
+          "qiskitHumanEval/56",
+          "qiskitHumanEval/63",
+          "qiskitHumanEval/68",
+          "qiskitHumanEval/75",
+          "qiskitHumanEval/93",
+          "qiskitHumanEval/96",
+          "qiskitHumanEval/110",
+          "qiskitHumanEval/127",
+          "qiskitHumanEval/132",
+          "qiskitHumanEval/136",
+          "qiskitHumanEval/137",
+          "qiskitHumanEval/138",
+          "qiskitHumanEval/140",
+          "qiskitHumanEval/141",
+          "qiskitHumanEval/142",
+          "qiskitHumanEval/143",
+          "qiskitHumanEval/144"
+        ]
+      },
+      "flagged_union": 51,
+      "indicator_counts": {
+        "checker_indicators": {
+          "explicit_seed_expression": 4,
+          "random_api": 10,
+          "sample_collection": 11,
+          "simulator_or_sampler_constructor": 10
+        },
+        "reference_source_indicators": {
+          "explicit_seed_expression": 5,
+          "random_api": 17,
+          "sample_collection": 17,
+          "simulator_or_sampler_constructor": 22
+        }
+      },
+      "offline_roster_sha256": "d41f556f00a03b8ffb539dce5111e631162c1e120fb93ee10ac2b6a49ad814f7",
+      "reference_flagged": 36,
+      "reference_source_parse_unavailable": [],
+      "rows_sha256": "c62d01911fd25b2152c2a0a8ffec5df8e5ee97260f23e6f9f6c7d6b18f03207c",
+      "tasks": 143
+    }
+  },
+  "verification_platforms": [
+    "Windows",
+    "Linux"
+  ]
+}

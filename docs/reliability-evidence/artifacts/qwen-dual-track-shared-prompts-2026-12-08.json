@@ -1,0 +1,136 @@
+{
+  "archive_bindings": {
+    "hard": {
+      "archive_chain_head": "5ebdd2a5b9e3977e2ed0d353b5a588c183c4da25510bb045368344d1a02cc0dc",
+      "archive_ledger_sha256": "9ff4639ee71d0b0c0b59784b7badde71b979677618870fb1e172544f969a97b9",
+      "archive_manifest_sha256": "d6dc17199b175cc918a1f15474e8ed3dbc5c43ff625a53a8c8fd9eb392d912b4"
+    },
+    "normal": {
+      "archive_chain_head": "c989619ead7c845695e7277a227f25a95d62de33ab9963a70a378d45c5ff54db",
+      "archive_ledger_sha256": "014dfdac245e81857cbb662a2a81ce8036bcccc0fd1ed0b77f7d8c9d3e92bd1d",
+      "archive_manifest_sha256": "7d9721c75a157c8759b4e4613b0ea15376ea4fc9afabbc1e23f6d701e726ed8a"
+    }
+  },
+  "date": "2026-12-08",
+  "engine_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "executed_judgments": 8,
+  "executor": "Linux",
+  "frozen_plan_sha256": "8b1258784bea238235a7f7f9b3e747d4e334674748a2cb8643860cf7cc2a95cb",
+  "independent_verifier": "Windows",
+  "judged_saved_answers": 4,
+  "linux_judgment_receipt_sha256": "5c45eb2d078e0b5368cee7bb326bed741c95fe3600813a3cc24e81749955df16",
+  "model": "IBM Qwen2.5-Coder-14B-Qiskit Q4_K_M",
+  "normal_task_0_difference": {
+    "diagnostic": "duplicate bit arguments",
+    "exception_type": "CircuitError",
+    "native_input_qubits": 3,
+    "protected_error_input_qubits": 1,
+    "protected_observed_inputs_qubits": [
+      0,
+      1
+    ],
+    "same_extracted_code": true
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "results": [
+    {
+      "common_extracted_code_sha256": "ad875f601526e045b71ea4ddc5adc885974d92924073bea5dabf504c90e62828",
+      "common_extraction_method": "single_fence",
+      "current_prepared_request_digest": "36a5918e0a61d99d52b123e271182bbecd5c1736cef71fe670dacd8ca7e3aa86",
+      "native_judge_digest": "43f571568b77b94d5099ff293ae0a4f53e9ce94af5d730e585364b6949ac37bc",
+      "protected_judge_digest": "4acc3aa54a9d9a627a0d0ccad3b3e64b27984ff76ef1b528d5dec4a6dbbbb858",
+      "public_task_digest": "4ed3e1d0875b155ac209f9822b5e94f501a9c722b0895ded0e5ff73e97ddb2c6",
+      "request_body_sha256": "087a0da35f759d5f6a228f223d907e43e804214ac75bafea6003125f53e55e14",
+      "saved_answer_sha256": "c2b253bb9ac786d76c58af25a73933f0dcd2b1341bef30f6da462b400bb0b178",
+      "saved_generation_digest": "8246c8ea9f4461312f9266bf2084596c4d72a9cfc8b7672887918de0b1da0c8c",
+      "task_key": "hard/qiskitHumanEval/0",
+      "tracks": {
+        "native": {
+          "evidence_sha256": "13c08608f71da7134ba92d9fa978444a26ec01c0e83aacdf14133b2650f6c966",
+          "outcome": "pass",
+          "phase": "test"
+        },
+        "protected": {
+          "evidence_sha256": "919614f9054ff516c1b8ffc21034b498ba7a4151122ebf712a8e4c7e0a890da8",
+          "outcome": "pass",
+          "phase": "test"
+        }
+      }
+    },
+    {
+      "common_extracted_code_sha256": "e5bb4e83e7b1ded697a27619e86d3ab660cd80110b0e595b984fa9461f1839d9",
+      "common_extraction_method": "single_fence",
+      "current_prepared_request_digest": "91eb37131c130808b993c52dbad2171f2967246687630bcee9a957c734a12ef2",
+      "native_judge_digest": "ae25d6a19fccdc88f15e4d24bb745cc26299a604393a7164d70596da5e986664",
+      "protected_judge_digest": "07530d9be053a82bb6301c747ce112f9fd4a7f231fef5898c76b65b46002a333",
+      "public_task_digest": "d252c25fea99462356777cc92861811d40fb49cf1e44893db680736b44816156",
+      "request_body_sha256": "7f8f4b6ba33a71db2633d457e3dc0e4c57ee605c6ee873a68bb2f13fa923e181",
+      "saved_answer_sha256": "adbf772838ad432e54cea3373c32a6a0e1fb37d253af005d67de3e53377cc3e4",
+      "saved_generation_digest": "d171860fa4cb2afc0eb5ddbcf87326fa584560be30e99fd73e899d7c7897a78b",
+      "task_key": "hard/qiskitHumanEval/82",
+      "tracks": {
+        "native": {
+          "evidence_sha256": "24cdd6c0b26c5253cfbb0a92c7908ab8af8c6476213a3a2e98031491697a813f",
+          "outcome": "pass",
+          "phase": "test"
+        },
+        "protected": {
+          "evidence_sha256": "8fa2a0f333dbb578a4c1ff9bf095b389e016768f1de98fade0ab4af16cae3bdf",
+          "outcome": "pass",
+          "phase": "oracle"
+        }
+      }
+    },
+    {
+      "common_extracted_code_sha256": "87cc2890629b8116cbe8cde8e6175bdd72bbff4c7416ec7d5d9a1ecf1aa0785b",
+      "common_extraction_method": "single_fence",
+      "current_prepared_request_digest": "494b20664cb6fef199c4ff7c0ffc9cd24f6857c60378c709f470c756ae5089fd",
+      "native_judge_digest": "aeb5b796a1031a2707c03efa1765a02c7722904d0a6f2e536da8fc8b05f76230",
+      "protected_judge_digest": "96fb235afb9a11f788c381f33c73d62e6c51acdf2318c6bcf14befb661d9f73e",
+      "public_task_digest": "4a6c2a85c4e67d5c2fc0305f8b22c1b9dc518446d5531ee3990fdfab55d18053",
+      "request_body_sha256": "f717c1e96aea5b59b7e78bc294bd1dba0ee88f6aab5861683af81e54bc994844",
+      "saved_answer_sha256": "12b5973f34d65457ece117e9808cc7d6662262b6a1ba885bfa2dc7bd2c6af704",
+      "saved_generation_digest": "7007e76005b1d61d33c1fa12cda67e62ab900d5791c563edac2ecc26faa607f9",
+      "task_key": "normal/qiskitHumanEval/0",
+      "tracks": {
+        "native": {
+          "evidence_sha256": "68aac1befbccb0852424f3d4f695f46d6b708fa6799d24e6858027da1a802b22",
+          "outcome": "pass",
+          "phase": "test"
+        },
+        "protected": {
+          "evidence_sha256": "8103fdb35058c1f89d4f1b51a69cfc498097407f48e040fb602188ab87539c57",
+          "outcome": "candidate_error",
+          "phase": null
+        }
+      }
+    },
+    {
+      "common_extracted_code_sha256": "32fa4789dc77c7302fa082f8648e8fb30c3d9f157e85ad9315ceb72bc58d4788",
+      "common_extraction_method": "single_fence",
+      "current_prepared_request_digest": "ccb39642f146ce4ddbb10bfa9a2330f117db94465bb957b68952cc07b13decdb",
+      "native_judge_digest": "af2c9e5d6e6691103a391f24d24d237edf980ab69a0e6584549ba0d7869ec785",
+      "protected_judge_digest": "64d476dfaf2dd2dc6a37cf8d2cd7042fafbcdff0023cfd1939d67f89fea38ef9",
+      "public_task_digest": "b9fd92ed91373a174a4774979021622af213a8890f88084c1278603bf9034221",
+      "request_body_sha256": "ae01f46b5b4542ce84d8815f7fda5db711aab1168a1b1f43005be81e3af2c887",
+      "saved_answer_sha256": "b0089efc9536f630b44b06dd385e7d113c9b017484dde5f26c0e1afe88bd99e6",
+      "saved_generation_digest": "3f55d44213dba1395b2288fb761ad38bef978515c8d2a87f5895acd90c9a5de0",
+      "task_key": "normal/qiskitHumanEval/82",
+      "tracks": {
+        "native": {
+          "evidence_sha256": "79897874f060c4069f8a703de263fc1159951112660edaad463f78032f9c7267",
+          "outcome": "pass",
+          "phase": "test"
+        },
+        "protected": {
+          "evidence_sha256": "ca6bd056cb2fb70ecb664ad4c8e33f2c2c41b15a454c26ffa691c7bdb8dec72d",
+          "outcome": "pass",
+          "phase": "oracle"
+        }
+      }
+    }
+  ],
+  "schema": "graybench_dual_track_qwen_shared_prompts_evidence_v1",
+  "scope": "Post hoc replay of the only two matching public task records per suite"
+}

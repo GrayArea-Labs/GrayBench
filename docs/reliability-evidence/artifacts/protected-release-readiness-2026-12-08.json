@@ -1,0 +1,89 @@
+{
+  "adapter_prompt_check": {
+    "anthropic-messages": {
+      "request_manifest_digest": "564efbd54713748a93d0fc3f3a53f3f93bc5f34e294b3d2e4e930c15d7d29287",
+      "requests": 302
+    },
+    "gemini": {
+      "request_manifest_digest": "c3da45a983cd163834a2fa9b598fa20bc02f264a46fd7f84bd245780f3eb1943",
+      "requests": 302
+    },
+    "ollama": {
+      "request_manifest_digest": "e7924b3b6e14387987fab52f5a497fc0fbc8dd36d3bda2dfc3162c3de7363d57",
+      "requests": 302
+    },
+    "ollama-completion": {
+      "request_manifest_digest": "d3d126fcec7c566279e3132a9472bd93d762ba796507fdfe52a198ff1317707b",
+      "requests": 302
+    },
+    "openai-chat": {
+      "request_manifest_digest": "04b03c85757709685ea850c18a1612ab679499c2406e1e0202fe2fccd9cd136c",
+      "requests": 302
+    },
+    "openai-compatible-chat": {
+      "request_manifest_digest": "9e44010b53a511904dcd5bf954ee181c9221f5c0f55718b14ae40bbbaffb4db7",
+      "requests": 302
+    },
+    "openai-responses": {
+      "request_manifest_digest": "feed611723f27b2fc2c754034894235bd296f92221d0ed486664223c921f9e3b",
+      "requests": 302
+    }
+  },
+  "adapter_prompt_checks_total": 2114,
+  "bound_reference_outcomes": 572,
+  "coverage_sha256": "c2e6f442b655698cbfc57a83988890af40361598031f14b63578b55bc4a7f83e",
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "holdout_evidence_scope": "Protected workflow qualification with authored responses, an existing synthetic pair, and disposable trust. No model accuracy or holdout admission claim.",
+  "independent_review_approvals": 0,
+  "inventory_digest": "900dcba5104e9b4decb9260e690943f3cd1c5e61b9f7ecdf6afb4a5271a2bbeb",
+  "inventory_file_sha256": "900dcba5104e9b4decb9260e690943f3cd1c5e61b9f7ecdf6afb4a5271a2bbeb",
+  "packet_archive_sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+  "public_handoff_sha256": "76ed78e0cac0d807b9e93b0f6a627cddfb42573ea80264c6cb5b9b47306db24f",
+  "public_reference_sha256": "5e4686ddb2317567b47e5685035f325bceb9fb18489824a3ba4677b0953f7254",
+  "public_synthetic_holdout_receipt_sha256": "6231da14e74edeb7e2459540dc236bc7375e5199694999b9039df1ff15d9a583",
+  "publication_eligible": false,
+  "review_checkpoint": "05ebc741cfcc32abbbeaba4df1552a134b9e254d",
+  "schema": "graybench-current-protected-release-readiness-v1",
+  "scope": "Inspection of the exact Protected review inventory and already verified reference and synthetic-holdout receipts. No candidates or providers were executed.",
+  "separate_unsigned_task82_evidence": {
+    "cards": [
+      "hard/qiskitHumanEval/82",
+      "normal/qiskitHumanEval/82"
+    ],
+    "current_controls": 14,
+    "requirement_links": 6,
+    "review_note_sha256": "ac84475d93f71ab51da2ad760db89d4582cab3a0bdf5afdc64da6aad1930c854"
+  },
+  "suite_inventory": {
+    "hard": {
+      "cards_with_any_review_attestation": 0,
+      "cards_with_judge_and_contract": 143,
+      "cards_with_requirement_rows": 0,
+      "cards_without_structural_blockers": 0,
+      "excluded_external_service_cards": 8,
+      "known_findings_cards": 53,
+      "known_findings_tag_count": 56,
+      "offline_cards": 143,
+      "structural_blocker_counts": {
+        "independent_review_missing": 143,
+        "known_findings_unresolved": 53,
+        "requirements_missing": 143
+      }
+    },
+    "normal": {
+      "cards_with_any_review_attestation": 0,
+      "cards_with_judge_and_contract": 143,
+      "cards_with_requirement_rows": 0,
+      "cards_without_structural_blockers": 0,
+      "excluded_external_service_cards": 8,
+      "known_findings_cards": 53,
+      "known_findings_tag_count": 56,
+      "offline_cards": 143,
+      "structural_blocker_counts": {
+        "independent_review_missing": 143,
+        "known_findings_unresolved": 53,
+        "requirements_missing": 143
+      }
+    }
+  }
+}

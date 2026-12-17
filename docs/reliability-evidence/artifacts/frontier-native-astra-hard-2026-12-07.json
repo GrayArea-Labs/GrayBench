@@ -1,0 +1,82 @@
+{
+  "bundle_manifest_sha256": "48c929d6f3574f64535f8f5dd1d319d228df718f362f993d42ad57aa35c0ae69",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "finish_reasons": {
+    "completed": 143
+  },
+  "import_sha256": "4ad950673c5381751077b4539c3324d3d9e6390b114578435b58b2903ae3f055",
+  "ledger_chain_head": "ede94085dbb5df44fd784b1814dcd846732e171dd6db6137fc42175f4f02ee38",
+  "model_requested": "gpt-6.2-astra",
+  "models_in_responses": {
+    "gpt-6.2-astra": 143
+  },
+  "outcomes": [
+    {
+      "count": 2,
+      "exception_type": "ValueError",
+      "execution_phase": "test",
+      "outcome": "candidate_error"
+    },
+    {
+      "count": 32,
+      "exception_type": "AssertionError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 5,
+      "exception_type": "AttributeError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "KeyError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "QiskitError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "ValueError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 101,
+      "exception_type": null,
+      "execution_phase": "test",
+      "outcome": "pass"
+    }
+  ],
+  "pass_at_1": 0.7062937062937062,
+  "passed": 101,
+  "planned_answers": 143,
+  "protocol_digest": "3dfd09d913494c468a98303b90b65bcf59b349107d5768fab95b25d86f5a0176",
+  "publication_eligible": false,
+  "reference_control_receipts": {
+    "after": 286,
+    "before": 286
+  },
+  "report_replayed_on": [
+    "Linux",
+    "Windows"
+  ],
+  "requested_provider_metadata_status": [
+    "stable_observed"
+  ],
+  "response_extraction": "unique_entrypoint_fence_v7",
+  "returned_answers": 143,
+  "roster_digest": "5cf5796133f7f88f51b8a8e97fedd68d9b8237ec63f8710ec455500280a51a13",
+  "run_id": "5f93f2c70f3949cfa1a89404215ffefe",
+  "schema": "graybench_frontier_native_batch_result_v1",
+  "score_status": "development_only",
+  "suite": "hard",
+  "track": "qhe-pinned-native-v1",
+  "transport": "openai-responses-jsonl-v1"
+}

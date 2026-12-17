@@ -1,0 +1,32 @@
+{
+  "archive_label_to_outcome": {
+    "nonpass -> candidate_error": 8,
+    "nonpass -> fail": 8,
+    "pass -> pass": 2
+  },
+  "archived_label_agreement": 18,
+  "candidate_outcomes_by_phase_and_exception": {
+    "candidate_error / test / CircuitError": 1,
+    "candidate_error / test / TypeError": 7,
+    "fail / test / AssertionError": 8,
+    "pass / test / none": 2
+  },
+  "checker_only_plan_sha256": "a57a4fe6e80394a54ac9ff987a058007999a7d74101c2425e89f31874ea44ce4",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "evidence_sha256": "ec30d5290414ee92b06fb88e24397811320d1f3e08daab5dba9646290451766c",
+  "execution_host": "Linux",
+  "independently_verified_receipt_sha256": "09454a67fec15f5bf814b223c9f1749987c63d62a17c1e18fbadae3012dce711",
+  "judgments": 28,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reference_controls_passed": 10,
+  "registration_sha256": "97312b29ed9bd8f39dbfc4ba1e6021f6b092eb147af85977827e895e51b9bc18",
+  "replay_script_sha256": "17c904c1f242f284523ca37696763ff6a7546134a3c5740ff08a4b79ceff6212",
+  "schema": "graybench_qtestbench_checker_only_preamble_verified_v1",
+  "state": "verified",
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ],
+  "worker_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e"
+}

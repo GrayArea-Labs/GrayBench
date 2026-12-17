@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-astra",
+  "new_model_requests": 0,
+  "original_passes": 122,
+  "proof": {
+    "evidence_chain_head": "56449ce68578327a523503363d6cc202b4913605fe87a6056c15d0d837cf44ef",
+    "evidence_complete": true,
+    "evidence_sha256": "263b9bbebf819579a3815d8979d136de7ea052746aa5607097b2e8b5e2a07f7a",
+    "judged_samples": 143,
+    "outcome_counts": {
+      "fail": 21,
+      "pass": 122
+    },
+    "pending_sample": null,
+    "plan_digest": "888da2528ed335bd908fd8a2e816e82d17f7d606ebf00cc0e1a055dee7a4f910",
+    "planned_samples": 143,
+    "publication_eligible": false,
+    "returned_samples": 143,
+    "saved_answer_pass_fraction": 0.8531468531468531,
+    "verdict_transitions": {
+      "fail -> fail": 21,
+      "pass -> pass": 122
+    }
+  },
+  "sandbox_execution_host": "Linux",
+  "source_bundle": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+  "state": "verified",
+  "suite": "normal",
+  "verifier_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

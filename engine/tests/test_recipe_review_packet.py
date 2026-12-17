@@ -10,6 +10,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
+
 from graybench.campaign_setup import build_setup
 from graybench.datasets import load_suite
 from graybench.fs_paths import readable_path

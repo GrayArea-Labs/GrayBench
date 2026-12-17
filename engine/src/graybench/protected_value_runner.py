@@ -28,6 +28,7 @@ from graybench.protected_value_contract import (
     FRESH_CANDIDATE_TIME_FLOOR_PER_CASE,
     FRESH_CASE_CONTAINERS_V3,
     FRESH_CASE_EXECUTIONS,
+    HOST_MANAGED_REMOVAL,
     MAX_FRESH_TIMEOUT_SECONDS,
     NS_PER_SECOND,
     SEPARATE_TIMING_CASE_EXECUTIONS,
@@ -79,13 +80,14 @@ def value_command(
     tmpfs_bytes: int,
     name: str,
     ready_before_payload: bool = False,
+    auto_remove: bool = True,
 ) -> list[str]:
     return [
         docker,
         "run",
         "--pull=never",
         "-i",
-        "--rm",
+        *(["--rm"] if auto_remove else []),
         "--name",
         name,
         "--network",
@@ -201,7 +203,10 @@ class ValueRunner:
                 else {}
             ),
             **(
-                {"startup_recheck_limit": 1}
+                {
+                    "startup_recheck_limit": 1,
+                    "container_cleanup_policy": HOST_MANAGED_REMOVAL,
+                }
                 if self.case_execution == FRESH_CASE_CONTAINERS_V3
                 else {}
             ),
@@ -456,6 +461,7 @@ class ValueRunner:
                 tmpfs_bytes=self.tmpfs_bytes,
                 name=name,
                 ready_before_payload=separate_timing,
+                auto_remove=not recover_startup,
             )
 
             def drain(stream, buffer, is_stderr):
@@ -612,7 +618,7 @@ class ValueRunner:
                             check=False,
                             env=docker_env,
                         )
-                        if recover_startup and writer is None and client_exited_before_cleanup:
+                        if recover_startup and client_exited_before_cleanup:
                             if removed.returncode == 0:
                                 worker_cleanup = "removed"
                             elif (
@@ -676,6 +682,10 @@ class ValueRunner:
         ):
             return ValueExecution(
                 "infrastructure_error", (), {**evidence, "reason": "worker_capture_incomplete"}
+            )
+        if recover_startup and worker_cleanup == "unverified":
+            return ValueExecution(
+                "infrastructure_error", (), {**evidence, "reason": "worker_cleanup_unverified"}
             )
         if startup_timed_out:
             return ValueExecution(

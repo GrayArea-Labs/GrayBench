@@ -170,6 +170,60 @@ def test_native_scored_verdict_requires_a_captured_worker_result(outcome):
         validate_judgment_result(outcome, evidence, identity(manifest))
 
 
+def test_native_timed_out_verdict_requires_execution_start_evidence():
+    historical = {"track": "qhe-pinned-native-v1"}
+    validate_judgment_result("timeout", {"manifest": historical}, identity(historical))
+    manifest = {**historical, "timing_policy": "begin_at_native_worker_marker_v1"}
+    evidence = {"manifest": manifest, "reason": "native_timeout"}
+    for marker in (None, False, 1):
+        claimed = {**evidence, "native_execution_started": marker}
+        with pytest.raises(ValueError, match="native execution start"):
+            validate_judgment_result("timeout", claimed, identity(manifest))
+    validate_judgment_result(
+        "timeout", {**evidence, "native_execution_started": True}, identity(manifest)
+    )
+
+
+def test_native_startup_recheck_binds_an_unreleased_payload_to_a_distinct_container():
+    manifest = {
+        "track": "qhe-pinned-native-v1",
+        "timing_policy": "begin_at_native_worker_marker_v1",
+        "startup_recheck_policy": "recheck_one_unreleased_native_startup_v1",
+    }
+    prior = {
+        "reason": "native_startup_timeout",
+        "exit_code": -9,
+        "native_worker_ready": False,
+        "native_execution_started": False,
+        "native_payload_released": False,
+        "native_cleanup_verified": True,
+        "native_container": "graybench-native-" + "1" * 32,
+        "native_payload_sha256": "a" * 64,
+        "completion_sha256": "b" * 64,
+    }
+    evidence = {
+        **prior,
+        "manifest": manifest,
+        "reason": "native_timeout",
+        "native_worker_ready": True,
+        "native_execution_started": True,
+        "native_payload_released": True,
+        "native_container": "graybench-native-" + "2" * 32,
+        "native_startup_recheck": prior,
+    }
+    validate_judgment_result("timeout", evidence, identity(manifest))
+    for change in (
+        {"native_payload_released": True},
+        {"native_cleanup_verified": False},
+        {"native_payload_sha256": "c" * 64},
+        {"native_container": evidence["native_container"]},
+        {"native_startup_recheck": prior},
+    ):
+        changed = {**evidence, "native_startup_recheck": {**prior, **change}}
+        with pytest.raises(ValueError, match="Native startup recheck"):
+            validate_judgment_result("timeout", changed, identity(manifest))
+
+
 def test_declared_binding_rejects_evidence_for_different_completion(ledger, protocol, task):
     protocol, task, judge = configured(protocol, task)
     protocol = protocol.model_copy(update={"judgment_evidence_policy": "cohort-bound-v1"})

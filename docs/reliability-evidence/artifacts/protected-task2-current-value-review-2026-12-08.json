@@ -1,0 +1,55 @@
+{
+  "current_controls": {
+    "control_log_sha256": "aed8de39e8fecacc7593a587422def54a107cd7d5e71c668d175a38f17b04224",
+    "controls": 18,
+    "judges": {
+      "hard/qiskitHumanEval/2": "db77e92c4258fd64d0a03a9b839b56df49abe3d6fdd37500445f92b622bc9581",
+      "normal/qiskitHumanEval/2": "b5179b2b70f9a23e6e0c2a9922b27edaa35f9307eb696ee3567a7b0297c7bf66"
+    },
+    "outcomes": {
+      "candidate_error": 2,
+      "fail": 8,
+      "pass": 8
+    },
+    "plan_sha256": "03217ff949c917729cc46ab273a35d5ff12c7ea0109117d8775e29e409873229",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "requirements_sha256": "039c1fb6133215e2e95dd0ab72a5cad214056b910c1625e1babcc3779a98c482",
+    "retained_log_digests": [],
+    "retained_receipt_lf_sha256": "f5b6ce56dce44848d3081897fd77ef7d7ae59e830d71f617ef72f99aeff7ca2e",
+    "schema": "graybench_retained_value_control_replay_v1",
+    "source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210"
+  },
+  "executed_on": "Linux",
+  "hosted_model_requests": 0,
+  "new_controls": 8,
+  "previous_engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "private_supplement": {
+    "bytes": 3315917,
+    "file": "GrayBench-private-Task2-current-Bell-value-review.zip",
+    "manifest_sha256": "b700d633a3be6f3f16e4a2bcb73a8343b572764d3b8fa316bc39e0407f97c0a2",
+    "sha256": "70b78bafafffd05a10f18b40179151d1a18e348984ce0209a17f7d0ef7984e52"
+  },
+  "publication_eligible": false,
+  "required_private_review_archive_sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+  "retained_controls": 10,
+  "review": {
+    "base_coverage_sha256": "c2e6f442b655698cbfc57a83988890af40361598031f14b63578b55bc4a7f83e",
+    "independent_approvals": 0,
+    "known_finding_links": 2,
+    "notes_sha256": "cd5184f5b98d34f3ce00927589ad58fbfbdfb364e246117e3386895295b1efa2",
+    "packet_manifest_sha256": "233b7d6cf0f73ad087998e6c0c0f80fa529aa9bd07dba269da5fe42c82bda446",
+    "requirement_clause_links": 10,
+    "target_digest": "abe90a1025d9231bb2537d0fd3060ee18029ec3010d435690a0fb93c2e76a6f3"
+  },
+  "schema": "graybench_current_task2_bell_value_review_v1",
+  "tolerance_probe_absolute_values": {
+    "accepted": 5e-11,
+    "declared": 1e-10,
+    "rejected": 2e-10
+  },
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

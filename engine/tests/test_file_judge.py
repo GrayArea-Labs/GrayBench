@@ -65,7 +65,10 @@ def test_file_candidate_startup_keeps_exit_diagnostics():
         ("q.h(0); q.cx(0,1); q.x(0)", "fail"),
     ],
 )
-@pytest.mark.parametrize("track", ["task82-file-semantic-v1", "task82-file-semantic-v2"])
+@pytest.mark.parametrize(
+    "track",
+    ["task82-file-semantic-v1", "task82-file-semantic-v2", "task82-file-semantic-v3"],
+)
 def test_file_judge_semantics_and_ignored_return(operations, outcome, track):
     code = f"""from qiskit import QuantumCircuit, qpy
 def create_binary_serialization():
@@ -121,6 +124,37 @@ def test_corrupt_qpy_header_remains_unscored():
     )
     assert result.outcome == "unsupported", result
     assert result.evidence["phase"] == "parser"
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [b"QISKIT", b"QISKIT\x09" + bytes(10), b"QISKIT\x0a" + bytes(11)],
+)
+def test_incomplete_qpy_file_header_is_a_scored_failure(payload):
+    code = f"def create_binary_serialization():\n    open('bell.qpy', 'wb').write({payload!r})"
+    judge = QpyFileJudge(
+        image=IMAGE, parser_image=PARSER_IMAGE, docker=DOCKER, track="task82-file-semantic-v3"
+    )
+    result = judge.evaluate(task(), code)
+    assert result.outcome == "fail", result
+    assert result.evidence["phase"] == "artifact_header"
+    assert result.evidence["detail"] == "truncated QPY file header"
+    assert "parser" not in result.evidence
+    verify_review_judgment(result.outcome, result.evidence)
+    with pytest.raises(ValueError, match="header"):
+        verify_review_judgment("fail", {**result.evidence, "detail": "missing QPY magic"})
+
+
+def test_unknown_complete_qpy_header_still_reaches_the_parser():
+    payload = b"QISKIT\xff" + bytes(12)
+    code = f"def create_binary_serialization():\n    open('bell.qpy', 'wb').write({payload!r})"
+    judge = QpyFileJudge(
+        image=IMAGE, parser_image=PARSER_IMAGE, docker=DOCKER, track="task82-file-semantic-v3"
+    )
+    result = judge.evaluate(task(), code)
+    assert result.outcome == "unsupported", result
+    assert result.evidence["phase"] == "parser"
+    verify_review_judgment(result.outcome, result.evidence)
 
 
 def test_ignored_return_is_released_before_output_capture():
@@ -192,7 +226,8 @@ def test_patched_parser_scores_non_qpy_file_as_wrong_answer():
 
 
 @pytest.mark.parametrize("suite", ["normal", "hard"])
-def test_pinned_file_controls_bind_public_task_and_judgment(tmp_path, suite):
+@pytest.mark.parametrize("recipe", ["task82-file-semantic-v2", "task82-file-semantic-v3"])
+def test_pinned_file_controls_bind_public_task_and_judgment(tmp_path, suite, recipe):
     from graybench.datasets import load_suite
     from graybench.evaluation_recipes import recipe_judge
     from graybench.mixed_task_conditions import RecipeCondition, condition_output_limit
@@ -206,7 +241,7 @@ def test_pinned_file_controls_bind_public_task_and_judgment(tmp_path, suite):
         for record in load_suite(suite, Path(cache))
         if record.public.task_id == "qiskitHumanEval/82"
     )
-    condition = RecipeCondition(recipe="task82-file-semantic-v2")
+    condition = RecipeCondition(recipe=recipe)
     judge = recipe_judge(
         condition.recipe,
         image=IMAGE,

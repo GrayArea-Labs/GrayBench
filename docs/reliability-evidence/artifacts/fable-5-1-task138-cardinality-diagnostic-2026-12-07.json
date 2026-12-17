@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "completion_sha256": "4a4fcf21d5842881c52d23814674bfe44752ae5ee833317664991cc56a9f560d",
+      "sample": 0
+    },
+    {
+      "completion_sha256": "2d1ff353d72172f9e1ac4757dd8d98eb34e6bdccf01024cfe6f9e8d124cfe6e8",
+      "sample": 1
+    },
+    {
+      "completion_sha256": "ad288b058368f0c3bb6c51454ea280b0d8014023895af6f72c4ca11cdfed47ef",
+      "sample": 2
+    },
+    {
+      "completion_sha256": "d0e63e3428f0c3aa8deeaf7a97a89365ce96c9575c9fb87161edd015861bf87e",
+      "sample": 3
+    },
+    {
+      "completion_sha256": "7166420c167f03799d1fc71be2faea3950cbc4e1abc75c45c9693a581ef8ee11",
+      "sample": 4
+    }
+  ],
+  "diagnostic_test_sha256": "8d1a3beb016057084219e7fbc199334a77839f1a9a4682fc46435ed5f7b1c7de",
+  "new_model_requests": 0,
+  "original_test_sha256": "4692223db6e6ff0dc8b81d3dd82a4974d1d7b42b2013a12ea79dcc1fbdcfdc1a",
+  "paired_execution_order": [
+    "original",
+    "nonempty_list"
+  ],
+  "plan_digest": "a2e558d68d7d371bae67f98c1110fa0465aa7532eec6d0da50eb3ef4c6910ba8",
+  "purpose": "isolate_undisclosed_cardinality_assertion",
+  "score_changed": false,
+  "task": "normal/qiskitHumanEval/138",
+  "verdicts": [
+    {
+      "completion_sha256": "4a4fcf21d5842881c52d23814674bfe44752ae5ee833317664991cc56a9f560d",
+      "detail": "Expected 10 density matrices, but got 100",
+      "evidence_sha256": "20e05c211f70b13b65ae6fde8b035d1affa0f28e1349ec2eeac8b79a4eeb61e8",
+      "mode": "original",
+      "outcome": "fail",
+      "sample": 0
+    },
+    {
+      "completion_sha256": "4a4fcf21d5842881c52d23814674bfe44752ae5ee833317664991cc56a9f560d",
+      "detail": "Expected at least one density matrix",
+      "evidence_sha256": "4af704843ae469827f6789d59a4adec9df4833193db283c5a396ec95133bb4a5",
+      "mode": "nonempty_list",
+      "outcome": "fail",
+      "sample": 0
+    },
+    {
+      "completion_sha256": "2d1ff353d72172f9e1ac4757dd8d98eb34e6bdccf01024cfe6f9e8d124cfe6e8",
+      "detail": "Expected 10 density matrices, but got 98",
+      "evidence_sha256": "01e97a3ebb07ec47c498611696fc25e2dad42fe506a00d02fa4dbba81bd6b9e4",
+      "mode": "original",
+      "outcome": "fail",
+      "sample": 1
+    },
+    {
+      "completion_sha256": "2d1ff353d72172f9e1ac4757dd8d98eb34e6bdccf01024cfe6f9e8d124cfe6e8",
+      "detail": "Expected at least one density matrix",
+      "evidence_sha256": "4af704843ae469827f6789d59a4adec9df4833193db283c5a396ec95133bb4a5",
+      "mode": "nonempty_list",
+      "outcome": "fail",
+      "sample": 1
+    },
+    {
+      "completion_sha256": "ad288b058368f0c3bb6c51454ea280b0d8014023895af6f72c4ca11cdfed47ef",
+      "detail": "Expected 10 density matrices, but got 98",
+      "evidence_sha256": "01e97a3ebb07ec47c498611696fc25e2dad42fe506a00d02fa4dbba81bd6b9e4",
+      "mode": "original",
+      "outcome": "fail",
+      "sample": 2
+    },
+    {
+      "completion_sha256": "ad288b058368f0c3bb6c51454ea280b0d8014023895af6f72c4ca11cdfed47ef",
+      "detail": "Expected at least one density matrix",
+      "evidence_sha256": "4af704843ae469827f6789d59a4adec9df4833193db283c5a396ec95133bb4a5",
+      "mode": "nonempty_list",
+      "outcome": "fail",
+      "sample": 2
+    },
+    {
+      "completion_sha256": "d0e63e3428f0c3aa8deeaf7a97a89365ce96c9575c9fb87161edd015861bf87e",
+      "detail": "Expected 10 density matrices, but got 100",
+      "evidence_sha256": "20e05c211f70b13b65ae6fde8b035d1affa0f28e1349ec2eeac8b79a4eeb61e8",
+      "mode": "original",
+      "outcome": "fail",
+      "sample": 3
+    },
+    {
+      "completion_sha256": "d0e63e3428f0c3aa8deeaf7a97a89365ce96c9575c9fb87161edd015861bf87e",
+      "detail": null,
+      "evidence_sha256": "c6a0f85d722e103a99e1dc850ba2ef4c83115b064be40db8fab1617a2640d6a0",
+      "mode": "nonempty_list",
+      "outcome": "pass",
+      "sample": 3
+    },
+    {
+      "completion_sha256": "7166420c167f03799d1fc71be2faea3950cbc4e1abc75c45c9693a581ef8ee11",
+      "detail": "Expected 10 density matrices, but got 100",
+      "evidence_sha256": "20e05c211f70b13b65ae6fde8b035d1affa0f28e1349ec2eeac8b79a4eeb61e8",
+      "mode": "original",
+      "outcome": "fail",
+      "sample": 4
+    },
+    {
+      "completion_sha256": "7166420c167f03799d1fc71be2faea3950cbc4e1abc75c45c9693a581ef8ee11",
+      "detail": "Expected at least one density matrix",
+      "evidence_sha256": "4af704843ae469827f6789d59a4adec9df4833193db283c5a396ec95133bb4a5",
+      "mode": "nonempty_list",
+      "outcome": "fail",
+      "sample": 4
+    }
+  ]
+}

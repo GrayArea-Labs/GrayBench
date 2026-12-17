@@ -1,0 +1,76 @@
+{
+  "bundle_manifest_sha256": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "finish_reasons": {
+    "completed": 143
+  },
+  "import_sha256": "de48a3e1d7d3c1337eefd89b0adb822530737ab203bc97de08416f487af6180e",
+  "ledger_chain_head": "dd55186857c6a1bf39ab4f17b3c60061ef99e3edbc6d9dfa9c37529e73c4e909",
+  "model_requested": "gpt-6.2-astra",
+  "models_in_responses": {
+    "gpt-6.2-astra": 143
+  },
+  "outcomes": [
+    {
+      "count": 14,
+      "exception_type": "AssertionError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 4,
+      "exception_type": "AttributeError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "KeyError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "QiskitError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "ValueError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 122,
+      "exception_type": null,
+      "execution_phase": "test",
+      "outcome": "pass"
+    }
+  ],
+  "pass_at_1": 0.8531468531468531,
+  "passed": 122,
+  "planned_answers": 143,
+  "protocol_digest": "e0a5081dbc3ec6cd8d242a3ce4816ef5008ed08722bae55829e0d66b804ce6ff",
+  "publication_eligible": false,
+  "reference_control_receipts": {
+    "after": 286,
+    "before": 286
+  },
+  "report_replayed_on": [
+    "Linux",
+    "Windows"
+  ],
+  "requested_provider_metadata_status": [
+    "stable_observed"
+  ],
+  "response_extraction": "unique_entrypoint_fence_v7",
+  "returned_answers": 143,
+  "roster_digest": "8268d1bb141850248e888f94db21f5e137fcdb9a98aea39ddb7317357f0e51eb",
+  "run_id": "2c9ab54fc7ab488fa07a3aadd2240ed7",
+  "schema": "graybench_frontier_native_batch_result_v1",
+  "score_status": "development_only",
+  "suite": "normal",
+  "track": "qhe-pinned-native-v1",
+  "transport": "openai-responses-jsonl-v1"
+}

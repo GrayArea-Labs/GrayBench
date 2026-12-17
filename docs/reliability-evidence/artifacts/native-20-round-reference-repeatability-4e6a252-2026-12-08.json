@@ -1,0 +1,480 @@
+{
+  "archive_sha256": "57b559b91f4afd4e9f208a9bb9acf7c4b4f5daa13d18c3edb545d276faadbdea",
+  "cohorts": {
+    "hard": "cdee306229a54797ec03094f5c7ab7b8793c0d692e92aafc23e06dc9be88407c",
+    "normal": "45c6c83951ce5ca1335e9fe0d11c2a1fe115bde7b6613eebd8f9aa3bd0b3402f"
+  },
+  "engine_checkpoint": "4e6a252c5b085f3aecf46562fab0ba2c29a5575f",
+  "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "engine_tree": "0697913ad01e75fdd3f6ddcbc2802b4a1a38da90",
+  "linux_execution": true,
+  "linux_runner_sha256": "b3547f205a77c54e632f7d65c27f5b70da12add15a407623e8407eb5480c8ea0",
+  "nonpasses": [],
+  "outcomes": {
+    "hard": {
+      "pass": 2860
+    },
+    "normal": {
+      "pass": 2860
+    }
+  },
+  "plan_sha256": "e4766dae8b3622145d4215c3fba9527f3e5f35d8fbbcd698cb02d8152186fb00",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "rounds": [
+    {
+      "chain_head": "5a2c42a338198770e536461bbde932cf51ba15ad0097d874d202bff1005fd4de",
+      "executions": 143,
+      "file": "round-01-normal.jsonl",
+      "file_sha256": "399148025bfd8fb6cb39a7cc5ab6ff6b2a8247c292528e124b42c29b18b6215b",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 1,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "954ddbbf6d5a79cfc58822c3c92856e194373ab9f7c76f1b0d31b8cad5397f52",
+      "executions": 143,
+      "file": "round-01-hard.jsonl",
+      "file_sha256": "e679dc54e2c78ca0cd731a5035818b8c9524022b509031965f5460ebbf9ea8a4",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 1,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "9fd0fa673bc658c9c19e34f66ee4417fbb054d2d067289c4abb1b709e4ecf91f",
+      "executions": 143,
+      "file": "round-02-hard.jsonl",
+      "file_sha256": "c2c8a652fcfed9ac6c5c257ba7f529f458a108003e549a90e22d3b8854d40021",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 2,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "184155ec706e6798f6a3b18d7430d25ad3bf7d95f2ce3492b47f9cdd09e0a497",
+      "executions": 143,
+      "file": "round-02-normal.jsonl",
+      "file_sha256": "398aed6a1a13b719946100a212dcb1baa8369623f7be0829b63c21ef16a394f2",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 2,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "073b7e82284a2bc4fc44b09d017cb5cb141ad388af182dc9ac5787d42daba8b9",
+      "executions": 143,
+      "file": "round-03-normal.jsonl",
+      "file_sha256": "19093ac42022187758ef1d82a452e18d13770182894e12297ec92da813061eb3",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 3,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "123b22532231a97151aac507799d0fb1dfab118ce3a7dd5ef351880c3cb71199",
+      "executions": 143,
+      "file": "round-03-hard.jsonl",
+      "file_sha256": "5119b1c6fedfe577983ddf398aecedb4f3266a036eb7e1ebd03fe52cfe9246e6",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 3,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "7341c8ed42868f226d26142146e64cdf439ebc5a0da8803b83bf60b22bf30c75",
+      "executions": 143,
+      "file": "round-04-hard.jsonl",
+      "file_sha256": "f42761ef00688bee6a873a3bb93d3b5f2cf1d52ea3034a0a6e939d316db22b0e",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 4,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "e01a8e09afe34a14bd87b9496a9209459662b6c78ab824c6df32accd25bce007",
+      "executions": 143,
+      "file": "round-04-normal.jsonl",
+      "file_sha256": "f95fc79f6476f09b3fb8ffac308d2b42ae1fdc696ed6e939d926fb356cb35f49",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 4,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "b2c6797c1538dc55138d9df080d9e8f48fb888972d50ebf14975857093d4c750",
+      "executions": 143,
+      "file": "round-05-normal.jsonl",
+      "file_sha256": "9c715153984dff28671ad6fb5f6badfd2a1f06dbff754c0075da0420ef268321",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 5,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "8c6f7e74503e7f6272b3a084528bf8bcfa09ff03892253d600aa5e1f0599b6f7",
+      "executions": 143,
+      "file": "round-05-hard.jsonl",
+      "file_sha256": "49490bfe38a8b7c1de2636b2ffc0811c8a00c473284b932bdb7f00537e94745e",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 5,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "53e63ba66c9c785a459c83b205c9f85bae2d18fac66b71067fb9378bae55ddcb",
+      "executions": 143,
+      "file": "round-06-hard.jsonl",
+      "file_sha256": "dee81a1043df29da3cf9a8e52dee8b74e8f9db1c88c8087d3dc8a7644367188e",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 6,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "200040e3e1bcab65660b082bd02c66f2655d0987b686c01e6210aea051bd8940",
+      "executions": 143,
+      "file": "round-06-normal.jsonl",
+      "file_sha256": "b7af2c4d096b3deb165f5b4b2a5b190f27f86a5bd121efb4defe6b415bfa0492",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 6,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "864da0da893ff8c2df3d6bd62f4ae349b657037f287958a26575da173b5ee884",
+      "executions": 143,
+      "file": "round-07-normal.jsonl",
+      "file_sha256": "2c3ec5ea1205aea8b93421c873d3f305f44aef756818e67f4933f9cbb8c3fd9b",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 7,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "d275c90bf32aecc3a567ef616296d945af9490425771c5ba1e853152129e7b6a",
+      "executions": 143,
+      "file": "round-07-hard.jsonl",
+      "file_sha256": "658bfbd3b7e1ed372b46b2ef6e9167417ae7d8b126a292a4f0d278ba532ed70e",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 7,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "ca400d688f2a433afea2e9805edbc538a94970ad55dc5a7f95437d438a3b9587",
+      "executions": 143,
+      "file": "round-08-hard.jsonl",
+      "file_sha256": "b9f70e6652f1d468975067848eeff1a53c22a4f2014d80424f8ad034be619181",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 8,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "ef6ca3ac5f1b70ddc29333aded05f1e31748697f6fdfd3f2034cb0ed12c31626",
+      "executions": 143,
+      "file": "round-08-normal.jsonl",
+      "file_sha256": "dccb4844d1f844b32a16b827ac860d1054f63266235839cd259ddd9109858b1a",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 8,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "502ba7852dc47c90da0d8b8cc64c619a6eea953522f27a3bb3261539ba0aae38",
+      "executions": 143,
+      "file": "round-09-normal.jsonl",
+      "file_sha256": "a0ffc5da5d7e750a582984508a258316fa87fd9606d8a1b39c805f52764f4554",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 9,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "6665c6ef93cda99849487cc4a24fc4df3611e412f1b997679579e079b2e382f5",
+      "executions": 143,
+      "file": "round-09-hard.jsonl",
+      "file_sha256": "944c459d5cfa921279bf01a12ef407bae19e7a61b8b5df9c046a47b208be95b4",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 9,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "c10844846ada84be8b7f2a47fb53c8dbb7904e7d92df9b85602b1ce446de2ee3",
+      "executions": 143,
+      "file": "round-10-hard.jsonl",
+      "file_sha256": "2097edfb6ee1a04bf739f769a425ad3470d215d4d4336ac7709b3322ba28fc5b",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 10,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "5ef94ca1f63c68b18e6bbaf60a979be400108fda0cdea23fedd6e274c74c7aea",
+      "executions": 143,
+      "file": "round-10-normal.jsonl",
+      "file_sha256": "df2e877d6d6c30b7b66aa31522506cbe32a88d87666d4de28fd7b42363668564",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 10,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "1edb032cc2fde3cef3f774570670d9f8ddda470457705522fa2d6f7cc3b87540",
+      "executions": 143,
+      "file": "round-11-normal.jsonl",
+      "file_sha256": "1c305042ee876775482c982facf9974f16ed38dceb30c7d98ddf27cd213f9437",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 11,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "2fe62b15c88312000a49506a516e51103e280cf60556eeb5260c9d3758e8629d",
+      "executions": 143,
+      "file": "round-11-hard.jsonl",
+      "file_sha256": "e317c57b237618d61fab3d427ed268268d05ba5383d00c84a3859a769df4d7d4",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 11,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "d490ac48426196462e4c7d1e968bd49acd0f9ca88fd2a76dcf14d6825b0e154e",
+      "executions": 143,
+      "file": "round-12-hard.jsonl",
+      "file_sha256": "808e729e69112f68b3a7ec76e0be1482107d1f8804bee9591949bec23e3d0f53",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 12,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "37174398f3bdbcf43802ab92f73fb8cae3bf9bd171db7a2b3ac21fe9c3825c8f",
+      "executions": 143,
+      "file": "round-12-normal.jsonl",
+      "file_sha256": "47a31852f589d22e01a9a657321d16127efca1d8ed5b1a4b8a4a8228aeba58a4",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 12,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "554fd7ad4a60210d98dcd1195d5379bf0b9497764ddd8edeb2ce585f67076379",
+      "executions": 143,
+      "file": "round-13-normal.jsonl",
+      "file_sha256": "d66e6e737c2197ba863aed243e9bba8db952b6c5b62e784f176ff31c8a486963",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 13,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "e5367d28d37f6aa00226c15efff55ddc04e65d65c163909d4df5370231202c58",
+      "executions": 143,
+      "file": "round-13-hard.jsonl",
+      "file_sha256": "f12458f24d65b2a09ffec11118a6f796de2b921bfdab712035e0466d861a9e69",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 13,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "f512e58836cd66840b08caa8a4f22d50f1cdc547f32ea2cb16e006d0d5d8dae5",
+      "executions": 143,
+      "file": "round-14-hard.jsonl",
+      "file_sha256": "3872f5e2383890a56c0239899f738997d21d6835a320f095167b4c4792c73e0a",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 14,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "5aa529462ab2beed8c7c46d8f14c6cde052ca6e90d70962efca8b0b453d8872c",
+      "executions": 143,
+      "file": "round-14-normal.jsonl",
+      "file_sha256": "714c1b2bd8bf98f914bec773818ba3a46cf886d09fb2f5de5e50a24bae175935",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 14,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "463201c57b278ccaaf2d0dc2c666b54c5325895f9b006c176bedd1e06773ff27",
+      "executions": 143,
+      "file": "round-15-normal.jsonl",
+      "file_sha256": "89ddb97a14aa2be8d87ac72e47635996c868ffd53a32e422d1d3e2e1b3e16c3f",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 15,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "8a40e4cf097517f2784db816151f4324601eff96588ef4c60f854564942ad327",
+      "executions": 143,
+      "file": "round-15-hard.jsonl",
+      "file_sha256": "c55fdae74a9d0d2c4b06a52b254897a97c34fc288c9991bfe010a850390cace9",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 15,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "18a2a5c1e7e468fc5c96f7f72424380093030a0146861dce228b0eb8a8606aaf",
+      "executions": 143,
+      "file": "round-16-hard.jsonl",
+      "file_sha256": "bb82720e133e24ffe90aec29cf9b6c01ac1441a8a045f631d5fb64eaebb27f60",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 16,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "413616c9ee588c9d915c055d38e342287c5060dcfa20e82f0f6a334ea73eac57",
+      "executions": 143,
+      "file": "round-16-normal.jsonl",
+      "file_sha256": "f5dd7b6ed144c0b6b775b6adc393e596d1f0d884fb63e2ca0692cf0e5d347df3",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 16,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "be555f2a331cf6f6fe985402e1232a19fb13c5f5d73216a83aa0d0ef32907756",
+      "executions": 143,
+      "file": "round-17-normal.jsonl",
+      "file_sha256": "bc54772c5d549af3691fa5c2022b9d12fd857831422be471c57dc4e2c661c232",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 17,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "0f6baccc14891b5fb25370e4ded5aac056109c08090fc2b045ca089a16888927",
+      "executions": 143,
+      "file": "round-17-hard.jsonl",
+      "file_sha256": "e8d6dc4d556342a1a46388cc77cb149d8917d2e52cc5ebcaf724d05c26bf9719",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 17,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "031abe835f4949cd70233670a842efe4c1d8ead96736e7c26bcc2be7a55e2360",
+      "executions": 143,
+      "file": "round-18-hard.jsonl",
+      "file_sha256": "503a2a12e14bdcb3a706d0fefc6cade3b7bcfd1021dc099d049a38921ce4c195",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 18,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "980d01776e71dec1c6814016a72c768ae5278997897a41bd46c4f1d888fa9598",
+      "executions": 143,
+      "file": "round-18-normal.jsonl",
+      "file_sha256": "7cf8233579c0b2bd3c987f3cf80b93c0a2cafc87a65259a447a63e745cb1b44e",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 18,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "9567a423c803f4a872283c40783aeaa5f7f1dbcf8149141d6d8b6125e199789e",
+      "executions": 143,
+      "file": "round-19-normal.jsonl",
+      "file_sha256": "9e648285ebd9aef5baaf8454e9f3a3b9e77389ba41abc01c18067e66922b9173",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 19,
+      "suite": "normal"
+    },
+    {
+      "chain_head": "ffbcb45c837ea82ddc6e5c9138939d6e588c415cb88455120c05c9b063248b5f",
+      "executions": 143,
+      "file": "round-19-hard.jsonl",
+      "file_sha256": "b4c77205f583d76ee264b1409392bd7018387e1d98f9f0813afe37a99bfb8770",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 19,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "db59b7da5d6fb65b49bc1aefbb16492fdea34988a2f02c4d6bef9a027bd18e21",
+      "executions": 143,
+      "file": "round-20-hard.jsonl",
+      "file_sha256": "9fa31db2940a74e81f8bd2cc3f2f2401745fd34320172a737d35dbb281f5964e",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 20,
+      "suite": "hard"
+    },
+    {
+      "chain_head": "9a0db82970923bdc065ddb75a110aeeef161f666010aab92e93c7801a85649f2",
+      "executions": 143,
+      "file": "round-20-normal.jsonl",
+      "file_sha256": "eb7fd51b93b0cc843495524158dfb74ef9ec9eef4422079d9363441301d730d1",
+      "outcomes": {
+        "pass": 143
+      },
+      "round": 20,
+      "suite": "normal"
+    }
+  ],
+  "rounds_per_suite": 20,
+  "scan_settings": {
+    "exception_policy": "test_exception_is_failure_v1",
+    "extraction": "unique_entrypoint_fence_v7",
+    "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "namespace_policy": "shared_globals_v1"
+  },
+  "scope": "Canonical-answer Native development calibration, 20 executions per task per suite",
+  "source_receipt_sha256": "66295612012e7b2271fa23aeb208882daff2704eefa01d87e3b76c8446ca4a89",
+  "terminal_sha256": "94c0e39bc029ae8701e712c5a5469f9b582805907a713fa0288de60ab0791a77",
+  "total_verified_executions": 5720,
+  "windows_offline_verification": true,
+  "windows_python": "3.12.14",
+  "windows_verifier_sha256": "0adfc01d926f23204eab8d300db6a5aecae9ec97266eda4dfdcfe8fa1c31286e"
+}

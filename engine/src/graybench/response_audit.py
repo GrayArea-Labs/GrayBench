@@ -36,9 +36,25 @@ def _snapshot(db):
             db.execute("ROLLBACK")
 
 
-def _answer_channel(provider, generation, raw):
+def _reported_reasoning_tokens(provider, usage):
+    if provider == "gemini":
+        count = usage.get("thoughtsTokenCount")
+    elif provider in {"openai-chat", "openai-responses"}:
+        field = (
+            "output_tokens_details" if provider == "openai-responses" else "completion_tokens_details"
+        )
+        details = usage.get(field)
+        count = details.get("reasoning_tokens") if isinstance(details, dict) else None
+    else:
+        return None
+    return count if type(count) is int and count >= 0 else None
+
+
+def _answer_channel(provider, generation, raw, reported_tokens):
     if generation.text.strip():
         return "nonempty_final_answer"
+    if reported_tokens is not None and reported_tokens > 0:
+        return "reasoning_only"
     metadata = generation.metadata
     for field in ("thinking", "thoughts", "reasoning", "reasoning_content"):
         value = metadata.get(field)
@@ -61,11 +77,18 @@ def _answer_channel(provider, generation, raw):
 
 def _response_fields(provider, generation, evidence_scope, raw=None):
     if generation is None:
-        return {"finish_class": "unreturned", "finish_reason": None, "answer_channel": None}
+        return {
+            "finish_class": "unreturned",
+            "finish_reason": None,
+            "answer_channel": None,
+            "reported_reasoning_tokens": None,
+        }
+    tokens = _reported_reasoning_tokens(provider, generation.usage)
     return {
         "finish_class": classify_finish(provider, generation, raw or {})["finish_class"],
         "finish_reason": generation.finish_reason,
-        "answer_channel": _answer_channel(provider, generation, raw),
+        "answer_channel": _answer_channel(provider, generation, raw, tokens),
+        "reported_reasoning_tokens": tokens,
         "response_evidence": evidence_scope,
     }
 
@@ -239,12 +262,15 @@ def report_responses(ledger, run_id):
             raise StateError("Response audit does not match the frozen sample roster")
         ordered = [observed[key] for key in expected]
         counts = {}
+        channels = {}
         for slot in ordered:
             by_stage = counts.setdefault(slot["finish_class"], {})
             outcomes = by_stage.setdefault(slot["judgment_stage"], Counter())
             outcomes[slot["outcome"] or "unjudged"] += 1
+            answers = channels.setdefault(slot["finish_class"], Counter())
+            answers[slot["answer_channel"] or "unreturned"] += 1
         return {
-            "method": "graybench_response_audit_v1",
+            "method": "graybench_response_audit_v2",
             "run_id": run_id,
             "protocol_digest": protocol_digest,
             "ledger_chain_head": integrity["chain_head"],
@@ -257,5 +283,6 @@ def report_responses(ledger, run_id):
             "planned_samples": len(expected),
             "response_states": dict(Counter(slot["response_state"] for slot in ordered)),
             "finish_by_judgment": counts,
+            "answer_channels_by_finish": channels,
             "slots": ordered,
         }

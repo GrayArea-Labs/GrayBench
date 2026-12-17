@@ -49,7 +49,9 @@ def private(task):
     )
 
 
-@pytest.mark.parametrize("name", BUILTINS)
+@pytest.mark.parametrize(
+    "name", [name for name, cls in BUILTINS.items() if cls.supports_system_prompt]
+)
 def test_one_base_freezes_all_four_system_conditions(model, task, name):
     model = model.model_copy(
         update={
@@ -97,6 +99,14 @@ def test_one_base_freezes_all_four_system_conditions(model, task, name):
         assert "private-check-for-study" not in body
         assert request.digest == setup.protocol.request_digests[base.protocol.task_keys[0]]
         assert plan.conditions[condition]["setup_digest"] == setup.digest
+
+
+def test_system_prompt_study_rejects_an_ollama_raw_completion_base(model, task):
+    raw = model.model_copy(update={"adapter": "ollama-completion"})
+    tasks = (private(task),)
+    base = build_setup("raw study", raw, tasks, PINNED_IMAGE, protocol_version="3.3")
+    with pytest.raises(StateError, match="instruction field"):
+        make_prompt_study(base, tasks)
 
 
 def test_format_only_study_uses_the_original_request_as_control(model, task):
@@ -350,7 +360,9 @@ def test_real_http_prompt_study_cli_replays_scored_and_incomplete_runs(
     texts = (
         {
             "control": None,
-            "format": "Return one Python answer in the form the task requests, without Markdown or prose.",
+            "format": (
+                "Return one Python answer in the form the task requests, without Markdown or prose."
+            ),
         }
         if format_only
         else SYSTEM_TEXTS
@@ -436,7 +448,8 @@ def test_real_http_prompt_study_cli_replays_scored_and_incomplete_runs(
     if format_only:
         assert all(
             not {"generation", "evidence", "judgment"} & slot.keys()
-            for stage in report["conditions"].values() for slot in stage["slots"]
+            for stage in report["conditions"].values()
+            for slot in stage["slots"]
         )
     if complete and format_only:
         assert report["status"] == "development_only"

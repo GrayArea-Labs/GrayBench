@@ -2,12 +2,13 @@ import runpy
 from pathlib import Path
 
 import pytest
-from graybench.ledger_bundle import export_ledger_bundle
 from test_holdout import screen as screen
 from test_holdout_admission import qualified_controls as qualified_controls
 from test_holdout_admission import signed_controls as signed_controls
 from test_holdout_comparison import pair as pair
 from test_holdout_preflight import preflight as preflight
+
+from graybench.ledger_bundle import export_ledger_bundle
 
 SCRIPT = Path(__file__).resolve().parents[2] / "docs/reliability-evidence/build_holdout_release.py"
 

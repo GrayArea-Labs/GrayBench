@@ -6,6 +6,7 @@ import runpy
 from pathlib import Path
 
 import pytest
+
 from graybench.datasets import PINS, load_suite
 from graybench.identity import canonical, identity
 

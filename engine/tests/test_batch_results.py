@@ -4,6 +4,7 @@ import json
 from contextlib import closing
 
 import httpx
+import pytest
 from test_batch_journal import gemini_ack
 from test_batch_plan import ROUTES, RUN_ID, batch_contract, frozen_inputs
 from test_batch_poll import gemini_status
@@ -11,15 +12,15 @@ from test_batch_poll import gemini_status
 from graybench.batch_journal import BatchJournal
 from graybench.batch_plan import batch_payload, build_batch_roster
 from graybench.identity import canonical
-from graybench.ledger import Ledger
+from graybench.ledger import Ledger, StateError
 from graybench.ledger_bundle import export_ledger_bundle, verify_ledger_bundle
 from graybench.transport import Transport
 
 
-def planned(ledger, route, *, repeats):
+def planned(ledger, route, *, repeats, **generation_options):
     provider, origin, method = route
     evaluation, requests = frozen_inputs(provider, origin, tasks=1, repeats=repeats)
-    protocol = batch_contract(evaluation, method)
+    protocol = batch_contract(evaluation, method, **generation_options)
     roster = build_batch_roster(protocol, requests, run_id=RUN_ID)
     journal = BatchJournal(ledger)
     journal.register(protocol, roster, requests)
@@ -38,13 +39,15 @@ def gemini_row(key, *, refused=False):
     return {"metadata": {"key": key}, "response": response}
 
 
-def finish_gemini(journal, shard, model, rows):
+def finish_gemini(journal, shard, model, rows, *, batch_stats=None):
     create = journal.claim_creation(RUN_ID, 0)
     journal.record_acceptance(
         RUN_ID, 0, method="POST", path=create.path, http_status=200, body=gemini_ack(shard)
     )
     terminal = json.loads(gemini_status(shard, state="BATCH_STATE_SUCCEEDED"))
     terminal["response"]["inlinedResponses"] = {"inlinedResponses": rows}
+    if batch_stats is not None:
+        terminal["metadata"]["batchStats"] = batch_stats
     with httpx.Client(
         transport=httpx.MockTransport(lambda _req: httpx.Response(200, content=canonical(terminal)))
     ) as client:
@@ -72,6 +75,106 @@ def test_gemini_reconciliation_restores_roster_order_and_keeps_refusals(ledger):
     assert report.items[1].generation.text == ""
     assert report.items[1].generation.finish_reason == "prompt_blocked"
     assert report.items[0].row_digests != report.items[1].row_digests
+
+
+@pytest.mark.parametrize(
+    "stats,disagrees",
+    [
+        (None, False),
+        ({"requestCount": "2", "successfulRequestCount": "2"}, False),
+        ({"requestCount": 2, "successfulRequestCount": 2, "failedRequestCount": 0}, False),
+        ({"requestCount": "3", "successfulRequestCount": "2"}, True),
+        ({"requestCount": "2", "successfulRequestCount": "1", "failedRequestCount": "1"}, True),
+        ({"requestCount": "2", "successfulRequestCount": "2", "pendingRequestCount": "1"}, True),
+        ({"requestCount": "2"}, True),
+    ],
+)
+def test_gemini_terminal_counts_gate_import_and_replay(ledger, stats, disagrees):
+    journal, roster, protocol, _ = planned(
+        ledger, ROUTES[1], repeats=2, gemini_terminal_count_policy="gemini-batch-counts-v1"
+    )
+    shard = roster.shards[0]
+    status = finish_gemini(
+        journal,
+        shard,
+        protocol.evaluation.model,
+        [gemini_row(item.key) for item in shard.items],
+        batch_stats=stats,
+    )
+    assert status["terminal"]
+    before = journal.results(RUN_ID, 0)
+    assert before.counts_disagree is disagrees
+    assert before.complete is not disagrees
+    assert all(slot.state == "returned" for slot in before.items)
+    if disagrees:
+        with pytest.raises(StateError, match="complete frozen result roster"):
+            journal.import_results(RUN_ID)
+        assert not ledger.db.execute("SELECT 1 FROM batch_result_imports").fetchone()
+    else:
+        assert journal.import_results(RUN_ID).shards == (before,)
+    with closing(Ledger(ledger.path, readonly=True)) as reopened:
+        assert reopened.verify()["integrity"] == "verified"
+        assert BatchJournal(reopened).results(RUN_ID, 0) == before
+
+
+def test_historical_gemini_registration_replays_original_count_policy(ledger):
+    journal, roster, protocol, _ = planned(ledger, ROUTES[1], repeats=1)
+    assert "gemini_terminal_count_policy" not in protocol.generation.model_dump(mode="json")
+    shard = roster.shards[0]
+    finish_gemini(
+        journal,
+        shard,
+        protocol.evaluation.model,
+        [gemini_row(shard.items[0].key)],
+        batch_stats={"requestCount": "9", "successfulRequestCount": "9"},
+    )
+    assert journal.import_results(RUN_ID).shards[0].complete
+    assert ledger.verify()["integrity"] == "verified"
+
+
+@pytest.mark.parametrize(
+    "malformed", [[], {"requestCount": True}, {"successfulRequestCount": "-1"}]
+)
+def test_unparseable_gemini_counts_do_not_bind_a_terminal_receipt(ledger, malformed):
+    journal, roster, protocol, _ = planned(
+        ledger, ROUTES[1], repeats=1, gemini_terminal_count_policy="gemini-batch-counts-v1"
+    )
+    shard = roster.shards[0]
+    status = finish_gemini(
+        journal,
+        shard,
+        protocol.evaluation.model,
+        [gemini_row(shard.items[0].key)],
+        batch_stats=malformed,
+    )
+    assert status["last_poll"]["kind"] == "invalid_receipt"
+    assert status["terminal"] is False
+    assert ledger.verify()["integrity"] == "verified"
+
+
+def test_gemini_counts_distinguish_provider_errors_from_delivered_answers(ledger):
+    journal, roster, protocol, _ = planned(
+        ledger, ROUTES[1], repeats=2, gemini_terminal_count_policy="gemini-batch-counts-v1"
+    )
+    shard = roster.shards[0]
+    first, second = shard.items
+    finish_gemini(
+        journal,
+        shard,
+        protocol.evaluation.model,
+        [
+            gemini_row(first.key, refused=True),
+            {"metadata": {"key": second.key}, "error": {"code": 8}},
+        ],
+        batch_stats={"requestCount": "2", "successfulRequestCount": "1", "failedRequestCount": "1"},
+    )
+    report = journal.results(RUN_ID, 0)
+    assert not report.counts_disagree
+    assert [slot.state for slot in report.items] == ["returned", "provider_error"]
+    assert report.items[0].generation.finish_reason == "prompt_blocked"
+    with pytest.raises(StateError, match="complete frozen result roster"):
+        journal.import_results(RUN_ID)
+    assert ledger.verify()["integrity"] == "verified"
 
 
 def test_duplicate_missing_and_unknown_rows_withhold_complete_results(ledger):

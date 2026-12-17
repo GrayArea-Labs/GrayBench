@@ -23,6 +23,7 @@ SHARED_CASE_WORKER = "shared_worker_v1"
 FRESH_CASE_CONTAINERS = "fresh_container_per_case_v1"
 FRESH_CASE_CONTAINERS_V2 = "fresh_container_per_case_v2"
 FRESH_CASE_CONTAINERS_V3 = "fresh_container_per_case_v3"
+HOST_MANAGED_REMOVAL = "host_managed_removal_v1"
 SEPARATE_TIMING_CASE_EXECUTIONS = (FRESH_CASE_CONTAINERS_V2, FRESH_CASE_CONTAINERS_V3)
 FRESH_CASE_EXECUTIONS = (FRESH_CASE_CONTAINERS, *SEPARATE_TIMING_CASE_EXECUTIONS)
 WORKER_NAME = re.compile(r"graybench-protected-value-[0-9a-f]{32}\Z")
@@ -38,16 +39,10 @@ def fresh_candidate_budgets_ns(timeout: float, case_count: int) -> tuple[int, in
     return per_case, max(per_case, floor)
 
 
-def retryable_startup_capture(capture: dict) -> bool:
-    """A host startup failure with no candidate write and verified teardown."""
+def verified_worker_cleanup(capture: dict) -> bool:
+    """A completed client and confirmed removal or a verified absent worker."""
     return (
-        capture.get("reason") in (
-            "worker_capture_incomplete",
-            "worker_startup_timeout",
-            "worker_payload_not_delivered",
-        )
-        and capture.get("payload_writer_started") is False
-        and capture.get("client_exited_before_cleanup") is True
+        capture.get("client_exited_before_cleanup") is True
         and type(capture.get("exit_code")) is int
         and type(capture.get("client_killed_by_host")) is bool
         and (
@@ -58,6 +53,20 @@ def retryable_startup_capture(capture: dict) -> bool:
                 and capture["exit_code"] >= 0
             )
         )
+    )
+
+
+def retryable_startup_capture(capture: dict) -> bool:
+    """A host startup failure with no candidate write and verified teardown."""
+    return (
+        capture.get("reason")
+        in (
+            "worker_capture_incomplete",
+            "worker_startup_timeout",
+            "worker_payload_not_delivered",
+        )
+        and capture.get("payload_writer_started") is False
+        and verified_worker_cleanup(capture)
         and "candidate_elapsed_ns" not in capture
         and type(capture.get("worker_started")) is bool
         and type(capture.get("output_truncated")) is bool

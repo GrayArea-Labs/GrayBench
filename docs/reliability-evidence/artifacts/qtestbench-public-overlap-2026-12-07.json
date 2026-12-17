@@ -1,0 +1,373 @@
+{
+  "archived_sources": 199,
+  "candidate_executions": 0,
+  "candidate_label_agreement_by_model_and_generation_condition": {
+    "claudeopus46": {
+      "non_rag": {
+        "correct": 21,
+        "wrong": 9
+      },
+      "rag": {
+        "correct": 6,
+        "wrong": 4
+      }
+    },
+    "deepseekv32": {
+      "non_rag": {
+        "correct": 13,
+        "wrong": 17
+      },
+      "rag": {
+        "correct": 4,
+        "wrong": 6
+      }
+    },
+    "gemini3pro": {
+      "non_rag": {
+        "correct": 21,
+        "unlabeled_or_missing": 1,
+        "wrong": 8
+      },
+      "rag": {
+        "correct": 8,
+        "wrong": 2
+      }
+    },
+    "gpt54": {
+      "non_rag": {
+        "correct": 21,
+        "wrong": 9
+      },
+      "rag": {
+        "correct": 8,
+        "wrong": 2
+      }
+    },
+    "qwen3": {
+      "non_rag": {
+        "correct": 13,
+        "wrong": 17
+      },
+      "rag": {
+        "correct": 4,
+        "wrong": 6
+      }
+    }
+  },
+  "candidate_label_consensus": {
+    "correct": 119,
+    "unlabeled_or_missing": 1,
+    "wrong": 80
+  },
+  "candidate_slots": 200,
+  "dataset_pin": {
+    "repo": "Qiskit/qiskit_humaneval",
+    "revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+    "sha256": "1fb8d49195a08c023cc93b489b5d2ae0c2118047a5306f6fd374e3b4e95a94e6"
+  },
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "frozen_replay": {
+    "archived_case_pairs": 199,
+    "plan_digest": "4c167b80268a80295138e7b3b18c1b72462cd857020db88db06eee47938251ef",
+    "planned_reference_executions": 20
+  },
+  "matched_predicates_ignoring_assertion_messages": 10,
+  "missing_slots": [
+    {
+      "candidate_model": "gemini3pro",
+      "slot": "generated_non_rag_2",
+      "task": "task_0034"
+    }
+  ],
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_oracle_label_totals_by_report": {
+    "claudeopus46": {
+      "correct": 119,
+      "wrong": 80
+    },
+    "deepseekv32": {
+      "correct": 119,
+      "wrong": 80
+    },
+    "gemini3pro": {
+      "correct": 119,
+      "wrong": 80
+    },
+    "gpt54": {
+      "correct": 119,
+      "wrong": 80
+    },
+    "qwen3": {
+      "correct": 119,
+      "wrong": 80
+    }
+  },
+  "schema": "qtestbench-public-candidate-audit-v1",
+  "source_archive_reports": {
+    "evaluation_results/config_2_llm_cohort/claudeopus46/test_quality_results_qiskit_he_20260623_202216.json": "ea1b35d552fa914c753fd042f44cff3f259aa98034a3de956af677ba96948357",
+    "evaluation_results/config_2_llm_cohort/deepseekv32/test_quality_results_qiskit_he_20260623_205302.json": "a9820fa909430a4d39701a6ee97399b19dda9e6254812cfcf63f68e8d6f0c286",
+    "evaluation_results/config_2_llm_cohort/gemini3pro/test_quality_results_qiskit_he_20260623_212153.json": "563aad365b95d54acfbd56d3e35a9da5a09c2e802468129a1d06f82e748460fe",
+    "evaluation_results/config_2_llm_cohort/gpt54/test_quality_results_qiskit_he_20260623_220358.json": "ee2c0be698fc047b386bea7132fcd457a52e20567575858e38731c8dd51cfb6c",
+    "evaluation_results/config_2_llm_cohort/qwen3/test_quality_results_qiskit_he_20260623_225529.json": "ad9190dbaa561cf5b304e2a9263965e8f55c5909408337f185029b74798a68de"
+  },
+  "source_revision": "7b7063fa509dae1108180b69d8c29fe9d000ec4f",
+  "source_scope_sha256": "178cacd45b123161e9e7a7e3f623de5b157d80824fc629ea60daf7288c971770",
+  "tasks": [
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "0ed4694e112f9461d36bc425f3248d092e1ac338edd0ba09110530cdeb6d1452",
+          "published_sha256": "c8f0b27ec345d89d3c7133cb79cf0b77dc7f6c2b9ed3af27846ab2893402e6df",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "203b6287035f57a6e0953d19c49460d41524f501b2826baca32264bc8d4e70fc",
+          "published_sha256": "203b6287035f57a6e0953d19c49460d41524f501b2826baca32264bc8d4e70fc",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "371f6bc9d8c8a8ffaa16169421af5bacc40b6c1c3f147d47d0b6837bd04c558c",
+          "published_sha256": "371f6bc9d8c8a8ffaa16169421af5bacc40b6c1c3f147d47d0b6837bd04c558c",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/0",
+      "graybench_offline": true,
+      "published_key": "task_0000"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "5e96394edcb9404753189a48eb1be744e7fb92670d931aaf96f572e9ec1f711b",
+          "published_sha256": "d0b9b87659dd86a263b33e30e60286f7b7c325e44606fab643a2a1d4d72ce5d5",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "c28b2097260c1630e30de5299f46643fbdefba4f9650cba15f374c859c91b714",
+          "published_sha256": "c28b2097260c1630e30de5299f46643fbdefba4f9650cba15f374c859c91b714",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "d0780b9dd49258de72a89ef3d6495d03d2a9f645eac498e69c5672467ca162a8",
+          "published_sha256": "d0780b9dd49258de72a89ef3d6495d03d2a9f645eac498e69c5672467ca162a8",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/1",
+      "graybench_offline": true,
+      "published_key": "task_0001"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "02e9c4488cf0c8cd3b96e02b4549270daec1d35c612ba23fc5ef790345242737",
+          "published_sha256": "7f40a113c0730bd77fefd8c111c23a3aa27091b3039750c7adddd42d918e4635",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "a5a9848715b2eeee47dfcc7484af3154ebb63fe9a9909481c88daccb53db1a59",
+          "published_sha256": "a5a9848715b2eeee47dfcc7484af3154ebb63fe9a9909481c88daccb53db1a59",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "fe04ac615c443da9b7d70561ea683c04bd0cf9a9a188e886076309d73fae6032",
+          "published_sha256": "fe04ac615c443da9b7d70561ea683c04bd0cf9a9a188e886076309d73fae6032",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/2",
+      "graybench_offline": true,
+      "published_key": "task_0002"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "16f3c86458227cbc574a73e4ac118f586e9a039809b868ce02e0dd4d756a6d25",
+          "published_sha256": "707323fb9ab2c5e3793331ad80f966ffff004bd7d6b9cb18c6f7026a99412e2a",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "d0429ed94528246992231c3e6fd2e1f48c3eccd3cd38dc29d50ce8d83884b522",
+          "published_sha256": "d0429ed94528246992231c3e6fd2e1f48c3eccd3cd38dc29d50ce8d83884b522",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "1c43a709daae97206afbbe2043c3046ac9333bdd29f45dd3e6169fb1fa554eb8",
+          "published_sha256": "1c43a709daae97206afbbe2043c3046ac9333bdd29f45dd3e6169fb1fa554eb8",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/3",
+      "graybench_offline": true,
+      "published_key": "task_0003"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "43b71db469c556d1c7de66883a6d3b025d60342f7283f756285ecaf26af119c2",
+          "published_sha256": "4142e1146d380efd5b439dae39b89fd2f30bb83b976ce82962e3a5071d81c076",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "7d0de8c0323937f57b1c3db91eaa236ff08c7b2d04aef25ca0563489569d93a7",
+          "published_sha256": "7d0de8c0323937f57b1c3db91eaa236ff08c7b2d04aef25ca0563489569d93a7",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "2d9e6d94873d375fb1e727c7c1cee94fd560618fa37d384e89d4ada8a735d74e",
+          "published_sha256": "2d9e6d94873d375fb1e727c7c1cee94fd560618fa37d384e89d4ada8a735d74e",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/19",
+      "graybench_offline": true,
+      "published_key": "task_0019"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "576fa75cfab875ee112d3f1ba3286031929e128b3ed7706bf1cc4f5c93df1c70",
+          "published_sha256": "b5eb29cbba7c6ca8d1f59beb14a2ae2c962fd17f1716ae3cde79e6ce651af0bf",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "4741d59d559825711883927684cc8d6973086c4819727d92a4c018e6dcc6af0e",
+          "published_sha256": "4741d59d559825711883927684cc8d6973086c4819727d92a4c018e6dcc6af0e",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "47cfc707f227634144bd4226b8fab7ae61bc41907536e1223352cbeea85216c6",
+          "published_sha256": "47cfc707f227634144bd4226b8fab7ae61bc41907536e1223352cbeea85216c6",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/20",
+      "graybench_offline": true,
+      "published_key": "task_0020"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "c94790466b1e4763d572ef766404e64010cee42c3319cfbefccafc34d8933252",
+          "published_sha256": "058c81aeb55862c9970c34903dfedff096805f210ddf3bb7f93f3a50598ab802",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "58314caf7004a47cd4dbfda9b1616f9ac8c310c3d6b073854b5095a07aa072af",
+          "published_sha256": "58314caf7004a47cd4dbfda9b1616f9ac8c310c3d6b073854b5095a07aa072af",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "f3e6d84a37e81e3190f42a3c9c31b6e2f5698f8ed9543b71859196b75a6aeb6b",
+          "published_sha256": "f3e6d84a37e81e3190f42a3c9c31b6e2f5698f8ed9543b71859196b75a6aeb6b",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/24",
+      "graybench_offline": true,
+      "published_key": "task_0024"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "fd0d89e50082fdb9ea003088c558c3bf4f9f886b5f96583a0b1f152562500cf5",
+          "published_sha256": "2d2683af4c3c3cdbbcfa4d7aacfb8d7252445e5c2a42d2eb2fb7a9cbac283654",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "32166fc0449e82e346417cb1e99dc4bdace67879e06f834e9324b14ddca07f76",
+          "published_sha256": "32166fc0449e82e346417cb1e99dc4bdace67879e06f834e9324b14ddca07f76",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "d0c8da13c93e74cbcda364f00b3b382cefaedae61f3cdf4ba278d8f2b53885cb",
+          "published_sha256": "d0c8da13c93e74cbcda364f00b3b382cefaedae61f3cdf4ba278d8f2b53885cb",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/34",
+      "graybench_offline": true,
+      "published_key": "task_0034"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "68e06178c20c95af2cc49b91c393667b9e92b7c32af024093b1a464ac768973a",
+          "published_sha256": "33cc391ee393afeb1eab60ab34a64dbdde66dbe75bd0afb2eece99638d4af5e2",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "02c6c1c0b9f2e982e2a43bcc2a50d7bc0893ccae3060f63686c298427492d2a0",
+          "published_sha256": "02c6c1c0b9f2e982e2a43bcc2a50d7bc0893ccae3060f63686c298427492d2a0",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "309d8d0e2e740099c2e736ab6558ab401847d430362ddba8e87aa3f29f108ad2",
+          "published_sha256": "309d8d0e2e740099c2e736ab6558ab401847d430362ddba8e87aa3f29f108ad2",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/35",
+      "graybench_offline": true,
+      "published_key": "task_0035"
+    },
+    {
+      "entry_point_matches": true,
+      "fields": {
+        "checker": {
+          "ast_relationship": "different_ast",
+          "pinned_sha256": "4acf5cb11e72ed1a78e04118cd8e636ffc4852b301bd69ba3f17d422fdfdba16",
+          "published_sha256": "9e604845b2f9a302a0d3830a034a8343955387bab6fc96656a30ab407f3ea777",
+          "relationship": "different"
+        },
+        "prompt": {
+          "pinned_sha256": "bf6007937f9637d741b812e80fb8d6c2603d267a230559719f8821b9321d5478",
+          "published_sha256": "bf6007937f9637d741b812e80fb8d6c2603d267a230559719f8821b9321d5478",
+          "relationship": "byte_identical"
+        },
+        "reference": {
+          "ast_relationship": "same_ast",
+          "pinned_sha256": "cfdddfd8ffa52318d9e1cdb8eee4a7c4c2d8aec5b7799d7c7d56b7b50ea7046c",
+          "published_sha256": "cfdddfd8ffa52318d9e1cdb8eee4a7c4c2d8aec5b7799d7c7d56b7b50ea7046c",
+          "relationship": "byte_identical"
+        }
+      },
+      "graybench_key": "normal/qiskitHumanEval/63",
+      "graybench_offline": true,
+      "published_key": "task_0063"
+    }
+  ],
+  "verified_full_audit_sha256": "4f136d88c8886e5196d35b88e3ffb735b6977dabbdbea5e59c9d5667ea13e487",
+  "verified_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

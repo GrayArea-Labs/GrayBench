@@ -1,0 +1,130 @@
+{
+  "combined_private_receipt_sha256": "7c1c2f12a23211e1662a3a8e57479e129e19e6f4328861f278ed29ef7a26b264",
+  "expected_failures_scope": "Six retained cases in the historical Task 2 object recipe",
+  "fixture_revision_is_complete_archive": true,
+  "linux": {
+    "exit": 0,
+    "junit_sha256": "f3b4d5c71d6423f03497388c15e7d8e52bb77abe0ccd08465e495a844a847f8b",
+    "log_sha256": "2ed6d50df2a8570aeca4fa0b6d82bb00d82cbb0d2e888b8ffdd3a8332bb76002",
+    "outcomes": {
+      "passed": 4604,
+      "skipped": 19,
+      "xfailed": 6
+    },
+    "receipt_sha256": "452d76a84c23fd0f95057cdbee07b30bbb0641446eb18a8be1317f7d31646c96"
+  },
+  "linux_fixture_smoke": {
+    "exit": 0,
+    "junit_sha256": "fc684e44c91679c5f9b662b4c4a0be10cdb1a1b273b1ab183a59f3b1b9993e36",
+    "log_sha256": "03667a7b0bb8ee3b77e5cda585dbdf4aad193ecc115ac18e5077302c5d971a26",
+    "outcomes": {
+      "passed": 8
+    },
+    "tests": 8
+  },
+  "linux_independent_verification_host": "Windows",
+  "linux_only_nodes": 2,
+  "linux_only_tests": [
+    [
+      "tests.test_graph_numeric",
+      "test_equal_width_distinct_numpy_c_types_keep_dtype_type[int32]"
+    ],
+    [
+      "tests.test_graph_numeric",
+      "test_equal_width_distinct_numpy_c_types_keep_dtype_type[uint32]"
+    ]
+  ],
+  "linux_selected_container_checks": {
+    "test_native_ollama_completion_grades_literal_suffixes": "passed",
+    "test_pinned_file_controls_bind_public_task_and_judgment[task82-file-semantic-v2-hard]": "passed",
+    "test_pinned_file_controls_bind_public_task_and_judgment[task82-file-semantic-v2-normal]": "passed",
+    "test_pinned_file_controls_bind_public_task_and_judgment[task82-file-semantic-v3-hard]": "passed",
+    "test_pinned_file_controls_bind_public_task_and_judgment[task82-file-semantic-v3-normal]": "passed"
+  },
+  "linux_source_and_images": {
+    "archive_sha256": "ace79707b59da769928bf66e110c924c1c322a97d8482c80b35fb373981bbccd",
+    "checkpoint": "a1aa2f30f47a9a771d2026a1e05459cd80b8db9c",
+    "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+    "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+    "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+    "python": "Python 3.12.14",
+    "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+    "repo_tree": "1564bf9c686706ee5f7506156fd4e6b7c34c9e78",
+    "verified_engine_files": 478,
+    "verified_repository_files": 1939
+  },
+  "predecessor": {
+    "deltas": {
+      "linux": {
+        "changed_test_outcomes": [],
+        "new_test_nodes": 30,
+        "removed_test_nodes": 2,
+        "retained_test_outcomes": {
+          "passed -> passed": 4574,
+          "skipped -> skipped": 19,
+          "xfailed -> xfailed": 6
+        }
+      },
+      "windows": {
+        "changed_test_outcomes": [],
+        "new_test_nodes": 30,
+        "removed_test_nodes": 2,
+        "retained_test_outcomes": {
+          "passed -> passed": 4150,
+          "skipped -> skipped": 449
+        }
+      }
+    },
+    "source": {
+      "archive_sha256": "785d4fe19ac865ad02a55e1322cb25193e4f137d8b48d263b258df113a0835c1",
+      "checkout": "1d736401f2715f23e271d005b16ddac23bc7f93b",
+      "engine_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e",
+      "engine_tree": "e82496e1a5ed2406f29dfc033146e243ea7c2a75",
+      "python": "Python 3.12.14",
+      "repository_tree": "33501ea4eac155a17f3488d77ef1bc6767b80341"
+    }
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_cross_platform_regression_receipt_v1",
+  "shared_test_nodes": 4627,
+  "shared_test_outcomes": {
+    "passed / passed": 4161,
+    "passed / skipped": 2,
+    "skipped / passed": 441,
+    "skipped / skipped": 17,
+    "skipped / xfailed": 6
+  },
+  "source": {
+    "archive_sha256": "ace79707b59da769928bf66e110c924c1c322a97d8482c80b35fb373981bbccd",
+    "checkout": "a1aa2f30f47a9a771d2026a1e05459cd80b8db9c",
+    "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+    "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+    "python": "Python 3.12.14",
+    "repository_tree": "1564bf9c686706ee5f7506156fd4e6b7c34c9e78"
+  },
+  "state": "complete_regression_passed",
+  "windows": {
+    "exit": 0,
+    "junit_sha256": "61631f4253a858d90eb8a40abb13ec2ff5c1bd5d5a038a3b63f2c1278c7b5bdc",
+    "log_sha256": "e5f9410eefa651c437df3308ec3b43f1a69c24380e013af4097cb489edc1a03b",
+    "outcomes": {
+      "passed": 4165,
+      "skipped": 464
+    },
+    "receipt_sha256": "dc334c39d470165064ae3012175b11f8beed6ef376a4ed5a94a7071f0e7ca009"
+  },
+  "windows_only_nodes": 2,
+  "windows_only_tests": [
+    [
+      "tests.test_graph_numeric",
+      "test_equal_width_distinct_numpy_c_types_keep_dtype_type[intc]"
+    ],
+    [
+      "tests.test_graph_numeric",
+      "test_equal_width_distinct_numpy_c_types_keep_dtype_type[uintc]"
+    ]
+  ]
+}

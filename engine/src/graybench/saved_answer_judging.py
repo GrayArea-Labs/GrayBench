@@ -1,7 +1,6 @@
 """Evaluate an immutable set of saved generations without a model transport."""
 
 import hashlib
-import sqlite3
 from collections import Counter
 from contextlib import ExitStack, closing, contextmanager
 from functools import partial
@@ -24,7 +23,11 @@ from graybench.judgment_evidence import completion_binding, validate_judgment_re
 from graybench.ledger import Ledger, StateError
 from graybench.provenance import source_manifest
 from graybench.providers import adapter
-from graybench.reference_scan import inspect_reference_scan, run_evidence_cases
+from graybench.reference_scan import (
+    inspect_reference_scan,
+    reference_evidence_lock,
+    run_evidence_cases,
+)
 
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 PURPOSE = "saved answer judgments; development only"
@@ -433,17 +436,8 @@ def _inspect_saved_answers(plan, path, roster, read, judges, purpose=PURPOSE):
     }
 
 
-@contextmanager
 def _replay_worker_lock(path):
-    lock_path = path.with_name(path.name + ".replay-lock")
-    with closing(sqlite3.connect(lock_path, timeout=0, isolation_level=None)) as lock:
-        try:
-            lock.execute("BEGIN IMMEDIATE")
-        except sqlite3.OperationalError as exc:
-            if exc.sqlite_errorcode != sqlite3.SQLITE_BUSY:
-                raise
-            raise StateError("Saved-answer evidence is already in use") from exc
-        yield
+    return reference_evidence_lock(path, busy_message="Saved-answer evidence is already in use")
 
 
 def run_saved_answers(

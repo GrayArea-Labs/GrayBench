@@ -165,3 +165,53 @@ The [recipe review procedure](signed-admission-reviews.md#bind-isolated-verdicts
 uses the resulting `task82-controls.jsonl` logs and the matching frozen
 plans. The qualification receipt has SHA-256
 `75a84bc852df763781aefc54fe131e9c2004df901c3095010bb0794f97e4badd`.
+
+## Required QPY file header
+
+`task82-file-semantic-v3` extends the prefix check to the required file
+header. The published format requires at least 18 bytes, including the
+six magic bytes. Documented versions 10 through 17 require a nineteenth
+byte for the symbolic encoding. A captured file shorter than the
+applicable minimum fails before parsing, with the captured bytes and
+reason retained. [QPY file format](https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.4/qpy#qpy-format)
+
+The offline verifier recalculates the header decision from those exact
+bytes. Files with a complete header proceed to the isolated parser.
+Ambiguous parse failures, including unsupported future versions, remain
+unscored. V3 uses the same prompt, artifact path, and Bell-state oracle.
+Campaigns can select it explicitly with `--evaluation-recipe task82-file-semantic-v3`
+or set the recipe in a mixed task condition. The checked-in Protected
+development roster selects V3 for both Task 82 variants. Frozen V1 and
+V2 campaigns retain their versioned scoring rules.
+
+The focused Linux run passed 80 tests with the Python 3.12.14 evaluator
+and distinct pinned parser image. It exercised the historical recipes,
+V3 header rejections, an unknown format version that reached the parser,
+and campaign reconstruction. A separate run passed both pinned Normal
+and Hard V3 control groups. Each group includes the canonical solution,
+an equivalent Bell circuit, a wrong phase, a wrong output path, and a
+non-QPY file. These checks used zero model requests.
+
+Linux and Windows froze byte-identical development setups for both
+143-task suites. Switching the two Task 82 conditions from V2 to V3
+preserved all 286 public request digests. The judge digests changed.
+The setup-bound control run retained the five prior probes per suite and
+added the magic-only file and the missing symbolic-encoding byte. All
+14 controls matched their expected outcomes. Windows independently
+verified the Linux judgments and the requirements map. [Roster and control receipt](artifacts/protected-qpy-v3-roster-verification-2026-12-08.json)
+
+## Replay of archived model answers
+
+We replayed the Task 82 answers from the Qwen2.5-Coder-14B-Qiskit Q4_K_M
+Protected Normal and Hard runs and the GPT-6.2 Astra Protected Normal batch.
+All three source judgments passed using V2. We froze the archived request and
+response hashes, then ran each answer once with V2 and once with V3. Both arms
+used the same pinned evaluator, parser, public task and V7 extraction. The two
+original Qwen runs used V6 extraction.
+
+All six evaluations passed at the Bell-state oracle. Each replay produced a
+238-byte QPY file byte-identical to that answer's original artifact. Windows
+independently verified the Linux replay evidence. The replay used zero provider
+requests. These were three selected Task 82 passes. The malformed-header controls
+above cover the cases that can change verdicts. The original score records keep
+their frozen judge, including the unscored Astra source batch. [Paired replay receipt](artifacts/task82-archived-answer-qpy-v2-v3-2026-12-08.json)

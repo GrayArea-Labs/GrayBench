@@ -1,0 +1,72 @@
+{
+  "alternate_nonce_rejected": true,
+  "archive_sha256": "239ef185c80089c45fa1473005eec8fe7301ea2e65b95ad1965db899e0b79826",
+  "combined_left_minus_right": 0.0,
+  "comparison_status": "development_only",
+  "engine_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e",
+  "engine_tree": "e82496e1a5ed2406f29dfc033146e243ea7c2a75",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "fixture": "synthetic-only; disposable reviewer keys and timestamp authority",
+  "fixture_inputs_sha256": {
+    "controls.json": "c175776c91fc76be448c1dfab8da5beb0da226f420b047b4bbe3123fd0a8e1e7",
+    "notes.json": "b8cb49e47b3675106dcedec119e1b6227982b9ee7271c99feed3ea787b880f42",
+    "split.json": "b1ce38cff2c28412a5714a4b5d94177c883e5c72258459b975c9b4a451e25aa5"
+  },
+  "generation_body_check": "HTTP fixture required exact public request bytes; receipt independently rechecks stored request bodies.",
+  "hard_left_minus_right": -1.0,
+  "hosted_generation_requests": 0,
+  "linux_replay": {
+    "openssl": "3.5.9",
+    "python": "3.12.14",
+    "release_signature_verified": true,
+    "verified": true
+  },
+  "loopback_generation_body_sha256": [
+    "b5efaa1ada44aeb1c322bf7569840c90a0a5c7534ca151b0d96075c7bf607a7a",
+    "4c6ae6e275f2255e2ea4031f9cef7106bd2246ab5c77a63d50c7d125e7aceba2",
+    "e7bcaf94934f6ad65e297415f11b164e65e09b3efb2f98133afde81ac191aeb8",
+    "8f652ddb61f7705ead863615920f5e35bb457a94e89418507bd432452072f6e3"
+  ],
+  "loopback_generation_requests": 4,
+  "manifest_sha256": "250b1c093cb46f070cf7b19434687f38a2d81eee1f060e2b95764ef41fe85a7f",
+  "normal_left_minus_right": 1.0,
+  "omitted_query_rejected": true,
+  "original_query_verified": true,
+  "preflight_controls": {
+    "fail": 2,
+    "pass": 4
+  },
+  "publication_eligible": false,
+  "recorded_discovery_observations": 8,
+  "reference_source": "pre-existing synthetic Normal/Hard pair used by the 2026-12-03 query-bound rehearsal",
+  "run_ids": {
+    "left": "53bd111cb8704c70a330902fecc8f202",
+    "right": "f22849f99dea4c738071f01c1371cedf"
+  },
+  "scope": "Protected workflow qualification with authored responses, an existing synthetic pair, and disposable trust. No model accuracy or holdout admission claim.",
+  "single_reviewer_state": "awaiting_approvals",
+  "source_commit": "1d736401f2715f23e271d005b16ddac23bc7f93b",
+  "two_disposable_reviewer_state": "admitted",
+  "unexpected_requests": 0,
+  "verification_tools_sha256": {
+    "build_holdout_release.py": "b23eb551a0f12440d2dc05e9e624475f4a988987ade2c2e627f982852115ed4c",
+    "verify_comparison_timestamp.py": "6173bfc3f55cea7a2ddf6a889f1c0b5d9f6007ddf6b4aef1fed9179e4e3b0a00"
+  },
+  "windows_replay": {
+    "git_openssh": "OpenSSH_10.3p1",
+    "manifest_sha256": "250b1c093cb46f070cf7b19434687f38a2d81eee1f060e2b95764ef41fe85a7f",
+    "native_openssh": "OpenSSH_for_Windows_9.5p2",
+    "native_openssh_with_programdata_with_verify_time_exit": 0,
+    "native_openssh_without_programdata_with_verify_time_exit": 255,
+    "openssl": "3.5.7",
+    "preflight_controls": {
+      "fail": 2,
+      "pass": 4
+    },
+    "provider_requests": 0,
+    "python": "3.12.14",
+    "release_signature_verified": true,
+    "replayed_admission_state": "admitted",
+    "verified": true
+  }
+}

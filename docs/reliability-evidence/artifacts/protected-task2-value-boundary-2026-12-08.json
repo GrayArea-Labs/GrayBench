@@ -1,0 +1,110 @@
+{
+  "controls": [
+    {
+      "authored_completion_sha256": "b4b47ff4254f81b2d191b86743f9ca5b22d3234f67c7cbe0d34ff5681fc1caa5",
+      "evidence_digest": "70321945a6160ee2e671876bc7c192e31f9c23763d762a069daa863b66bef0f7",
+      "name": "imaginary_global_phase",
+      "outcome": "pass",
+      "suite": "normal",
+      "task_judge_digest": "1123761b66958f5051a7a1063ae18f46f445fdb868600f95f2673ad6a64d1b5f"
+    },
+    {
+      "authored_completion_sha256": "c2fdc6387f09e3b3e6b5e116c0752d37e4ff20c7ee215b1c61e1a78646184fa1",
+      "evidence_digest": "1bd4fed9ce55ac5c8a13aff1fa6acf61b0fcdec7b54a55b31f8dd3bad93d301f",
+      "name": "negative_global_phase",
+      "outcome": "pass",
+      "suite": "normal",
+      "task_judge_digest": "1123761b66958f5051a7a1063ae18f46f445fdb868600f95f2673ad6a64d1b5f"
+    },
+    {
+      "authored_completion_sha256": "363c481fd27e808e8dc64172ed3a87e81e58f80925eeb19f63d543b6ecccb068",
+      "evidence_digest": "c934529a3ff489735ec21289c23040c6d8d89c9693724bff3b4f046c8957c9e7",
+      "name": "relative_phase_change",
+      "outcome": "fail",
+      "suite": "normal",
+      "task_judge_digest": "1123761b66958f5051a7a1063ae18f46f445fdb868600f95f2673ad6a64d1b5f"
+    },
+    {
+      "authored_completion_sha256": "d458a4c5b93296a721a13d19b8ed34466990e98a78c5ac8829fa213e8abdd9a8",
+      "evidence_digest": "13936e114c6027c2eeedbb3e203622327a0263177bd50451d675c5254d937047",
+      "name": "unnormalized_state",
+      "outcome": "fail",
+      "suite": "normal",
+      "task_judge_digest": "1123761b66958f5051a7a1063ae18f46f445fdb868600f95f2673ad6a64d1b5f"
+    },
+    {
+      "authored_completion_sha256": "c2fab0b71f8d04ed687e38e226e945104ef5cdd6c89b6616b5f9fa7c05d22fbb",
+      "evidence_digest": "5ecf7329b38857f891453806bf1cc0b1f8e6add941c808de15a79232491cb28e",
+      "name": "wrong_shape",
+      "outcome": "candidate_error",
+      "suite": "normal",
+      "task_judge_digest": "1123761b66958f5051a7a1063ae18f46f445fdb868600f95f2673ad6a64d1b5f"
+    },
+    {
+      "authored_completion_sha256": "b4b47ff4254f81b2d191b86743f9ca5b22d3234f67c7cbe0d34ff5681fc1caa5",
+      "evidence_digest": "41de419a54c1da8020178940d31be98dd73e3a489987662dd6b087efa55c5c56",
+      "name": "imaginary_global_phase",
+      "outcome": "pass",
+      "suite": "hard",
+      "task_judge_digest": "68503473f3f89b3a17f073b44403be502f288f52b417415d61d3a10ea5b32378"
+    },
+    {
+      "authored_completion_sha256": "c2fdc6387f09e3b3e6b5e116c0752d37e4ff20c7ee215b1c61e1a78646184fa1",
+      "evidence_digest": "5ba14e3a94ec7bd6527068f68265c04aaca05273797f6265e8d2af5cbf05db1c",
+      "name": "negative_global_phase",
+      "outcome": "pass",
+      "suite": "hard",
+      "task_judge_digest": "68503473f3f89b3a17f073b44403be502f288f52b417415d61d3a10ea5b32378"
+    },
+    {
+      "authored_completion_sha256": "363c481fd27e808e8dc64172ed3a87e81e58f80925eeb19f63d543b6ecccb068",
+      "evidence_digest": "ad6f2db43c8d166e172f2d366c9389f65f67555c3c6473f7a2d81ad56e00e6cd",
+      "name": "relative_phase_change",
+      "outcome": "fail",
+      "suite": "hard",
+      "task_judge_digest": "68503473f3f89b3a17f073b44403be502f288f52b417415d61d3a10ea5b32378"
+    },
+    {
+      "authored_completion_sha256": "d458a4c5b93296a721a13d19b8ed34466990e98a78c5ac8829fa213e8abdd9a8",
+      "evidence_digest": "e6ed7e2521fc4eefb683007a5c29989b290bc85cd506ead42723d3e67cf6cdf1",
+      "name": "unnormalized_state",
+      "outcome": "fail",
+      "suite": "hard",
+      "task_judge_digest": "68503473f3f89b3a17f073b44403be502f288f52b417415d61d3a10ea5b32378"
+    },
+    {
+      "authored_completion_sha256": "c2fab0b71f8d04ed687e38e226e945104ef5cdd6c89b6616b5f9fa7c05d22fbb",
+      "evidence_digest": "17cc72764c386fcc38347b5d0f5068f6228c7191c1bfa003085e04b866d7dae1",
+      "name": "wrong_shape",
+      "outcome": "candidate_error",
+      "suite": "hard",
+      "task_judge_digest": "68503473f3f89b3a17f073b44403be502f288f52b417415d61d3a10ea5b32378"
+    }
+  ],
+  "date": "2026-12-08",
+  "engine_commit": "2496e1679c26ef61326a48fbd6983c5389cda1f2",
+  "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "executed_platform": "Linux",
+  "frozen_reference_registration_sha256": "4a9558a95d4d24d222fa20091c9eab149112769e41dacc6a812a714c789c9330",
+  "frozen_review_summary_sha256": "f96c1b36c70c3fe940b29cdf2e0f035d4b21b3dd72eb78543029db53a852d3b0",
+  "linux_receipt_sha256": "095effad981733d28a5c34fed5ca7c67bd6db369bba8fce03665fb5a5aa5eeea",
+  "native_object_attested": false,
+  "origin_claim": "candidate_submitted_value_only",
+  "outcomes": {
+    "hard": {
+      "candidate_error": 1,
+      "fail": 2,
+      "pass": 2
+    },
+    "normal": {
+      "candidate_error": 1,
+      "fail": 2,
+      "pass": 2
+    }
+  },
+  "provider_requests": 0,
+  "public_result_contract": "four finite real/imaginary pairs for Phi+ modulo global phase",
+  "publication_eligible": false,
+  "schema": "graybench_current_protected_task2_trace_v1",
+  "verified_platform": "Windows"
+}

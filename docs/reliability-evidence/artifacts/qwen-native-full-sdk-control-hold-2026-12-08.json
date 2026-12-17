@@ -1,0 +1,112 @@
+{
+  "candidate_executions_by_verifier": 0,
+  "common_support_diagnostic_plan": {
+    "excluded_keys": [
+      "hard/qiskitHumanEval/104",
+      "normal/qiskitHumanEval/104"
+    ],
+    "plan_sha256": "5050ab8a35adc4daf456b9236dfe932372f3fc353973685fae92d79977c31ccf",
+    "planned_per_suite": 142,
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "purpose": "Paired SDK sensitivity diagnosis on tasks whose reference controls matched under both images.",
+    "scope": "Separate development diagnostic. The original two full-suite holds remain recorded."
+  },
+  "linux_terminal_sha256": "df7469555a1068e7c7592a633e51c533d1d1bc2d8345dc6850bf1e744e15881c",
+  "primary_windows_receipt_sha256": "ad4dcda47e37e4281c16d87a7658cd44115e98a73c68699db73e54825365f5e3",
+  "provider_requests": 0,
+  "report": {
+    "images": {
+      "matched-legacy": "sha256:f401220d6f63712c5d48d5f9e941e2cbf040733336bb9e45835f853a23e311bc",
+      "matched-modern": "sha256:dcfed72e7f10906b3ea970661895afd3a97fb95f3758536b0ad33a222920ed36"
+    },
+    "plan_sha256": "0541246432960b712e377dc1fb39d77a49a4ac03f26b7dc06c884404ccac928f",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "schema": "graybench-qwen-sdk-runtime-full-v1",
+    "state": "sdk_replay_control_hold",
+    "suites": {
+      "hard": {
+        "answers": null,
+        "control_gate_diagnostic": {
+          "accepted_range": [
+            189,
+            191
+          ],
+          "code_sha256": "629ff2155760e7e49d0b68d76667a2a7d4fbf7f88d1d901fcb2a87e3a40b73ed",
+          "control_sha256": "629ff2155760e7e49d0b68d76667a2a7d4fbf7f88d1d901fcb2a87e3a40b73ed",
+          "observed_value": 194
+        },
+        "controls": {
+          "cases": 572,
+          "chain_head": "9e5f71e7906725cae1813a24f7bb66e692f91ff11b2736987613828fd95236ac",
+          "controls_match": false,
+          "counts": {
+            "matched-legacy": {
+              "fail": 144,
+              "pass": 142
+            },
+            "matched-modern": {
+              "fail": 143,
+              "pass": 143
+            }
+          },
+          "differences": [
+            {
+              "expected": "pass",
+              "observed": {
+                "matched-legacy": "fail",
+                "matched-modern": "pass"
+              },
+              "task_key": "hard/qiskitHumanEval/104"
+            }
+          ],
+          "evidence_file": "hard-control.jsonl",
+          "evidence_sha256": "803d94dc9b1341edc393dc58d28181b37915546ab444b612f6e4bcdff506f105"
+        }
+      },
+      "normal": {
+        "answers": null,
+        "control_gate_diagnostic": {
+          "accepted_range": [
+            189,
+            191
+          ],
+          "code_sha256": "405d131071c17d8a2ac10b362e78bdb43bcf33fe146f24c0d48b4e43718bb8c8",
+          "control_sha256": "fea8ab0c27b74aa4ccccac6c5ddbaa2d192dd6621fd8db6ca6266391d1107aa3",
+          "observed_value": 194
+        },
+        "controls": {
+          "cases": 572,
+          "chain_head": "2953a7307528d1eab438743206335719c2fbe9d78bdfc34a8d1210a7d1259189",
+          "controls_match": false,
+          "counts": {
+            "matched-legacy": {
+              "fail": 144,
+              "pass": 142
+            },
+            "matched-modern": {
+              "fail": 143,
+              "pass": 143
+            }
+          },
+          "differences": [
+            {
+              "expected": "pass",
+              "observed": {
+                "matched-legacy": "fail",
+                "matched-modern": "pass"
+              },
+              "task_key": "normal/qiskitHumanEval/104"
+            }
+          ],
+          "evidence_file": "normal-control.jsonl",
+          "evidence_sha256": "c9ed7e15d7b81636f87b407dd21de469ba3ac6efb1e6193a139257e8a29136e6"
+        }
+      }
+    }
+  },
+  "schema": "graybench_full_qwen_sdk_replay_verification_v1",
+  "state": "sdk_replay_control_hold",
+  "verified_on": "Windows"
+}

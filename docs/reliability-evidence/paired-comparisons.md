@@ -45,7 +45,8 @@ same distribution of worker interfaces.
 | Candidate output checked by the trusted judge | Tasks per suite |
 | --- | ---: |
 | Graph delta representation | 115 |
-| Structured proxy result | 15 |
+| Graph snapshot representation | 1 |
+| Structured proxy result | 14 |
 | Explicit value contract | 12 |
 | File artifact checked through the isolated parser | 1 |
 
@@ -59,9 +60,14 @@ expected failures in the Linux regression exercise older Task 2 encoder
 configurations. They remain relevant to the limits of graph and proxy
 transport. Independent admission of the frozen task conditions remains open.
 
-The per-task route audit checked each judge digest against coverage SHA-256
-`4fbe3787f1d803676f4ff7b3485b6690039e065f0ce4e0c54d32fa50ade1a217`.
-[Reproduce the frozen review packet](current-admission-review-packet.md)
+The route audit rebuilt each judge manifest from its frozen plan and matched
+it to both the coverage record and its private review card. The graph rows
+use the manifest's transport mode. One task per suite uses graph snapshots,
+which the previous inventory counted under structured proxy. The audit
+records configuration on Linux and Windows. It runs zero model answers or
+sandbox controls.
+[Route audit receipt](artifacts/protected-judge-route-audit-2026-12-07.json) ·
+[Reproduce the frozen review packet](current-admission-review-packet.md#task-62-output-limit-review-target)
 
 ## Pinned offline rehearsal
 

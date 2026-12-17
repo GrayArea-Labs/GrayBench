@@ -106,9 +106,9 @@ Run from this directory:
 
 ```sh
 uv sync --locked --extra dataset --extra qiskit
-uv run graybench doctor
-uv run --locked --extra dataset --extra qiskit graybench inventory ../data/datasets --download
-uv run graybench --help
+uv run --locked --extra dataset --extra qiskit python -m graybench.cli doctor
+uv run --locked --extra dataset --extra qiskit python -m graybench.cli inventory ../data/datasets --download
+uv run --locked --extra dataset --extra qiskit python -m graybench.cli --help
 ```
 
 `inventory` imports the pinned 151 normal and 151 hard records and emits review
@@ -141,7 +141,7 @@ suite=${GRAYBENCH_SUITE:-normal}
 task_key="$suite/qiskitHumanEval/0"
 
 gb() {
-  uv run --locked --extra dataset --extra qiskit graybench "$@"
+  uv run --locked --extra dataset --extra qiskit python -m graybench.cli "$@"
 }
 
 gb native-plan examples/ollama-qwen3-8b.json "$cache" "$run_dir/setup.json" \
@@ -215,6 +215,9 @@ gb batch control RUN.sqlite RUN_ID CACHE CONTROLS.json --phase before
 gb batch status RUN.sqlite RUN_ID
 ```
 
+Use the [batch control monitoring and recovery procedure](../docs/reliability-evidence/campaign-sentinels.md#monitor-batch-controls)
+to check a live preflight or identify an interrupted claim.
+
 Use the `run_id` returned by `batch create`. For each listed shard, run
 `batch prepare-input RUN.sqlite RUN_ID SHARD` for OpenAI to verify its uploaded
 file. Run `batch observe RUN.sqlite RUN_ID SHARD --phase before` and confirm
@@ -228,6 +231,16 @@ base URL to `https://api.openai.com/v1`. GrayBench freezes `/v1/responses` in
 the uploaded input and verifies that the provider job reports that endpoint.
 The collected answers use the same phase handling as direct Responses calls.
 [OpenAI Batch input and result formats](https://developers.openai.com/api/docs/guides/batch)
+
+New Gemini inline registrations freeze a terminal-count policy. When Gemini
+reports batch totals, GrayBench checks them against the registered shard
+and the returned response and error rows. A contradiction holds collection
+with the original receipts intact. When the provider omits the statistics,
+the original checks on the keyed response roster still apply. Historical
+registrations replay their frozen policy.
+[Gemini Batch statistics](https://aistudio.google.com/api-reference/batch-api#Resource:GenerateContentBatch)
+For a separately saved inline body, use the
+[offline recovery export](../docs/reliability-evidence/saved-answer-judging.md#recover-retained-gemini-inline-answers).
 
 Claude Message Batches use a workspace-scoped Anthropic API key. GrayBench
 submits the frozen Messages inputs directly and matches the downloaded JSONL
@@ -249,6 +262,13 @@ gb batch report RUN.sqlite RUN_ID
 gb ledger-bundle RUN.sqlite BUNDLE
 gb batch replay BUNDLE RUN_ID --manifest-sha256 SAVED_MANIFEST_SHA256
 ```
+
+When automating this sequence, check that `batch grade` returns
+`state: "finished"` with `last_step.state: "judgments_complete"` before
+running the closing controls. If grading already finished, run the closing
+controls against the same ledger with the frozen control file. The closing
+controls, report, export, and replay use the saved answers and make no
+provider requests.
 
 Keep the export's manifest digest outside the bundle. A run with missing
 answers, unresolved judgments, failed controls, or missing or changed provider
@@ -523,7 +543,7 @@ development score is shown.
 
 ## Campaigns and provenance
 
-Adapters cover Ollama, OpenAI Chat Completions, OpenAI Responses, Gemini,
+Adapters cover Ollama chat and raw completion, OpenAI Chat Completions, OpenAI Responses, Gemini,
 Claude Messages and compatible Chat Completions endpoints. The compatible
 route requires an explicit base URL, exact model ID and endpoint-specific
 evidence for requested settings. It can
@@ -534,6 +554,33 @@ Additional native adapters use the `graybench.adapters` entry-point group.
 An external adapter can freeze its per-model metadata request and provider-reported
 revision using `metadata_identity`. See the
 [external adapter metadata contract](../docs/reliability-evidence/external-adapter-model-metadata.md).
+
+Use `"adapter": "ollama-completion"` for a local text continuation. It
+sends the exact public task text as `prompt` to `/api/generate` with
+`raw: true` and `stream: false`. The model specification supplies any
+explicit decoding controls. This route accepts no separate system prompt.
+GrayBench saves the response text as returned, with a separate record for
+reasoning, finish reason, and usage. It observes the server and model
+through the same Ollama metadata endpoints used for chat.
+[Ollama generate API](https://docs.ollama.com/api/generate)
+
+Ollama chat and completion can also freeze local runner settings such as
+`num_gpu` and `num_thread` in the request. Ollama 0.40.21 supports CPU-only
+execution with `num_gpu: 0`.
+[Ollama 0.40.21 scheduler](https://github.com/ollama/ollama/blob/v0.40.21/server/sched.go)
+
+For a Native Normal literal continuation, select this adapter with
+`--extraction exact_prompt_suffix_v1`. The extraction rule appends the
+returned text to the public prefix. The report freezes the adapter and
+extraction as distinct protocol settings. Ollama chat uses `"adapter": "ollama"`.
+[Raw completion qualification](../docs/reliability-evidence/artifacts/ollama-raw-completion-qualification-2026-12-08.json)
+
+A live check used the cached `qwen3:8b` model through Ollama 0.40.21.
+The CPU-only request used four threads and a 32-token cap. Linux
+graded the saved suffix in the pinned Native sandbox. The answer
+reached the cap and failed the task assertion. Windows verified the
+sealed ledger. This is one development task's request-to-verdict evidence.
+[Live completion receipt](../docs/reliability-evidence/artifacts/ollama-live-raw-completion-2026-12-08.json)
 
 OpenAI Responses uses assistant messages marked `final_answer` when present
 and falls back to unphased assistant messages. A response containing only
@@ -743,6 +790,31 @@ adequacy and stability before either condition can support publication. The
 [policy record](../docs/reliability-evidence/native-exception-policy.md)
 defines both outcomes and their limits.
 
+The Native judge allows 15 seconds for Docker to start the worker and
+deliver the payload. It releases the answer after the worker reports
+readiness. The grading deadline starts when the host observes the
+execution marker, which the worker emits after decoding the payload
+and before running candidate code or the checker.
+
+The judge can recheck startup once if no answer bytes were released
+and Docker confirms removal of the first container. The judgment
+records both attempts against the same saved answer and test payload.
+A startup failure after the release still holds the score. A deadline
+exceeded after the execution marker counts as a candidate timeout.
+The judge manifest records the two time limits and the recheck rule.
+
+Native evaluation also freezes how the candidate and checker names are bound.
+The default `shared_globals_v1` executes both pieces of code in the same
+namespace. Add `--namespace-policy separate_globals_v1` to `native-plan` or
+`native-reference-scan` to give the checker its own globals. Both pieces run
+in one Python process and exchange the actual candidate function and Qiskit
+objects. The checker receives the public Normal preamble and the pinned
+test bytes. Separate globals prevent ordinary checker imports from replacing
+candidate imports. The Protected track provides process-level isolation.
+The namespace policy is part of the cohort, protocol, and judge identity.
+Use one namespace policy per comparison.
+[Namespace comparison evidence](../docs/reliability-evidence/v2-pilot-rejudging.md#completed-hard-replay-and-a-sampler-name-collision)
+
 `native-reference-scan` runs pinned canonical answers through the same native
 judge without making model requests or scores. It writes a new append-only,
 source-bound evidence file; an existing path is never overwritten. By default
@@ -758,6 +830,16 @@ remain separate:
 uv run graybench native-reference-scan CACHE NORMAL.jsonl --suite normal --image sha256:IMAGE_ID --extraction exact_prompt_suffix_v1
 uv run graybench native-reference-scan CACHE HARD.jsonl --suite hard --image sha256:IMAGE_ID --extraction raw_or_single_python_fence_v1
 uv run graybench reference-inspect NORMAL.jsonl
+```
+
+After an interruption, use `--resume-from` with the same source, suite,
+task selection, evaluator image, and policies. Choose a new output file.
+GrayBench verifies the original log and copies its evidence into the
+continuation, then starts at the first unfinished task.
+
+```sh
+uv run graybench native-reference-scan CACHE CONTINUED.jsonl --suite normal --image sha256:IMAGE_ID --extraction exact_prompt_suffix_v1 --resume-from NORMAL.jsonl
+uv run graybench reference-inspect CONTINUED.jsonl
 ```
 
 One canonical pass establishes only that the pinned test can execute that
@@ -852,11 +934,27 @@ reparsed when the ledger records a bound HTTP response. Batch diagnostics
 use the reconciled generation and its provider-row digests. Older generations
 without a bound response capture identify their evidence as stored-only.
 The report emits evidence digests and omits the answer and reasoning text.
+Version 2 includes the provider-reported reasoning-token count for Gemini
+and OpenAI. A positive count can identify a reasoning-only response even
+when the provider returns no reasoning text. Missing or malformed counts
+appear as `null`, and reported zero stays zero. The report summarizes
+answer channels by finish class.
+[Gemini usage fields](https://aistudio.google.com/api-reference/generate-content#Resource:GenerateContentResponse) ·
+[OpenAI Responses usage](https://developers.openai.com/api/docs/guides/reasoning) ·
+[OpenAI Chat usage](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+
 Linux and Windows reproduced the same reports for four partial hosted
 Native runs and two completed Protected fixture runs. All 241 stored
 hosted replies recorded ordinary stops. The report identified two
 extraction rejections and 101 candidate-loading errors among them.
 [Portable replay evidence](../docs/reliability-evidence/artifacts/response-audit-2026-12-01/portable-replay.json)
+
+A clean installation of the current wheel also reproduced the response
+audit for all 572 saved Astra and Fable responses across both Native
+suites. The report reconciled all verdicts with the prior replay plans
+and identified three Fable Hard extraction rejections among responses
+with nonempty final text.
+[Installed-wheel response audit](../docs/reliability-evidence/artifacts/installed-wheel-frontier-response-audit-df39cd5-2026-12-08.json)
 
 Use `baseline-audit BASELINE.json SETUP.json CACHE AUDIT.json` to check
 published conditions against a frozen plan. It records matching fields,
@@ -960,6 +1058,21 @@ Replace the uppercase placeholders. Add `--docker PATH` when Docker is not on PA
 
 The qualification group supplies the pinned host-side Qiskit test
 dependencies, including the OpenQASM 3 importer.
+
+For an exact-source regression, prepare the complete checkout before
+running pytest. The command verifies every archived file against the
+selected Git commit, including the fixtures under `docs/`.
+Choose a fresh directory for `QUALIFICATION`.
+
+```sh
+python ../docs/reliability-evidence/make_qualification_checkout.py .. COMMIT QUALIFICATION
+cd QUALIFICATION/repo/engine
+uv run --locked --extra qiskit --extra dataset --group qualification python -m pytest
+```
+
+Keep the generated `source.json` with the regression output. It records
+the archive digest, commit, tree identities, and verified file counts.
+
 The reference CLI selects full snapshots for protocol 4; delta reference probes
 currently use the Python API described in the delta document. Output files are
 reserved exclusively and are never overwritten. A pending invocation needs

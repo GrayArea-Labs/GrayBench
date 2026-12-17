@@ -1,0 +1,36 @@
+{
+  "Linux": {
+    "canonicalized_fingerprints": [
+      "c0f417a5a7c39ab633b4072f2db677755e6ce26f1b6745a8cd84532e3442b2d7"
+    ],
+    "engine_source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+    "git_parent": "2db06c19e609c2c3c35b5ee82ef7d985e6e82b81",
+    "historical_all_exactly_replayed": true,
+    "historical_fingerprint_count": 2,
+    "historical_observations": 68,
+    "live_distinct_legacy_fingerprints": 1,
+    "live_metadata_rounds": 12,
+    "model_generation_requests": 0,
+    "pytest_junit_sha256": "7757ca5779517a975faa14727a466e732c7af01e02b6a32974afad6063266dfb",
+    "pytest_log_sha256": "822987d371ac690a45164bb17f5e705347fcd28a049a622b77d970a8e5f5142f",
+    "state": "verified"
+  },
+  "Windows": {
+    "failures": 0,
+    "junit_sha256": "331033ab070bafc335c03594c655c0ec7a50a55c202a9dd496c52b79943ad54d",
+    "log_sha256": "0b43b0ec00a79371dfbe5d64b96a76eeeff333aa994f683d5245c93610df8fa9",
+    "red_log_sha256": "c30048f363b3225831aa487347a69335ba6115cb9e5ab4857ad6dfa3235fef2e",
+    "skipped": 0,
+    "tests": 39
+  },
+  "changed_file_sha256": {
+    "engine/src/graybench/condition_evidence.py": "98d45e971d07923e892da4699d68ce80b5c49623971fc998e4c233d7214dcbd2",
+    "engine/src/graybench/model_discovery.py": "ca206d063b69a91610a96cf25fdb58575d710f275e103173e585dee0d0636ff0",
+    "engine/tests/test_model_discovery.py": "978147aeb1ab5cf8e2acdedaa239fe7020f96f35cb53ec9422e04f561bcc240f"
+  },
+  "git_engine_tree": "85db100f38951eefc231e3453923bd0aa9ec5888",
+  "previous_campaign": "The original Protected Normal run keeps its recorded identity disagreement and its incomplete status.",
+  "provider_version": "0.40.19",
+  "raw_evidence_retained": true,
+  "schema": "graybench_ollama_fingerprint_restart_v1"
+}

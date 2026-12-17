@@ -1,0 +1,68 @@
+{
+  "archived_notes_sha256": "a2536a6e3fb71b2d1594ec024ba5980ffdda2603a1d6f659ce370a880ddfc3a0",
+  "checkpoint": "05ebc741cfcc32abbbeaba4df1552a134b9e254d",
+  "controls": 130,
+  "current_judge_digests": {
+    "hard/qiskitHumanEval/108": "87756020ab2c421403e8c1578fd4144e1ef6dc6fe2699e1546bd30906f6b70cf",
+    "hard/qiskitHumanEval/112": "effc5a4c33e52f80a9503cb302afd1f02aecfc4a03d168240032a097e9c27272",
+    "hard/qiskitHumanEval/23": "a0a0f8377a314da96b04c29189a205a0a5c48efd9598a7a4c878bde8a2045440",
+    "hard/qiskitHumanEval/24": "ccdcadf3c994b1fd4ead0bcc33fbdca3fbf0f929677f589914af3cf95331bc63",
+    "hard/qiskitHumanEval/36": "5e0f62559a7c1b30393c50e774437c4fa05dacaa580fb3d881b43353b4724c1f",
+    "hard/qiskitHumanEval/65": "7b6f49e358cea5f4d01d0edec8ddffdbe95697009a65675d2623d80558d85910",
+    "hard/qiskitHumanEval/78": "4dba783537b2455862da295753727fe11b8f4c0289f467a7b418b9b72185e29f",
+    "hard/qiskitHumanEval/9": "df6c618be573844d64aeea2c9c9a0fdc3d1135cba7316a299551d7ffb9945b26",
+    "normal/qiskitHumanEval/108": "250565dca5ba50181bd73ef4d28995e5261a1ddc21bcdc7e0402420c91cdec29",
+    "normal/qiskitHumanEval/112": "69044d8e82aa080cb9b0e632b949723d9395b2a851f4665611bbf3cbd2c1db3b",
+    "normal/qiskitHumanEval/23": "5e9bbea184f448238c7bfe0d1ca8e79564197e6221da7b38d02189a63fed7ed0",
+    "normal/qiskitHumanEval/24": "6cb5c1264d9827b3587740926da7b7f81c755cc18a14630e53efa5b48255965d",
+    "normal/qiskitHumanEval/36": "a1856c6a7dbb1fb3fde489c3fe766277ee444656f97f38e4be8550353646157a",
+    "normal/qiskitHumanEval/65": "c69875723ac8e912ec1e3d2a847c1c5d0fbc2d936aaac5d0c5f8522954d02dce",
+    "normal/qiskitHumanEval/78": "764d8af2646d3325746bc91a90be7bd92b6c69693f6fc62cdcd6d76e42c4f4a5",
+    "normal/qiskitHumanEval/9": "74d9644d378493e1162e8ec1fafc32319b7c3396c5a7f434b26b66d0a5d2b42b"
+  },
+  "current_notes_sha256": "f739e3a5aca40f625e10b8b17bc004550ebbdb8800b4b56088cc6d907a069325",
+  "current_run_receipt_sha256": "0d5b5e364d5f04a7b9e88337cae40da67d848a246d8edead322bcd5ab9a16752",
+  "independent_review_approvals": 0,
+  "outcomes": {
+    "fail": 92,
+    "pass": 38
+  },
+  "plan_sha256": "09d2568d8f275d2338405eaeeb5a043fec87cbb3190e9bbaf95e0f2c665a8972",
+  "private_supplement": {
+    "bytes": 5706681,
+    "file": "GrayBench-private-Protected-clause-review-supplement.zip",
+    "manifest_sha256": "2a13a36fd4f37b61f8b08171bb3aa1f2e463c4c87e1f3b79ac05753a7fb264d0",
+    "sha256": "394b072d75bc2fe8a895b94ad3faecb88a7b1b3b6d72fa839071fd776d5d4f5a"
+  },
+  "provider_requests": 0,
+  "public_clause_links": 82,
+  "publication_eligible": false,
+  "required_private_review_archive_sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+  "requirements_sha256": "fc1a93b23d08faec6323b1ac283af82f4590382997cee63f0175b4134812f6f7",
+  "runtime_authoritative_execution": "Linux",
+  "schema": "graybench_current_protected_clauses_review_v1",
+  "source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "target_digest": "2d898e5aab16cc603b44fbc3de56615aa22dc2ffd6af8a5cab9d477139220894",
+  "task_cards": [
+    "hard/qiskitHumanEval/108",
+    "hard/qiskitHumanEval/112",
+    "hard/qiskitHumanEval/23",
+    "hard/qiskitHumanEval/24",
+    "hard/qiskitHumanEval/36",
+    "hard/qiskitHumanEval/65",
+    "hard/qiskitHumanEval/78",
+    "hard/qiskitHumanEval/9",
+    "normal/qiskitHumanEval/108",
+    "normal/qiskitHumanEval/112",
+    "normal/qiskitHumanEval/23",
+    "normal/qiskitHumanEval/24",
+    "normal/qiskitHumanEval/36",
+    "normal/qiskitHumanEval/65",
+    "normal/qiskitHumanEval/78",
+    "normal/qiskitHumanEval/9"
+  ],
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

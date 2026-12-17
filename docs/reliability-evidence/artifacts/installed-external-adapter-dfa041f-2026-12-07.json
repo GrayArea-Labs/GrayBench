@@ -1,0 +1,107 @@
+{
+  "adapter_wheel_sha256": "7dde7dd1fa860223c496cd8fc44aed8cc257dcf6a1af9c94363aa4b181b866a1",
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "external_model_calls": 0,
+  "extraction": "unique_entrypoint_fence_v7",
+  "linux_fixture": {
+    "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "external_model_calls": 0,
+    "publication_eligible": false,
+    "schema": "graybench_installed_adapter_loopback_v1",
+    "tracks": {
+      "native": {
+        "adapter_manifest": {
+          "adapter": "example-native-adapter",
+          "class": "graybench_example_adapter.ExampleAdapter",
+          "coverage": "registered_package_tree",
+          "entry_point": {
+            "distribution": "graybench-example-adapter",
+            "name": "example-native-adapter",
+            "value": "graybench_example_adapter:ExampleAdapter",
+            "version": "0.1.0"
+          },
+          "files": {
+            "__init__.py": "c8d071f677a837d7533fc2cb29f2d3080d97b3eba74b769944366e127dd0d4be"
+          },
+          "schema": "adapter-code-v1"
+        },
+        "bundle_manifest_sha256": "9d8a2656c0f819c9de86b7e964af70137a1b0603a1d0979f1240bc94498ccb06",
+        "fixture_answers": {
+          "fail": 1,
+          "pass": 1
+        },
+        "fixture_pass_at_1": 0.5,
+        "generation_http_calls": 2,
+        "locals_only": true,
+        "metadata_http_calls": 5,
+        "prompt_sha256": "203b6287035f57a6e0953d19c49460d41524f501b2826baca32264bc8d4e70fc",
+        "sentinel_controls": 4,
+        "synthetic_answers": 2,
+        "task": "normal/qiskitHumanEval/0",
+        "verified_chain": "38a4dcc1d56012ebf2d8429161ae13d684e7e81cdf774436bc352cd4e3b01029"
+      },
+      "protected": {
+        "adapter_manifest": {
+          "adapter": "example-native-adapter",
+          "class": "graybench_example_adapter.ExampleAdapter",
+          "coverage": "registered_package_tree",
+          "entry_point": {
+            "distribution": "graybench-example-adapter",
+            "name": "example-native-adapter",
+            "value": "graybench_example_adapter:ExampleAdapter",
+            "version": "0.1.0"
+          },
+          "files": {
+            "__init__.py": "c8d071f677a837d7533fc2cb29f2d3080d97b3eba74b769944366e127dd0d4be"
+          },
+          "schema": "adapter-code-v1"
+        },
+        "bundle_manifest_sha256": "e2da621dd5eaa48d965ffc18fe050f36cfecff586752119369ed7c293fc03199",
+        "fixture_answers": {
+          "fail": 1,
+          "pass": 1
+        },
+        "fixture_pass_at_1": 0.5,
+        "generation_http_calls": 2,
+        "locals_only": true,
+        "metadata_http_calls": 5,
+        "prompt_sha256": "ed674cbe78b7df08f90569d3aec307976b032615a7fdbbf9e67e00f5ca474e9f",
+        "sentinel_controls": 4,
+        "synthetic_answers": 2,
+        "task": "hard/qiskitHumanEval/113",
+        "verified_chain": "5bef568b354943b0bdbe7d3bd6ff2796be0cc4681f21eeeeb4270f28de2f9f72"
+      }
+    }
+  },
+  "publication_eligible": false,
+  "python": "3.12.14",
+  "state": "installed_adapter_and_bundles_verified",
+  "tested_checkout": "b9ade5e8f5371e7f74bc5c06c3f21b855e99b30b",
+  "windows_candidate_executions": 0,
+  "windows_verification": {
+    "native": {
+      "adapter_loaded_outside_linux": false,
+      "chain_head": "38a4dcc1d56012ebf2d8429161ae13d684e7e81cdf774436bc352cd4e3b01029",
+      "fixture_outcomes": {
+        "fail": 1,
+        "pass": 1
+      },
+      "independent_windows_bundle_verified": true,
+      "manifest_sha256": "9d8a2656c0f819c9de86b7e964af70137a1b0603a1d0979f1240bc94498ccb06",
+      "reference_receipts": 4,
+      "windows_report_sha256": "547b49de5f78a1e5da2cc53962570eb5a69f7e3787612b6399f2d098f9851ddc"
+    },
+    "protected": {
+      "adapter_loaded_outside_linux": false,
+      "chain_head": "5bef568b354943b0bdbe7d3bd6ff2796be0cc4681f21eeeeb4270f28de2f9f72",
+      "fixture_outcomes": {
+        "fail": 1,
+        "pass": 1
+      },
+      "independent_windows_bundle_verified": true,
+      "manifest_sha256": "e2da621dd5eaa48d965ffc18fe050f36cfecff586752119369ed7c293fc03199",
+      "reference_receipts": 4,
+      "windows_report_sha256": "9a5a5d4ebb249fcdb9f094cf913773764baa45b260fa2392b3daa87bdb905091"
+    }
+  }
+}

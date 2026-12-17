@@ -1,0 +1,223 @@
+{
+  "base": "d61085711ec80ebca16347ea76728ce35a40fdbb",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "focused_windows_compatibility": {
+    "errors": 0,
+    "execution": "Windows",
+    "failed": 0,
+    "junit_sha256": "93913873e6fd5cf58e909f1f794bba4f1192c4eaea1f9d9713201e70c2862835",
+    "log_sha256": "865579ffa2d5c391130a079ea53bdd7f77fb37e7d73ff62976efd838d3e12676",
+    "modules": 18,
+    "passed": 324,
+    "python": "Python 3.12.14",
+    "selected_files": [
+      "tests\\test_batch_anthropic.py",
+      "tests\\test_batch_campaign.py",
+      "tests\\test_batch_cli.py",
+      "tests\\test_batch_journal.py",
+      "tests\\test_batch_metadata.py",
+      "tests\\test_batch_openai_input.py",
+      "tests\\test_batch_pair.py",
+      "tests\\test_batch_plan.py",
+      "tests\\test_batch_poll.py",
+      "tests\\test_batch_recovery.py",
+      "tests\\test_batch_results.py",
+      "tests\\test_batch_submission.py",
+      "tests/test_native_campaign.py",
+      "tests/test_extraction.py",
+      "tests/test_extraction_v4.py",
+      "tests/test_providers.py",
+      "tests/test_provider_capabilities.py",
+      "tests/test_comparison.py"
+    ],
+    "skip_reasons": [
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Historical Chat Completions claims can use legacy file evidence"
+      },
+      {
+        "count": 24,
+        "kind": "pytest.skip",
+        "reason": "Pinned evaluator image and dataset required"
+      },
+      {
+        "count": 2,
+        "kind": "pytest.skip",
+        "reason": "Pinned source cache and Docker image required"
+      },
+      {
+        "count": 2,
+        "kind": "pytest.skip",
+        "reason": "Requires the pinned native image and cached parquet"
+      }
+    ],
+    "skipped": 29,
+    "xfailed": 0
+  },
+  "full_linux_regression": {
+    "errors": 0,
+    "execution": "Linux",
+    "failed": 0,
+    "junit_sha256": "fa53c421df65f7e5c33146306377a039c51aeacf86eaf04bff9c4d5088843bce",
+    "log_sha256": "229d10f97ab7fbd296b793c08535550e0394d72f06ca7693f76c9566b749f24a",
+    "modules": 223,
+    "passed": 4456,
+    "python": "Python 3.12.14",
+    "skip_reasons": [
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Cached definition requires the experimental registered-storage image"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Explicit Task12 control image and pinned cache required"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Explicit Task41 control image and pinned cache required"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Explicit Task66 immutable control image and pinned cache required"
+      },
+      {
+        "count": 3,
+        "kind": "pytest.skip",
+        "reason": "Explicitly qualified matrix runtime image and cache required"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Explicitly qualified statevector image and pinned cache required"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Historical Chat Completions claims can use legacy file evidence"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Needs evaluator with broken importer and identical package metadata"
+      },
+      {
+        "count": 1,
+        "kind": "pytest.skip",
+        "reason": "Needs pinned sampler interpreter"
+      },
+      {
+        "count": 4,
+        "kind": "pytest.skip",
+        "reason": "Needs pinned suites and sampler"
+      },
+      {
+        "count": 2,
+        "kind": "pytest.skip",
+        "reason": "Observed unsupported canonical PySliceContainer graph storage"
+      },
+      {
+        "count": 2,
+        "kind": "pytest.skip",
+        "reason": "Windows extended-length paths only"
+      },
+      {
+        "count": 2,
+        "kind": "pytest.xfail",
+        "reason": "Candidate can replace its encoder before the trusted judge receives a value"
+      },
+      {
+        "count": 4,
+        "kind": "pytest.xfail",
+        "reason": "Candidate can replace its graph snapshot before the trusted judge receives a value"
+      }
+    ],
+    "skipped": 19,
+    "xfailed": 6
+  },
+  "independent_review": false,
+  "input_diff": [
+    ".gitattributes",
+    "docs/reliability-evidence/artifacts/native-backend-snapshot-calibration-2026-12-03.json",
+    "docs/reliability-evidence/artifacts/native-external-service-diagnostic-2026-12-03.json",
+    "docs/reliability-evidence/audit-backend-snapshots.py",
+    "docs/reliability-evidence/native-backend-snapshot-calibration-2026-12-03.md",
+    "docs/reliability-evidence/native-external-service-diagnostic-2026-12-03.md",
+    "docs/reliability-evidence/native-reference-calibration.md"
+  ],
+  "linux_openai_responses_batch_to_sandbox_and_replay": [
+    {
+      "module": "tests.test_batch_cli",
+      "test": "test_batch_cli_socket_to_sandbox_with_offline_replay[route4-normal-native-True-False]"
+    },
+    {
+      "module": "tests.test_batch_cli",
+      "test": "test_batch_cli_socket_to_sandbox_with_offline_replay[route5-hard-protected-True-False]"
+    }
+  ],
+  "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+  "pr_heads": [
+    {
+      "baseRefName": "main",
+      "headRefName": "improve/cohort-request-provenance",
+      "headRefOid": "0ed3f15382f197b41315758f8c6b0f812795326b",
+      "number": 4
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "evidence/task51-admission",
+      "headRefOid": "aafb942dae136bfb7e5a696328f8ef5c683f36fa",
+      "number": 5
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "evidence/native-sampling-audit",
+      "headRefOid": "7da4682ca5004a2ecf8077ea74032d84201e5721",
+      "number": 6
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/locked-wheel-source-cache",
+      "headRefOid": "72f36bea74c21b20870db5666a63691b7252ffd7",
+      "number": 7
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/native-ollama-quickstart",
+      "headRefOid": "2646924754b8fca1108dce4b256234f74c35a666",
+      "number": 8
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/holdout-timestamp-query",
+      "headRefOid": "f6e82bfdd830993f88625f16a7fc3e74c6d1937b",
+      "number": 9
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "fix/responses-final-answer-phase",
+      "headRefOid": "eef38ebffd4736f30db5fd9bcd7ecc7c4ab82d16",
+      "number": 10
+    },
+    {
+      "baseRefName": "fix/responses-final-answer-phase",
+      "headRefName": "feature/openai-responses-batch",
+      "headRefOid": "00d4fc9f526e3af223b829df9dd441a59d75e520",
+      "number": 11
+    }
+  ],
+  "prior_review_head": "56b18496600d79b58c91bd686b789e7e80e7b62b",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "python": "Python 3.12.14",
+  "qualification": "full engine test collection, locked Linux install",
+  "qualified_review_commit": "d7d570265935eef74cdfc90b5af35f73822a9b16",
+  "run_checkout": "66b01dbd32eebc14f24b3e0627dd3d6162827512",
+  "run_tree": "a75aaa528613fd2ed0240ea62702b59878a47a78",
+  "schema": "graybench_integrated_regression_v1",
+  "source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203"
+}

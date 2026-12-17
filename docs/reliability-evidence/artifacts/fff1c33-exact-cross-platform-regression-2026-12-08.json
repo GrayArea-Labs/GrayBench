@@ -1,0 +1,139 @@
+{
+  "schema": "graybench_exact_cross_platform_regression_v1",
+  "date": "2026-12-08",
+  "identity": {
+    "archive_sha256": "b636662db0ac857abcd9bb28eb6f987a6129d7e6d4e372e8d3e1e47bd13b71c2",
+    "checkout": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+    "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "engine_tree": "6ad08971c892e8a30cffee19cdc359834d93c8ff",
+    "python": "Python 3.12.14",
+    "repository_tree": "986129ed878a62f22a1ca68c5a096127bcb6c694",
+    "verified_tracked_engine_files": 475,
+    "verified_tracked_repository_files": 1810
+  },
+  "configurations": {
+    "Linux": {
+      "sandbox_images": {
+        "GRAYBENCH_TEST_IMAGE": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+        "GRAYBENCH_TEST_PARSER_IMAGE": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356"
+      }
+    },
+    "Windows": {
+      "sandbox_images": {},
+      "openssl": "3.5.7"
+    }
+  },
+  "tests": {
+    "Linux": {
+      "errors": [],
+      "exit": 0,
+      "fixture_smoke": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 7
+        },
+        "exit": 0,
+        "junit_sha256": "3b8b48093dd52c6ce82c3c6a963530bb8051aafb50bf43bdd7e935c969fced85",
+        "log_sha256": "10cc3920cafbfe875752d69ce327e93d18bb0929121ddec44aa3c35e8c55de19"
+      },
+      "junit_sha256": "e33d923b9f6a59c5cf70c67f95e22d122a55de4611eea2135cdefb360443e394",
+      "log_sha256": "1b10ade1d9abb24791d391008fd5cb2fdd9dc487d21c87539223999decae8b7a",
+      "outcomes": {
+        "passed": 4497,
+        "skipped": 19,
+        "xfailed": 6,
+        "failed": 0,
+        "error": 0
+      },
+      "tests": 4522
+    },
+    "Windows": {
+      "errors": [],
+      "exit": 0,
+      "fixture_smoke": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 7
+        },
+        "exit": 0,
+        "junit_sha256": "54087517a282216cca9639fc0312b0da2016084280c7ac643d42ccca3dbf1952",
+        "log_sha256": "30e4d32ebfe3dad76aa29eccf6a5f48051efd42cd425723de9da263d262e2cbe"
+      },
+      "junit_sha256": "155f44cd4e919b8c4a1f185fedfbc20d143b966423cd352b84347493b8296ac1",
+      "log_sha256": "4fd502446b620b205443a42f09b32b8005eed3c4d1c4a8557201c016db18a6d6",
+      "outcomes": {
+        "passed": 4081,
+        "skipped": 441,
+        "failed": 0,
+        "error": 0
+      },
+      "tests": 4522
+    }
+  },
+  "comparison": {
+    "key": "JUnit classname and case name",
+    "shared_case_ids": 4520,
+    "shared_outcomes": [
+      {
+        "count": 4077,
+        "linux": "passed",
+        "windows": "passed"
+      },
+      {
+        "count": 2,
+        "linux": "skipped",
+        "windows": "passed"
+      },
+      {
+        "count": 418,
+        "linux": "passed",
+        "windows": "skipped"
+      },
+      {
+        "count": 17,
+        "linux": "skipped",
+        "windows": "skipped"
+      },
+      {
+        "count": 6,
+        "linux": "xfailed",
+        "windows": "skipped"
+      }
+    ],
+    "platform_specific_parameter_ids": {
+      "Linux": {
+        "case_count": 2,
+        "families": {
+          "tests.test_graph_numeric.test_equal_width_distinct_numpy_c_types_keep_dtype_type": 2
+        },
+        "outcomes": {
+          "passed": 2
+        }
+      },
+      "Windows": {
+        "case_count": 2,
+        "families": {
+          "tests.test_graph_numeric.test_equal_width_distinct_numpy_c_types_keep_dtype_type": 2
+        },
+        "outcomes": {
+          "passed": 2
+        }
+      }
+    },
+    "linux_skips_with_windows_passes": "Two Windows extended-length path checks."
+  },
+  "verification": {
+    "paired_verifier_receipt_sha256": "70b0b920d74e799125399488bcb95b8ff4b704ca0584c57fd4a3e7dab53c19d4",
+    "paired_verifier_script_sha256": "a10e604bcf53b167f81929622fc4e8efca7a36dc96097bd6db16922196a14c19"
+  },
+  "scope": {
+    "checkpoint_only": true,
+    "release_qualified": false,
+    "linux_expected_integrity_failures": 6,
+    "provider_requests": 0
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "block_sha256": "90310612c77ad8f76bf807dfa1aebc80317cfbee3701af763d26678ee0548082",
+      "evidence_sha256": "a33d8a4bee4d7a9baaca6d8c2a881910e5a985ac90dddaf172f5876ce438b059",
+      "fence_position": 1,
+      "judge_digest": "ec47acd0f71723e581e6b72d07546d126e6a0d00a3852fa016ca75ba06b592da",
+      "outcome": "pass",
+      "response_sha256": "95a39557ec28b70c12fde711746c87b171d309b8106c3863468ed195521a2f3a",
+      "task": "hard/qiskitHumanEval/2"
+    },
+    {
+      "block_sha256": "244eee0cdff050c8b4277d4c2a0874ac96e84dbdaf6f94f1d26fd265d0d1193f",
+      "evidence_sha256": "bc99a994279c4754d4414071e71b6cd3d6cbafb7564fb13edd2a310b6da417c4",
+      "fence_position": 2,
+      "judge_digest": "ec47acd0f71723e581e6b72d07546d126e6a0d00a3852fa016ca75ba06b592da",
+      "outcome": "fail",
+      "response_sha256": "95a39557ec28b70c12fde711746c87b171d309b8106c3863468ed195521a2f3a",
+      "task": "hard/qiskitHumanEval/2"
+    },
+    {
+      "block_sha256": "19d87aa7f4398f67180009d6b26973df1fd15b371643efd5e7dfd0e3bf508aa4",
+      "evidence_sha256": "9dd935354ceafe2c741d912da34090a28c22b379aefcc1610fe4c927b3869cbc",
+      "fence_position": 1,
+      "judge_digest": "b5319eb68e2d4535340df90a6e6e5ab197087353bd0f529d4a152c2f835f174d",
+      "outcome": "fail",
+      "response_sha256": "b4e4d495f0cd7c90cf9de6dc04247a9b8e6353bbcfe3f7d52908094d8065352e",
+      "task": "hard/qiskitHumanEval/42"
+    },
+    {
+      "block_sha256": "61c7426edc310654a8c6387dee59e78167fc46e5339d91c5bd13ab271877d8cf",
+      "evidence_sha256": "6f39c54eeb73bd86788ca96ca0bae3100cb3f4667fc4797036266e0d8911d72d",
+      "fence_position": 2,
+      "judge_digest": "b5319eb68e2d4535340df90a6e6e5ab197087353bd0f529d4a152c2f835f174d",
+      "outcome": "fail",
+      "response_sha256": "b4e4d495f0cd7c90cf9de6dc04247a9b8e6353bbcfe3f7d52908094d8065352e",
+      "task": "hard/qiskitHumanEval/42"
+    },
+    {
+      "block_sha256": "69e086ec4c3529cc9f04314a34b787f28be08115c9b49dc1c870d4005c4ccd89",
+      "evidence_sha256": "c6e6f75dee36ae4cc81f24e6f7fab7d259e059976a75957b246df5425006689b",
+      "fence_position": 1,
+      "judge_digest": "c6abf85c4a3cd81ab546294287a331e59ffd77f099828f0450e3ebb7eb55f9df",
+      "outcome": "pass",
+      "response_sha256": "bf29ffe56932e160e540a83d5de3800e7c168af95e1453b7491fc37b6a0d3eea",
+      "task": "hard/qiskitHumanEval/95"
+    },
+    {
+      "block_sha256": "8d5dc9150b093a0f5edef9f071c4e616f0f3cd192c83c52910ceb7a857f8e624",
+      "evidence_sha256": "2de878df87993f6e4390e2208f799ab4aaaf6230cdf3e8235bd77063bf3a0051",
+      "fence_position": 3,
+      "judge_digest": "c6abf85c4a3cd81ab546294287a331e59ffd77f099828f0450e3ebb7eb55f9df",
+      "outcome": "pass",
+      "response_sha256": "bf29ffe56932e160e540a83d5de3800e7c168af95e1453b7491fc37b6a0d3eea",
+      "task": "hard/qiskitHumanEval/95"
+    }
+  ],
+  "model": "claude-fable-5-2",
+  "new_model_requests": 0,
+  "official_score_changed": false,
+  "plan_sha256": "58fd7bca0f3133cbc4be547930eec809b96405b1d3d0fc9cab74cd0dbe525d2d",
+  "policy": "judge_each_entrypoint_block_separately_for_diagnosis",
+  "source_bundle": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606"
+}

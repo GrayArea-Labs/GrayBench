@@ -1,0 +1,132 @@
+{
+  "notices": [
+    {
+      "affected": {
+        "models": [
+          "gemini-4-carbon"
+        ],
+        "protocol": "native_batch",
+        "source": "frontier-native-carbon-normal-pilot-gate-2026-12-07.json",
+        "source_lf_sha256": "d83de2c266adb3222bd89d0aab46369cf4a951da8e40cb4721f3637a1ab79490",
+        "state": "held",
+        "suite": "normal",
+        "track": "native"
+      },
+      "disposition": "held",
+      "evidence": {
+        "source": "frontier-native-carbon-normal-pilot-gate-2026-12-07.json",
+        "source_lf_sha256": "d83de2c266adb3222bd89d0aab46369cf4a951da8e40cb4721f3637a1ab79490"
+      },
+      "id": "carbon-native-normal-pilot-control",
+      "reason": "The pilot closing reference failed on Normal Task 66. The full Normal batch had no generations.",
+      "replacement": null
+    },
+    {
+      "affected": {
+        "models": [
+          "gemini-4-carbon"
+        ],
+        "protocol": "native_batch",
+        "source": "frontier-native-carbon-hard-retrieved-replay-2026-12-07.json",
+        "source_lf_sha256": "c96e7c6cad7d71edc0c297fbc62cefeba4268915c03ec457420a239c70f7fff7",
+        "state": "held",
+        "suite": "hard",
+        "track": "native"
+      },
+      "disposition": "held",
+      "evidence": {
+        "source": "frontier-native-carbon-hard-retrieved-replay-2026-12-07.json",
+        "source_lf_sha256": "c96e7c6cad7d71edc0c297fbc62cefeba4268915c03ec457420a239c70f7fff7"
+      },
+      "id": "carbon-native-hard-result-capture",
+      "reason": "The original batch response exceeded its frozen capture limit. Retrieved answers were verified in a separate replay.",
+      "replacement": null
+    },
+    {
+      "affected": {
+        "models": [
+          "gemini-3.8-flash",
+          "gpt-4o-mini-2024-07-18"
+        ],
+        "protocol": "original_paired_batch",
+        "source": "native-normal-saved-answer-stages-2026-12-07.json",
+        "source_lf_sha256": "a4ce89d2842839fcec73da551f10336484463686098eb1be0c70b616088e31fd",
+        "state": "held",
+        "suite": "normal",
+        "track": "native"
+      },
+      "disposition": "held",
+      "evidence": {
+        "source": "native-normal-saved-answer-stages-2026-12-07.json",
+        "source_lf_sha256": "a4ce89d2842839fcec73da551f10336484463686098eb1be0c70b616088e31fd"
+      },
+      "id": "original-native-normal-pair",
+      "reason": "The original paired Normal batch remains unscored. A separate replay records each saved answer's extraction, loading, execution, and test outcomes.",
+      "replacement": null
+    },
+    {
+      "affected": {
+        "models": [
+          "graybench-qwen25-14b-qiskit:q4_k_m-6448d4f"
+        ],
+        "protocol": "original_pinned_local_gguf",
+        "source": "ibm-qwen-native-baseline-verified-2026-12-08.json",
+        "source_lf_sha256": "52587c83991f520f33e1e3778037548f43a8b428feb79f8433af29a5d0e8d588",
+        "state": "held",
+        "suite": "normal",
+        "track": "native"
+      },
+      "disposition": "held",
+      "evidence": {
+        "source": "ibm-qwen-native-baseline-verified-2026-12-08.json",
+        "source_lf_sha256": "52587c83991f520f33e1e3778037548f43a8b428feb79f8433af29a5d0e8d588"
+      },
+      "id": "qwen-native-normal-opening-control",
+      "reason": "An opening reference control failed before this attempt generated model answers. The later run has a separate receipt.",
+      "replacement": null
+    },
+    {
+      "affected": {
+        "models": [
+          "gpt-6.2-astra"
+        ],
+        "protocol": "original_batch",
+        "source": "frontier-protected-astra-normal-saved-replay-2026-12-07.json",
+        "source_lf_sha256": "eaead670a5a83da1eb55ff743dcf0cd416c219b025a6c9eff472613d4971ef8d",
+        "state": "held",
+        "suite": "normal",
+        "track": "protected"
+      },
+      "disposition": "held",
+      "evidence": {
+        "source": "frontier-protected-astra-normal-saved-replay-2026-12-07.json",
+        "source_lf_sha256": "eaead670a5a83da1eb55ff743dcf0cd416c219b025a6c9eff472613d4971ef8d"
+      },
+      "id": "astra-protected-normal-original",
+      "reason": "The original Protected batch remains unscored. The separate saved-answer replay uses the revised Task 131 condition.",
+      "replacement": null
+    },
+    {
+      "affected": {
+        "models": [
+          "graybench-qwen25-14b-qiskit:q4_k_m-6448d4f"
+        ],
+        "protocol": "original_pinned_local_gguf",
+        "source": "qwen-protected-hard-saved-replay-2026-12-07.json",
+        "source_lf_sha256": "98bea7e1f55bb1907ffab7c2eea172a7c508de3d765bb5b977f0aca52bbba617",
+        "state": "held",
+        "suite": "hard",
+        "track": "protected"
+      },
+      "disposition": "held",
+      "evidence": {
+        "source": "qwen-protected-hard-saved-replay-2026-12-07.json",
+        "source_lf_sha256": "98bea7e1f55bb1907ffab7c2eea172a7c508de3d765bb5b977f0aca52bbba617"
+      },
+      "id": "qwen-protected-hard-original",
+      "reason": "The original Protected Hard run recorded unsupported judgments and incomplete capture. The separately verified replay uses the revised judge.",
+      "replacement": null
+    }
+  ],
+  "schema": "graybench_development_score_corrections_v1"
+}

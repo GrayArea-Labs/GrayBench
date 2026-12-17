@@ -1,0 +1,23 @@
+{
+  "bridge_sha256": "98770bf3f8a744daae801ed3d0c11806e33814afe31d3f1e1e2737463fb8ab63",
+  "date": "2026-12-08",
+  "generation_record_at_registration": "first base answer claimed",
+  "grader_sha256": "aab48276e5be816097d3e1f3d06de4a98d4a34048d640c5f44ba8111e5ee927b",
+  "handoff": "generation process exit, frozen Linux grading, independent Windows verification, completion event",
+  "hosted_model_requests": 0,
+  "launcher_sha256": "5405d42292c7fa8272cc3f6dbcdb7d72cead9fb2b8ef8e5c2fd873a044cc590b",
+  "planned_candidate_judgments": 286,
+  "planned_closing_controls": 286,
+  "publication_eligible": false,
+  "registration_sha256": "2ec5568e50d8b0be7f3aad178c24aa40a86b9027cb364b5b6c1ba752081fe691",
+  "schema": "graybench_adaptive_minds_full_hard_grading_handoff_v1",
+  "test_evidence": {
+    "changed_attempt_claim_rejected": true,
+    "live_smoke_judgments": 2,
+    "smoke_chain_head": "025fa2dcfde844d70cc8edd623b6d7ac6018ac10d3717477510f8ad2bd905019",
+    "smoke_matches_saved_pilot_outcomes": true,
+    "smoke_sha256": "a8f856abd6c4892a613c0fe1b9fc75f5615e9d3ef87992452f1ed27ced914a52",
+    "synthetic_answer_slots_bound": 286,
+    "verification_candidate_executions": 0
+  }
+}

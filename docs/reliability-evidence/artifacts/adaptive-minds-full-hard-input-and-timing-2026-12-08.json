@@ -1,0 +1,99 @@
+{
+  "arm_runtime_observations": {
+    "adapter": {
+      "median_seconds_per_response": 99.923,
+      "median_seconds_per_token": 1.2885,
+      "sampled": 4
+    },
+    "base": {
+      "median_seconds_per_response": 466.293,
+      "median_seconds_per_token": 1.1076,
+      "sampled": 4
+    }
+  },
+  "candidate_executions": 0,
+  "date": "2026-12-08",
+  "device": "NVIDIA GeForce RTX 5070",
+  "first_four_paired_prompts_match_runtime": true,
+  "full_generation_hours_using_sample_medians": 22.49,
+  "full_native_cohort_sha256": "9deed5a54fe82386cad93067905a15beb86b1744d5081be479b59d0913d8d0a7",
+  "full_prompts": 143,
+  "full_reference_verifier_sha256": "b749fb5bc55300404d0b1187cc5876d845641bfe401a878f44c516bb11a40ea3",
+  "max_new_tokens": 512,
+  "model_dtype": "bfloat16",
+  "new_model_requests": 0,
+  "offload_device_map_counts": {
+    "0": 14,
+    "cpu": 18
+  },
+  "pinned_base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "plan_sha256": "56dafb72aaed7f9abe2614ef99aa2ebbff799232a3d081b749bc28b3027ccaae",
+  "projection": "Elapsed inference time extrapolation from the first four paired pilot prompts",
+  "prompt_token_count_range": [
+    56,
+    207
+  ],
+  "prompt_token_map_sha256": "a70d1a56ec92691e0edfd01ffa08486c8b34dbd6fcb17a887d3320758e7ee159",
+  "publication_eligible": false,
+  "schema": "graybench_adaptive_minds_full_hard_input_and_timing_verification_v1",
+  "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "timing_sample": [
+    {
+      "arm": "base",
+      "elapsed_seconds": 406.013,
+      "generation_digest": "2e5e09d0feb190de2f77f58272d9292a7b0c072649c130accf4283e1bbebe43c",
+      "new_tokens": 361,
+      "task_key": "hard/qiskitHumanEval/30"
+    },
+    {
+      "arm": "adapter",
+      "elapsed_seconds": 98.709,
+      "generation_digest": "dd60d559e28ebf080080e25c54b996763b99d9360051b0510f8db6e82642aa0c",
+      "new_tokens": 77,
+      "task_key": "hard/qiskitHumanEval/30"
+    },
+    {
+      "arm": "base",
+      "elapsed_seconds": 526.572,
+      "generation_digest": "26b92baccae00f79aa62fa07e64538f45760fed45f6b4e03d675e94b4955b7fd",
+      "new_tokens": 487,
+      "task_key": "hard/qiskitHumanEval/49"
+    },
+    {
+      "arm": "adapter",
+      "elapsed_seconds": 101.137,
+      "generation_digest": "fb30c6e0d8120f9400dd62ab13d6b5f8c32782db2472fe949edca14666002536",
+      "new_tokens": 79,
+      "task_key": "hard/qiskitHumanEval/49"
+    },
+    {
+      "arm": "base",
+      "elapsed_seconds": 558.342,
+      "generation_digest": "d5f963839d52c5d228abb8984122e8e609f369c97d054d6880b79248c2e4a80e",
+      "new_tokens": 512,
+      "task_key": "hard/qiskitHumanEval/110"
+    },
+    {
+      "arm": "adapter",
+      "elapsed_seconds": 132.099,
+      "generation_digest": "2cc14854f43a77f4cd7d271557efcd198e4345add8155758cbb9a54c4dbfab7e",
+      "new_tokens": 102,
+      "task_key": "hard/qiskitHumanEval/110"
+    },
+    {
+      "arm": "base",
+      "elapsed_seconds": 314.826,
+      "generation_digest": "be899fc7aab46765c2b1096378343887281ff7b00fa173f30716198f590b3946",
+      "new_tokens": 279,
+      "task_key": "hard/qiskitHumanEval/7"
+    },
+    {
+      "arm": "adapter",
+      "elapsed_seconds": 71.493,
+      "generation_digest": "3fb16123ac5b9c1a8a75fdfb68d6cdda65a7a0e823c091d40739f16cfb3efbb4",
+      "new_tokens": 53,
+      "task_key": "hard/qiskitHumanEval/7"
+    }
+  ],
+  "tokenizer_context_limit": 131072
+}

@@ -124,3 +124,36 @@ Together, the Normal and Hard receipts cover 24 authored controls and
 requirements and two documented findings. Targeted control coverage now
 includes all 286 offline task cards, with independent review pending.
 [Current Normal receipt](artifacts/bb84-normal-current-review-1328ce-2026-12-02.json)
+
+### Numeric output budget
+
+A saved Normal reference pass used 838,639 of 1,048,576 captured bytes under
+the historical one-mebibyte condition. A separate analytic control rotated
+the state by a global phase and retained tiny numerical residuals. It
+satisfied all 1,364 declared checks. Its largest phase-aligned amplitude
+error was below 2e-16, well within the 1e-10 tolerance. The ordinary worker
+JSON framing would require 1,866,510 bytes for those answers alone.
+
+There are 37,448 amplitude pairs across the full case set. A conservative
+bound of 24 JSON bytes per Python binary64 component, plus the value lists,
+response envelopes, and one ready line per case, gives 2,090,516 bytes
+without extra candidate diagnostics. The new Normal and Hard development
+plans set the Task 62 output limit to 3 MiB. Their model requests, numeric
+contract, input cases, and timeouts are identical to the legacy plans.
+The new runner limit changes the Task 62 judge digest in each suite.
+Historical condition maps without the field still serialize with the
+one-mebibyte default.
+
+The phase-and-roundoff control is frozen for an isolated comparison of the
+old Normal limit and both new limits. That sandbox qualification is pending.
+The earlier measured reference uses the original limit and engine.
+[Resource preflight receipt](artifacts/task62-output-limit-preflight-2026-12-07.json)
+
+Linux and Windows each built and installed the Python 3.12 wheel from
+the same committed source archive. All 209 package files had identical contents.
+Both installs rebuilt the legacy and expanded plans and agreed on all
+1,716 prepared request digests across the six built-in adapters. The
+only judge manifest change in either roster was Task 62's output limit.
+This check used local request preparation and made zero provider calls
+or candidate executions.
+[Installed package verification](artifacts/task62-installed-budget-verification-2026-12-07.json)

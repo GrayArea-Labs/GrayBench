@@ -11,6 +11,7 @@ native request fields:
 | [OpenAI Chat Completions][chat] | `max_tokens` or `max_completion_tokens`, fixed across stages | `length` |
 | [OpenAI Responses][responses] | `max_output_tokens` | Incomplete due to `max_output_tokens` |
 | [Gemini][gemini] | `generationConfig.maxOutputTokens` | `MAX_TOKENS` |
+| [Anthropic Messages][claude] | `max_tokens` | `max_tokens` |
 | [Ollama][ollama] | `options.num_predict` | [`length`][ollama-finish] |
 
 Provider-reported limits can involve the context window and hidden reasoning.
@@ -61,6 +62,18 @@ calling workspace. The complete report SHA-256 is
 `75316e5b5373339db615206447cc7e8d2c9a5cba9b613cc4d185a8024ed0c401`; the
 incomplete report SHA-256 is
 `323d0c741882fbcc08d115def82ca6c3ff71a47b89f0025e07f4939f543bf3f2`.
+
+The Claude Messages regression exercises the production planner, dispatcher,
+ledger, and report using synthetic HTTP responses. It checks that only
+`max_tokens` changes between the two requests and that both stages make
+one answer request. A cap-limited reply containing reasoning and empty
+final text counts as a reported limit. Only a nonempty ordinary stop at
+the higher cap yields a tested-cap result. An empty ordinary stop, a
+refusal, or a context-window stop leaves the diagnostic inconclusive.
+The report keeps the provider finish reason and token accounting while
+the reasoning text stays out of the report. All 83 focused Anthropic,
+budget-ladder, and Anthropic Batch tests passed on both Windows and Linux.
+The regression makes zero hosted requests. [Claude stop reasons][claude-stops]
 
 ## Local GPT-OSS 20B pilot
 
@@ -130,5 +143,7 @@ local generation requests and used zero hosted API credits.
 [chat]: https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
 [responses]: https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses&site_locale=en
 [gemini]: https://aistudio.google.com/api-reference/generate-content
+[claude]: https://platform.claude.com/docs/en/api/messages/create
+[claude-stops]: https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons
 [ollama]: https://github.com/ollama/ollama/blob/main/docs/openapi.yaml
 [ollama-finish]: https://github.com/ollama/ollama/blob/main/llm/server.go

@@ -183,6 +183,9 @@ def build_native_setup(
             if cohort.exception_policy == "conservative_unattributed_v1"
             else cohort.exception_policy
         ),
+        native_namespace_policy=(
+            "separate_globals_v1" if cohort.namespace_policy == "separate_globals_v1" else None
+        ),
         dataset_digest=binding["dataset_digest"],
         task_keys=cohort.task_keys,
         request_digests=requests,

@@ -1,0 +1,906 @@
+{
+  "archive_model_breakdown": [
+    {
+      "archived_model_id": "claude-opus-4-6",
+      "defined_entry_point": 4,
+      "execution_pass": 96,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Claude Opus 4.6",
+      "n": 151,
+      "released_execution_pass": 96,
+      "released_semantic_pass": 94,
+      "result_file": "results/v11/claude-opus-4-6_humaneval.jsonl",
+      "v10_semantic_pass": 94,
+      "v11_kl": {
+        "fail": 5,
+        "null": 134,
+        "pass": 12
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 4,
+        "pass": 147
+      }
+    },
+    {
+      "archived_model_id": "claude-opus-4-7",
+      "defined_entry_point": 2,
+      "execution_pass": 111,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Claude Opus 4.7",
+      "n": 151,
+      "released_execution_pass": 111,
+      "released_semantic_pass": 108,
+      "result_file": "results/v11/claude-opus-4-7_humaneval.jsonl",
+      "v10_semantic_pass": 108,
+      "v11_kl": {
+        "fail": 7,
+        "null": 133,
+        "pass": 11
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 1,
+        "pass": 150
+      }
+    },
+    {
+      "archived_model_id": "claude-sonnet-4-6",
+      "defined_entry_point": 3,
+      "execution_pass": 108,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Claude Sonnet 4.6",
+      "n": 151,
+      "released_execution_pass": 108,
+      "released_semantic_pass": 102,
+      "result_file": "results/v11/claude-sonnet-4-6_humaneval.jsonl",
+      "v10_semantic_pass": 102,
+      "v11_kl": {
+        "fail": 7,
+        "null": 133,
+        "pass": 11
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 1,
+        "pass": 150
+      }
+    },
+    {
+      "archived_model_id": "codestral-latest",
+      "defined_entry_point": 9,
+      "execution_pass": 25,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Codestral",
+      "n": 151,
+      "released_execution_pass": 25,
+      "released_semantic_pass": 25,
+      "result_file": "results/v11/codestral-latest_humaneval.jsonl",
+      "v10_semantic_pass": 25,
+      "v11_kl": {
+        "fail": 1,
+        "null": 146,
+        "pass": 4
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 7,
+        "pass": 144
+      }
+    },
+    {
+      "archived_model_id": "deepseek-v4-flash",
+      "defined_entry_point": 4,
+      "execution_pass": 48,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "DeepSeek V4 Flash",
+      "n": 151,
+      "released_execution_pass": 48,
+      "released_semantic_pass": 45,
+      "result_file": "results/v11/deepseek-v4-flash_humaneval.jsonl",
+      "v10_semantic_pass": 45,
+      "v11_kl": {
+        "fail": 5,
+        "null": 142,
+        "pass": 4
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 8,
+        "pass": 143
+      }
+    },
+    {
+      "archived_model_id": "deepseek-v4-pro",
+      "defined_entry_point": 5,
+      "execution_pass": 59,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "DeepSeek V4 Pro",
+      "n": 151,
+      "released_execution_pass": 59,
+      "released_semantic_pass": 53,
+      "result_file": "results/v11/deepseek-v4-pro_humaneval.jsonl",
+      "v10_semantic_pass": 53,
+      "v11_kl": {
+        "fail": 6,
+        "null": 139,
+        "pass": 6
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 11,
+        "pass": 140
+      }
+    },
+    {
+      "archived_model_id": "gemini-2.5-flash",
+      "defined_entry_point": 4,
+      "execution_pass": 43,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Gemini 2.5 Flash",
+      "n": 151,
+      "released_execution_pass": 43,
+      "released_semantic_pass": 43,
+      "result_file": "results/v11/gemini-2.5-flash_humaneval.jsonl",
+      "v10_semantic_pass": 43,
+      "v11_kl": {
+        "fail": 6,
+        "null": 141,
+        "pass": 4
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 13,
+        "pass": 138
+      }
+    },
+    {
+      "archived_model_id": "gemini-2.5-pro",
+      "defined_entry_point": 3,
+      "execution_pass": 56,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Gemini 2.5 Pro",
+      "n": 151,
+      "released_execution_pass": 56,
+      "released_semantic_pass": 55,
+      "result_file": "results/v11/gemini-2.5-pro_humaneval.jsonl",
+      "v10_semantic_pass": 55,
+      "v11_kl": {
+        "fail": 4,
+        "null": 142,
+        "pass": 5
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 26,
+        "pass": 125
+      }
+    },
+    {
+      "archived_model_id": "gemma4:latest",
+      "defined_entry_point": 3,
+      "execution_pass": 28,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Gemma 4 12B",
+      "n": 151,
+      "released_execution_pass": 28,
+      "released_semantic_pass": 27,
+      "result_file": "results/v11/gemma4_latest_humaneval.jsonl",
+      "v10_semantic_pass": 27,
+      "v11_kl": {
+        "fail": 3,
+        "null": 143,
+        "pass": 5
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 36,
+        "pass": 115
+      }
+    },
+    {
+      "archived_model_id": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "defined_entry_point": 8,
+      "execution_pass": 12,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Llama 4 Scout",
+      "n": 151,
+      "released_execution_pass": 12,
+      "released_semantic_pass": 11,
+      "result_file": "results/v11/meta-llama_llama-4-scout-17b-16e-instruct_humaneval.jsonl",
+      "v10_semantic_pass": 11,
+      "v11_kl": {
+        "fail": 0,
+        "null": 151,
+        "pass": 0
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 9,
+        "pass": 142
+      }
+    },
+    {
+      "archived_model_id": "mistral-24b-qiskit:latest",
+      "defined_entry_point": 4,
+      "execution_pass": 48,
+      "generation_suite_sha256": "sha256:efe18fcac18073af8c880fe12f7f3c533663302661284cbe05c4bd51362b72ea",
+      "n": 151,
+      "result_file": "results/v11/mistral-24b-qiskit_latest_humaneval.jsonl",
+      "v10_semantic_pass": 46,
+      "v11_kl": {
+        "fail": 7,
+        "null": 137,
+        "pass": 7
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 13,
+        "pass": 138
+      }
+    },
+    {
+      "archived_model_id": "mistral-large-latest",
+      "defined_entry_point": 2,
+      "execution_pass": 19,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Mistral Large",
+      "n": 151,
+      "released_execution_pass": 19,
+      "released_semantic_pass": 19,
+      "result_file": "results/v11/mistral-large-latest_humaneval.jsonl",
+      "v10_semantic_pass": 19,
+      "v11_kl": {
+        "fail": 1,
+        "null": 146,
+        "pass": 4
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 76,
+        "pass": 75
+      }
+    },
+    {
+      "archived_model_id": "moonshot-v1-8k",
+      "defined_entry_point": 5,
+      "execution_pass": 26,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Kimi K2.6",
+      "n": 151,
+      "released_execution_pass": 26,
+      "released_semantic_pass": 26,
+      "result_file": "results/v11/moonshot-v1-8k_humaneval.jsonl",
+      "v10_semantic_pass": 26,
+      "v11_kl": {
+        "fail": 3,
+        "null": 143,
+        "pass": 5
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 7,
+        "pass": 144
+      }
+    },
+    {
+      "archived_model_id": "openai/gpt-oss-120b",
+      "defined_entry_point": 2,
+      "execution_pass": 36,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "GPT OSS 120B",
+      "n": 151,
+      "released_execution_pass": 36,
+      "released_semantic_pass": 35,
+      "result_file": "results/v11/openai_gpt-oss-120b_humaneval.jsonl",
+      "v10_semantic_pass": 35,
+      "v11_kl": {
+        "fail": 0,
+        "null": 148,
+        "pass": 3
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 5,
+        "pass": 146
+      }
+    },
+    {
+      "archived_model_id": "openai/gpt-oss-20b",
+      "defined_entry_point": 3,
+      "execution_pass": 27,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "GPT OSS 20B",
+      "n": 151,
+      "released_execution_pass": 27,
+      "released_semantic_pass": 27,
+      "result_file": "results/v11/openai_gpt-oss-20b_humaneval.jsonl",
+      "v10_semantic_pass": 27,
+      "v11_kl": {
+        "fail": 3,
+        "null": 143,
+        "pass": 5
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 32,
+        "pass": 119
+      }
+    },
+    {
+      "archived_model_id": "qwen-14b-qiskit:latest",
+      "defined_entry_point": 4,
+      "execution_pass": 51,
+      "generation_suite_sha256": "sha256:efe18fcac18073af8c880fe12f7f3c533663302661284cbe05c4bd51362b72ea",
+      "n": 151,
+      "result_file": "results/v11/qwen-14b-qiskit_latest_humaneval.jsonl",
+      "v10_semantic_pass": 46,
+      "v11_kl": {
+        "fail": 5,
+        "null": 138,
+        "pass": 8
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 8,
+        "pass": 143
+      }
+    },
+    {
+      "archived_model_id": "qwen3-coder-480b-a35b-instruct",
+      "defined_entry_point": 4,
+      "execution_pass": 57,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Qwen3 Coder 480B",
+      "n": 151,
+      "released_execution_pass": 57,
+      "released_semantic_pass": 56,
+      "result_file": "results/v11/qwen3-coder-480b-a35b-instruct_humaneval.jsonl",
+      "v10_semantic_pass": 56,
+      "v11_kl": {
+        "fail": 2,
+        "null": 139,
+        "pass": 10
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 5,
+        "pass": 146
+      }
+    },
+    {
+      "archived_model_id": "qwen3-coder-plus",
+      "defined_entry_point": 9,
+      "execution_pass": 44,
+      "generation_suite_sha256": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+      "label": "Qwen3 Coder Plus",
+      "n": 151,
+      "released_execution_pass": 44,
+      "released_semantic_pass": 44,
+      "result_file": "results/v11/qwen3-coder-plus_humaneval.jsonl",
+      "v10_semantic_pass": 44,
+      "v11_kl": {
+        "fail": 3,
+        "null": 140,
+        "pass": 8
+      },
+      "v11_unit_tests": {
+        "fail": 0,
+        "null": 8,
+        "pass": 143
+      }
+    }
+  ],
+  "authored_invocation_control": {
+    "expected": {
+      "correct": {
+        "explicit_check": "pass",
+        "published_template": "pass"
+      },
+      "wrong-width": {
+        "explicit_check": "assertion_failure",
+        "published_template": "pass"
+      }
+    },
+    "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "new_model_requests": 0,
+    "observations": {
+      "correct": {
+        "explicit_check": {
+          "exit_code": 0,
+          "payload_sha256": "5be05d68e79475d9545dec4017ba35f6f849857a956d5942388601be5d5a8a18",
+          "state": "pass",
+          "stderr_sha256": "bab3e8b30c8f56ffa07dcc5aa914ae811d85bda2c2bf7ec80266608f7824f6a0",
+          "stdout_sha256": "862dc7f3426cdc885bf16c913ec60ee76f5dd93fdaa8e16b85cba14fd84f1a03"
+        },
+        "published_template": {
+          "exit_code": 0,
+          "payload_sha256": "50e831736c19e707723bb3fa8045c729cd38240686cd34f25380cc857bccce4e",
+          "state": "pass",
+          "stderr_sha256": "bab3e8b30c8f56ffa07dcc5aa914ae811d85bda2c2bf7ec80266608f7824f6a0",
+          "stdout_sha256": "862dc7f3426cdc885bf16c913ec60ee76f5dd93fdaa8e16b85cba14fd84f1a03"
+        }
+      },
+      "wrong-width": {
+        "explicit_check": {
+          "exit_code": 1,
+          "payload_sha256": "92b91a7719dcca09442ae2672540b5570d27943c6f3f031146b3b415818d4184",
+          "state": "assertion_failure",
+          "stderr_sha256": "7beeb4787e513ce8ecebf3381b0e13b4039bad3dd59c6d57eeddf14d792e87c2",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "published_template": {
+          "exit_code": 0,
+          "payload_sha256": "09a9dc1ac3e0fec9cc11c6cc316abc5f6ca666e9c6625be80c7c1e4f04ba429a",
+          "state": "pass",
+          "stderr_sha256": "bab3e8b30c8f56ffa07dcc5aa914ae811d85bda2c2bf7ec80266608f7824f6a0",
+          "stdout_sha256": "862dc7f3426cdc885bf16c913ec60ee76f5dd93fdaa8e16b85cba14fd84f1a03"
+        }
+      }
+    },
+    "public_template_sha256": "e936d7c4adff7c1f4ad2f6022ede0bd67afd2ecec69b362d0e879900746dab34",
+    "source_revision": "1085666b2536daab287d92e9e5c94142ad36e4b3",
+    "source_task_id": "qiskitHumanEval/0",
+    "trusted_test_sha256": "0ed4694e112f9461d36bc425f3248d092e1ac338edd0ba09110530cdeb6d1452",
+    "verified": true
+  },
+  "generation_release_suite_hash": "sha256:0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+  "generation_suite_history": {
+    "instructions_byte_identical": 151,
+    "newly_added_row_keys": [
+      "canonical_solution",
+      "entry_point",
+      "test_code"
+    ],
+    "old_dataset_commit": "921787066f7659dc28f5aec796d5af20c0a47f6c",
+    "source_path": "quantum_eval/_data/benchmarks/humaneval/humaneval.jsonl",
+    "tasks": 151,
+    "v10_sha256": "0e46ce03acb2985af1ccfc64174a818e8753a5d3f875e17ee72dedb4e2f1a21c",
+    "v11_sha256": "efe18fcac18073af8c880fe12f7f3c533663302661284cbe05c4bd51362b72ea"
+  },
+  "inputs_sha256": {
+    "METHODOLOGY.md": "572f9c852f7606bcdb8feb6fba26797ba1825485fad6934628b710fdfd27bb6e",
+    "REPRODUCING.md": "1af010c324f6ee24a9203142427497764762580be53bf0a15a404c1d14aca144",
+    "quantum_eval/_data/benchmarks/humaneval/humaneval.jsonl": "efe18fcac18073af8c880fe12f7f3c533663302661284cbe05c4bd51362b72ea",
+    "quantum_eval/validator.py": "b69e0924522173a686a2d83249812d745f6b00021db9597efd847457c0acb968",
+    "results/2026-05.json": "71d06dc51643cd052695e7e4a594a5cd6727c7b9c63187542cf0e3931135be05",
+    "results/v11/claude-opus-4-6_humaneval.jsonl": "f9a64b79346b5c9df3d79602af59c8c49e31bce62fefd333928830bdee46514d",
+    "results/v11/claude-opus-4-7_humaneval.jsonl": "54f631a3c3a33f3ab672ebe2f8f4530633368239f58b1457bc27484979cbfce7",
+    "results/v11/claude-sonnet-4-6_humaneval.jsonl": "3e3f46f3ac46453be75944f07e515bc28e2763fd84b446e66a38c7a26c159166",
+    "results/v11/codestral-latest_humaneval.jsonl": "cabc84cddea7c6a78935c1791a1a866ded67fe136228a50c95445e9986ec9de2",
+    "results/v11/deepseek-v4-flash_humaneval.jsonl": "a9d6fd1999e95321e941bf54383e23ede28245fbe04fc269736d10a3023876dc",
+    "results/v11/deepseek-v4-pro_humaneval.jsonl": "5944e49898a2cd69e3d4b3c52741797fcc904c088ea42da4883cc36cf93065c2",
+    "results/v11/gemini-2.5-flash_humaneval.jsonl": "73b1690c91a29e4683781717fd7de0e66997a8e0b4b147d397f311b9514a5208",
+    "results/v11/gemini-2.5-pro_humaneval.jsonl": "d68a0549978cc0157af1f1bae5f33cd3730b785a64ba4024a79f9eb02d951bd1",
+    "results/v11/gemma4_latest_humaneval.jsonl": "6a33df8f7b7fa0ebff121c1f1d417a0e2451070bd9101dc0d1a3fcc71e32ead8",
+    "results/v11/meta-llama_llama-4-scout-17b-16e-instruct_humaneval.jsonl": "32c82ba76e9422b5e2f625162c7d21e7da715570323a8f071b5e13c686180181",
+    "results/v11/mistral-24b-qiskit_latest_humaneval.jsonl": "c409ea674db2fdd996e94ff38778157dff8f10b533581707b8fec39b8007aa47",
+    "results/v11/mistral-large-latest_humaneval.jsonl": "c8a83c60ec7babb42c56feb9fe3c6c68bc2f16f0f64bfcd2097141ad3acf9718",
+    "results/v11/moonshot-v1-8k_humaneval.jsonl": "333044e72641b554ee555618237268b1d2c7fb085afe8f05fb1d97901d6ce757",
+    "results/v11/openai_gpt-oss-120b_humaneval.jsonl": "d8a999406aad0df4d9463818c2a2988496b1d129ad8563b739cf9f30a81ca4c5",
+    "results/v11/openai_gpt-oss-20b_humaneval.jsonl": "fe1dded0a5a498b3ee818f16ae500521207e44218fa0cfe245e0989458d8a15c",
+    "results/v11/qwen-14b-qiskit_latest_humaneval.jsonl": "ba513a8cdfbdcc557733d36e9d89d103ad75a276a51cd31dbf6b31115663e9fd",
+    "results/v11/qwen3-coder-480b-a35b-instruct_humaneval.jsonl": "40638d04436babbef1f628c04e580724fe170dcda2c46956fe61104dfcdd617a",
+    "results/v11/qwen3-coder-plus_humaneval.jsonl": "3a2d91089de4c1f8a721bbea0a5b673f65ecb828e20a65ea3621fd378fa72e67",
+    "scripts/rescore_v11.py": "d4978eccf1c5456879f93fa95d71732e259391fb7647af4309b32fc56f052020"
+  },
+  "new_model_requests": 0,
+  "pinned_graybench_comparison": {
+    "hard": {
+      "full": {
+        "different_test_ids": null,
+        "entry_point_matches": 151,
+        "exact_prompt_matches": 0,
+        "exact_test_matches": 0,
+        "tasks": 151
+      },
+      "offline": {
+        "different_test_ids": null,
+        "entry_point_matches": 143,
+        "exact_prompt_matches": 0,
+        "exact_test_matches": 0,
+        "tasks": 143
+      }
+    },
+    "normal": {
+      "full": {
+        "different_test_ids": [
+          "qiskitHumanEval/104",
+          "qiskitHumanEval/129"
+        ],
+        "entry_point_matches": 151,
+        "exact_prompt_matches": 0,
+        "exact_test_matches": 149,
+        "tasks": 151
+      },
+      "offline": {
+        "different_test_ids": [
+          "qiskitHumanEval/104"
+        ],
+        "entry_point_matches": 143,
+        "exact_prompt_matches": 0,
+        "exact_test_matches": 142,
+        "tasks": 143
+      }
+    }
+  },
+  "published": "2026-05-20T07:57:05.096994+00:00",
+  "published_models": [
+    {
+      "execution_ci_high": 80,
+      "execution_ci_low": 66,
+      "execution_pass": 111,
+      "execution_pct": 74,
+      "id": "claude-opus-4-7",
+      "label": "Claude Opus 4.7",
+      "n_examples": 151,
+      "provider": "anthropic",
+      "semantic_ci_high": 78,
+      "semantic_ci_low": 64,
+      "semantic_pass": 108,
+      "semantic_pct": 72,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    },
+    {
+      "execution_ci_high": 78,
+      "execution_ci_low": 64,
+      "execution_pass": 108,
+      "execution_pct": 72,
+      "id": "claude-sonnet-4-6",
+      "label": "Claude Sonnet 4.6",
+      "n_examples": 151,
+      "provider": "anthropic",
+      "semantic_ci_high": 75,
+      "semantic_ci_low": 60,
+      "semantic_pass": 102,
+      "semantic_pct": 68,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    },
+    {
+      "execution_ci_high": 71,
+      "execution_ci_low": 56,
+      "execution_pass": 96,
+      "execution_pct": 64,
+      "id": "claude-opus-4-6",
+      "label": "Claude Opus 4.6",
+      "n_examples": 151,
+      "provider": "anthropic",
+      "semantic_ci_high": 70,
+      "semantic_ci_low": 54,
+      "semantic_pass": 94,
+      "semantic_pct": 62,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    },
+    {
+      "execution_ci_high": 46,
+      "execution_ci_low": 30,
+      "execution_pass": 57,
+      "execution_pct": 38,
+      "id": "qwen3-coder-480b-a35b-instruct",
+      "label": "Qwen3 Coder 480B",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 45,
+      "semantic_ci_low": 30,
+      "semantic_pass": 56,
+      "semantic_pct": 37,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    },
+    {
+      "execution_ci_high": 45,
+      "execution_ci_low": 30,
+      "execution_pass": 56,
+      "execution_pct": 37,
+      "id": "gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "n_examples": 151,
+      "provider": "google",
+      "semantic_ci_high": 44,
+      "semantic_ci_low": 29,
+      "semantic_pass": 55,
+      "semantic_pct": 36,
+      "syntax_ci_high": 89,
+      "syntax_ci_low": 77,
+      "syntax_pass": 127,
+      "syntax_pct": 84
+    },
+    {
+      "execution_ci_high": 47,
+      "execution_ci_low": 32,
+      "execution_pass": 59,
+      "execution_pct": 39,
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 43,
+      "semantic_ci_low": 28,
+      "semantic_pass": 53,
+      "semantic_pct": 35,
+      "syntax_ci_high": 97,
+      "syntax_ci_low": 90,
+      "syntax_pass": 143,
+      "syntax_pct": 95
+    },
+    {
+      "execution_ci_high": 40,
+      "execution_ci_low": 25,
+      "execution_pass": 48,
+      "execution_pct": 32,
+      "id": "deepseek-v4-flash",
+      "label": "DeepSeek V4 Flash",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 38,
+      "semantic_ci_low": 23,
+      "semantic_pass": 45,
+      "semantic_pct": 30,
+      "syntax_ci_high": 98,
+      "syntax_ci_low": 91,
+      "syntax_pass": 144,
+      "syntax_pct": 95
+    },
+    {
+      "execution_ci_high": 37,
+      "execution_ci_low": 22,
+      "execution_pass": 44,
+      "execution_pct": 29,
+      "id": "qwen3-coder-plus",
+      "label": "Qwen3 Coder Plus",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 37,
+      "semantic_ci_low": 22,
+      "semantic_pass": 44,
+      "semantic_pct": 29,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    },
+    {
+      "execution_ci_high": 36,
+      "execution_ci_low": 22,
+      "execution_pass": 43,
+      "execution_pct": 28,
+      "id": "gemini-2.5-flash",
+      "label": "Gemini 2.5 Flash",
+      "n_examples": 151,
+      "provider": "google",
+      "semantic_ci_high": 36,
+      "semantic_ci_low": 22,
+      "semantic_pass": 43,
+      "semantic_pct": 28,
+      "syntax_ci_high": 96,
+      "syntax_ci_low": 88,
+      "syntax_pass": 141,
+      "syntax_pct": 93
+    },
+    {
+      "execution_ci_high": 31,
+      "execution_ci_low": 18,
+      "execution_pass": 36,
+      "execution_pct": 24,
+      "id": "openai/gpt-oss-120b",
+      "label": "GPT OSS 120B",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 31,
+      "semantic_ci_low": 17,
+      "semantic_pass": 35,
+      "semantic_pct": 23,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 95,
+      "syntax_pass": 149,
+      "syntax_pct": 99
+    },
+    {
+      "execution_ci_high": 25,
+      "execution_ci_low": 13,
+      "execution_pass": 27,
+      "execution_pct": 18,
+      "id": "openai/gpt-oss-20b",
+      "label": "GPT OSS 20B",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 25,
+      "semantic_ci_low": 13,
+      "semantic_pass": 27,
+      "semantic_pct": 18,
+      "syntax_ci_high": 86,
+      "syntax_ci_low": 74,
+      "syntax_pass": 122,
+      "syntax_pct": 81
+    },
+    {
+      "execution_ci_high": 25,
+      "execution_ci_low": 13,
+      "execution_pass": 28,
+      "execution_pct": 19,
+      "id": "gemma4:latest",
+      "label": "Gemma 4 12B",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 25,
+      "semantic_ci_low": 13,
+      "semantic_pass": 27,
+      "semantic_pct": 18,
+      "syntax_ci_high": 87,
+      "syntax_ci_low": 75,
+      "syntax_pass": 123,
+      "syntax_pct": 81
+    },
+    {
+      "execution_ci_high": 23,
+      "execution_ci_low": 11,
+      "execution_pass": 25,
+      "execution_pct": 17,
+      "id": "codestral-latest",
+      "label": "Codestral",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 23,
+      "semantic_ci_low": 11,
+      "semantic_pass": 25,
+      "semantic_pct": 17,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    },
+    {
+      "execution_ci_high": 24,
+      "execution_ci_low": 12,
+      "execution_pass": 26,
+      "execution_pct": 17,
+      "id": "moonshot-v1-8k",
+      "label": "Kimi K2.6",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 24,
+      "semantic_ci_low": 12,
+      "semantic_pass": 26,
+      "semantic_pct": 17,
+      "syntax_ci_high": 99,
+      "syntax_ci_low": 94,
+      "syntax_pass": 148,
+      "syntax_pct": 98
+    },
+    {
+      "execution_ci_high": 19,
+      "execution_ci_low": 8,
+      "execution_pass": 19,
+      "execution_pct": 13,
+      "id": "mistral-large-latest",
+      "label": "Mistral Large",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 19,
+      "semantic_ci_low": 8,
+      "semantic_pass": 19,
+      "semantic_pct": 13,
+      "syntax_ci_high": 59,
+      "syntax_ci_low": 43,
+      "syntax_pass": 77,
+      "syntax_pct": 51
+    },
+    {
+      "execution_ci_high": 13,
+      "execution_ci_low": 5,
+      "execution_pass": 12,
+      "execution_pct": 8,
+      "id": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "label": "Llama 4 Scout",
+      "n_examples": 151,
+      "provider": "compat",
+      "semantic_ci_high": 13,
+      "semantic_ci_low": 4,
+      "semantic_pass": 11,
+      "semantic_pct": 7,
+      "syntax_ci_high": 100,
+      "syntax_ci_low": 98,
+      "syntax_pass": 151,
+      "syntax_pct": 100
+    }
+  ],
+  "qwen_saved_answer_diagnostic": {
+    "candidate_execution": "Linux",
+    "condition": "cross-prompt saved-answer diagnostic on matching Native test bytes",
+    "evaluator_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+    "excluded_offline_keys": [
+      "normal/qiskitHumanEval/104"
+    ],
+    "generation_model_alias": "qwen-14b-qiskit:latest",
+    "input_sha256": {
+      "suite": "efe18fcac18073af8c880fe12f7f3c533663302661284cbe05c4bd51362b72ea",
+      "v10": "79498ac94d324af4e32068f3917b34a8b8911f75870aae99141c0814c066c50f",
+      "v11": "ba513a8cdfbdcc557733d36e9d89d103ad75a276a51cd31dbf6b31115663e9fd"
+    },
+    "model_requests": 0,
+    "observed_sha256": "d2f1e1f3a4a88cc9a0d62247d93931a06b4218ed919ef21560cf813a16c3f4b8",
+    "outcomes": {
+      "candidate_error": 140,
+      "fail": 1,
+      "pass": 1
+    },
+    "phases": [
+      [
+        "candidate_error",
+        "candidate",
+        "ImportError",
+        2
+      ],
+      [
+        "candidate_error",
+        "candidate",
+        "SyntaxError",
+        138
+      ],
+      [
+        "fail",
+        "test",
+        "AssertionError",
+        1
+      ],
+      [
+        "pass",
+        "test",
+        "",
+        1
+      ]
+    ],
+    "plan_sha256": "4c5d599379b7f8b77d32381b702c039037a086d819c95f1143161ea36b61ac91",
+    "planned_tasks": 142,
+    "published_revision": "1085666b2536daab287d92e9e5c94142ad36e4b3",
+    "record_verification": "Windows",
+    "target_setup_sha256": "a18700c6575c9e02e0a32aafc74a8db664714bf88d1739af539a31917ccb13a5",
+    "transitions": [
+      [
+        "None",
+        "candidate_error",
+        8
+      ],
+      [
+        "True",
+        "candidate_error",
+        132
+      ],
+      [
+        "True",
+        "fail",
+        1
+      ],
+      [
+        "True",
+        "pass",
+        1
+      ]
+    ],
+    "v10_passes": 46,
+    "v11_passes": 134
+  },
+  "release": "2026-05",
+  "repository": "marqov-dev/quantum-llm-benchmarks",
+  "revision": "1085666b2536daab287d92e9e5c94142ad36e4b3",
+  "schema": "graybench_polystacks_public_result_audit_v1",
+  "tag_and_main_full_archive_bytes_equal": true,
+  "test_shapes": {
+    "tests_defining_check": 151,
+    "tests_with_module_scope_assertion": 0,
+    "tests_with_outer_check_call": 0
+  },
+  "v11_suite_hash": "sha256:efe18fcac18073af8c880fe12f7f3c533663302661284cbe05c4bd51362b72ea",
+  "v11_tag_commit": "6b337082ae8e88f99e90f8b42b30fcf688b8564e"
+}

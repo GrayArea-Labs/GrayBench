@@ -25,6 +25,8 @@ def expected_body(name, model, prompt):
         if name != "ollama":
             result["n"] = 1
         return result
+    if name == "ollama-completion":
+        return {"model": model, "prompt": prompt, "raw": True, "stream": False}
     if name == "openai-responses":
         return {"model": model, "input": prompt, "store": False, "stream": False}
     if name == "gemini":
@@ -53,7 +55,11 @@ def audit(cache: Path, inventory_path: Path):
         raise ValueError("Inventory task digests differ from pinned tasks")
     rendering = {}
     for name in BUILTINS:
-        base_url = "http://localhost:11434" if name == "ollama" else "https://example.test/v1"
+        base_url = (
+            "http://localhost:11434"
+            if name in {"ollama", "ollama-completion"}
+            else "https://example.test/v1"
+        )
         settings = ()
         if name == "anthropic-messages":
             settings = (

@@ -16,6 +16,7 @@ from graybench.evaluation_recipes import (
     recipe_output_limit,
 )
 from graybench.evaluation_recipes import revised_tasks as revise_recipe_tasks
+from graybench.file_evidence import FILE_RECIPES
 from graybench.graph_rpc import GraphCallReturnPolicy
 from graybench.identity import identity
 from graybench.judge import Judgment
@@ -26,22 +27,30 @@ from graybench.protected_value_contract import SHARED_CASE_WORKER, CaseExecution
 from graybench.protected_value_runner import ValueRunner
 
 MIXED_RECIPE = "mixed-explicit-v1"
-FILE_RECIPES = frozenset({"task82-file-semantic-v1", "task82-file-semantic-v2"})
 # The trusted checks in these recipes require a returned value from every candidate call.
 EXPLICIT_RETURN_RECIPES = frozenset(
     {
         "qhe1-trusted-bell-counts-graph-v1",
+        "qhe9-efficient-su2-layers-graph-v1",
+        "qhe16-cairo-physical-compilation-graph-v1",
         "qhe26-bell-wire-dag-graph-v1",
         "qhe27-hadamard-append-dag-graph-v1",
+        "qhe31-trusted-seeded-bell-counts-graph-v1",
+        "qhe33-trusted-seeded-circuit-batch-graph-v1",
         "qhe40-trusted-vector-counts-graph-v1",
         "qhe45-seeded-clifford-tableau-graph-v1",
+        "qhe47-trusted-coin-flips-graph-v1",
+        "qhe48-trusted-random-bytes-graph-v1",
         "qhe50-remove-position-graph-v1",
         "qhe51-teleportation-channel-graph-v1",
         "qhe55-reversible-or-graph-v1",
+        "qhe63-explicit-bases-v2",
         "qhe74-split-barriers-graph-v1",
         "qhe75-trusted-shot-bools-graph-v1",
         "qhe76-hxh-wire-rewrite-graph-v1",
+        "qhe77-distribution-state-graph-v1",
         "qhe79-count-instructions-graph-v1",
+        "qhe81-qasm2-bell-conversion-graph-v1",
         "qhe85-qasm2-export-graph-v1",
         "qhe88-conditional-measurement-graph-v1",
         "qhe94-qasm3-export-graph-v1",
@@ -55,6 +64,7 @@ EXPLICIT_RETURN_RECIPES = frozenset(
         "qhe120-diagonal-graph-v2",
         "qhe121-conditional-correction-graph-v1",
         "qhe125-gate-action-graph-v1",
+        "qhe128-parity-preparation-graph-v1",
         "qhe135-readout-probabilities-graph-v1",
         "qhe147-controlled-y-graph-v1",
     }
@@ -89,6 +99,9 @@ class ValueCondition(Contract):
     recipe: Literal["protected-value-v1"]
     oracle: str = Field(min_length=1)
     case_execution: CaseExecution = SHARED_CASE_WORKER
+    output_limit: int = Field(
+        default=1024**2, ge=1024, le=16 * 1024**2, exclude_if=lambda value: value == 1024**2
+    )
 
 
 TaskCondition = Annotated[RecipeCondition | ValueCondition, Field(discriminator="recipe")]
@@ -100,11 +113,9 @@ def condition_record(conditions: dict[str, TaskCondition]) -> dict:
 
 
 def condition_output_limit(condition: TaskCondition) -> int:
-    return (
-        1024 * 1024
-        if isinstance(condition, ValueCondition)
-        else recipe_output_limit(condition.recipe)
-    )
+    if isinstance(condition, ValueCondition):
+        return condition.output_limit
+    return recipe_output_limit(condition.recipe)
 
 
 def task_key(task: JudgeTask | RoutedTask) -> str:

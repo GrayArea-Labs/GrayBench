@@ -1,0 +1,102 @@
+{
+  "answers": 715,
+  "case_archive_sha256": "28a178726c6c5ab1631c613fd40683460cb97bdcccb5226d7bcbaf11162e3478",
+  "conditions": {
+    "masked": {
+      "difference_reasons": {
+        "test/None": 5
+      },
+      "label_transitions": {
+        "published_nonpass -> nonpass": 402,
+        "published_nonpass -> pass": 5,
+        "published_pass -> pass": 308
+      },
+      "outcomes": {
+        "candidate_error": 254,
+        "fail": 147,
+        "pass": 313,
+        "timeout": 1
+      },
+      "published_fail_matches": 402,
+      "published_pass_matches": 308
+    }
+  },
+  "contrast": {
+    "changed_outcomes": [],
+    "prior_shared_namespace_plan_sha256": "96ae0929f71d948ea04a20cfd3781a86bc3f117573895a9a4ebbaf45cbaf6303",
+    "same_masked_runtime": true,
+    "same_published_tests_and_answers": true,
+    "transitions": {
+      "candidate_error -> candidate_error": 254,
+      "fail -> fail": 147,
+      "pass -> pass": 313,
+      "timeout -> timeout": 1
+    }
+  },
+  "executed_on": "Linux",
+  "judgments": 715,
+  "plan_sha256": "fdf86e5ce81f5bc44fa484f565286bf2863c198318791f9b4351bae56cd59345",
+  "prior_native_passes": 362,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_passes": 308,
+  "receipt_set_sha256": "2cf853b1973a0d2a2aad77bda278c706b00e076c2112d1e5a9c2ad746147d9d9",
+  "residual_cases": [
+    {
+      "arm": "masked",
+      "case": "125-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/125"
+    }
+  ],
+  "schema": "graybench_quantum_leap_hard_joint_namespace_replay_v1",
+  "state": "verified",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

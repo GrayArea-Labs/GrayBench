@@ -1,0 +1,44 @@
+{
+  "executed_on": "Linux",
+  "independent_review_approvals": 0,
+  "known_finding_links": 2,
+  "private_supplement": {
+    "bytes": 2527620,
+    "file": "GrayBench-private-BB84-Task63-review-supplement.zip",
+    "manifest_sha256": "ef28859417994d2466624f9afe0ae20269fd1372b116dc9ec5b3e2f38ca810de",
+    "sha256": "e219edbbccbb6f1dacbc1f87a99ee12ceb0373f0ef7e4c5dfbe50fa49e179f0d"
+  },
+  "publication_eligible": false,
+  "replay": {
+    "control_log_sha256": "f8bde0dbac996b444506c2fa569f68300c85b08d3d8e60282202d346d9cab936",
+    "controls": 16,
+    "judges": {
+      "hard/qiskitHumanEval/63": "e3ce1a2d6a371cdc454b8eece2f4274c01adb7dea53b1c9861ba1e01e5834a61",
+      "normal/qiskitHumanEval/63": "ef76e29a357042f459feed3374fcb8026ac4e4f80a856f06da4862cfb8290a12"
+    },
+    "outcomes": {
+      "candidate_error": 2,
+      "fail": 8,
+      "pass": 6
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "requirements_sha256": "05a3d0b5997c46479ff024e48a9ff21d5bc0ab30c575adceb81dc51a1d37ec95",
+    "retained_log_digests": [
+      "a7bbefeb705f6b9d578ee4ee1ef4b1bddb7493ee13cb1ee5adc9f528040e8f69"
+    ],
+    "schedule_sha256": "2d4232ec88d699a7ca97c282cd71daded20f37f496da30264d92a67b834569d3",
+    "schema": "graybench_retained_recipe_control_replay_v1",
+    "source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210"
+  },
+  "required_private_review_archive_sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+  "requirement_links": 6,
+  "review_checkpoint": "05ebc741cfcc32abbbeaba4df1552a134b9e254d",
+  "schema": "graybench_protected_task63_current_review_evidence_v1",
+  "target_digest": "7e3edb4e801cb4ec30331eb3f8e89b7aa1b81fff501957c880f2b1428e6c31f7",
+  "unsigned_notes_sha256": "bd85030ff1b67478e421d658ce02ec878de31832ae04530619626c2befc40d2a",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

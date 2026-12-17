@@ -1,0 +1,90 @@
+{
+  "cross_platform_packet": {
+    "bound_current_source_controls": 46,
+    "engine_source_digest": "2ba49c27252e01cdf82353b146a6173ff6ae8314a9009edbae5af73f3f6c8695",
+    "manifest_sha256": "186c965e618c9d183c7cabbd362f9a12badd505f9ead7eaa259c2ee779a48883",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "population": {
+      "excluded_external_service": 16,
+      "pending_independent_review": 286
+    },
+    "private_calls": 3840,
+    "publication_eligible": false,
+    "recipe_cards": 262,
+    "report_sha256": "495c2050eb1864f9c38ac6a70765d52bb6e029b884d7c0e604e324d7dd577545",
+    "source_revision": "b66ebb461f35d2d3edbf2bef245239366a0c8b7f",
+    "value_cards": 24,
+    "verified_files": 13
+  },
+  "recipe_manifest_comparison": {
+    "changed_fields_by_card_count": [
+      {
+        "cards": 30,
+        "fields": []
+      },
+      {
+        "cards": 228,
+        "fields": [
+          "inner.files.graph_rpc.py",
+          "inner.files.graph_worker.py"
+        ]
+      },
+      {
+        "cards": 2,
+        "fields": [
+          "inner.files.graph_rpc.py",
+          "inner.files.graph_worker.py",
+          "inner.graph_call_exception_policy",
+          "inner.task_payload"
+        ]
+      },
+      {
+        "cards": 2,
+        "fields": [
+          "inner.files.graph_rpc.py",
+          "inner.files.graph_worker.py",
+          "inner.graph_call_return_policy",
+          "inner.task_payload"
+        ]
+      }
+    ],
+    "changed_payload_tasks": [
+      "hard/qiskitHumanEval/1",
+      "hard/qiskitHumanEval/114",
+      "normal/qiskitHumanEval/1",
+      "normal/qiskitHumanEval/114"
+    ],
+    "engine_source_stamp_excluded": true,
+    "previous_manifest_sha256": "9cfcfe4735d232041ceb949b8820f4f651b6a5a867161e31e670647a65dbab4d"
+  },
+  "replay": {
+    "control_log_sha256": "a95633c94c1af5e778b0af3c02a6eae3fd27f03ed1f728f868f6f582a8074380",
+    "controls": 46,
+    "judges": {
+      "hard/qiskitHumanEval/1": "5b28fd7a90b577208d63f303afd6641fcd2ad8076f64a11c13b544a2a7e376e6",
+      "hard/qiskitHumanEval/114": "5114cd9f230f5aec3606c5af54cc6e910a1bf81018c7908e797c274a4f32a018",
+      "hard/qiskitHumanEval/115": "5a8dc18a88f99ae32e94c70310c07ebd6f280dbc375976fe382197817ac5a246",
+      "hard/qiskitHumanEval/14": "404f62e4bfd44eca172ff938a9c4a0bbb64f59dc130bc34361a17c8bb3a34231",
+      "normal/qiskitHumanEval/1": "ab9e5de65abbb3300751f341705c7592bb3f512bb550e19fa3608cf0f74919af",
+      "normal/qiskitHumanEval/114": "cfcade9e36c1d0d5b84c7a8c474417d4bfdc3dd85a95654d03dc8c8899eb4fe5",
+      "normal/qiskitHumanEval/115": "51b71ad29169bf22e94151c9e5fd3248ef2c9419b2eed05426e5a7cec8dd16c5",
+      "normal/qiskitHumanEval/14": "e30cb5def40104de54910e59d988608e4d8a7a7230644348e49317999f968bd2"
+    },
+    "outcomes": {
+      "fail": 30,
+      "pass": 16
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "retained_log_digests": [
+      "ad01738793d48d5d03f358a8a5de47d7ab2354b452f619e241e616740268a2cf",
+      "b06126273d1858a6b4bd7f3479e35ffc2033a56aee9060678021d9f958ebf34b"
+    ],
+    "schema": "graybench_retained_recipe_control_replay_v1",
+    "source_digest": "2ba49c27252e01cdf82353b146a6173ff6ae8314a9009edbae5af73f3f6c8695"
+  },
+  "schema": "graybench_consolidated_protected_review_controls_v1"
+}

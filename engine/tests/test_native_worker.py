@@ -112,7 +112,10 @@ def test_full_normal_function_keeps_public_imports(tmp_path):
 
 
 @pytest.mark.parametrize("suite", ["normal", "hard"])
-def test_candidate_mutates_the_exact_object_seen_by_the_native_test(suite, tmp_path):
+@pytest.mark.parametrize("namespace_policy", ["shared_globals_v1", "separate_globals_v1"])
+def test_candidate_mutates_the_exact_object_seen_by_the_native_test(
+    suite, namespace_policy, tmp_path
+):
     test = (
         "def check(candidate):\n    values = [1]\n"
         "    candidate(values)\n    assert values == [1, 2]\n"
@@ -133,7 +136,8 @@ def test_candidate_mutates_the_exact_object_seen_by_the_native_test(suite, tmp_p
         if suite == "normal"
         else "def answer(values):\n    values.append(2)\n"
     )
-    process, result = invoke(native_payload(original, answer, POLICY), tmp_path)
+    payload = native_payload(original, answer, POLICY, namespace_policy=namespace_policy)
+    process, result = invoke(payload, tmp_path)
     assert process.returncode == 0
     assert result["status"] == "pass"
 
@@ -225,3 +229,53 @@ def test_extraction_error_is_explicit_before_worker_dispatch():
     original = task("hard")
     payload = native_payload(original, "", POLICY)
     assert payload["extraction_error"] == "Empty answer"
+
+
+@pytest.mark.parametrize("suite", ["normal", "hard"])
+def test_separate_globals_preserve_candidate_imports_and_test_prefix(suite, tmp_path):
+    test = (
+        "from math import floor as operation\n"
+        "def check(candidate):\n"
+        "    assert operation(2.9) == 2\n"
+        "    assert candidate(2) == sqrt(2)\n"
+    )
+    if suite == "hard":
+        test = "from math import sqrt\n" + test + "check(answer)\n"
+    original = task(suite, test=test)
+    response = "from math import sqrt as operation\ndef answer(x):\n    return operation(x)\n"
+    payload = native_payload(original, response, POLICY)
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    process, baseline = invoke(payload, shared)
+    assert process.returncode == 0
+    assert baseline["status"] == "fail"
+
+    separate = tmp_path / "separate"
+    separate.mkdir()
+    split_payload = native_payload(
+        original, response, POLICY, namespace_policy="separate_globals_v1"
+    )
+    process, result = invoke(split_payload, separate)
+    assert process.returncode == 0
+    assert result["status"] == "pass"
+
+
+def test_unknown_native_namespace_policy_is_rejected(tmp_path):
+    payload = native_payload(task("hard"), completion("hard", "    return sqrt(x)\n"), POLICY)
+    payload["namespace_policy"] = "unknown"
+    process, result = invoke(payload, tmp_path)
+    assert process.returncode == 2
+    assert result is None
+
+
+def test_separate_globals_preserve_normal_test_imports_for_literal_completion(tmp_path):
+    original = task("normal", test="def check(candidate):\n    assert candidate(9) == sqrt(9)\n")
+    answer = "    return sqrt(x)\n"
+    payload = native_payload(
+        original, answer, "exact_prompt_suffix_v1", namespace_policy="separate_globals_v1"
+    )
+    assert payload["public_prefix"] == ""
+    assert payload["test_prefix"] == "from math import sqrt\n"
+    process, result = invoke(payload, tmp_path)
+    assert process.returncode == 0
+    assert result["status"] == "pass"

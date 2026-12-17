@@ -1,0 +1,22 @@
+{
+  "full_roster": {
+    "generations": 0,
+    "opening": "passed",
+    "opening_controls": 286,
+    "opening_receipt_sha256": "fa8f8701be03d38b2c57a16d68ce77975bbe356461c71785538b1d3816c7a577",
+    "provider_job_creation_captures": 0,
+    "provider_job_steps": 0
+  },
+  "pilot": {
+    "closing": "failed",
+    "closing_controls": 12,
+    "closing_receipt_sha256": "72291be9016e48978acbab6e9398f96fc426a2c45a19b8a21b6e029976ad54b0",
+    "expected": "pass",
+    "observed": "fail",
+    "opening": "passed",
+    "opening_controls": 12,
+    "opening_receipt_sha256": "24a3f4657a5bc49118fa3a6a95fedf7562832c109f785b1b6b8874c6378a5a92",
+    "reference_control": "normal/qiskitHumanEval/66/pass"
+  },
+  "schema": "graybench_carbon_normal_pilot_gate_v1"
+}

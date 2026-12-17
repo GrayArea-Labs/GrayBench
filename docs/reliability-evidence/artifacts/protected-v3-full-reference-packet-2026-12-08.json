@@ -1,0 +1,99 @@
+{
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+  "executed_on": "Linux",
+  "hard_precheck_matrix_sha256": "54c811a45a054c4d37a3a02fcaf1145dc7214abf4158623d6b739067fc9c5e95",
+  "independent_reference_sha256": "1cbe6cc7ccbf141c1f5c5df393e3507c24486dac0f8372d10cc808c80a173bdf",
+  "independent_review_approvals": 0,
+  "independently_verified_on": "Windows",
+  "private_supplement": {
+    "bytes": 12766597,
+    "file": "GrayBench-private-Protected-V3-reference-supplement.zip",
+    "fresh_extraction_verifiers": {
+      "Linux": {
+        "report_sha256": "2881e2e610f7e8a09d782451d18881aae3b18a308465a3d1f505b4009fb512cc",
+        "state": "fresh_extraction_reproduced_full_v3_reference"
+      },
+      "Windows": {
+        "report_sha256": "2881e2e610f7e8a09d782451d18881aae3b18a308465a3d1f505b4009fb512cc",
+        "state": "fresh_extraction_reproduced_full_v3_reference"
+      }
+    },
+    "manifest_sha256": "bc754a2e57ce1baaf2e679449d8c6605c3752f07db173eacb455d23a3bec488e",
+    "sha256": "6d80d84d26116520c8b6bfb0fa232b17f10d2ddc78b13c6807cb430d483cd169",
+    "verified_members": 19
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reference_checkout": "a1aa2f30f47a9a771d2026a1e05459cd80b8db9c",
+  "reference_checks": 572,
+  "reference_matrix_sha256": "da016ad4a22a7d625dee4d0869037c0e05948e87759ae7cdef74fc2751922cea",
+  "reference_plan_link_sha256": "cc615ef9cfa2f0cb5a61542cb33afa845ab81daaabdd561fae8042dcad7437b0",
+  "reference_summary_sha256": "19b417c28e9bf747813582d84937bd87523e7b5e30df5e54ca2c75345f04b1a0",
+  "review_packet_archive_sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+  "review_packet_checkout": "05ebc741cfcc32abbbeaba4df1552a134b9e254d",
+  "review_packet_manifest_sha256": "cb452708a6648b882b2fefb293a001c67f325fd65eee5657be6345dc3a7f0e6d",
+  "schema": "graybench_v3_complete_reference_packet_receipt_v1",
+  "suite_results": {
+    "hard": {
+      "closing_chain_head": "7f4b9b62fd81508d5bda5820570462495c43f56b46b282b496558b436c17862a",
+      "controls_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+      "disagreements": [],
+      "judge_digest": "faa315c38352c78c6a1197115def441795139e73d9a4d40a557ff73a62c112ba",
+      "matched": 286,
+      "opening_chain_head": "d1791eb45d4bca44502001f9c0b0de8ef83bea23d5e5312f0cea6b0714a1b9b5",
+      "outcomes": {
+        "fail": 143,
+        "pass": 143
+      },
+      "paired_review_cards": 143,
+      "plan_digest": "016e4d6d12410bbd43e0e5177c0bffd729b0b74e68a9743451ba57db08516427",
+      "planned": 286,
+      "provider_requests": 0,
+      "report_digest": "f8f3bbc4ea8004c9ee0bccadc87e8908a3e897f6ebc520021db413c293afe2b4",
+      "run_id": "dd8506f6541f44929b73fc4362503481",
+      "sealed_ledger_sha256": "c502e53875d622f4a5736dd061db060b6ca5ce93a4006ec71d855150a52eecfd",
+      "setup_digest": "6290e25d7541124856c5a3be6726a8466ca79bd13184ec35f207f77bed49129f",
+      "state": "passed",
+      "suite": "hard",
+      "task62_verified": {
+        "case_receipts": {
+          "returned": 1364
+        },
+        "positive_control": "pass"
+      },
+      "task_matrix_sha256": "54c811a45a054c4d37a3a02fcaf1145dc7214abf4158623d6b739067fc9c5e95"
+    },
+    "normal": {
+      "closing_chain_head": "7f5b765ba344dbdde1da9e46ccd612d4316088b24c072c8ed07d3a8628f6bbe9",
+      "controls_sha256": "f96e526fe029d052feec57f1fb11debde0e2cbc99bede0a88a9bde75608f8d66",
+      "disagreements": [],
+      "judge_digest": "0ccb0ef21520761f5b10b96e43b2fb290e582b1d67bab817ec7b4211c390b77b",
+      "matched": 286,
+      "opening_chain_head": "5b2bea7e1f8240cb0ae8e8047056a438d8955e2ae2ee298ec93e32c746bbec64",
+      "outcomes": {
+        "fail": 143,
+        "pass": 143
+      },
+      "paired_review_cards": 143,
+      "plan_digest": "7753572b88d8ab3fe9c1a96d289f4bb900cc099b9a46a5c140ba67b00456ca54",
+      "planned": 286,
+      "provider_requests": 0,
+      "report_digest": "f025cf487a390326d4ddc5067d40915b0f0f363b3274facc230d1f05fb3d0066",
+      "run_id": "7c0ba21e41a4457a8090c20c25add764",
+      "sealed_ledger_sha256": "b82f280fe5da793c19815d1607c6c1376ec375558df918c370fd30eb293cc814",
+      "setup_digest": "257fcab744fd45e19e5e5b0bf081393f7e5c158d04b0bdae08930a9e8dd0be44",
+      "state": "passed",
+      "suite": "normal",
+      "task62_verified": {
+        "case_receipts": {
+          "returned": 1364
+        },
+        "positive_control": "pass"
+      },
+      "task_matrix_sha256": "ee825d473267ebcb0ecbf882c690ee5aa4112c83435eec43517670c00741e0ef"
+    }
+  },
+  "task_cards": 286,
+  "verifier_candidate_executions": 0
+}

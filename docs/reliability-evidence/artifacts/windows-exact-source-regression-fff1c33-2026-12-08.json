@@ -1,0 +1,206 @@
+{
+  "schema": "graybench_windows_exact_source_regression_fff1c33_v1",
+  "counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 441,
+    "tests": 4522
+  },
+  "exit": 0,
+  "identity": {
+    "archive_sha256": "b636662db0ac857abcd9bb28eb6f987a6129d7e6d4e372e8d3e1e47bd13b71c2",
+    "checkout": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+    "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "engine_tree": "6ad08971c892e8a30cffee19cdc359834d93c8ff",
+    "openssl": "3.5.7",
+    "platform": "Windows",
+    "python": "Python 3.12.14",
+    "repository_tree": "986129ed878a62f22a1ca68c5a096127bcb6c694",
+    "sandbox_images": {},
+    "verified_tracked_engine_files": 475,
+    "verified_tracked_repository_files": 1810
+  },
+  "junit_sha256": "155f44cd4e919b8c4a1f185fedfbc20d143b966423cd352b84347493b8296ac1",
+  "log_sha256": "4fd502446b620b205443a42f09b32b8005eed3c4d1c4a8557201c016db18a6d6",
+  "state": "full_suite_finished",
+  "outcomes": {
+    "passed": 4081,
+    "skipped": 441,
+    "failures": 0,
+    "errors": 0
+  },
+  "skipped_case_reasons": [
+    {
+      "kind": "pytest.skip",
+      "reason": "Requires immutable image",
+      "count": 86
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned image and dataset required",
+      "count": 76
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Set immutable GRAYBENCH_TEST_IMAGE",
+      "count": 60
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned image required",
+      "count": 41
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Requires immutable Docker image",
+      "count": 33
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Requires pinned Docker image",
+      "count": 32
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned evaluator image and dataset required",
+      "count": 25
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned cache and immutable Docker image required",
+      "count": 14
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Immutable image required",
+      "count": 8
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned native Docker image/cache not supplied",
+      "count": 8
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Set GRAYBENCH_TEST_IMAGE to immutable Docker ID",
+      "count": 8
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned Docker image required",
+      "count": 7
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned cache and image required",
+      "count": 5
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned image and cache required",
+      "count": 5
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Requires separate immutable parser image",
+      "count": 4
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Needs pinned suites and sampler",
+      "count": 4
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Explicitly qualified matrix runtime image and cache required",
+      "count": 3
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Needs pinned image",
+      "count": 3
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned source cache and Docker image required",
+      "count": 2
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Observed unsupported canonical PySliceContainer graph storage",
+      "count": 2
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Requires the pinned native image and cached parquet",
+      "count": 2
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Historical Chat Completions claims can use legacy file evidence",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "POSIX bind mount permissions",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Set immutable Docker image",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Cached definition requires the experimental registered-storage image",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "POSIX result-file permissions",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Needs evaluator with broken importer and identical package metadata",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Local filesystem does not support a test symlink: OSError",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Explicitly qualified statevector image and pinned cache required",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Explicit Task12 control image and pinned cache required",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Needs pinned sampler interpreter",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Explicit Task41 control image and pinned cache required",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Pinned cache and Docker image required",
+      "count": 1
+    },
+    {
+      "kind": "pytest.skip",
+      "reason": "Explicit Task66 immutable control image and pinned cache required",
+      "count": 1
+    }
+  ],
+  "provider_requests": 0,
+  "candidate_container_tests_run": false
+}

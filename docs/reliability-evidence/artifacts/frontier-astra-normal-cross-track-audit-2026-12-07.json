@@ -1,0 +1,1214 @@
+{
+  "candidate_reexecutions": 0,
+  "extracted_code_comparisons": 130,
+  "matched_counts": {
+    "same_completion": 0,
+    "same_extracted_code": 0,
+    "same_prompt": 2,
+    "same_request_except_prompt": 143
+  },
+  "native": {
+    "archive_sha256": "5bb2b476ae13f2fb38657350b0e8ba89c511feb0ebfc2382f822cc54a31ad3c5",
+    "bundle_manifest_sha256": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+    "evidence_sha256": "263b9bbebf819579a3815d8979d136de7ea052746aa5607097b2e8b5e2a07f7a",
+    "plan_digest": "888da2528ed335bd908fd8a2e816e82d17f7d606ebf00cc0e1a055dee7a4f910",
+    "provider_metadata_identities": [
+      "f34624ab606e272f1517c692511907503a486e6f3008d3c841dc8997adea024d"
+    ],
+    "provider_metadata_observation_count": 2,
+    "run_id": "2c9ab54fc7ab488fa07a3aadd2240ed7",
+    "verdict_counts": {
+      "fail": 21,
+      "pass": 122
+    }
+  },
+  "protected": {
+    "archive_sha256": "326e9432777ea39cba6183b77999a262fbfbe428814136ad5bc9ab39f93c320b",
+    "bundle_manifest_sha256": "8cb255d42db20c0a11abbe3e156b345f87c80cafcdb0cd546bdcdf68856b29f1",
+    "evidence_sha256": "1e47633951afc929af3e3d78ea4e93349c20ff5825dc166c232181d36f8d5c8b",
+    "plan_digest": "4ff3443c35ca271ae7acd70dd7710d96cdf5736ef42d30b790a94b4f9fd8d876",
+    "provider_metadata_identities": [
+      "f34624ab606e272f1517c692511907503a486e6f3008d3c841dc8997adea024d"
+    ],
+    "provider_metadata_observation_count": 6,
+    "run_id": "685a634fa0d64b44b7d77a67a823bbeb",
+    "verdict_counts": {
+      "candidate_error": 1,
+      "fail": 4,
+      "pass": 138
+    }
+  },
+  "provider_requests": 0,
+  "purpose": "development diagnostic across distinct evaluation tracks",
+  "recorded_request_settings": [
+    {
+      "max_output_tokens": 32768,
+      "model": "gpt-6.2-astra",
+      "reasoning": {
+        "effort": "high"
+      },
+      "store": false,
+      "stream": false
+    }
+  ],
+  "same_provider_reported_metadata": true,
+  "schema": "graybench_astra_normal_cross_track_audit_v1",
+  "task_count": 143,
+  "tasks": {
+    "normal/qiskitHumanEval/0": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": true,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/1": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/10": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/100": {
+      "native": "pass",
+      "protected": "fail",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/101": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/102": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/103": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/104": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/105": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/106": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/107": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/108": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/109": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/11": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/110": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/111": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/112": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/113": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/114": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/115": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/116": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/117": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/118": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/119": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/12": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/120": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/121": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/123": {
+      "native": "pass",
+      "protected": "fail",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/124": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/125": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/126": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/127": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/128": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/13": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/130": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/131": {
+      "native": "fail",
+      "protected": "candidate_error",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/132": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/135": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/136": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/137": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/138": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/139": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/14": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/140": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/141": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/142": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/143": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/144": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/145": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/147": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/148": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/149": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/15": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/150": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/16": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/17": {
+      "native": "pass",
+      "protected": "fail",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/18": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/19": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/2": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/20": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/21": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/22": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/23": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/24": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/25": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/26": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/27": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/28": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/29": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/3": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/30": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/31": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/32": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/33": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/34": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/35": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/36": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/37": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/38": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/39": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/4": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/40": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/41": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/42": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/44": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/45": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/46": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/47": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/48": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/49": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/5": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/50": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/51": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/52": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/53": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/54": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/55": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/56": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/57": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/58": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/59": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/6": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/60": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/61": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/62": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/63": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/64": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/65": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/66": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/67": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/68": {
+      "native": "fail",
+      "protected": "fail",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/69": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/7": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/70": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/71": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/72": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/73": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/74": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/75": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/76": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/77": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/78": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/79": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/8": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/80": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/81": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/82": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": null,
+      "same_prompt": true,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/83": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/84": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/85": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/86": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/87": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/88": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/89": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/9": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/90": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/91": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/92": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/93": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/94": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/95": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/96": {
+      "native": "pass",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    },
+    "normal/qiskitHumanEval/99": {
+      "native": "fail",
+      "protected": "pass",
+      "same_completion": false,
+      "same_extracted_code": false,
+      "same_prompt": false,
+      "same_request_except_prompt": true
+    }
+  },
+  "verdict_cross_tabulation": {
+    "fail -> candidate_error": 1,
+    "fail -> fail": 1,
+    "fail -> pass": 19,
+    "pass -> fail": 3,
+    "pass -> pass": 119
+  },
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ]
+}

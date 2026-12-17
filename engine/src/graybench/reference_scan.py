@@ -4,20 +4,37 @@ import hashlib
 import json
 import os
 import shutil
+import sqlite3
 import tempfile
-from contextlib import ExitStack
+from contextlib import ExitStack, closing, contextmanager
 from pathlib import Path
 
-from graybench.contracts import ExtractionPolicy, NativeExceptionPolicy
+from graybench.contracts import ExtractionPolicy, NativeExceptionPolicy, NativeNamespacePolicy
 from graybench.datasets import EXTERNAL_IDS, load_suite
 from graybench.fs_paths import readable_path
 from graybench.identity import canonical, identity
-from graybench.ledger import now
+from graybench.judgment_evidence import validate_judgment_result
+from graybench.ledger import StateError, now
+from graybench.native_assembly import native_payload
 from graybench.native_cohort import Suite, freeze_native_cohort, task_key
 from graybench.native_judge import NativeJudge
 from graybench.provenance import source_manifest
 
 REFERENCE_EVENT_BYTES = 32 * 1024 * 1024
+REFERENCE_PURPOSE = "reference interface calibration; not model scoring"
+
+
+@contextmanager
+def reference_evidence_lock(path, *, busy_message):
+    lock_path = path.with_name(path.name + ".replay-lock")
+    with closing(sqlite3.connect(lock_path, timeout=0, isolation_level=None)) as lock:
+        try:
+            lock.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            if exc.sqlite_errorcode != sqlite3.SQLITE_BUSY:
+                raise
+            raise StateError(busy_message) from exc
+        yield
 
 
 def _unique_json_object(pairs):
@@ -29,15 +46,61 @@ def _unique_json_object(pairs):
     return result
 
 
-def run_reference_scan(tasks, judge, output: Path, *, selection=None):
+def run_reference_scan(
+    tasks, judge, output: Path, *, selection=None, resume_from=None, check_resume_event=None
+):
     tasks = tuple(tasks)
     return run_evidence_cases(
         [(f"{t.public.suite}/{t.public.task_id}", t.digest, t) for t in tasks],
         lambda task: judge.evaluate(task, task.canonical_solution),
         output,
-        purpose="reference interface calibration; not model scoring",
+        purpose=REFERENCE_PURPOSE,
         selection=selection,
+        resume_from=resume_from,
+        check_resume_event=check_resume_event,
     )
+
+
+def _native_reference_prefix_check(tasks, judge, cohort, selection):
+    source = source_manifest()
+    completed = 0
+
+    def check(event):
+        nonlocal completed
+        if event["kind"] == "header":
+            if (
+                event["purpose"] != REFERENCE_PURPOSE
+                or event["source"] != source
+                or event["selection"] != selection
+                or event["tasks"] != cohort.task_digests
+            ):
+                raise ValueError("Prior evidence differs from the frozen Native reference scan")
+        elif event["kind"] == "started":
+            if completed >= len(tasks) or event["task_key"] != task_key(tasks[completed]):
+                raise ValueError("Prior Native reference tasks differ from the frozen order")
+        elif event["kind"] == "result":
+            task = tasks[completed]
+            _, manifest = judge.configuration(task)
+            if event["judge_digest"] != identity(manifest):
+                raise ValueError("Prior Native reference result differs from the frozen judge")
+            evidence = event["evidence"]
+            completion = task.canonical_solution
+            validate_judgment_result(
+                event["outcome"],
+                evidence,
+                event["judge_digest"],
+                completion=completion,
+                require_completion=True,
+            )
+            payload = native_payload(
+                task, completion, cohort.extraction, namespace_policy=cohort.namespace_policy
+            )
+            for field in ("code_sha256", "completion_digest_encoding", "extraction_method"):
+                if evidence.get(field) != payload.get(field):
+                    raise ValueError("Prior Native reference result differs from the frozen code")
+            completed += 1
+
+    return check
 
 
 def run_native_reference_scan(
@@ -48,9 +111,11 @@ def run_native_reference_scan(
     image: str,
     extraction: ExtractionPolicy,
     exception_policy: NativeExceptionPolicy = "conservative_unattributed_v1",
+    namespace_policy: NativeNamespacePolicy = "shared_globals_v1",
     task_keys: tuple[str, ...] = (),
     include_external: bool = False,
     docker: str = "docker",
+    resume_from: Path | None = None,
 ):
     """Calibrate canonical answers in a frozen native cohort, never a model score."""
     pinned = load_suite(suite, cache)
@@ -93,25 +158,41 @@ def run_native_reference_scan(
         image=image,
         extraction=extraction,
         exception_policy=exception_policy,
+        namespace_policy=namespace_policy,
         label="native reference calibration",
         excluded=excluded,
     )
     judge = NativeJudge(cohort, tasks, cache=cache, docker=docker)
-    result = run_reference_scan(
-        tasks,
-        judge,
-        output,
-        selection={
-            "track": cohort.track,
-            "cohort": cohort.model_dump(mode="json"),
-            "cohort_digest": cohort.digest,
-            "include_external": include_external,
-        },
-    )
+    selection = {
+        "track": cohort.track,
+        "cohort": cohort.model_dump(mode="json"),
+        "cohort_digest": cohort.digest,
+        "include_external": include_external,
+    }
+    output = readable_path(output.parent.resolve() / output.name)
+    busy_message = "Native reference evidence is already in use"
+    with ExitStack() as locks:
+        check = None
+        if resume_from is not None:
+            resume_from = readable_path(resume_from.resolve(strict=True))
+            if output == resume_from:
+                raise ValueError("Recovered Native reference scan requires a new evidence path")
+            locks.enter_context(reference_evidence_lock(resume_from, busy_message=busy_message))
+            check = _native_reference_prefix_check(tasks, judge, cohort, selection)
+        locks.enter_context(reference_evidence_lock(output, busy_message=busy_message))
+        result = run_reference_scan(
+            tasks,
+            judge,
+            output,
+            selection=selection,
+            resume_from=resume_from,
+            check_resume_event=check,
+        )
     return {
         **result,
         "cohort_digest": cohort.digest,
         "exception_policy": cohort.exception_policy,
+        "namespace_policy": cohort.namespace_policy,
     }
 
 

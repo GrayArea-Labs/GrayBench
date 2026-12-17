@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-08",
+  "hosted_generation_requests": 0,
+  "primary_study_setup": "https://arxiv.org/html/2510.15416v2#S7.SS1",
+  "primary_study_source": "https://arxiv.org/html/2510.15416v2#S6.T2",
+  "public_checkpoint_history": {
+    "adapter_file_sha256": "aab7b28f6cf389f6077ed03e2398c62417d526a0cdf2f3fbd31018dee1ce1efa",
+    "adapter_last_file_commit": {
+      "date": "2026-05-13T08:10:30.000Z",
+      "id": "83b737c3f928176c6432d14a93f83e88fa7ff6b3",
+      "title": "Upload qwen2.5-7b/qwen25_quantum_v1_grpo"
+    },
+    "identical_safetensor_shards": [
+      "model-00001-of-00004.safetensors",
+      "model-00002-of-00004.safetensors",
+      "model-00003-of-00004.safetensors",
+      "model-00004-of-00004.safetensors"
+    ],
+    "initial_base_revision": "d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb",
+    "pinned_adapter_revision": "9fd248f7d6afe30bce9fccbc915f8f582686b268",
+    "pinned_base_revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "published": {
+    "base_percent": 10.6,
+    "deployed_router_percent": 15.0,
+    "generation": {
+      "decoding": "greedy",
+      "enable_thinking": false,
+      "gpu": "NVIDIA L40S",
+      "inference_engine": "vLLM"
+    },
+    "n_tasks": 151,
+    "reported_metric": "strict-scorer accuracy",
+    "specialist_percent": 15.2,
+    "suite": "Qiskit-HumanEval-hard",
+    "unresolved": [
+      "strict scorer implementation",
+      "task corpus revision",
+      "original base revision",
+      "original output cap",
+      "per-task results"
+    ]
+  },
+  "schema": "graybench_adaptive_minds_paper_alignment_v1",
+  "template_qualification": {
+    "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "matched": 143,
+    "model_calls": 0,
+    "paper": "https://arxiv.org/html/2510.15416v2#S6.T2",
+    "plan_sha256": "56dafb72aaed7f9abe2614ef99aa2ebbff799232a3d081b749bc28b3027ccaae",
+    "state": "verified_template_parity",
+    "tested": 143,
+    "token_rows_sha256": "beb345da659db8ceb6976a68c722b932ab20fd29067a39dda1d4fe21693f0572",
+    "tokenizer_implementation": "Qwen2Tokenizer",
+    "verified_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  }
+}

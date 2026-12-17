@@ -1,0 +1,168 @@
+{
+  "frozen_pilot_sha256": "6c5fd82991723aee134e03b8eb5faf8f3d31ceee2befe88679a591238c88d784",
+  "normal_evidence_sha256": "fd85c09cc822f555c6e496ad560b48e73a1a5ac2e92fd2b7f1f818f0643081fb",
+  "output_token_cap_per_request": 32768,
+  "results": {
+    "astra": {
+      "bundle_manifest_sha256": "c7b907945414589f046a6c249c60e3dc1e243983f222fd88b4a9e8b395f5a0f3",
+      "chain_head": "4a5e9a39f8497ed8f14a3808dc2b6073cbe533f90ef6f8fb0a264e9766982ce3",
+      "control_receipts": {
+        "after": 12,
+        "before": 12
+      },
+      "controls": {
+        "after": "passed",
+        "before": "passed"
+      },
+      "exact_request_matches": 6,
+      "full_registration_digest": "5d5fa8f0af3ffca7f6b6674c8d58c163b6fbbdd546339bebf2c06f3e651ee48a",
+      "import_digest": "093fcbd35a33f841315124df3d178aaac21a6190695ac617de2b989e4e94993c",
+      "model": "gpt-6.2-astra",
+      "outcomes": {
+        "pass": 6
+      },
+      "pass_at_1": 1,
+      "registration_digest": "586a217b9b84753b6e3298275b0cb081b3303251b9329fe6b2513e9b1968a552",
+      "run_id": "6c4e4d885bc34d2997089ef23b38cb4e",
+      "score_status": "development_only",
+      "state": "scored",
+      "usage": {
+        "estimated_batch_usd": "0.167928",
+        "finish_reasons": {
+          "completed": 6
+        },
+        "finish_reasons_and_empty_answers": [
+          {
+            "count": 6,
+            "empty_answer": false,
+            "finish_reason": "completed"
+          }
+        ],
+        "input_tokens": 1502,
+        "output_tokens_including_reasoning": 8096
+      },
+      "failing_task_ids": [],
+      "independent_windows_replay": {
+        "exact_report_match": true,
+        "report_sha256": "04427fc9b6e4d9884bbff7df0b40cf7749ccd91fa57219e31f3983a83bef4052"
+      }
+    },
+    "carbon": {
+      "bundle_manifest_sha256": "adf0fa2c58a37af5c17788a46570b28517033858e82cc62e14af82960201729b",
+      "chain_head": "5c6fae4f0ce0d8a86d6eedf18d76c6c0df8ebb406a00a9fda4ce9a1e94125571",
+      "control_receipts": {
+        "after": 12,
+        "before": 12
+      },
+      "controls": {
+        "after": "passed",
+        "before": "passed"
+      },
+      "exact_request_matches": 6,
+      "full_registration_digest": "a3909bafe82392bd232e2b7a33481a3974a4b806b76bb85acb18664f28520e46",
+      "import_digest": "74a645450c343a0115aae1effb8178171fe2aaaeefaca8512ef322d060fdf014",
+      "model": "gemini-4-carbon",
+      "outcomes": {
+        "candidate_error": 2,
+        "pass": 4
+      },
+      "pass_at_1": 0.6666666666666666,
+      "registration_digest": "a331c5e3dacc851ce1b0f41c6244f8db8410d7cb485317cc60652b6422836fa4",
+      "run_id": "22448bbf502d4cab98e8786e9eb15259",
+      "score_status": "development_only",
+      "state": "scored",
+      "usage": {
+        "estimated_batch_usd": "0.981128",
+        "finish_reasons": {
+          "MAX_TOKENS": 2,
+          "STOP": 4
+        },
+        "finish_reasons_and_empty_answers": [
+          {
+            "count": 2,
+            "empty_answer": true,
+            "finish_reason": "MAX_TOKENS"
+          },
+          {
+            "count": 4,
+            "empty_answer": false,
+            "finish_reason": "STOP"
+          }
+        ],
+        "input_tokens": 1709,
+        "output_tokens_including_reasoning": 97771
+      },
+      "failing_task_ids": [
+        1,
+        104
+      ],
+      "independent_windows_replay": {
+        "exact_report_match": true,
+        "report_sha256": "01ccc2daad0575237852155a1866aa3cad6145fab408c37a0963d2034ff3bcba"
+      }
+    },
+    "fable": {
+      "bundle_manifest_sha256": "cacae77de5c0ddd8f961e9cd7002f1752d0041c5c18adec0c69cce7855cc54c4",
+      "chain_head": "cf9f2373b356b830b2d16e08ab6b99d1a9988354702691135470d37d6f1822af",
+      "control_receipts": {
+        "after": 12,
+        "before": 12
+      },
+      "controls": {
+        "after": "passed",
+        "before": "passed"
+      },
+      "exact_request_matches": 6,
+      "full_registration_digest": "69aaa0cb0761e23e83bbb339a23fe29c37a4622105b71a5874add15d5c0656f5",
+      "import_digest": "147a1f24c4f8350f05525874f72606ee88e0ff2d4033576564d04097bba2cf49",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "fail": 1,
+        "pass": 5
+      },
+      "pass_at_1": 0.8333333333333334,
+      "registration_digest": "a1df68bc8c430104cae1b5f6adeff717cb8922e372342d1d419e9bbeffdac877",
+      "run_id": "64f726844bb4481d88fe252a48586db1",
+      "score_status": "development_only",
+      "state": "scored",
+      "usage": {
+        "estimated_batch_usd": "0.757644",
+        "finish_reasons": {
+          "end_turn": 6
+        },
+        "finish_reasons_and_empty_answers": [
+          {
+            "count": 6,
+            "empty_answer": false,
+            "finish_reason": "end_turn"
+          }
+        ],
+        "input_tokens": 2426,
+        "output_tokens_including_reasoning": 37397
+      },
+      "failing_task_ids": [
+        104
+      ],
+      "independent_windows_replay": {
+        "exact_report_match": true,
+        "report_sha256": "330a9a9bb96a87370ccfd5a8f04a419233a9bb981076f713cebe40ddd364ef20"
+      }
+    }
+  },
+  "schema": "graybench_protected_frontier_hard_pilot_v1",
+  "source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+  "task_ids": [
+    0,
+    1,
+    2,
+    20,
+    66,
+    104
+  ],
+  "provenance": {
+    "analysis_checkout": "a1c64a23871f3e7a7f08802059b2638a914fb014",
+    "python": "3.12.14",
+    "windows_replay_provider_requests": 0
+  },
+  "estimated_total_batch_usd": "1.906700"
+}

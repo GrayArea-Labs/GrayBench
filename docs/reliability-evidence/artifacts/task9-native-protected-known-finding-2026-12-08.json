@@ -1,0 +1,86 @@
+{
+  "chain_head": "9110aeb763e0456095ae0cd5e55c1fa4bfe190bef106cb031acbef892806784e",
+  "controls": 30,
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "executed_on": "Linux",
+  "execution_log_sha256": "35c07816e652d53bf1fa378fb6d2103188a3bd8b72398fe45c66dff78e880937",
+  "matching_controls": 30,
+  "plan_sha256": "7b1fca9d487ce92ef33e2809ebed9838fcfae320c6e2171df529a0deb9d2368f",
+  "private_supplement": {
+    "bytes": 229652,
+    "file": "GrayBench-private-Task9-cross-track-review.zip",
+    "manifest_sha256": "27153da668ebd563405bf0e07defcbaf9b5fc65023f60afb5beed3c7d9fcc4c0",
+    "sha256": "ad45d52fe05120fc80fde38a30d09e9d3bdd2fa38e94b5a5f1be07e9b05e693d"
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "required_private_review_archive_sha256": "d4847f5757aa0ecce5fcec8a376cc14ba44d83808be58ca8a5ece94a2381aa4d",
+  "review": {
+    "independent_approvals": 0,
+    "isolated_control_log_sha256": "375db42848cd86ec5537ca7635b30e34b51f007b3c0e4619c263f01d500ad1e2",
+    "isolated_controls": 6,
+    "known_finding_links": 2,
+    "requirement_links": 4,
+    "requirements_sha256": "c2c4a98000b62654e14e93c5b0fe245a95c2bb31a3ac6b6fbcb39518b742c5b9",
+    "target_digest": "36edcf4c54e1494e6c78f28cedec2a8863685ba3b8da2512fc60bba3a885aa65",
+    "unsigned_notes_sha256": "dcfb13073cbb2c44c672df4aa14490dc448c134d279534d5bbaa2ecad07ac3ee"
+  },
+  "schema": "graybench_task9_cross_track_and_review_receipt_v1",
+  "scope": "Authored Task 9 controls with identical completion bytes across all three judge conditions.",
+  "track_results": {
+    "native-separate": {
+      "hard": {
+        "manual-alternative": "pass",
+        "no-entanglement": "pass",
+        "rx-only-one-barrier": "pass",
+        "rx-only-two-barriers": "pass",
+        "sdk-reference": "pass"
+      },
+      "normal": {
+        "manual-alternative": "pass",
+        "no-entanglement": "pass",
+        "rx-only-one-barrier": "pass",
+        "rx-only-two-barriers": "pass",
+        "sdk-reference": "pass"
+      }
+    },
+    "native-shared": {
+      "hard": {
+        "manual-alternative": "pass",
+        "no-entanglement": "pass",
+        "rx-only-one-barrier": "pass",
+        "rx-only-two-barriers": "pass",
+        "sdk-reference": "pass"
+      },
+      "normal": {
+        "manual-alternative": "pass",
+        "no-entanglement": "pass",
+        "rx-only-one-barrier": "pass",
+        "rx-only-two-barriers": "pass",
+        "sdk-reference": "pass"
+      }
+    },
+    "protected": {
+      "hard": {
+        "manual-alternative": "pass",
+        "no-entanglement": "fail",
+        "rx-only-one-barrier": "fail",
+        "rx-only-two-barriers": "fail",
+        "sdk-reference": "pass"
+      },
+      "normal": {
+        "manual-alternative": "pass",
+        "no-entanglement": "fail",
+        "rx-only-one-barrier": "fail",
+        "rx-only-two-barriers": "fail",
+        "sdk-reference": "pass"
+      }
+    }
+  },
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "windows_linux_replay_sha256": "91ef4df60674faf238bb9298b52e10868709741f84c426192c512edf73ed7673"
+}

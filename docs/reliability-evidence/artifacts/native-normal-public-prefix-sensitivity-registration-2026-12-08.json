@@ -1,0 +1,28 @@
+{
+  "archive_manifests": {
+    "astra": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+    "fable": "460e078e9a84bc4d0f48c8a2ddb0480fe9139691529bcb93f400dc9091254a0e"
+  },
+  "candidate_answers": 286,
+  "changed_field": "execution of the original public prompt preamble",
+  "control_judgments": 4,
+  "date": "2026-12-08",
+  "engine_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "experiment_script_sha256": "6052718536b00b48954c5375ff5c9699539696fb4bb6767747a226d3a82d5747",
+  "fixed": [
+    "saved model response",
+    "extracted code",
+    "entry point",
+    "pinned Native checker",
+    "Qiskit evaluator image"
+  ],
+  "model_provider_requests": 0,
+  "plan_sha256": "506a6188aa4af54780f4e9a17e68511084c9890bbdb8373faf21449e61462c17",
+  "planned_candidate_judgments": 572,
+  "publication_eligible": false,
+  "schema": "graybench_native_normal_public_prefix_sensitivity_registration_v1",
+  "selection_domain": "graybench-native-normal-public-prefix-comparison-v1",
+  "selection_order_sha256": "907e8a14b05e65e1a7044bff96bc36ba69c73d90eecc75fe59d27a95ad0c5641",
+  "tasks_per_model": 143
+}

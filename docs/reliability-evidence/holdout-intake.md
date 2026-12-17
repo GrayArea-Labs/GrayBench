@@ -379,3 +379,27 @@ replay of the query-bound manifest with the query omitted. The
 receipt-only workflow also replayed a separate synthetic manifest.
 The four answer requests went to a local fixture endpoint.
 [Query-bound fixture receipt](artifacts/holdout-query-release-fixture-2026-12-03.json)
+
+The current engine repeated the full workflow on the existing synthetic
+Normal and Hard pair. Linux ran six Protected controls in the pinned image
+and reproduced the expected four passes and two failures. One disposable
+approval left the fixture pending. Two advanced it to campaign creation.
+The resumed comparison received exactly four authored fixture answers.
+The recording loopback endpoint checked each request against the expected
+public prompt and settings. The paired differences were +100 percentage
+points for Normal, −100 for Hard, and zero with the pair kept together.
+
+Windows verified the controls and replayed both archived ledgers, the
+original timestamp query, and the disposable release signature offline.
+Both platforms reproduced the same manifest digest. Linux rejected a query
+with a different nonce and replay without the original query. The rehearsal
+used zero hosted model calls and left publication eligibility false. Its
+tasks, answers, reviewer keys and timestamp authority were synthetic.
+[Current engine rehearsal receipt](artifacts/holdout-query-release-1d73640-2026-12-08.json)
+
+When restricting a Windows verification subprocess's environment, preserve
+`PROGRAMDATA` for the Windows-supplied OpenSSH verifier. On the tested
+OpenSSH for Windows 9.5p2, its timed `ssh-keygen -Y verify -O verify-time=…`
+failed when that variable was omitted. Restoring the variable verified the
+same signed statement and release archive. Git for Windows OpenSSH 10.3p1
+also replayed the archive successfully.

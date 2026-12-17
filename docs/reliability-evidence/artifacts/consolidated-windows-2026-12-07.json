@@ -1,0 +1,67 @@
+{
+  "checkout": "dd35cbefd5989e13cf8103c267ffc35eab4f6212",
+  "engine_source_digest": "2ba49c27252e01cdf82353b146a6173ff6ae8314a9009edbae5af73f3f6c8695",
+  "failed": 0,
+  "files": [
+    "tests/test_batch_anthropic.py",
+    "tests/test_batch_campaign.py",
+    "tests/test_batch_cli.py",
+    "tests/test_batch_journal.py",
+    "tests/test_batch_metadata.py",
+    "tests/test_batch_openai_input.py",
+    "tests/test_batch_pair.py",
+    "tests/test_batch_plan.py",
+    "tests/test_batch_poll.py",
+    "tests/test_batch_recovery.py",
+    "tests/test_batch_results.py",
+    "tests/test_batch_submission.py",
+    "tests/test_native_campaign.py",
+    "tests/test_extraction.py",
+    "tests/test_extraction_v4.py",
+    "tests/test_providers.py",
+    "tests/test_provider_capabilities.py",
+    "tests/test_comparison.py",
+    "tests/test_protected_return_required.py",
+    "tests/test_saved_answer_judging.py"
+  ],
+  "git_engine_tree": "df9aee4c4f53aee50d904f1554ddddff26408dcd",
+  "junit_sha256": "ee1ed19903cd5cd61cafc25fb1e0cd1f34517be4a41b2e5517ca68b0d41dea48",
+  "log_sha256": "3af7e5bd204f0731f8902f126ddb1bdd2857fac61c3250a45a77c3b9eebf7e86",
+  "new_provider_requests": 0,
+  "passed": 404,
+  "python": "Python 3.12.14",
+  "schema": "graybench_consolidated_windows_compatibility_v1",
+  "skip_reasons": [
+    {
+      "count": 1,
+      "reason": "Historical Chat Completions claims can use legacy file evidence",
+      "type": "pytest.skip"
+    },
+    {
+      "count": 1,
+      "reason": "Local filesystem does not support a test symlink: OSError",
+      "type": "pytest.skip"
+    },
+    {
+      "count": 24,
+      "reason": "Pinned evaluator image and dataset required",
+      "type": "pytest.skip"
+    },
+    {
+      "count": 66,
+      "reason": "Pinned image and dataset required",
+      "type": "pytest.skip"
+    },
+    {
+      "count": 2,
+      "reason": "Pinned source cache and Docker image required",
+      "type": "pytest.skip"
+    },
+    {
+      "count": 2,
+      "reason": "Requires the pinned native image and cached parquet",
+      "type": "pytest.skip"
+    }
+  ],
+  "skipped": 96
+}

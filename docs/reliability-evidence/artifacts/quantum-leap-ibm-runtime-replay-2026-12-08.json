@@ -1,0 +1,173 @@
+{
+  "case_transition_details": {
+    "affected_task_reference": {
+      "pass -> candidate_error (candidate/ModuleNotFoundError)": 11,
+      "pass -> fail (test/ModuleNotFoundError)": 2
+    },
+    "concordant_control": {
+      "fail -> fail (test/AssertionError)": 3,
+      "fail -> fail (test/QiskitError)": 1,
+      "pass -> pass (test/None)": 4
+    },
+    "fake_backend_import_failure": {
+      "pass -> candidate_error (candidate/ImportError)": 5
+    },
+    "ibm_runtime_missing": {
+      "pass -> candidate_error (candidate/ModuleNotFoundError)": 21,
+      "pass -> fail (test/ModuleNotFoundError)": 17
+    }
+  },
+  "date": "2026-12-08",
+  "executed_platform": "Linux",
+  "fake_backend_import_attribution": [
+    {
+      "case": "hard/qiskitHumanEval/19/0",
+      "masked_worker_result": {
+        "completed": true,
+        "detail": "cannot import name 'FakeTorontoV2' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+        "exception_type": "ImportError",
+        "phase": "candidate",
+        "status": "candidate_error"
+      },
+      "masked_worker_result_sha256": "4952a96bb5d7e2a12784069073951704fc283da3eefcb37ca0acf5c5743c0d41",
+      "module": "qiskit.providers.fake_provider",
+      "published_log_sha256": "602c07eb910c2e482b51dcc867c15cc806f3e7df8f466573d404898c2b48c59e",
+      "symbol": "FakeTorontoV2"
+    },
+    {
+      "case": "hard/qiskitHumanEval/19/1",
+      "masked_worker_result": {
+        "completed": true,
+        "detail": "cannot import name 'FakeTorontoV2' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+        "exception_type": "ImportError",
+        "phase": "candidate",
+        "status": "candidate_error"
+      },
+      "masked_worker_result_sha256": "4952a96bb5d7e2a12784069073951704fc283da3eefcb37ca0acf5c5743c0d41",
+      "module": "qiskit.providers.fake_provider",
+      "published_log_sha256": "602c07eb910c2e482b51dcc867c15cc806f3e7df8f466573d404898c2b48c59e",
+      "symbol": "FakeTorontoV2"
+    },
+    {
+      "case": "hard/qiskitHumanEval/22/1",
+      "masked_worker_result": {
+        "completed": true,
+        "detail": "cannot import name 'FakeAuckland' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+        "exception_type": "ImportError",
+        "phase": "candidate",
+        "status": "candidate_error"
+      },
+      "masked_worker_result_sha256": "d57e4c05e7cd7d61b845796daf46cff09ac847bf010e380ac68615c84563b360",
+      "module": "qiskit.providers.fake_provider",
+      "published_log_sha256": "d466ab5d041ff3b61d3c060db67e53aa4f28295fdb61fde39c87ad27ec8e246d",
+      "symbol": "FakeAuckland"
+    },
+    {
+      "case": "hard/qiskitHumanEval/22/4",
+      "masked_worker_result": {
+        "completed": true,
+        "detail": "cannot import name 'FakeAuckland' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+        "exception_type": "ImportError",
+        "phase": "candidate",
+        "status": "candidate_error"
+      },
+      "masked_worker_result_sha256": "d57e4c05e7cd7d61b845796daf46cff09ac847bf010e380ac68615c84563b360",
+      "module": "qiskit.providers.fake_provider",
+      "published_log_sha256": "d466ab5d041ff3b61d3c060db67e53aa4f28295fdb61fde39c87ad27ec8e246d",
+      "symbol": "FakeAuckland"
+    },
+    {
+      "case": "hard/qiskitHumanEval/102/4",
+      "masked_worker_result": {
+        "completed": true,
+        "detail": "cannot import name 'FakeKyoto' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+        "exception_type": "ImportError",
+        "phase": "candidate",
+        "status": "candidate_error"
+      },
+      "masked_worker_result_sha256": "902a559b5e89287eac94ecad089202cbcf5a26706deca675f5778ea9cd1878f2",
+      "module": "qiskit.providers.fake_provider",
+      "published_log_sha256": "0c4c3b5dce1b100a2dd1fd24a2f9e8e664c7ef836b55f17a80479b1bf9c2148d",
+      "symbol": "FakeKyoto"
+    }
+  ],
+  "fake_backend_published_symbol_and_module_matches": 5,
+  "fake_backend_worker_repeat_matches": 5,
+  "groups": {
+    "affected_task_reference": {
+      "cases": 13,
+      "masked_ibm_import_error": 13,
+      "masked_pass": 0,
+      "original_matches_prior": 0,
+      "original_pass": 13
+    },
+    "concordant_control": {
+      "cases": 8,
+      "masked_ibm_import_error": 0,
+      "masked_pass": 4,
+      "matched_published_task": 8,
+      "matched_published_task_and_masked_ibm_error": 0,
+      "original_matches_prior": 8,
+      "original_pass": 4
+    },
+    "fake_backend_import_failure": {
+      "cases": 5,
+      "masked_ibm_import_error": 0,
+      "masked_pass": 0,
+      "matched_published_task": 4,
+      "matched_published_task_and_masked_ibm_error": 0,
+      "original_matches_prior": 5,
+      "original_pass": 5
+    },
+    "ibm_runtime_missing": {
+      "cases": 38,
+      "masked_ibm_import_error": 38,
+      "masked_pass": 0,
+      "matched_published_task": 35,
+      "matched_published_task_and_masked_ibm_error": 35,
+      "original_matches_prior": 38,
+      "original_pass": 38
+    }
+  },
+  "images": {
+    "base_layers_unchanged": true,
+    "distribution_versions_unchanged": true,
+    "dockerfile_sha256": "369001293b12e4945c7238cdabe5926a8c4abc4bd9e26b52e4b3a46423e87eb4",
+    "masked_image": "sha256:168c85de56a728c1e91f781e23c3f95a12b84511ce4f0932870ade0323335f96",
+    "masked_imports": {
+      "numpy": true,
+      "qiskit": true,
+      "qiskit_aer": true,
+      "qiskit_ibm_runtime": false,
+      "qiskit_qasm3_import": true,
+      "scipy": true
+    },
+    "original_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "original_imports": {
+      "numpy": true,
+      "qiskit": true,
+      "qiskit_aer": true,
+      "qiskit_ibm_runtime": true,
+      "qiskit_qasm3_import": true,
+      "scipy": true
+    },
+    "runtime_config_unchanged": true,
+    "version_inventory_sha256": "8bb7daa24996e140b72596da3b9c9c91be73e305b6c276685b2550a8267cbad1",
+    "versions": {
+      "qiskit": "2.4.2",
+      "qiskit-aer": "0.17.0",
+      "qiskit-ibm-runtime": "0.45.0",
+      "qiskit-qasm3-import": "0.5.0"
+    }
+  },
+  "judgments": 128,
+  "modified_payload_rejected": true,
+  "plan_sha256": "3940a05ef889baa29e396623caf6d3c66241dae4316c399017ab2cc48ed8be2f",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_quantum_leap_ibm_runtime_replay_v1",
+  "verdicts_sha256": "e71b6de58d5359c30c09aca4559baf51be1ba7f24efce5d41281cd58913e0f37",
+  "verified_platform": "Windows",
+  "windows_rebuilt_plan": true,
+  "windows_verified_all_judgments": true
+}

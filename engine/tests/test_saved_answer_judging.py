@@ -583,11 +583,13 @@ def test_external_export_replay_without_provider_ledger(saved_run, monkeypatch, 
         "format": "graybench-external-answer-export-v1",
         "source": "Example external harness export",
         "model_label": "unobserved/local-model",
-        "tasks": [{
-            "task_key": f"{suite}/{task.public.task_id}",
-            "task_prompt": task.public.prompt,
-            "completions": [task.canonical_solution, ""],
-        }],
+        "tasks": [
+            {
+                "task_key": f"{suite}/{task.public.task_id}",
+                "task_prompt": task.public.prompt,
+                "completions": [task.canonical_solution, ""],
+            }
+        ],
     }
     original = canonical(export)
     export_path.write_bytes(original)
@@ -643,8 +645,14 @@ def test_external_export_checks_exact_prompt_and_complete_roster(saved_run, monk
     export_path.write_bytes(canonical(export))
     plan = invoke("external-answer-plan", export_path, setup_path, cache, plan_path)
     report = invoke(
-        "external-answer-run", export_path, plan_path, setup_path, cache, evidence,
-        "--plan-digest", plan["plan_digest"],
+        "external-answer-run",
+        export_path,
+        plan_path,
+        setup_path,
+        cache,
+        evidence,
+        "--plan-digest",
+        plan["plan_digest"],
     )
     assert calls == [task.canonical_solution]
     assert report["returned_samples"] == 1

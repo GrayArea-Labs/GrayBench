@@ -1,0 +1,76 @@
+{
+  "byte_verified_file_count": 12,
+  "candidate_executions": 0,
+  "current_source_control_qualification": "pending",
+  "engine_commit": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "format": "graybench_current_unsigned_bb84_review_target_v1",
+  "identical_verification_sha256": "319c3dc6daeeddaea019d75c0d1512dee3e36d4700fdd5d31aa3a7eb20196e22",
+  "independent_reviews": 0,
+  "packet_summary": {
+    "bound_current_source_controls": 0,
+    "coverage_sha256": "06b71d9bed29098f557e3103097bd390af674261694e8c48809d77d2ed2c6200",
+    "historical_controls": 82,
+    "manifest_sha256": "d167d77db6f2b7848164a25de01ff686e0d655ca43346c3315045348a026fb2a",
+    "population": {
+      "excluded_external_service": 16,
+      "pending_independent_review": 286
+    },
+    "private_calls": 3840,
+    "private_cases_sha256": "80e0921073b76f592b02a48c3e6fec9275e1b0774a6dd0caacd9ed960c636fa2",
+    "publication_eligible": false,
+    "recipe_cards": 262,
+    "recipe_oracles_schema_version": "3",
+    "recipe_oracles_sha256": "6e00b75086ae06bf18c04bd51f68c32b76cae60f207de0fbc214db64bb0adbf0",
+    "source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "target_sha256": "a3612e7576b118370e8cc321587c9e0a309f3bd183bd26418f4641b095b4da90",
+    "value_cards": 24
+  },
+  "plans": {
+    "hard": {
+      "request_count": 143,
+      "setup_digest": "be8a06993934a6be57d8292c50c5ded008272dff773c01abf34717fcb05a699d"
+    },
+    "normal": {
+      "request_count": 143,
+      "setup_digest": "d32914e01a3689abbaa9c7e4024a4756501e7b8162c1d711a7da9999d8320a05"
+    }
+  },
+  "private_archive_member_count": 15,
+  "private_archive_sha256": "b83e0a3910d4e89b8c2a962146d408052ed2d18d291d9e8b1f1ba2b00fbbf60a",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "review_packet_files": {
+    "GrayBench-v3-task0-1-upstream-oracle-review-verified.jsonl": "1b9e9018bfaca653b6d4d6543b7b122c8f01b3d31de38e1ae29404dad9477b9d",
+    "GrayBench-v3-task0-strengthened-review-verified.jsonl": "f5cfb17f216b65e0626e67985b52bbf8694abb419fe47c1c6616ec2231f3db3b",
+    "audit.json": "9a79d71cc843e700adda43abd6abc2c17fa2ee7fefee0c6a480ebd1603b2d8f3",
+    "coverage.json": "06b71d9bed29098f557e3103097bd390af674261694e8c48809d77d2ed2c6200",
+    "inventory.json": "beb860866f4f27b6fbcd8fcbf125c373995c24da5924c8da1907ee37cfc4f22a",
+    "manifest.json": "d167d77db6f2b7848164a25de01ff686e0d655ca43346c3315045348a026fb2a",
+    "private-cases.json": "80e0921073b76f592b02a48c3e6fec9275e1b0774a6dd0caacd9ed960c636fa2",
+    "private-recipe-oracles.json": "6e00b75086ae06bf18c04bd51f68c32b76cae60f207de0fbc214db64bb0adbf0",
+    "protected-current-source.jsonl": "c0340de484f8430d94a74476f328ccff7ebf005b3ff4b5c9ab2ef936e2e622b7",
+    "protected-task139-current.jsonl": "2324511dc885a4f2ee0d76228ae5da0d732fe6c548b1d1ae06b643d35ca5bc5f",
+    "report.json": "b22b2a304c8f4fff3a48edc34fbfa512923def31943cf312a077950045d9d610",
+    "review-target.json": "a3612e7576b118370e8cc321587c9e0a309f3bd183bd26418f4641b095b4da90"
+  },
+  "review_tools_archive_sha256": "2facd03eb25b04d122859a893c8666dfefad4ccfc568a0cdc49cdf1caf687cfe",
+  "task62": {
+    "hard/qiskitHumanEval/62": {
+      "bound_case_count": 1364,
+      "judge_sha256": "54d829634eccdd094cf96c3a0ae7bce3bfcaeb911fe975cb69ef189d9de1e368",
+      "limit": 3145728,
+      "public_contract_sha256": "ef623e275c23c0beacc43bd4e21093ab8375a3bf0521ef80c408dc3b91445a3a"
+    },
+    "normal/qiskitHumanEval/62": {
+      "bound_case_count": 1364,
+      "judge_sha256": "62540d997bee14d157ea9385729b6450518b0b2524ccc3efb1faed789683c210",
+      "limit": 3145728,
+      "public_contract_sha256": "5132cede68a4328f95ab7727ee6278d75f4a885a5f78b1fb078363ead6383b73"
+    }
+  },
+  "verification_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

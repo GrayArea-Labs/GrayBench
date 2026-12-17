@@ -1,0 +1,77 @@
+{
+  "schema": "graybench_qwen_protected_requalification_v1",
+  "integrated_sources": {
+    "review/verified-graybench-20261203-v2": "66594dad540d5c0ef10471e3e40bfed35dbd4d71",
+    "fix/protected-task1-required-return": "312320e557cab4893424a118cb60365ebfc9bac7",
+    "fix/protected-task114-return-type": "0225c3fca468626a6aae11720e6afe5c24bf87bc"
+  },
+  "tested_engine_tree": "df9aee4c4f53aee50d904f1554ddddff26408dcd",
+  "tested_local_commit": "253e962025914e097e27e86393c293ea9a6246b7",
+  "conditions_changed": [
+    "hard/qiskitHumanEval/1",
+    "hard/qiskitHumanEval/114",
+    "normal/qiskitHumanEval/1",
+    "normal/qiskitHumanEval/114"
+  ],
+  "model": "Qwen2.5-Coder-14B-Qiskit Q4_K_M",
+  "model_weights_sha256": "c301051c97092b4fcfa957fa0a93805f25f36577b9cf22f003c6b3fd400e1b86",
+  "ollama_version": "0.40.19",
+  "template_sha256": "5b82588146d98a2be5cd10b7f6fa1c24b432af3619920c5e42fa5bcc67573355",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "pilot_ids": [
+    0,
+    1,
+    2,
+    20,
+    66,
+    104,
+    114
+  ],
+  "hosted_requests": 0,
+  "reference_controls_per_phase_per_suite": 14,
+  "replay_platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "results": [
+    {
+      "suite": "normal",
+      "returned": 7,
+      "passes": 1,
+      "pass_at_1": 0.14285714285714285,
+      "counts": {
+        "candidate_error": 3,
+        "fail": 3,
+        "pass": 1
+      },
+      "corrected_task_verdicts": {
+        "normal/qiskitHumanEval/1": "fail",
+        "normal/qiskitHumanEval/114": "fail"
+      },
+      "bundle_manifest_sha256": "e542a89b8eaaf41ccf0dfe127e0add142a405526781f4f020b552dce1c0ff5b2",
+      "setup_sha256": "207aeed4406299c24710c9a82cba6a09e024d2c48ce1688715b3d30e5061817e",
+      "controls_sha256": "04998cd1549e37e4a6a3a3057318cfe18d8234a077dcf0264c0118bf8229f6a1",
+      "ledger_chain_head": "9c8299ed70692f0fb63d107e598a14c7aee069d28ae7053f2875eaf2a7efb162"
+    },
+    {
+      "suite": "hard",
+      "returned": 7,
+      "passes": 1,
+      "pass_at_1": 0.14285714285714285,
+      "counts": {
+        "candidate_error": 5,
+        "fail": 1,
+        "pass": 1
+      },
+      "corrected_task_verdicts": {
+        "hard/qiskitHumanEval/1": "candidate_error",
+        "hard/qiskitHumanEval/114": "candidate_error"
+      },
+      "bundle_manifest_sha256": "5fac66f4d81e3df663633fc9251ad41f6c3c94c6bd28c938099467b4177ce39c",
+      "setup_sha256": "52ec8d693a5362b02b3271ae58d0a1bbf5418b4e3353797706608128c939477c",
+      "controls_sha256": "add529688aee39606394f364570be7a1ca3ba099274621d437a28d93076249d2",
+      "ledger_chain_head": "d9e8f1b2c2c5de757832c5132d08ea1d3ff8cd2336ce32aaa50402dc7f1f1f25"
+    }
+  ],
+  "publication_eligible": false
+}

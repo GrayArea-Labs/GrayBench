@@ -1,0 +1,38 @@
+{
+  "changed_file_sha256": {
+    "engine/examples/qhe-protected-development-conditions.json": "e579b147952da76a733a3d16605ddb83d414f0f33dc84d340d25304d95975923",
+    "engine/src/graybench/mixed_task_conditions.py": "d0401a3aa506b0e2463ea0da9042a70aa703311501cd73e186793c05d789e13a",
+    "engine/tests/test_protected_return_required.py": "913f5a57ab52261852e92d6653034b7910682a788534f6ed601556ce76b7491a"
+  },
+  "git_engine_tree": "98a669eab4adf1929a6aa1ce999dc33d64e7ae4b",
+  "linux": {
+    "completion_sha256": "69837acc492de5fb196228481ff201250e694df1980f5a16764cfafff39eb00f",
+    "engine_source_digest": "7d7d0b2505fa977ac81eea8cdef92d5e7241724d6539f55970802b686614229f",
+    "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "extracted_code_sha256": "b37b295a6234e4f624f71b6e03b09ae422e662c41650a547949fdc636f78f7fc",
+    "linux_junit_sha256": "54f44b0dfd7a98515ad0e2e7f5f5846570bfbb9ef7912e9ad66c631ad10a6081",
+    "linux_log_sha256": "e585f47ebec3ad376b90906e23bdac9e3043a1d04bb3fc07d994f68d0a78fb0c",
+    "linux_tests": "7 passed, 131 deselected in 12.68s",
+    "new_judge_digest": "08b4098f387aacf1f74bf90bb28be04bc65cc13befbd6b7a3b90d1473c908229",
+    "new_model_requests": 0,
+    "old_judge_digest": "1d9a7684afa8416534fd420223cc7af436463c82513d2d11d1b25c3bccc4528d",
+    "old_outcome": "unsupported",
+    "original_judgment_digest": "ab5d53c7dbf3c8773e13a34dd0ab88ea9a2048ab1b484f8c797acc5760535fb9",
+    "prompt_digest": "ab39b664928b67329e5b19063bcbfbeb5f0653afad9e3ece01c8954650661b4f",
+    "revised_outcome": "candidate_error",
+    "state": "verified",
+    "test_selection": "128 or mixed_return_policy_refuses_unreviewed"
+  },
+  "original_campaign": "The original Normal ledger retains its first 33 answers and its unsupported outcome for Task 128. It has no complete suite score.",
+  "parent_revision": "43da15572e86ce6447590569fc223bf8cd935c53",
+  "replay_comparison": "Same public prompt, saved completion and extracted code under both compared judges.",
+  "schema": "graybench_protected_task128_required_return_v1",
+  "scope": "Protected Normal and Hard Task 128. The oracle requires the candidate call to return a circuit and cannot continue when it raises an exception.",
+  "windows": {
+    "case_selection": "128 or mixed_return_policy_refuses_unreviewed",
+    "green_log_sha256": "a4bdba7434ff3d895244c86d575e608a8fa5771f378cc339852a22600f795857",
+    "pytest_exit": 0,
+    "red_log_sha256": "4bcc6c35df912497ab99d9cbb0ba9539228b271e89e76408eaef895aeada4051",
+    "summary": "5 passed, 2 skipped, 131 deselected in 2.92s"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "graybench_protected_hard_reference_hold_and_recovery_v1",
+  "independent_hard_reference": {
+    "case_outcomes": {
+      "fail": 143,
+      "infrastructure_error": 1,
+      "pass": 142
+    },
+    "control_plan_digest": "0b53909265e19e82f20142f6546223930ae40077d0b74a79a646041a072c2bc2",
+    "control_report_digest": "2d9e5c785d009b3bb018fd06b44fb33ab11aae11f7a7349a10609b4816640f70",
+    "controls_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+    "engine_commit": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+    "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "execution_platform": "Linux",
+    "expected_control_count": 286,
+    "expected_match_count": 285,
+    "judge_map_digest": "2d28264b1f7673377e4f0468bff1531df479c9d409781ba210fd65fd0e7c46d7",
+    "linux_receipt_sha256": "e924d82bd3063b5183bdd3e5422a211ccf58620c872a29308e12083f9aec25f7",
+    "opening_ledger_chain_head": "f2f739aba7831a1c3a49fde8607ca964da0a2267d51aa11119a265c86cb70cbf",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "sandbox_image_sha256": "0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "schema": "graybench_protected_frozen_reference_qualification_v1",
+    "sealed_reference_ledger_sha256": "39dc48d52273d27a330fd131ea5de335269b055e6634547cc15b6a8b547b4273",
+    "setup_digest": "be8a06993934a6be57d8292c50c5ded008272dff773c01abf34717fcb05a699d",
+    "state": "failed",
+    "suite": "hard",
+    "task_count": 143,
+    "terminal_ledger_chain_head": "fd21a8193e69401f61ddb023aaa9e5762f1b89d0b884c1e542b3647204518e34",
+    "verification_candidate_executions": 0,
+    "verification_platform": "Windows"
+  },
+  "failed_control": {
+    "task_key": "hard/qiskitHumanEval/62",
+    "expected": "pass",
+    "recorded": "infrastructure_error",
+    "completed_case_receipts": 1097,
+    "blocked_case_index": 1098,
+    "total_planned_cases": 1364,
+    "output_limit_bytes": 3145728,
+    "total_captured_bytes": 657294,
+    "case_capture_reason": "worker_capture_incomplete",
+    "worker_cleanup": "unverified",
+    "worker_started": false,
+    "payload_writer_started": false,
+    "client_killed_by_host": true
+  },
+  "recovery_registration": {
+    "controls_and_judge_plan_match": true,
+    "held_reference_report_digest": "2d9e5c785d009b3bb018fd06b44fb33ab11aae11f7a7349a10609b4816640f70",
+    "opening_chain_head": "05bba940c1368c84898c3077e6a260396e341a3e1c52ba12bd63794516905535",
+    "opening_plan_digest": "0b53909265e19e82f20142f6546223930ae40077d0b74a79a646041a072c2bc2",
+    "pending_local_jobs": 5,
+    "planned_reference_controls": 286,
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "ready_sha256": "f7172f410d3ad27bfd5a0787bf3b370b60a1668294e01448beb4088bbb0bb514",
+    "run_id": "3bbc840800d440e6976bebec078b62fb",
+    "worker_sha256": "1e1df38509097d16b8d522222040aee0d607ed9f5c0b70d517f4d64ef13c38ba",
+    "independent_windows_verification_queued": true
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "affected_test_verification": {
+    "Linux": {
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "junit_sha256": "399e07285a3b14acc2272ffe6485b3bda5ef23dd07d2fc5b8ff50c96178ee8bb",
+      "log_sha256": "024aaed6294a7b585bbf1a45428f32fb89096778076f8c2edd06d6f336876ee9",
+      "skipped": 0,
+      "source": {
+        "engine_source_digest": "a3366affed280f2229a37862a264194070e09860a2ced846544f7159194bc835",
+        "expected_source_digest": "a3366affed280f2229a37862a264194070e09860a2ced846544f7159194bc835",
+        "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+        "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+        "patch_sha256": "b08be6dc85b8ed38f17b87e42107cc2501756716466532222151ce18ecb40e28",
+        "prior_engine_tree": "df9aee4c4f53aee50d904f1554ddddff26408dcd",
+        "python": "Python 3.12.14",
+        "tests": [
+          "tests/test_comparison.py",
+          "tests/test_comparison_timestamp.py",
+          "tests/test_extraction.py",
+          "tests/test_holdout_release.py",
+          "tests/test_ledger_bundle.py",
+          "tests/test_native_cohort.py",
+          "tests/test_prompt_study.py",
+          "tests/test_protected_task140.py",
+          "tests/test_provider_capabilities.py",
+          "tests/test_providers.py",
+          "tests/test_recipe_review_packet.py",
+          "tests/test_rejudge_v2_pilot.py",
+          "tests/test_saved_answer_judging.py",
+          "tests/test_protected_value_runner.py",
+          "tests/test_protected_value_extraction.py"
+        ]
+      },
+      "tests": 302
+    },
+    "Windows": {
+      "engine_source_digest": "a3366affed280f2229a37862a264194070e09860a2ced846544f7159194bc835",
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "inputs": {
+        "patch_sha256": "b08be6dc85b8ed38f17b87e42107cc2501756716466532222151ce18ecb40e28",
+        "tests": [
+          "tests/test_comparison.py",
+          "tests/test_comparison_timestamp.py",
+          "tests/test_extraction.py",
+          "tests/test_holdout_release.py",
+          "tests/test_ledger_bundle.py",
+          "tests/test_native_cohort.py",
+          "tests/test_prompt_study.py",
+          "tests/test_protected_task140.py",
+          "tests/test_provider_capabilities.py",
+          "tests/test_providers.py",
+          "tests/test_recipe_review_packet.py",
+          "tests/test_rejudge_v2_pilot.py",
+          "tests/test_saved_answer_judging.py"
+        ]
+      },
+      "junit_sha256": "d39e7574c6e57ac2b003df6120788d760b1ac6664dbbf03533d4c0fcc6fed565",
+      "log_sha256": "212616ee8a86db5dfc06179aa56962bd2e8e88ce831252c8dcff15e957080e7f",
+      "skipped": 6,
+      "tests": 283
+    }
+  },
+  "base_lint_violations": 6,
+  "engine_source_digest": "a3366affed280f2229a37862a264194070e09860a2ced846544f7159194bc835",
+  "git_engine_tree": "592e1bd51e7d147b58e68b99a4020f6942beaad9",
+  "parent_revision": "fec77341e5d490516a8fa917a2c4133288568d73",
+  "patch_sha256": "b08be6dc85b8ed38f17b87e42107cc2501756716466532222151ce18ecb40e28",
+  "previous_engine_tree": "df9aee4c4f53aee50d904f1554ddddff26408dcd",
+  "python_implementation_ast_identity": "unchanged in all four changed runtime modules",
+  "review_lint_violations": 8,
+  "ruff_check_exit": 0,
+  "ruff_format_exit": 0,
+  "schema": "graybench_consolidated_lint_qualification_v1",
+  "test_import_verification": "unchanged non-import AST and import symbol multisets"
+}

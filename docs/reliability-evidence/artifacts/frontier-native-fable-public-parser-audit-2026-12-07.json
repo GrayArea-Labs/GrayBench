@@ -1,0 +1,67 @@
+{
+  "answers": 143,
+  "author_checkout": "2db111f9f1f6d5a3d24cf8c5a45f8bdfe3e2a5f1",
+  "existing_judgments_reused": [
+    {
+      "block_sha256_with_final_lf": "90310612c77ad8f76bf807dfa1aebc80317cfbee3701af763d26678ee0548082",
+      "fence_position": 1,
+      "published_selected_code_sha256": "7d9add8d28389176e259d1a1e1c95b4adac4b5faecd6a3d7d896546fb236df60",
+      "response_sha256": "95a39557ec28b70c12fde711746c87b171d309b8106c3863468ed195521a2f3a",
+      "saved_block_judgment_sha256": "a33d8a4bee4d7a9baaca6d8c2a881910e5a985ac90dddaf172f5876ce438b059",
+      "saved_block_outcome": "pass",
+      "task": "hard/qiskitHumanEval/2"
+    },
+    {
+      "block_sha256_with_final_lf": "19d87aa7f4398f67180009d6b26973df1fd15b371643efd5e7dfd0e3bf508aa4",
+      "fence_position": 1,
+      "published_selected_code_sha256": "93539a5c5ed96a70134a5fb3fa5d6d1a5768eb178112aa128acc9d2bec3df585",
+      "response_sha256": "b4e4d495f0cd7c90cf9de6dc04247a9b8e6353bbcfe3f7d52908094d8065352e",
+      "saved_block_judgment_sha256": "9dd935354ceafe2c741d912da34090a28c22b379aefcc1610fe4c927b3869cbc",
+      "saved_block_outcome": "fail",
+      "task": "hard/qiskitHumanEval/42"
+    },
+    {
+      "block_sha256_with_final_lf": "69e086ec4c3529cc9f04314a34b787f28be08115c9b49dc1c870d4005c4ccd89",
+      "fence_position": 1,
+      "published_selected_code_sha256": "9a800f32fee10d5967326ef4716107233ac73637de5badc40c1d6d7c99c510d5",
+      "response_sha256": "bf29ffe56932e160e540a83d5de3800e7c168af95e1453b7491fc37b6a0d3eea",
+      "saved_block_judgment_sha256": "c6e6f75dee36ae4cc81f24e6f7fab7d259e059976a75957b246df5425006689b",
+      "saved_block_outcome": "pass",
+      "task": "hard/qiskitHumanEval/95"
+    }
+  ],
+  "external_extractor": "https://github.com/samuellimabraz/quantum-assistant/blob/2db111f9f1f6d5a3d24cf8c5a45f8bdfe3e2a5f1/src/evaluate/runners/qiskit_humaneval.py",
+  "external_selected_program_shape": {
+    "compilable_entry_point": 143
+  },
+  "graybench_extracted_program_shape": {
+    "compilable_entry_point": 140,
+    "rejected": 3
+  },
+  "graybench_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+  "model": "claude-fable-5-2",
+  "new_candidate_executions": 0,
+  "new_model_requests": 0,
+  "same_program_comparison": {
+    "graybench_adds_one_final_lf": 140,
+    "rejected_by_v7": 3
+  },
+  "schema": "graybench_published_extraction_policy_comparison_v1",
+  "score_status": "diagnostic_only",
+  "source_bundle_manifest_sha256": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606",
+  "suite": "hard",
+  "three_answer_change_in_pass_count": 2,
+  "independent_reproduction": {
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "exact_report_match": true
+  },
+  "counterfactual_under_saved_native_judgments": {
+    "graybench_official_passes": 111,
+    "diagnostic_passes": 113,
+    "denominator": 143,
+    "changed_selection_count": 3
+  }
+}

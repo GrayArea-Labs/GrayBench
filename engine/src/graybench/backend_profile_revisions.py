@@ -3,7 +3,7 @@
 from pathlib import Path
 from textwrap import indent
 
-from graybench.graph_rpc import QISKIT_COUPLING_MAP, RETURN_REQUIRED
+from graybench.graph_rpc import QISKIT_COUPLING_MAP, RETURN_OR_VALUE_ERROR, RETURN_REQUIRED
 from graybench.identity import identity
 from graybench.judge import Judgment
 from graybench.provenance import source_manifest
@@ -41,6 +41,11 @@ BACKEND_RECIPES = {
         "",
     ),
     "qhe131-fake-backend-info-graph-v1": (
+        131,
+        "backend_info",
+        "backend_name",
+    ),
+    "qhe131-fake-backend-info-graph-v2": (
         131,
         "backend_info",
         "backend_name",
@@ -268,10 +273,14 @@ class BackendProfileJudge:
         if recipe == "qhe103-fake-operation-catalog-graph-v2":
             if kwargs.setdefault("graph_call_exception_policy", RETURN_REQUIRED) != RETURN_REQUIRED:
                 raise ValueError("Task 103 requires its frozen return policy")
-        elif (
-            self.number not in (114, 135) and kwargs.get("graph_call_exception_policy") is not None
-        ):
-            raise ValueError("Backend profile does not support an explicit return requirement")
+        elif recipe == "qhe131-fake-backend-info-graph-v2":
+            policy = kwargs.setdefault("graph_call_exception_policy", RETURN_OR_VALUE_ERROR)
+            if policy != RETURN_OR_VALUE_ERROR:
+                raise ValueError("Task 131 requires its frozen return or ValueError policy")
+        else:
+            policy = kwargs.get("graph_call_exception_policy")
+            if policy is not None and (self.number not in (114, 135) or policy != RETURN_REQUIRED):
+                raise ValueError("Backend profile does not support an explicit return requirement")
         return_policy = kwargs.get("graph_call_return_policy")
         if (
             return_policy is not None

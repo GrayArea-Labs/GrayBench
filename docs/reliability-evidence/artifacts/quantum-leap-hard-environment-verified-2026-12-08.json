@@ -1,0 +1,638 @@
+{
+  "answers": 715,
+  "case_archive_sha256": "391212537160f61a19566dd78f1d2c6794f3e8661031b0c09c8f72b7b0bb4aef",
+  "conditions": {
+    "healthy": {
+      "difference_reasons": {
+        "test/None": 53
+      },
+      "label_transitions": {
+        "published_nonpass -> nonpass": 354,
+        "published_nonpass -> pass": 53,
+        "published_pass -> pass": 308
+      },
+      "outcomes": {
+        "candidate_error": 230,
+        "fail": 123,
+        "pass": 361,
+        "timeout": 1
+      },
+      "published_fail_matches": 354,
+      "published_pass_matches": 308
+    },
+    "masked": {
+      "difference_reasons": {
+        "test/None": 5
+      },
+      "label_transitions": {
+        "published_nonpass -> nonpass": 402,
+        "published_nonpass -> pass": 5,
+        "published_pass -> pass": 308
+      },
+      "outcomes": {
+        "candidate_error": 254,
+        "fail": 147,
+        "pass": 313,
+        "timeout": 1
+      },
+      "published_fail_matches": 402,
+      "published_pass_matches": 308
+    }
+  },
+  "executed_on": "Linux",
+  "judgments": 1430,
+  "plan_sha256": "96ae0929f71d948ea04a20cfd3781a86bc3f117573895a9a4ebbaf45cbaf6303",
+  "prior_native_passes": 362,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_passes": 308,
+  "receipt_set_sha256": "e51a13801146f8fa530d13a70e453bb41b22adae4ef0bce16be6f59e6a87ecc2",
+  "residual_cases": [
+    {
+      "arm": "healthy",
+      "case": "016-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/16"
+    },
+    {
+      "arm": "healthy",
+      "case": "016-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/16"
+    },
+    {
+      "arm": "healthy",
+      "case": "016-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/16"
+    },
+    {
+      "arm": "healthy",
+      "case": "018-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/18"
+    },
+    {
+      "arm": "healthy",
+      "case": "018-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/18"
+    },
+    {
+      "arm": "healthy",
+      "case": "018-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/18"
+    },
+    {
+      "arm": "healthy",
+      "case": "019-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/19"
+    },
+    {
+      "arm": "healthy",
+      "case": "019-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/19"
+    },
+    {
+      "arm": "healthy",
+      "case": "019-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/19"
+    },
+    {
+      "arm": "healthy",
+      "case": "020-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/20"
+    },
+    {
+      "arm": "healthy",
+      "case": "020-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/20"
+    },
+    {
+      "arm": "healthy",
+      "case": "021-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/21"
+    },
+    {
+      "arm": "healthy",
+      "case": "022-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/22"
+    },
+    {
+      "arm": "healthy",
+      "case": "022-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/22"
+    },
+    {
+      "arm": "healthy",
+      "case": "022-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/22"
+    },
+    {
+      "arm": "healthy",
+      "case": "022-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/22"
+    },
+    {
+      "arm": "healthy",
+      "case": "028-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/28"
+    },
+    {
+      "arm": "healthy",
+      "case": "028-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/28"
+    },
+    {
+      "arm": "healthy",
+      "case": "028-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/28"
+    },
+    {
+      "arm": "healthy",
+      "case": "028-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/28"
+    },
+    {
+      "arm": "healthy",
+      "case": "028-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/28"
+    },
+    {
+      "arm": "healthy",
+      "case": "029-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/29"
+    },
+    {
+      "arm": "healthy",
+      "case": "029-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/29"
+    },
+    {
+      "arm": "healthy",
+      "case": "048-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/48"
+    },
+    {
+      "arm": "healthy",
+      "case": "048-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/48"
+    },
+    {
+      "arm": "healthy",
+      "case": "048-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/48"
+    },
+    {
+      "arm": "healthy",
+      "case": "048-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/48"
+    },
+    {
+      "arm": "healthy",
+      "case": "048-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/48"
+    },
+    {
+      "arm": "healthy",
+      "case": "072-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/72"
+    },
+    {
+      "arm": "healthy",
+      "case": "072-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/72"
+    },
+    {
+      "arm": "healthy",
+      "case": "094-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/94"
+    },
+    {
+      "arm": "healthy",
+      "case": "094-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/94"
+    },
+    {
+      "arm": "healthy",
+      "case": "094-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/94"
+    },
+    {
+      "arm": "healthy",
+      "case": "094-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/94"
+    },
+    {
+      "arm": "healthy",
+      "case": "094-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/94"
+    },
+    {
+      "arm": "healthy",
+      "case": "102-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/102"
+    },
+    {
+      "arm": "healthy",
+      "case": "102-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/102"
+    },
+    {
+      "arm": "healthy",
+      "case": "102-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/102"
+    },
+    {
+      "arm": "healthy",
+      "case": "102-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/102"
+    },
+    {
+      "arm": "healthy",
+      "case": "121-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/121"
+    },
+    {
+      "arm": "healthy",
+      "case": "121-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/121"
+    },
+    {
+      "arm": "healthy",
+      "case": "121-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/121"
+    },
+    {
+      "arm": "healthy",
+      "case": "121-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/121"
+    },
+    {
+      "arm": "healthy",
+      "case": "121-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/121"
+    },
+    {
+      "arm": "healthy",
+      "case": "124-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/124"
+    },
+    {
+      "arm": "healthy",
+      "case": "124-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/124"
+    },
+    {
+      "arm": "healthy",
+      "case": "124-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/124"
+    },
+    {
+      "arm": "healthy",
+      "case": "124-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/124"
+    },
+    {
+      "arm": "healthy",
+      "case": "125-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-0",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 0,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "healthy",
+      "case": "125-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-1",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 1,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "healthy",
+      "case": "125-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-2",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 2,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "healthy",
+      "case": "125-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-3",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 3,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "healthy",
+      "case": "125-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/125"
+    },
+    {
+      "arm": "masked",
+      "case": "125-4",
+      "exception": null,
+      "outcome": "pass",
+      "paper_pass": false,
+      "phase": "test",
+      "sample": 4,
+      "task": "hard/qiskitHumanEval/125"
+    }
+  ],
+  "schema": "graybench_quantum_leap_hard_environment_replay_v1",
+  "state": "verified",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

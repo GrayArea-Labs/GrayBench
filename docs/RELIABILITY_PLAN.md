@@ -167,6 +167,12 @@ bind both phases to the frozen judge and ledger. This is a local screening
 mechanism for selected controls. The controls and runtime still need
 independent qualification for release.
 
+Freeze candidate and checker namespace policy as part of the Native judge.
+A confirmed Aer and IBM Runtime name collision changed four saved Hard
+verdicts while the canonical controls passed. Compare namespace conditions
+on a fixed answer roster before using a changed worker for new scores.
+[Paired namespace evidence](reliability-evidence/v2-pilot-rejudging.md#completed-hard-replay-and-a-sampler-name-collision)
+
 Recent Qiskit-specific preprints support treating version validity separately. Bugs4Q revalidation found benchmark labels could become invalid across runtimes; a separate API-drift study measures requested-version fidelity. These are supporting preprints, not established replication standards. [Brahmbhatt et al., July 2026](https://arxiv.org/abs/2607.09007), [Rasyidi and Faiz, July 2026](https://arxiv.org/abs/2607.04072).
 
 ## 11. Replace manual recovery with an immutable ledger
@@ -266,7 +272,73 @@ A release is ready only when its capability and information conditions are expli
 
 There must also be a defect process: published results can be challenged with a reproducer, affected runs can be marked superseded without deletion, and a correction includes the scope, cause and uniform rescoring rather than selective model changes. A newly found critical false-pass defect blocks certification until resolved.
 
+The [result correction workflow](COMPARISONS.md#result-corrections) binds
+development notices to frozen receipts and their full model rosters. The
+index preserves historical rows when a withdrawal or supersession removes
+a score from the current view.
+
 The promise should be **no known critical validity defect, no hidden assistance or selective treatment, independently checkable results, and precise disclosure of uncertainty**. Calling the outcome 100% accurate would go beyond what these tests can establish.
+
+### Implementation evidence against the release gates
+
+The Python 3.12 engine and its development runs provide the following
+evidence. Release admission and independent verification remain open.
+
+| Planned gate | Verified implementation or experiment | Remaining release evidence |
+| --- | --- | --- |
+| Preserve the baseline | The original v2 evaluator and results remain available. Later replays bind the original answer and report verdict transitions. [Archived-answer procedure](reliability-evidence/saved-answer-judging.md) | Retain original and successor artifacts when issuing any final table. |
+| Freeze protocol and coverage | Native and Protected have explicit task lists, request settings, extraction rules, evaluator images, and exclusions. Standard offline cohorts cover 143 tasks per suite. [Protocol and run setup](../README.md#prepare-a-plan) | Freeze the named release and its independent holdout. The eight external-service tasks per suite remain in the exclusion records. |
+| Isolate the judge | The Protected track runs trusted checks outside the candidate container. At the host-managed cleanup checkpoint, Normal and Hard matched all 572 expected reference outcomes. The receipts bind the exact contracts and judges on all 286 cards in the unsigned reviewer packet. The current explicit Task 2 value contract passed all ten authored outcome checks. [Reviewer packet and controls](reliability-evidence/current-admission-review-packet.md#completed-protected-normal-and-hard-controls) · [Both-suite control receipt](reliability-evidence/artifacts/protected-normal-hard-host-managed-reference-verified-2026-12-08.json) | Qualify the active result channels through independent review. The six expected failures in the legacy Task 2 object recipe remain relevant to any release use of that recipe. [Result-channel inventory](reliability-evidence/current-admission-review-packet.md#what-crosses-the-protected-judge-boundary) · [Earlier regression](reliability-evidence/artifacts/fff1c33-exact-cross-platform-regression-2026-12-08.json) |
+| Review task semantics | Both tracks have recorded correct and incorrect controls for every offline task. The Protected packets retain oracle bindings, targeted counterexamples, and unsigned assessment material. [Targeted audit handoff](reliability-evidence/current-admission-review-packet.md#complete-targeted-control-handoff) | Complete independent requirement-by-requirement review and measure remaining false accepts and false rejects. |
+| Verify provider and recovery behavior | OpenAI, Gemini, Anthropic, and Ollama development evidence records model and transport identities. Linux and Windows reproduced 94 local adapter, metadata, and recovery cases, including reopening uncertain deliveries. [Cross-platform cases](reliability-evidence/loopback-campaign-verification.md#python-312-consolidated-verification) · [Live Ollama routes](reliability-evidence/loopback-campaign-verification.md#live-local-ollama-routes) · [Development runs](COMPARISONS.md#graybench-development-results) | Qualify each chosen model and route for its exact release campaign, including applicable settings and identity changes. |
+| Calibrate runtime and extraction | The Native and Protected reports pin the extractor and runtime. Saved-answer diagnostics quantify formatting differences, and a failed Native reference control held the Gemini Normal score. [Comparability and runtime evidence](reliability-evidence/frontier-native-batch-2026-12-07.md) | Complete release-specific resource calibration and stability checks across the full admitted roster. |
+| Reproduce reported results | Linux executed and Windows verified sealed results and full replays. The Astra Protected Normal and Qwen Protected Normal and Hard receipts bind their private review archives and independently verified scores. [Astra Normal](reliability-evidence/artifacts/frontier-protected-astra-normal-saved-replay-2026-12-07.json) · [Qwen Normal](reliability-evidence/artifacts/qwen-protected-normal-full-replay-2274dff-2026-12-08.json) · [Qwen Hard](reliability-evidence/artifacts/qwen-protected-hard-saved-replay-2026-12-07.json) | Obtain independent reproduction and signed admission evidence. |
+| Publish a preregistered campaign | Development reports retain missing results, held scores, exact denominators, and distinct Native and Protected tracks. [Development comparison index](COMPARISONS.md) | Run and review a fresh campaign under the admitted protocol and holdout. |
+
+
+The `1d73640` engine snapshot collected 4,601 Python 3.12.14 regression
+cases on each platform. Linux recorded 4,576 passes, 19 skips, and six
+expected failures. Windows recorded 4,150 passes and 451 skips. Both
+runs had zero unexpected failures or errors. The receipts bind the same
+source archive and engine tree to each platform's log and JUnit report.
+[Linux receipt](reliability-evidence/artifacts/linux-exact-regression-1d73640-2026-12-08.json) ·
+[Windows receipt](reliability-evidence/artifacts/windows-exact-regression-1d73640-2026-12-08.json)
+
+### December 8 Protected release audit
+
+The current Protected packet binds the exact public contract and judge for
+each of the 286 offline tasks. Its reference supplement matched all 572
+expected outcomes. The inventory has zero completed requirement rows and
+zero review attestations. In each suite, 53 of the 143 offline cards have
+unresolved findings in the inventory. Existing evidence includes a separate
+unsigned Task 82 note linking six clauses to 14 current controls. Reviewers
+still need to assess those links and record the disposition of each finding.
+
+The release audit now covers all seven built-in request routes, including
+Ollama raw completion. Windows and Linux checked 2,114 prepared requests
+across the 302 pinned source prompts and independently reproduced the same
+inventory totals. The audit prepared requests offline and executed zero
+candidates. The synthetic holdout proves the mechanics of the review and
+comparison workflow. Admission still requires an independently authored
+holdout and authorized reviewer signatures.
+[Release readiness receipt](reliability-evidence/artifacts/protected-release-readiness-2026-12-08.json)
+
+### Matched Native and Proctored evidence
+
+The combined reviewer handoff covers the same 143 Normal and 143 Hard
+offline source tasks in both tracks. The verifier compares each task's
+content hash and confirms the same eight external-service exclusions per
+suite. The controls use the same engine source, base evaluator image,
+and code extraction policy. Each track retains its own judge and verdicts.
+
+From a fresh extraction, Linux and Windows both reconstructed the
+1,144 Native control results and all 572 Proctored reference results
+from the sealed ledgers. Verification used the pinned dataset cache
+and made zero model requests or candidate executions. The handoff
+includes unsigned Proctored notes for 36 cards. Independent assessments
+and an independently authored holdout remain release requirements.
+[Handoff receipt](reliability-evidence/artifacts/dual-track-review-handoff-2026-12-08.json) ·
+[Portable verifier](reliability-evidence/verify_dual_track_review_handoff.py)
 
 ## Sources and evidence register
 

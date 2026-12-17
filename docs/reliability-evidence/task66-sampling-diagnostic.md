@@ -106,6 +106,43 @@ the verification output byte for byte. Its SHA-256 is
 The diagnostic is separate from the comparison ledgers and leaves the original
 failed control in place.
 
+## Screening the full Native offline suites
+
+A static screen searched the pinned test and canonical reference source
+for explicit random APIs, sampling methods, sampler or simulator
+constructors, and seed expressions. Windows and Linux reproduced the
+same inventory. In each 143-task suite, the screen flagged **21 checkers**
+and **36 references**, covering the same **51 task IDs** across Normal and
+Hard. Of those 51, 15 showed indicators in the checker alone and 30 in the
+reference alone. Scanning only the checker would miss those 30.
+
+Task 66's checker constructs a sampler and reads counts. A seed expression
+is a review indicator as well. For example, Task 63 seeds NumPy in the
+checker, so that family needs a check of how the candidate and checker
+share random state. The inventory records syntax. The fresh-container
+repeats above measure actual verdict variability for Task 66.
+[Offline inventory](artifacts/native-sampling-signal-inventory-2026-12-08.json) ·
+[Task 63 evidence](task63-oracle-review.md)
+
+```sh
+cd engine
+uv run --locked --extra dataset python ../docs/reliability-evidence/audit_native_sampling_signals.py CACHE sampling-signals.json
+```
+
+The registered repeatability screen schedules 20 fresh-container executions
+of every canonical answer in each offline suite. It covers all 286 task
+variants and 5,720 planned judgments. It freezes the original checkers and
+sampler defaults, the shared-globals Native condition, and the evaluator
+image. Normal and Hard alternate first position across rounds.
+
+Windows verified all 286 task, checker, and reference bindings before the
+run. Linux will execute the registered plan after the full regression.
+The completion verifier will check every round's evidence chain and report
+per-task outcomes and any missing judgments. The screen makes zero model
+requests and measures repeatability of canonical answers under the pinned
+condition.
+[Frozen repeatability registration](artifacts/native-full-repeatability-registration-2026-12-08.json)
+
 ## Consequence for the strengthened contract
 
 Keep upstream replication unchanged, including these limits and its known

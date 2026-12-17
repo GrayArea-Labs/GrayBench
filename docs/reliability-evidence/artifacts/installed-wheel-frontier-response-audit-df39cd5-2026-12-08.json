@@ -1,0 +1,130 @@
+{
+  "archive_sha256": "5203b02884e8b3cc203be4b4c4b091b7de77572aa4a2385f33f8cc7c46e6d8d2",
+  "candidate_executions": 0,
+  "date": "2026-12-08",
+  "engine_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "exact_checkout": "df39cd57963ca73f04b3018f482e5a33ed0a3357",
+  "hosted_provider_requests": 0,
+  "python": "3.12.14",
+  "runs": {
+    "astra-hard": {
+      "adapter": "openai-responses",
+      "answer_channels_by_finish": {
+        "ordinary_stop": {
+          "nonempty_final_answer": 143
+        }
+      },
+      "canonical_report_sha256": "031015dd389b87ed0811fe20df97ff8ab500a2a35b780ead94139d15f13bccef",
+      "judgment_stages": {
+        "test": 143
+      },
+      "ledger_manifest_sha256": "48c929d6f3574f64535f8f5dd1d319d228df718f362f993d42ad57aa35c0ae69",
+      "ledger_sha256": "a443d62a2954e0c67df3ea2f3e347cd7dbb6838bc7679b52a1cfc594142ac09d",
+      "model": "gpt-6.2-astra",
+      "outcomes": {
+        "candidate_error": 2,
+        "fail": 40,
+        "pass": 101
+      },
+      "prior_replay_plan_sha256": "e6eeca4f66529a62c1c0172f761f19c6f6f99ac4c9f1e16e7d64536778ecf1d7",
+      "raw_report_sha256": {
+        "linux": "c0161d8446aef4e50550b92a560b88177c0e7165554f994e8446c8f92260b25c",
+        "windows": "34942e1560707d026770e734a91cea3e9fb138370b0106f630a66221c4bff229"
+      },
+      "reported_reasoning_token_counts_present": 143,
+      "responses": 143,
+      "route": "openai-responses-jsonl-v1"
+    },
+    "astra-normal": {
+      "adapter": "openai-responses",
+      "answer_channels_by_finish": {
+        "ordinary_stop": {
+          "nonempty_final_answer": 143
+        }
+      },
+      "canonical_report_sha256": "6465a4b2f2a9e290de37a69c43df754e007f6521a56a40323d1bd500ce8562a4",
+      "judgment_stages": {
+        "test": 143
+      },
+      "ledger_manifest_sha256": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+      "ledger_sha256": "5bb2b476ae13f2fb38657350b0e8ba89c511feb0ebfc2382f822cc54a31ad3c5",
+      "model": "gpt-6.2-astra",
+      "outcomes": {
+        "fail": 21,
+        "pass": 122
+      },
+      "prior_replay_plan_sha256": "888da2528ed335bd908fd8a2e816e82d17f7d606ebf00cc0e1a055dee7a4f910",
+      "raw_report_sha256": {
+        "linux": "847b990b27c676081aae5ac6bf7a31ec740c23492fbe1cd789d489de2aa2b225",
+        "windows": "4bb82ccea339a68aa406e9a6eb642115c6b17f750d0304311879692511edd948"
+      },
+      "reported_reasoning_token_counts_present": 143,
+      "responses": 143,
+      "route": "openai-responses-jsonl-v1"
+    },
+    "fable-hard": {
+      "adapter": "anthropic-messages",
+      "answer_channels_by_finish": {
+        "ordinary_stop": {
+          "nonempty_final_answer": 143
+        }
+      },
+      "canonical_report_sha256": "017351d0751c22bc39cc0ac91dcd960d907df7b218a474da8e49e611f167bbe6",
+      "judgment_stages": {
+        "extraction": 3,
+        "test": 140
+      },
+      "ledger_manifest_sha256": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606",
+      "ledger_sha256": "949925ccdcbd9d5be7ecbce06c96da9d7362e067e8b607fe30116887461b4daf",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "candidate_error": 9,
+        "fail": 23,
+        "pass": 111
+      },
+      "prior_replay_plan_sha256": "1b1040911cd6c3de0180399dee4d15dcd463d2d28e697a67a8ff9269d2741ffe",
+      "raw_report_sha256": {
+        "linux": "c35a31f12b76be49d19cf54fce4f4ed1a8ca22d68b105d02b4e93b86da13b7fc",
+        "windows": "da4394f2f089b50b23306e1bdc0b061f3c396170878aae82b146752492411fe0"
+      },
+      "reported_reasoning_token_counts_present": 0,
+      "responses": 143,
+      "route": "anthropic-messages-v1"
+    },
+    "fable-normal": {
+      "adapter": "anthropic-messages",
+      "answer_channels_by_finish": {
+        "ordinary_stop": {
+          "nonempty_final_answer": 143
+        }
+      },
+      "canonical_report_sha256": "f96c68c811ec7fc2d05090a319844df3830b3476bfd130307b1e5770aaf68e6c",
+      "judgment_stages": {
+        "test": 143
+      },
+      "ledger_manifest_sha256": "460e078e9a84bc4d0f48c8a2ddb0480fe9139691529bcb93f400dc9091254a0e",
+      "ledger_sha256": "9dca9f2f1ceb4ac5a8edda0eb4fd2db7cfaedafdc09b5f634a04bf33a3af9ed9",
+      "model": "claude-fable-5-2",
+      "outcomes": {
+        "candidate_error": 1,
+        "fail": 11,
+        "pass": 131
+      },
+      "prior_replay_plan_sha256": "bc191baa2e698acf7b27a207633f38bdd9b5573da90686b8460207e63d5a1479",
+      "raw_report_sha256": {
+        "linux": "f1bbee77ebce61ea2e490e3cc9bff3d6c28be7f1b4fb0b2f4195f0e02cc2ec4b",
+        "windows": "5f0ff230d5241815a289469437c15f9de5fb27b104352939f99846caa43e61b8"
+      },
+      "reported_reasoning_token_counts_present": 0,
+      "responses": 143,
+      "route": "anthropic-messages-v1"
+    }
+  },
+  "schema": "graybench_installed_wheel_frontier_response_audit_v2_verification_v1",
+  "source_tree": "69a66254fabb51fadefc01802c560a03fbbfd017",
+  "verified_generation_outcome_and_evidence_bindings": 572,
+  "verified_git_files": 1866,
+  "wheel_name": "graybench_engine-3.0.0a1-py3-none-any.whl",
+  "wheel_python_sources_matched": 205,
+  "wheel_sha256": "b4278b65c00463cc0cd98ba84e50c32dd75bc3a53ca04b657a1c57716d34c049"
+}

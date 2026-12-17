@@ -1,0 +1,61 @@
+{
+  "archived_outcomes": {
+    "astra-hard": {
+      "candidate_error": 2,
+      "fail": 40,
+      "pass": 101
+    },
+    "astra-normal": {
+      "fail": 21,
+      "pass": 122
+    },
+    "carbon-hard": {
+      "candidate_error": 28,
+      "fail": 18,
+      "pass": 97
+    },
+    "fable-hard": {
+      "candidate_error": 9,
+      "fail": 23,
+      "pass": 111
+    },
+    "fable-normal": {
+      "candidate_error": 1,
+      "fail": 11,
+      "pass": 131
+    }
+  },
+  "concurrent_judgments": 4,
+  "distinct_saved_answers": 105,
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "plan_sha256": "faae0eaf6d4197767ca1ccfea9c9b15e752dd7efc8ed56cf29f4e35c4b0ef2e0",
+  "planned_reference_judgments": 84,
+  "planned_saved_answer_judgments": 1050,
+  "prepared_on": [
+    "Linux",
+    "Windows"
+  ],
+  "private_input_archive_sha256": "08fbd94fa6d46bcbc8673049606a0f75301ff4e824bebdab60c8516411924fa0",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "rounds": 10,
+  "runner_sha256": "425d5e9f422960f861eeda1185aa4c2662b4e37f200f67ea4fdd0b061953a9f6",
+  "runs": [
+    "astra-hard",
+    "astra-normal",
+    "carbon-hard",
+    "fable-hard",
+    "fable-normal"
+  ],
+  "sampling_inventory_sha256": "8b4cc84fef7c281c123ea70774f85b73f313fcf1210839514c2513a2d6e96a89",
+  "saved_answers_reaching_assembly": 99,
+  "schema": "graybench_native_frontier_checker_repeatability_registration_v1",
+  "selection": "All offline task checkers flagged by the pinned Native sampling signal inventory",
+  "source_pins_sha256": "466f63327b72c5e595f632645fbbfea5058072f2ec7add9fd44f82ad52092524",
+  "state": "preregistered",
+  "task_count_per_suite": {
+    "hard": 21,
+    "normal": 21
+  }
+}

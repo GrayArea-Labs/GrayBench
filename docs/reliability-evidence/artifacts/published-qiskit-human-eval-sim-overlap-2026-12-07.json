@@ -1,0 +1,129 @@
+{
+  "candidate_executions": 0,
+  "checked_records": 151,
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "excluded_task_ids": [
+    "qiskitHumanEval/43",
+    "qiskitHumanEval/97",
+    "qiskitHumanEval/98",
+    "qiskitHumanEval/122",
+    "qiskitHumanEval/129",
+    "qiskitHumanEval/133",
+    "qiskitHumanEval/134",
+    "qiskitHumanEval/146"
+  ],
+  "format": "graybench-qiskit-sim-overlap-v1",
+  "graybench_normal_pin": {
+    "repo": "Qiskit/qiskit_humaneval",
+    "revision": "a0066805f7a15cb48e9d0cface2210056185be6d",
+    "sha256": "1fb8d49195a08c023cc93b489b5d2ae0c2118047a5306f6fd374e3b4e95a94e6"
+  },
+  "input_sha256": {
+    "configs/qiskit-human-eval-gpt-oss-120b.json": "42e2f868a95e48f285b75166d3826dcc2967cc99f57d0e0f9dd3111ea0626338",
+    "configs/qiskit-human-eval-minimax-m2.1.json": "42768852545e5bf86d3ec78a6b75475c656c8947add9ec755c580709197b1540",
+    "configs/qiskit-human-eval-qwen3-235B-A22B-instruct.json": "f6904260ec1bf97ed4df837539fa7aaf0c79aca1272d5833cb9232742eebc375",
+    "datasets/dataset_loader.py": "a0eddf922d9c601c2e5355425d34e964aa10e393b692b7a3381dff4e149c6159",
+    "datasets/qiskit_human_eval.jsonl": "f488bb2948a14643b8298b388c34e0e029e691c2f5749d27d098ee38c9872ad1",
+    "datasets/qiskit_human_eval_X.jsonl": "d44e229a6c8e5018e820b93afd291163d9ea8e03c61431912092e74c8ed891bb",
+    "environments/qiskit_human_eval.yaml": "c881f4c8b691c4372dace5d02e58b490a7bd5d441b4424e0cf75dfdd846c99c6"
+  },
+  "offline_exact_all_fields": 9,
+  "offline_exact_prompt_entrypoint": 124,
+  "offline_exact_prompt_entrypoint_test": 10,
+  "offline_records": 143,
+  "offline_sim_changed_fields_vs_graybench": {
+    "canonical_solution": 16,
+    "entry_point": 1,
+    "prompt": 19,
+    "test": 131
+  },
+  "offline_sim_predicate_matches_graybench": 129,
+  "offline_sim_pytest_name_differences": [],
+  "offline_simx_changed_fields_vs_sim": {
+    "canonical_solution": 3,
+    "prompt": 142,
+    "test": 3
+  },
+  "offline_simx_predicate_matches_sim": 143,
+  "offline_simx_tasks_with_reference_or_test_changes": [
+    "qiskitHumanEval/72",
+    "qiskitHumanEval/74",
+    "qiskitHumanEval/81"
+  ],
+  "offline_tasks_with_test_ast_difference_after_removing_assertion_messages": [
+    "qiskitHumanEval/9",
+    "qiskitHumanEval/41",
+    "qiskitHumanEval/68",
+    "qiskitHumanEval/71",
+    "qiskitHumanEval/84",
+    "qiskitHumanEval/93",
+    "qiskitHumanEval/100",
+    "qiskitHumanEval/102",
+    "qiskitHumanEval/104",
+    "qiskitHumanEval/112",
+    "qiskitHumanEval/125",
+    "qiskitHumanEval/127",
+    "qiskitHumanEval/130",
+    "qiskitHumanEval/131"
+  ],
+  "provider_requests": 0,
+  "public_repository": "IBM/theory-of-coding-agents",
+  "publication_eligible": false,
+  "runtime_pins": {
+    "python": "3.11",
+    "qiskit": "2.0.2",
+    "qiskit_aer": "0.17.1",
+    "qiskit_ibm_runtime": "0.43.1"
+  },
+  "source_revision": "4368a76e0e60fbda5f1b699d01993a375819a6fd",
+  "table_2_public_config": {
+    "GPT-OSS-120B": {
+      "code": {
+        "max_tokens": 32768,
+        "rounds": 10,
+        "temperature": 1.0
+      },
+      "model_id": "openai/gpt-oss-120b",
+      "tests": {
+        "max_tokens": 32768,
+        "rounds": 10,
+        "temperature": 1.0
+      }
+    },
+    "MiniMax-M2.1": {
+      "code": {
+        "max_tokens": 32768,
+        "rounds": 10,
+        "temperature": 1.0
+      },
+      "model_id": "MiniMaxAI/MiniMax-M2.1",
+      "tests": {
+        "max_tokens": 32768,
+        "rounds": 10,
+        "temperature": 1.0
+      }
+    },
+    "Qwen3-235B-A22B-Instruct-2507": {
+      "code": {
+        "max_tokens": 32768,
+        "rounds": 10,
+        "temperature": 1.0
+      },
+      "model_id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "tests": {
+        "max_tokens": 32768,
+        "rounds": 10,
+        "temperature": 1.0
+      }
+    }
+  },
+  "tracked_results_and_logs": [
+    "logs/.gitkeep",
+    "results/.gitkeep"
+  ],
+  "verified_full_audit_sha256": "ebd61afe7661b93bc00663be07be4a41eb6470b223464204f6a1decde335fb69",
+  "verified_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

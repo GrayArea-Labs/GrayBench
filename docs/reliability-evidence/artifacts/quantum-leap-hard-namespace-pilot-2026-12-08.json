@@ -1,0 +1,180 @@
+{
+  "engine_source_digest": "65a60f2fe9ec0dc20a780ab96f4e0851f5ab2b4f22fe7bfbd5048fb37c62352f",
+  "executed_on": "Linux",
+  "image": "sha256:8e3bfa0b5439b4eb4169234b98991df6c1ffdc8a57738976a1b7bc85e000d339",
+  "paper_artifact_commit": "1c4a349094524b15e99171fa57c10a05d09e3f71",
+  "pilot_archive_sha256": "8c6e31752446309278fce06fd40160d6f6a0908925524d57c948df32fba206a4",
+  "pilot_executions": 20,
+  "pilots": {
+    "split_exec_diagnostic": {
+      "cases": {
+        "000-0": {
+          "detail": "name 'QuantumCircuit' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": true,
+          "receipt_sha256": "4a1adb59c48ceca69e180c1926b728affe1fccacab96169ce169e3874cadd85d"
+        },
+        "000-1": {
+          "detail": "name 'QuantumCircuit' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": true,
+          "receipt_sha256": "e616dbdc772764f68ac204d743af2d76453ce7e72132fc44e00240e308bd4d56"
+        },
+        "000-2": {
+          "detail": "name 'QuantumCircuit' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": true,
+          "receipt_sha256": "f7d9acd2fc5908dcf06508b3b75bc19e9ece29a12508d873a3c2d4c713ea2d28"
+        },
+        "019-0": {
+          "detail": "cannot import name 'FakeTorontoV2' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+          "exception": "ImportError",
+          "outcome": "candidate_error",
+          "paper_pass": false,
+          "receipt_sha256": "477f189f09ac64fe68ef0cbd5cf28534dda9f702e973f5d83f691b0576939833"
+        },
+        "094-0": {
+          "detail": "name 'QuantumCircuit' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "becb6d46ba1723d6b616474dcf98e4ca7e85cbd2f81c1f1ee83af4ad05da4f32"
+        },
+        "125-0": {
+          "detail": "name 'circ_to_gate' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "f27dd163fcb326b929fe1ec2a5fdbec6f3eb64d68a9b0ecd08d5a39a80f30da0"
+        },
+        "125-1": {
+          "detail": "name 'circ_to_gate' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "1c8ad91010a4ee0d119c7a2ba923bf1d49065a65ba40a1a9a88f8d66afdbefbc"
+        },
+        "125-2": {
+          "detail": "name 'circ_to_gate' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "16522795d7fccf65978d290e4e2180f58302f1ef2dc4227758061ee20dea186a"
+        },
+        "125-3": {
+          "detail": "name 'circ_to_gate' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "7cec28ac47598035667ca96bce235aa6edfe2fb247f34c812c120c9930ded8b6"
+        },
+        "125-4": {
+          "detail": "name 'circ_to_gate' is not defined",
+          "exception": "NameError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "5f00acf36fa2d61dcf98991e1d463433b488f45770fe6575459ef4b7ccea2258"
+        }
+      },
+      "diagnostic_worker_sha256": "ed938076035bb4e8785da507bdbc1b6b1bf374d444788332caaedc2721de2ea0",
+      "plan_sha256": "7ba3b639acbe6cacd52ceb424b802d57a106543f76559b0de2d6d8732c83ce83",
+      "settings": {
+        "exceptions": "test_exception_is_failure_v1",
+        "extraction": "unique_entrypoint_fence_v4",
+        "namespace": "split_exec_globals_locals_diagnostic_v1",
+        "timeout_seconds": 120.0
+      }
+    },
+    "supported_separate_globals": {
+      "cases": {
+        "000-0": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": true,
+          "receipt_sha256": "ff734540878d45131b4c444fa9e0471eb69ca33ca2ffb4f9f00cf934d35aaf52"
+        },
+        "000-1": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": true,
+          "receipt_sha256": "565d349204a441418a55130c1ef0c11dede6feaf2bafd10699de7f96a3d2e823"
+        },
+        "000-2": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": true,
+          "receipt_sha256": "3ad94e391e4f1218172bcbb2a6bad6233a28f266cc96f2b4a3c4ceda4fe7e97e"
+        },
+        "019-0": {
+          "detail": "cannot import name 'FakeTorontoV2' from 'qiskit.providers.fake_provider' (/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/__init__.py)",
+          "exception": "ImportError",
+          "outcome": "candidate_error",
+          "paper_pass": false,
+          "receipt_sha256": "24be7c33e9d465008b99715a3e721357a190531ef5c9f7f9521e90fb68620909"
+        },
+        "094-0": {
+          "detail": "\"The 'qiskit_qasm3_import' library is required to use 'loading from OpenQASM 3'. You can install it with 'pip install qiskit_qasm3_import'.\"",
+          "exception": "MissingOptionalLibraryError",
+          "outcome": "fail",
+          "paper_pass": false,
+          "receipt_sha256": "6326ac690cea2fcd3d1c667fc36d9c845f4acb20bb079ddcabb12804a59c8227"
+        },
+        "125-0": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": false,
+          "receipt_sha256": "c8fc4bd219c7b00f762975e5c814ec95e7a765c77e4ef2fe33619aae31a3082a"
+        },
+        "125-1": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": false,
+          "receipt_sha256": "3b456b8e1d70005f225f1d0e097641d91be70ddd42c4eca1c16f16475fe0b4a7"
+        },
+        "125-2": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": false,
+          "receipt_sha256": "8d12855aeb8ae5d9be55ad0940f07fac58846af064886e3e06a40e66db5b44a3"
+        },
+        "125-3": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": false,
+          "receipt_sha256": "2eddbbb7eaf0fe982885d9ee41dbdaab945c63aaa9bac871d1b51daedf4c00e0"
+        },
+        "125-4": {
+          "detail": null,
+          "exception": null,
+          "outcome": "pass",
+          "paper_pass": false,
+          "receipt_sha256": "18819b19f51d4dbd58fffa5b86cef4fca82cc9902fa5d4f6223483825c078d3f"
+        }
+      },
+      "diagnostic_worker_sha256": null,
+      "plan_sha256": "fdf86e5ce81f5bc44fa484f565286bf2863c198318791f9b4351bae56cd59345",
+      "settings": {
+        "exceptions": "test_exception_is_failure_v1",
+        "extraction": "unique_entrypoint_fence_v4",
+        "namespace": "separate_globals_v1",
+        "timeout_seconds": 120.0
+      }
+    }
+  },
+  "prior_shared_globals_plan_sha256": "96ae0929f71d948ea04a20cfd3781a86bc3f117573895a9a4ebbaf45cbaf6303",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "split_exec_full_replay_started": false,
+  "state": "pilot_verified",
+  "verified_on": "Windows"
+}

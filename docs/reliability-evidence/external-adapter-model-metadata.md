@@ -195,3 +195,12 @@ the adapter or contacting the fixture. Across the two runs it verified four
 authored answer judgments and eight before-and-after controls. The runs made
 zero external model calls.
 [Installed adapter receipt](artifacts/installed-external-adapter-1328ce-2026-12-02.json)
+
+On the required-return revision, a fresh Linux installation repeated
+both loopback campaigns with the v7 extractor. The same installed adapter
+provided two authored answers per track. The Native and Protected judges
+each passed the correct answer and rejected the incorrect one.
+All eight reference controls matched. A fresh Windows installation
+verified both sealed ledgers with the fixture adapter absent. The
+exercise made zero external model calls.
+[Current installed adapter receipt](artifacts/installed-external-adapter-dfa041f-2026-12-07.json)

@@ -1,0 +1,71 @@
+{
+  "archived_source_checkout": "b9ade5e8f5371e7f74bc5c06c3f21b855e99b30b",
+  "candidate_executions": 0,
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "plans": {
+    "native-hard": {
+      "all_fields_match": true,
+      "canonical_plan_sha256": "060b2c334f79f64291e35667365feb8ef94059d707aaf6ee60f38d070816adfa",
+      "extraction": "unique_entrypoint_fence_v7",
+      "protocol_version": "3.3",
+      "raw_plan_sha256": {
+        "Linux": "a0e2a8bf9e777670c6edcc01d825f39a8eda8eb4edded6591a63b49c318c2c33",
+        "Windows": "9d1032ad5a1c08156155bac0dc1ba32ff15223eb157ccad8bfbf8767fabe6176"
+      },
+      "request_digest_count": 143,
+      "task_count": 143,
+      "test_exception_policy": "test_exception_is_failure_v1",
+      "track": "qhe-pinned-native-v1"
+    },
+    "native-normal": {
+      "all_fields_match": true,
+      "canonical_plan_sha256": "461b73d48d5e43801385512a87ec83fa66f700c061f8ccfb92f31ea33d8069ad",
+      "extraction": "unique_entrypoint_fence_v7",
+      "protocol_version": "3.3",
+      "raw_plan_sha256": {
+        "Linux": "2624bbcbeede11a642a5fa9993cafe76f6162817bd262dc5f9ab091de4d51985",
+        "Windows": "80b3ddf2143ccc7a1985990f917e9c96163196db7ca34f5a4462d0594bd19066"
+      },
+      "request_digest_count": 143,
+      "task_count": 143,
+      "test_exception_policy": "test_exception_is_failure_v1",
+      "track": "qhe-pinned-native-v1"
+    },
+    "protected-hard": {
+      "all_fields_match": true,
+      "canonical_plan_sha256": "2b714dcc43ec88596be08301ceb46f5512f36367a69f6d6afb0b7997e633110e",
+      "extraction": "unique_entrypoint_fence_v6",
+      "protocol_version": "3.3",
+      "raw_plan_sha256": {
+        "Linux": "babe26e9aae711c25b78f0703a604f58a29664aab85d15fd947de6057d373efc",
+        "Windows": "b9ef38fa1feb1de9b26a73c5b76b28737e7ab8772a44c224b280b9fe484826f9"
+      },
+      "request_digest_count": 143,
+      "task_count": 143,
+      "test_exception_policy": null,
+      "track": "strengthened"
+    },
+    "protected-normal": {
+      "all_fields_match": true,
+      "canonical_plan_sha256": "31783b0c6a287c4cdf61bfa7f494a1102230ce7decd31df6a83909fcad47ee0f",
+      "extraction": "unique_entrypoint_fence_v6",
+      "protocol_version": "3.3",
+      "raw_plan_sha256": {
+        "Linux": "39b93065f4de8c31488fa21fc6fa127ca52510e7b9a2d0f269ab13ce30057e74",
+        "Windows": "40e21bed9cb5b047e7bf05985c49a09d93538e09c15ebe8090ac46625a774288"
+      },
+      "request_digest_count": 143,
+      "task_count": 143,
+      "test_exception_policy": null,
+      "track": "strengthened"
+    }
+  },
+  "platform_serialization_difference": "line endings only",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "state": "all_documented_full_suite_plans_created",
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ]
+}

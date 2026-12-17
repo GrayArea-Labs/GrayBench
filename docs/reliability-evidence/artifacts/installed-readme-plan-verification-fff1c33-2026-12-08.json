@@ -1,0 +1,82 @@
+{
+  "archived_source_checkout": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+  "candidate_executions": 0,
+  "condition_map_sha256": "6382564257700beaf435f45bf13a4d33eefbaa4971d323f921eab3c5fdd17853",
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "format": "graybench_current_installed_readme_plan_verification_v1",
+  "model_fixture_sha256": "f050afd26e0d48668286be9051bde60720ae7c2f9ca295f2be4f69c077592281",
+  "plans": {
+    "native-hard": {
+      "canonical_plan_sha256": "3da3d580c8b427e195357339a93846be4e2337646876581ca29e6cfed0248e74",
+      "exception_policy": "test_exception_is_failure_v1",
+      "extractor": "unique_entrypoint_fence_v7",
+      "protocol_version": "3.3",
+      "qhe_task62_output_limit": null,
+      "raw_sha256": {
+        "Linux": "e847f638eccdd65e0c16185ebd8b6a8a7e850631f3cc35de348a19d2aab74258",
+        "Windows": "98beb92b5e56daf0946c43b824e4083e6b1de4aa68f97e1f6cb9d36e08db653f"
+      },
+      "request_digest_count": 143,
+      "request_roster_sha256": "d7f0aef26f84ce33dad75f4bd76003ae3917bfa508ab49419dcd123b3c879bb1",
+      "task_count": 143,
+      "track": "qhe-pinned-native-v1"
+    },
+    "native-normal": {
+      "canonical_plan_sha256": "8756b7699e66b1f835770e09027e0ff48f5d6b191f9c1b4445dbe633705f613b",
+      "exception_policy": "test_exception_is_failure_v1",
+      "extractor": "unique_entrypoint_fence_v7",
+      "protocol_version": "3.3",
+      "qhe_task62_output_limit": null,
+      "raw_sha256": {
+        "Linux": "44e423f1cd7153de359453b20355526b8fd0afdbf818c2e3f28afc3256a1d937",
+        "Windows": "b759291a4665ae31fe28631038e61f6468ced32a18506d9602d994e663270827"
+      },
+      "request_digest_count": 143,
+      "request_roster_sha256": "935ee291baaccb8ec00651d658fb433d198d2aea12c2208de7f36edb09bca00d",
+      "task_count": 143,
+      "track": "qhe-pinned-native-v1"
+    },
+    "protected-hard": {
+      "canonical_plan_sha256": "00506a893630066330229305fd0060b3b789016e649dd237b8541f87d06a16b8",
+      "exception_policy": null,
+      "extractor": "unique_entrypoint_fence_v6",
+      "protocol_version": "3.3",
+      "qhe_task62_output_limit": 3145728,
+      "raw_sha256": {
+        "Linux": "c0f6e1c8184e30257c1f956cb188e64a668321019d26673b7c0027309af1fd4e",
+        "Windows": "3095f1982461cbd9d8d9f964d207548b0f558463fd626edeb1585b20a3289d33"
+      },
+      "request_digest_count": 143,
+      "request_roster_sha256": "4f3b204d682433c203ce3b04c51fa2d55a9298971dd968c6cdc30c987f713d82",
+      "task_count": 143,
+      "track": "strengthened"
+    },
+    "protected-normal": {
+      "canonical_plan_sha256": "9d3e958eb086bc17159b21a9f9d3a8e33ba06c104a957739af42a98dcf407245",
+      "exception_policy": null,
+      "extractor": "unique_entrypoint_fence_v6",
+      "protocol_version": "3.3",
+      "qhe_task62_output_limit": 3145728,
+      "raw_sha256": {
+        "Linux": "264eb6c38cf6120283ba3300cf668e2f74f9a9de2d06715722dbb43d66d2d2f6",
+        "Windows": "671a7c43fbce94add67374706b0e6e03e40e61881da6abca770008fe1470059a"
+      },
+      "request_digest_count": 143,
+      "request_roster_sha256": "bbe882fdc4776bb9def1f6876f30728bddcccfabc7c022a11ca02dd3a78d5c6e",
+      "task_count": 143,
+      "track": "strengthened"
+    }
+  },
+  "platform_serialization_difference": "line_endings_only",
+  "prepared_request_count": 572,
+  "provider_requests": 0,
+  "public_prompt_differences": {
+    "hard": 141,
+    "normal": 141
+  },
+  "publication_eligible": false,
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ]
+}

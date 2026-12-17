@@ -1,0 +1,224 @@
+{
+  "checkout": "b9ade5e8f5371e7f74bc5c06c3f21b855e99b30b",
+  "corrected_route_cases": {
+    "test_backend_routes_freeze_both_suites[hard]": "passed",
+    "test_backend_routes_freeze_both_suites[normal]": "passed"
+  },
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "fixture_smoke_cases": 7,
+  "fixture_smoke_junit_sha256": "f351bb31cfee799454dd46eb86091f6fdc28580353e13c206d186299e3188493",
+  "git_archive_sha256": "f6c0f7d4452d6ec73108ec73ee4a1f11874444f4eabbe7f494857ef42a03b298",
+  "junit_sha256": "25ee05b8428271bb9a406f4a5d25cf2e120d1165a56c86accee5fc9992df0e13",
+  "outcomes": {
+    "passed": 4077,
+    "skipped": 443
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "pytest_log_sha256": "62dde1db7add3d579d00c25576ef9cf0b4fca7690ae2528a018d6a11093b215d",
+  "python": "3.12.14",
+  "schema": "graybench_windows_corrected_repository_regression_v1",
+  "skip_reasons": [
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Cached definition requires the experimental registered-storage image"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Explicit Task12 control image and pinned cache required"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Explicit Task41 control image and pinned cache required"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Explicit Task66 immutable control image and pinned cache required"
+    },
+    {
+      "count": 3,
+      "outcome": "skipped",
+      "reason": "Explicitly qualified matrix runtime image and cache required"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Explicitly qualified statevector image and pinned cache required"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Historical Chat Completions claims can use legacy file evidence"
+    },
+    {
+      "count": 8,
+      "outcome": "skipped",
+      "reason": "Immutable image required"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Local filesystem does not support a test symlink: OSError"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Needs evaluator with broken importer and identical package metadata"
+    },
+    {
+      "count": 3,
+      "outcome": "skipped",
+      "reason": "Needs pinned image"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Needs pinned sampler interpreter"
+    },
+    {
+      "count": 4,
+      "outcome": "skipped",
+      "reason": "Needs pinned suites and sampler"
+    },
+    {
+      "count": 2,
+      "outcome": "skipped",
+      "reason": "Observed unsupported canonical PySliceContainer graph storage"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "POSIX bind mount permissions"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "POSIX result-file permissions"
+    },
+    {
+      "count": 7,
+      "outcome": "skipped",
+      "reason": "Pinned Docker image required"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Pinned cache and Docker image required"
+    },
+    {
+      "count": 5,
+      "outcome": "skipped",
+      "reason": "Pinned cache and image required"
+    },
+    {
+      "count": 14,
+      "outcome": "skipped",
+      "reason": "Pinned cache and immutable Docker image required"
+    },
+    {
+      "count": 25,
+      "outcome": "skipped",
+      "reason": "Pinned evaluator image and dataset required"
+    },
+    {
+      "count": 5,
+      "outcome": "skipped",
+      "reason": "Pinned image and cache required"
+    },
+    {
+      "count": 76,
+      "outcome": "skipped",
+      "reason": "Pinned image and dataset required"
+    },
+    {
+      "count": 41,
+      "outcome": "skipped",
+      "reason": "Pinned image required"
+    },
+    {
+      "count": 8,
+      "outcome": "skipped",
+      "reason": "Pinned native Docker image/cache not supplied"
+    },
+    {
+      "count": 2,
+      "outcome": "skipped",
+      "reason": "Pinned source cache and Docker image required"
+    },
+    {
+      "count": 2,
+      "outcome": "skipped",
+      "reason": "Requires an OpenSSL executable for the local timestamp authority"
+    },
+    {
+      "count": 33,
+      "outcome": "skipped",
+      "reason": "Requires immutable Docker image"
+    },
+    {
+      "count": 86,
+      "outcome": "skipped",
+      "reason": "Requires immutable image"
+    },
+    {
+      "count": 32,
+      "outcome": "skipped",
+      "reason": "Requires pinned Docker image"
+    },
+    {
+      "count": 4,
+      "outcome": "skipped",
+      "reason": "Requires separate immutable parser image"
+    },
+    {
+      "count": 2,
+      "outcome": "skipped",
+      "reason": "Requires the pinned native image and cached parquet"
+    },
+    {
+      "count": 8,
+      "outcome": "skipped",
+      "reason": "Set GRAYBENCH_TEST_IMAGE to immutable Docker ID"
+    },
+    {
+      "count": 1,
+      "outcome": "skipped",
+      "reason": "Set immutable Docker image"
+    },
+    {
+      "count": 60,
+      "outcome": "skipped",
+      "reason": "Set immutable GRAYBENCH_TEST_IMAGE"
+    }
+  ],
+  "snapshot_scope": "corrected b9ade5e before the separately qualified Task 62 budget change",
+  "suite_test_count": 4520,
+  "timestamp_followup": {
+    "count": 7,
+    "junit_sha256": "fa37563621018c6ab670241225cb26d20856e0b9baa69a0f3dcceb96b1a85ecd",
+    "now_passed": [
+      "test_timestamp_binds_plan_and_exact_runs[setup]",
+      "test_timestamp_binds_plan_and_exact_runs[binary_fixture]"
+    ],
+    "now_skipped": {
+      "test_batch_timestamp_binds_plan_archives_and_first_dispatch": "Pinned evaluator image and dataset required"
+    },
+    "openssl": "3.5.7",
+    "outcomes": {
+      "passed": 6,
+      "skipped": 1
+    },
+    "previously_skipped": {
+      "test_batch_timestamp_binds_plan_archives_and_first_dispatch": "Pinned evaluator image and dataset required",
+      "test_timestamp_binds_plan_and_exact_runs[binary_fixture]": "Requires an OpenSSL executable for the local timestamp authority",
+      "test_timestamp_binds_plan_and_exact_runs[setup]": "Requires an OpenSSL executable for the local timestamp authority"
+    },
+    "scope": "Supplemental rerun at the same checkout with the local OpenSSL executable on PATH"
+  },
+  "verified_tracked_engine_files": 475,
+  "verified_tracked_repository_files": 1801
+}

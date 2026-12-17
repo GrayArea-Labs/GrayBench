@@ -1,0 +1,90 @@
+{
+  "assembly_evidence_sha256": "a70edde7de6e8f24c4981a45f42ce106e254792b27f7ac257dd605fa5f4f2860",
+  "candidate_executions": 0,
+  "checker_only_plan_sha256": "a57a4fe6e80394a54ac9ff987a058007999a7d74101c2425e89f31874ea44ce4",
+  "counts": {
+    "archived_answers": {
+      "candidate_ast_unchanged": 198,
+      "nonempty_preamble_statements": 198,
+      "preamble_import_statement_absent_at_source_top_level": 18,
+      "prompt_concatenation": 1,
+      "standalone_module": 198,
+      "total": 199
+    },
+    "references": {
+      "candidate_ast_unchanged": 10,
+      "nonempty_preamble_statements": 10,
+      "standalone_module": 10,
+      "total": 10
+    }
+  },
+  "plan_sha256": "f22f67f1da211ac96842879707ba0b288d3a25ed17f59f33f7d59b74915468fb",
+  "planned_checker_only_judgments": 28,
+  "preambles_by_task": {
+    "normal/qiskitHumanEval/0": {
+      "import_statements": 1,
+      "public_preamble_sha256": "af5bb5dba43d166b754e928d23d267236e7f01599156b02b596af171be0edbe5",
+      "statements": 1
+    },
+    "normal/qiskitHumanEval/1": {
+      "import_statements": 4,
+      "public_preamble_sha256": "2cdc17fe767a102c06fb18c4039e39d9213bc856f11e8f11a75260c4f57f4fd5",
+      "statements": 4
+    },
+    "normal/qiskitHumanEval/19": {
+      "import_statements": 3,
+      "public_preamble_sha256": "5cddaa2e478415fb9d0c529c57f2189fa5f279dce271018aaecf9ef0be3066ad",
+      "statements": 3
+    },
+    "normal/qiskitHumanEval/2": {
+      "import_statements": 2,
+      "public_preamble_sha256": "93a2e42f8b9c5338e6d7e9602ad4dbf8203903586773597a4cb3421be606c6ce",
+      "statements": 2
+    },
+    "normal/qiskitHumanEval/20": {
+      "import_statements": 3,
+      "public_preamble_sha256": "4504794704f4cc3e4851518710c9f8720bdafb3653b2d6b362826426a01dd389",
+      "statements": 3
+    },
+    "normal/qiskitHumanEval/24": {
+      "import_statements": 3,
+      "public_preamble_sha256": "2feae9f6cc582abf7f90afa85f2ca3d6db9d86a6ebd1263cb8be0cfd02a92b03",
+      "statements": 3
+    },
+    "normal/qiskitHumanEval/3": {
+      "import_statements": 1,
+      "public_preamble_sha256": "af5bb5dba43d166b754e928d23d267236e7f01599156b02b596af171be0edbe5",
+      "statements": 1
+    },
+    "normal/qiskitHumanEval/34": {
+      "import_statements": 6,
+      "public_preamble_sha256": "4ebe4e6f2a038985aa7589908073760bd700eced643dc25e793912fd9741327f",
+      "statements": 6
+    },
+    "normal/qiskitHumanEval/35": {
+      "import_statements": 8,
+      "public_preamble_sha256": "7e1baa10e07cd6cd826fa2f436852eca39e05090bb7a2b5147fcb6a700c53cb5",
+      "statements": 8
+    },
+    "normal/qiskitHumanEval/63": {
+      "import_statements": 4,
+      "public_preamble_sha256": "33438aa77c20e1c13ff7264328705544df8e4afcf439505d0ff87121a0329d82",
+      "statements": 4
+    }
+  },
+  "prompt_concatenations": {
+    "normal/qiskitHumanEval/24": {
+      "archive_label": "nonpass",
+      "assembled_ast_valid": false,
+      "method": "raw+prompt",
+      "original_ast_valid": false
+    }
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_qtestbench_current_native_preamble_audit_v1",
+  "verification_hosts": [
+    "Linux",
+    "Windows"
+  ]
+}

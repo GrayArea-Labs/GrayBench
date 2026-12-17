@@ -86,3 +86,24 @@ measured, entangled and malformed inputs are outside v1. Separate domain review,
 larger mutation/alternative audit, reference stability and uniform resource
 calibration remain necessary before a new score could be admitted. Its results
 must never be merged into an upstream or published 101/151-task percentage.
+
+## Current Protected review supplement
+
+The current Normal and Hard plans use version 2 of this recipe. The
+December 8 replay verified the public prompt and code hashes of all 16
+archived controls before running them against the two exact judge
+identities in the current review packet.
+
+In each suite, the simulator reference and both statevector implementations
+passed. The constant answer, basis-only answer, unsifted answer and
+reversed-order answer failed. The deliberate exception produced a
+candidate error. An answer that mutates the input circuit passed because
+the public contract permits it.
+
+The private supplement binds three public clauses per suite to the
+passing alternatives and failing controls. Linux executed the controls.
+Windows verified the same 16 verdicts and rebuilt the unsigned notes
+byte for byte without running a candidate. The replay made zero model
+requests. The attached notes are ready for an independent assessment of
+adequacy and the two known-finding links.
+[Current replay and review receipt](artifacts/protected-task63-current-review-2026-12-08.json)

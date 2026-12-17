@@ -348,8 +348,11 @@ def test_v5_checks_an_assembled_normal_suffix_for_a_second_definition():
 
 def test_v5_keeps_a_unique_function_and_helpers(task):
     source = "class Helper:\n    def answer(self): return 1\n\ndef answer(x): return x\n"
-    for response in (source, f"```python\n{source}```\n",
-                     f"```python\n{source}```\n```python\nprint(1)\n```\n"):
+    for response in (
+        source,
+        f"```python\n{source}```\n",
+        f"```python\n{source}```\n```python\nprint(1)\n```\n",
+    ):
         result = extract(response, task, policy="unique_entrypoint_fence_v5")
         assert result.error is None
         assert result.code == source

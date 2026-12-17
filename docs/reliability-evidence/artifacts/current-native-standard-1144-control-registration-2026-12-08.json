@@ -1,0 +1,101 @@
+{
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+  "evaluator_versions": {
+    "python": "3.12.14",
+    "qiskit": "2.4.2"
+  },
+  "exception_policy": "test_exception_is_failure_v1",
+  "extraction": "unique_entrypoint_fence_v7",
+  "frozen_on": "Linux",
+  "groups": {
+    "separate-hard": {
+      "controls": 286,
+      "controls_sha256": "1ad75486d88b9fe967dc1b8f9ee2cee2431b9616c5e66f112519fa33c589ba80",
+      "initial_chain_head": "53ccb5e080fd1328c9cc11e87e8f6d3dc731569baf50a8919f853afc2b2e8523",
+      "namespace_policy": "separate_globals_v1",
+      "run_id": "652c8fe66b2d40e29b04994997e8586d",
+      "sentinel_plan_digest": "03bbf775fd9123e79017901b1a2fdc59057c441b12941d48a945f28e0996c86a",
+      "sentinel_plan_sha256": "03bbf775fd9123e79017901b1a2fdc59057c441b12941d48a945f28e0996c86a",
+      "setup_sha256": "3f19ffeddb7472084c827dbbc05830d75b1381f5de1e8b6c6e3ea365a8caba13",
+      "suite": "hard",
+      "tasks": 143
+    },
+    "separate-normal": {
+      "controls": 286,
+      "controls_sha256": "3d5fd83bc443c39691a3f72964f7a0adaafd28406a7ed068a354d5274d6b012e",
+      "initial_chain_head": "1108899e4e0c74fefbe751291e9c3379c995b0d2c46d23c6a7a1d5c1671cd59a",
+      "namespace_policy": "separate_globals_v1",
+      "run_id": "ef51a5f1d33141feb8eb12abe7074d78",
+      "sentinel_plan_digest": "e0d1dd0abc64c597b59433517ad71c78d889ef9c07a771d1bb7c79d72b85f27a",
+      "sentinel_plan_sha256": "e0d1dd0abc64c597b59433517ad71c78d889ef9c07a771d1bb7c79d72b85f27a",
+      "setup_sha256": "269d20585f5a97182ab5e8fadb59ecaf7eaf951e071fbd4beb6fd6477baa4062",
+      "suite": "normal",
+      "tasks": 143
+    },
+    "shared-hard": {
+      "controls": 286,
+      "controls_sha256": "1ad75486d88b9fe967dc1b8f9ee2cee2431b9616c5e66f112519fa33c589ba80",
+      "initial_chain_head": "cc10d946e31719e9af0e56d8fa19793f554bc1060e46ffdc6795632ef27a7740",
+      "namespace_policy": "shared_globals_v1",
+      "run_id": "09f23b2f421b4233af65ed3f4494922b",
+      "sentinel_plan_digest": "84b6a58850b15a1400e17c9eddf03ad9195323884e1f7a0142db76298bf729e4",
+      "sentinel_plan_sha256": "84b6a58850b15a1400e17c9eddf03ad9195323884e1f7a0142db76298bf729e4",
+      "setup_sha256": "d208f126e779716867f14e6b895817f0bb85372f78eb3a3f1d8eb372422f1467",
+      "suite": "hard",
+      "tasks": 143
+    },
+    "shared-normal": {
+      "controls": 286,
+      "controls_sha256": "3d5fd83bc443c39691a3f72964f7a0adaafd28406a7ed068a354d5274d6b012e",
+      "initial_chain_head": "cc81aa9553fea1c23f575534f6496ee31dff3bd50e03e3c92fcccdd46f768b03",
+      "namespace_policy": "shared_globals_v1",
+      "run_id": "a22edcc4283f41abaa134eb17d1605f3",
+      "sentinel_plan_digest": "f5c67c7e6e0771f561c4771f7e101416202d4caaefe938e3827336e25483465a",
+      "sentinel_plan_sha256": "f5c67c7e6e0771f561c4771f7e101416202d4caaefe938e3827336e25483465a",
+      "setup_sha256": "4993702e3b36e62186d2bf8c55e288fcaed6cc9b779cb5eb765bd5b8b371fbe4",
+      "suite": "normal",
+      "tasks": 143
+    }
+  },
+  "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "offline_model_fixture": "ollama/qwen3:8b",
+  "older_control_design_sha256": "c34b77e721623d1afb6cde98e33e363840338ff2d2df05b6b723d3161d63eb63",
+  "preregistration_verified_on": "Windows",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "registered_controls": 1144,
+  "registration_driver_lf_sha256": "8170a78b7d84581ec9c9085f70484ade13e1a1aa95a97132d076d34b878982e2",
+  "registration_sha256": "c498a33c675b172741575a2bd62917dfdc4dcaf70a7cf3b8709f193a715259da",
+  "schema": "graybench_standard_native_current_control_registration_v1",
+  "state": "registered_and_execution_started",
+  "windows_preregistration_verification": {
+    "candidate_executions": 0,
+    "groups": {
+      "separate-hard": {
+        "controls": 286,
+        "sentinel_plan_sha256": "03bbf775fd9123e79017901b1a2fdc59057c441b12941d48a945f28e0996c86a",
+        "setup_sha256": "3f19ffeddb7472084c827dbbc05830d75b1381f5de1e8b6c6e3ea365a8caba13"
+      },
+      "separate-normal": {
+        "controls": 286,
+        "sentinel_plan_sha256": "e0d1dd0abc64c597b59433517ad71c78d889ef9c07a771d1bb7c79d72b85f27a",
+        "setup_sha256": "269d20585f5a97182ab5e8fadb59ecaf7eaf951e071fbd4beb6fd6477baa4062"
+      },
+      "shared-hard": {
+        "controls": 286,
+        "sentinel_plan_sha256": "84b6a58850b15a1400e17c9eddf03ad9195323884e1f7a0142db76298bf729e4",
+        "setup_sha256": "d208f126e779716867f14e6b895817f0bb85372f78eb3a3f1d8eb372422f1467"
+      },
+      "shared-normal": {
+        "controls": 286,
+        "sentinel_plan_sha256": "f5c67c7e6e0771f561c4771f7e101416202d4caaefe938e3827336e25483465a",
+        "setup_sha256": "4993702e3b36e62186d2bf8c55e288fcaed6cc9b779cb5eb765bd5b8b371fbe4"
+      }
+    },
+    "provider_requests": 0,
+    "registration_sha256": "c498a33c675b172741575a2bd62917dfdc4dcaf70a7cf3b8709f193a715259da",
+    "setup_comparison": "LF-normalized; sentinel plans matched byte-for-byte",
+    "verified_controls": 1144
+  }
+}

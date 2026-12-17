@@ -75,6 +75,7 @@ reviewer packet to the same `engine` Git tree.
 
 | Verified check | Result |
 | --- | --- |
+| Full Linux regression | 4,456 passed, 19 skipped, 6 expected failures, 0 failures |
 | Focused Linux regression | 515 passed, 1 skipped |
 | Focused Windows compatibility | 324 passed, 29 skipped |
 | OpenAI Responses Batch through a local fixture | Native Normal and Protected Hard both completed and replayed |
@@ -90,3 +91,22 @@ validation remain pending.
 
 [Integrated reviewer receipt](artifacts/integrated-reviewer-receipt-2026-12-07.json) ·
 [Saved-answer correctness audit](native-normal-replay-and-qwen-baseline-2026-12-03.md#saved-answer-correctness-audit)
+
+The full regression used Python 3.12.14. The receipt binds the tested engine
+tree to the integrated review branch and records the Linux and Windows logs
+and JUnit digests. The two Batch fixture tests used recorded protocol data and
+made zero hosted model requests. They verified scoring and offline replay
+through both task tracks.
+[Full regression receipt](artifacts/integrated-full-regression-2026-12-03.json)
+
+## Consolidated review with both Protected judge fixes
+
+The consolidated review branch combines the earlier integration with the
+Task 1 and Task 114 return-handling fixes. Its engine tree is
+`df9aee4c4f53aee50d904f1554ddddff26408dcd`. The targeted Windows suite
+ran on Python 3.12.14 and recorded **404 passes, 96 skips, and zero failures**.
+It covers the provider adapters, Batch workflow, extraction policies,
+saved-answer replay, and Protected return-contract planning. Ninety-four
+skips require evaluator images or Docker fixtures. The full Linux regression
+for this same engine tree is underway.
+[Windows test list and results](artifacts/consolidated-windows-2026-12-07.json)

@@ -1,0 +1,357 @@
+{
+  "archived_pinned_outcome_differences": 0,
+  "controls_matched": 24,
+  "date": "2026-12-08",
+  "engine_source_digest": "6b007ad69b2a5d6b67ebe5bafbe5d844b923ec92f99193618b7db0409a6c43bf",
+  "executed_platform": "Linux",
+  "execution_receipt_sha256": "2d5ae2920783ba938777cb8d42e80a4b99719daf9aa87ccd2c6b175dc2d02950",
+  "pairs": [
+    {
+      "archived_outcome": "fail",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "52eb551c3375b565c63c67d3137cd1042f038d1c02d280e483eb60de30ad625c",
+        "generation_digest": "a4fd404baf693f7da82244eaa9077bf99cf8b5c73d6c8a55b82fcce822e56c39",
+        "judge_digest": "5afdf114f090d4c8a1a34556b7d25214f6e47a7f2659b7478095ee206deef811",
+        "outcome": "fail",
+        "request_digest": "74f6d387b357a3ea65955bf57a7a83558457589324de9c5ce1bd0c99a70c030b",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/111"
+      },
+      "model": "astra",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "52eb551c3375b565c63c67d3137cd1042f038d1c02d280e483eb60de30ad625c",
+        "generation_digest": "a4fd404baf693f7da82244eaa9077bf99cf8b5c73d6c8a55b82fcce822e56c39",
+        "judge_digest": "7d3f884c4632da51c6bb4dec9af7703539c844e7801a5f6092a9342f1a928877",
+        "outcome": "fail",
+        "request_digest": "74f6d387b357a3ea65955bf57a7a83558457589324de9c5ce1bd0c99a70c030b",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/111"
+      },
+      "task_key": "hard/qiskitHumanEval/111"
+    },
+    {
+      "archived_outcome": "fail",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "82cd9cae76f38ed892f2a482adf2e8deac0928463bbd8c57f51a5f8220321a9e",
+        "generation_digest": "bb933c8f81c2e02969776f8a26e3bc317b16eaf6e05de33adb0627b5e8dc1641",
+        "judge_digest": "4e8d11fb6ed510703e53ebacbfb1a3ca6abf36e25c7845986bc5c1cc35111830",
+        "outcome": "fail",
+        "request_digest": "ec85a1f5b78eb37d71ca580d1313f787eaeb7ab6aceee0ca808e1d3964e78dd0",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/37"
+      },
+      "model": "astra",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "82cd9cae76f38ed892f2a482adf2e8deac0928463bbd8c57f51a5f8220321a9e",
+        "generation_digest": "bb933c8f81c2e02969776f8a26e3bc317b16eaf6e05de33adb0627b5e8dc1641",
+        "judge_digest": "bfc4aac63e6338eb20c7502f67d23f9bd9b496bdd7db23def9e32a5c9532d6af",
+        "outcome": "fail",
+        "request_digest": "ec85a1f5b78eb37d71ca580d1313f787eaeb7ab6aceee0ca808e1d3964e78dd0",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/37"
+      },
+      "task_key": "hard/qiskitHumanEval/37"
+    },
+    {
+      "archived_outcome": "fail",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "f90cf12a43671142eee41b83d2a9e0ca44954759d2fb1604f8c306df00b21727",
+        "generation_digest": "77d672f42cd3b04a3fa56fa1c5c2dac82d890f52329c2af310eaf102bb28d011",
+        "judge_digest": "9865be729b842fcf4067176fc22bfa5d3683a8c12482dcd2d79b70eae79b11cd",
+        "outcome": "fail",
+        "request_digest": "3f56c995f5d617139500d7a14f5e4db4eeb3b3355a839d5231e26893491928bf",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/67"
+      },
+      "model": "astra",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "f90cf12a43671142eee41b83d2a9e0ca44954759d2fb1604f8c306df00b21727",
+        "generation_digest": "77d672f42cd3b04a3fa56fa1c5c2dac82d890f52329c2af310eaf102bb28d011",
+        "judge_digest": "e749c2c978620116b0dc888ba223817515d2fceaede816a51df534cfde899117",
+        "outcome": "fail",
+        "request_digest": "3f56c995f5d617139500d7a14f5e4db4eeb3b3355a839d5231e26893491928bf",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/67"
+      },
+      "task_key": "hard/qiskitHumanEval/67"
+    },
+    {
+      "archived_outcome": "pass",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "65a0bed25351f62e26fb7a0537acaaeedb980c0b417e6f24344f2b53e9d02fbe",
+        "generation_digest": "5725f0b8748651beab9b04e72bb84c1bc18d0044a1cc95c29fe6a7aa5dd271cb",
+        "judge_digest": "60f127e53a4a98190b71b39ab43800ab051fffc069776311852c0b7bf7bdf5c7",
+        "outcome": "pass",
+        "request_digest": "a5c298b9dcc06525544819d2d214687353798b46ac87f8b833a0c703d04b2bf8",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/111"
+      },
+      "model": "astra",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "65a0bed25351f62e26fb7a0537acaaeedb980c0b417e6f24344f2b53e9d02fbe",
+        "generation_digest": "5725f0b8748651beab9b04e72bb84c1bc18d0044a1cc95c29fe6a7aa5dd271cb",
+        "judge_digest": "1e10d367da5f379d284e57dff7d8b99722a3aa93eeb53e759ba7bc5b53aa8320",
+        "outcome": "pass",
+        "request_digest": "a5c298b9dcc06525544819d2d214687353798b46ac87f8b833a0c703d04b2bf8",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/111"
+      },
+      "task_key": "normal/qiskitHumanEval/111"
+    },
+    {
+      "archived_outcome": "fail",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "816289fcfa6f4c0d0992d74d42f678e632a74a87fbda3adf4c476bb103f3b0d8",
+        "generation_digest": "b5a76d15ab87928067e84feae2d5930f3cfb46d513daca86fa475823f8e96530",
+        "judge_digest": "88313096a034f953180a0662d4b2747eb05f3b9082c40590770097c6ebb950c6",
+        "outcome": "fail",
+        "request_digest": "01a7c638a6609a2f2b50a6be4aad060c7b311ee39bff3ea2f26570151ad866aa",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/37"
+      },
+      "model": "astra",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "816289fcfa6f4c0d0992d74d42f678e632a74a87fbda3adf4c476bb103f3b0d8",
+        "generation_digest": "b5a76d15ab87928067e84feae2d5930f3cfb46d513daca86fa475823f8e96530",
+        "judge_digest": "517c4f7ba3634b3d5ac7f06b7ad4dbccc73ad7e837a130f5781aad24871d1b09",
+        "outcome": "fail",
+        "request_digest": "01a7c638a6609a2f2b50a6be4aad060c7b311ee39bff3ea2f26570151ad866aa",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/37"
+      },
+      "task_key": "normal/qiskitHumanEval/37"
+    },
+    {
+      "archived_outcome": "fail",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "82965bd02b7cd5f2e7dd5d7af367d3ff1cb168da415e598cd1cf0065bbb2e005",
+        "generation_digest": "50f306cc6beea4548ddad0dd5764286688f75861adc05d43398401638b6a6063",
+        "judge_digest": "811362346e851b6d2f3bb887c4c027249f53aa97da8c6af4d56278d94380f2a2",
+        "outcome": "fail",
+        "request_digest": "2cfd8f7dceef3d2b1ec8e7f5fad94d1683234a5120011a919ac79dc312bba821",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/67"
+      },
+      "model": "astra",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "82965bd02b7cd5f2e7dd5d7af367d3ff1cb168da415e598cd1cf0065bbb2e005",
+        "generation_digest": "50f306cc6beea4548ddad0dd5764286688f75861adc05d43398401638b6a6063",
+        "judge_digest": "598b487d94d04d66f6885ab5fb1050d5920627aa4f2e1fcfab37772be3a51b04",
+        "outcome": "fail",
+        "request_digest": "2cfd8f7dceef3d2b1ec8e7f5fad94d1683234a5120011a919ac79dc312bba821",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/67"
+      },
+      "task_key": "normal/qiskitHumanEval/67"
+    },
+    {
+      "archived_outcome": "pass",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "63f86a377d6f6a4d1da2feb51ed3e63aef0fb23fe3933145a418fe5f5d1020f7",
+        "generation_digest": "dcf69d8790b93d0a4abbc6d4a041080ffdbd3007fb13bc5fe07162944e675646",
+        "judge_digest": "5afdf114f090d4c8a1a34556b7d25214f6e47a7f2659b7478095ee206deef811",
+        "outcome": "pass",
+        "request_digest": "577b71768aa351dacabfb3b330fe75f019502951e02dfdce0e5f7185f4d0e522",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/111"
+      },
+      "model": "fable",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "63f86a377d6f6a4d1da2feb51ed3e63aef0fb23fe3933145a418fe5f5d1020f7",
+        "generation_digest": "dcf69d8790b93d0a4abbc6d4a041080ffdbd3007fb13bc5fe07162944e675646",
+        "judge_digest": "7d3f884c4632da51c6bb4dec9af7703539c844e7801a5f6092a9342f1a928877",
+        "outcome": "pass",
+        "request_digest": "577b71768aa351dacabfb3b330fe75f019502951e02dfdce0e5f7185f4d0e522",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/111"
+      },
+      "task_key": "hard/qiskitHumanEval/111"
+    },
+    {
+      "archived_outcome": "candidate_error",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "067bf78c21c3c40460c70d3c53e2c14af5c584ff7dad00a6b775a085b9817882",
+        "generation_digest": "b0a924560296874a37209980806ff961be81ba8190df6889f722cf68519bda2c",
+        "judge_digest": "4e8d11fb6ed510703e53ebacbfb1a3ca6abf36e25c7845986bc5c1cc35111830",
+        "outcome": "candidate_error",
+        "request_digest": "19bed95aa8df9cf970ee9de43b479b3486829fa58de567db9e8622377d018ae8",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/37"
+      },
+      "model": "fable",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "067bf78c21c3c40460c70d3c53e2c14af5c584ff7dad00a6b775a085b9817882",
+        "generation_digest": "b0a924560296874a37209980806ff961be81ba8190df6889f722cf68519bda2c",
+        "judge_digest": "bfc4aac63e6338eb20c7502f67d23f9bd9b496bdd7db23def9e32a5c9532d6af",
+        "outcome": "candidate_error",
+        "request_digest": "19bed95aa8df9cf970ee9de43b479b3486829fa58de567db9e8622377d018ae8",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/37"
+      },
+      "task_key": "hard/qiskitHumanEval/37"
+    },
+    {
+      "archived_outcome": "pass",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "36582337284d5e91fbee0cf68181b3cdb7dc71595f0f07a4af8097259e0387f5",
+        "generation_digest": "fb51cd4851d803509db5a407d8c00a6e1d465f97bbd5ee39b756f24f4e6aebd3",
+        "judge_digest": "9865be729b842fcf4067176fc22bfa5d3683a8c12482dcd2d79b70eae79b11cd",
+        "outcome": "pass",
+        "request_digest": "ea89337168bad81177a1de34fcda170bc1a273fed1023202bea741f1058a598f",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/67"
+      },
+      "model": "fable",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "36582337284d5e91fbee0cf68181b3cdb7dc71595f0f07a4af8097259e0387f5",
+        "generation_digest": "fb51cd4851d803509db5a407d8c00a6e1d465f97bbd5ee39b756f24f4e6aebd3",
+        "judge_digest": "e749c2c978620116b0dc888ba223817515d2fceaede816a51df534cfde899117",
+        "outcome": "pass",
+        "request_digest": "ea89337168bad81177a1de34fcda170bc1a273fed1023202bea741f1058a598f",
+        "stage": "test",
+        "task_key": "hard/qiskitHumanEval/67"
+      },
+      "task_key": "hard/qiskitHumanEval/67"
+    },
+    {
+      "archived_outcome": "pass",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "30e0711f6edf1b298ccb025ba0ff4d734afeb901025098f9946dc626638082fe",
+        "generation_digest": "d2cb3ca50c53b77638128a5dcec6effd4d871ee963fad39576dbf26c48bf419f",
+        "judge_digest": "60f127e53a4a98190b71b39ab43800ab051fffc069776311852c0b7bf7bdf5c7",
+        "outcome": "pass",
+        "request_digest": "dd6aaa3c097fc91cb43f601dbf4bf795ef6b674bccf0262ee65bae1d5392a5cc",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/111"
+      },
+      "model": "fable",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "30e0711f6edf1b298ccb025ba0ff4d734afeb901025098f9946dc626638082fe",
+        "generation_digest": "d2cb3ca50c53b77638128a5dcec6effd4d871ee963fad39576dbf26c48bf419f",
+        "judge_digest": "1e10d367da5f379d284e57dff7d8b99722a3aa93eeb53e759ba7bc5b53aa8320",
+        "outcome": "pass",
+        "request_digest": "dd6aaa3c097fc91cb43f601dbf4bf795ef6b674bccf0262ee65bae1d5392a5cc",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/111"
+      },
+      "task_key": "normal/qiskitHumanEval/111"
+    },
+    {
+      "archived_outcome": "fail",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "39ae97a3a03539d91c73bce7d74803962bb561ffc7f724ab9fbc214f6984b2d8",
+        "generation_digest": "cb51a6b5f6faba96da209a27220fab4437b9e784d8008c7174a6404ceb83b35d",
+        "judge_digest": "88313096a034f953180a0662d4b2747eb05f3b9082c40590770097c6ebb950c6",
+        "outcome": "fail",
+        "request_digest": "badc7287c4fcecd5347109ba63b2e92705e627a7c2c684b33ebcaa1434d8b034",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/37"
+      },
+      "model": "fable",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "39ae97a3a03539d91c73bce7d74803962bb561ffc7f724ab9fbc214f6984b2d8",
+        "generation_digest": "cb51a6b5f6faba96da209a27220fab4437b9e784d8008c7174a6404ceb83b35d",
+        "judge_digest": "517c4f7ba3634b3d5ac7f06b7ad4dbccc73ad7e837a130f5781aad24871d1b09",
+        "outcome": "fail",
+        "request_digest": "badc7287c4fcecd5347109ba63b2e92705e627a7c2c684b33ebcaa1434d8b034",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/37"
+      },
+      "task_key": "normal/qiskitHumanEval/37"
+    },
+    {
+      "archived_outcome": "pass",
+      "github": {
+        "arm": "github-555f329-checker",
+        "code_sha256": "ab7378baaacf1e8f093ede63b20252c604b8854021a0b0c4992d1fdd7c6e72cd",
+        "generation_digest": "68bc968bfdefdcfa74af0709d713b56b823ab2c56bd0df808d98bc102a8603f2",
+        "judge_digest": "811362346e851b6d2f3bb887c4c027249f53aa97da8c6af4d56278d94380f2a2",
+        "outcome": "pass",
+        "request_digest": "12fec0470aa4814c14290a57b8d8d1178526d55d016b5b6c402dc876edddcd57",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/67"
+      },
+      "model": "fable",
+      "pass_changed": false,
+      "pinned": {
+        "arm": "hugging-face-pinned",
+        "code_sha256": "ab7378baaacf1e8f093ede63b20252c604b8854021a0b0c4992d1fdd7c6e72cd",
+        "generation_digest": "68bc968bfdefdcfa74af0709d713b56b823ab2c56bd0df808d98bc102a8603f2",
+        "judge_digest": "598b487d94d04d66f6885ab5fb1050d5920627aa4f2e1fcfab37772be3a51b04",
+        "outcome": "pass",
+        "request_digest": "12fec0470aa4814c14290a57b8d8d1178526d55d016b5b6c402dc876edddcd57",
+        "stage": "test",
+        "task_key": "normal/qiskitHumanEval/67"
+      },
+      "task_key": "normal/qiskitHumanEval/67"
+    }
+  ],
+  "pass_status_changes": 0,
+  "pass_transitions": {
+    "candidate_error -> candidate_error": 1,
+    "fail -> fail": 6,
+    "pass -> pass": 5
+  },
+  "plan_sha256": "db90ff195fe23e541904e7ea5ee1a85829dad4415f17c3cc5beccd8f5780c03c",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_frontier_checker_revision_replay_verification_v1",
+  "source_bundles": {
+    "hard-astra": "48c929d6f3574f64535f8f5dd1d319d228df718f362f993d42ad57aa35c0ae69",
+    "hard-fable": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606",
+    "normal-astra": "f0fe01739272b900e46a8fe686f0b6067b2d1c979206f124d6fa19ba120d3995",
+    "normal-fable": "460e078e9a84bc4d0f48c8a2ddb0480fe9139691529bcb93f400dc9091254a0e"
+  },
+  "state": "verified_checker_replay",
+  "upstream": {
+    "revision": "555f329651209e6eb108787cff30626a03a4cadf",
+    "sources": {
+      "hard": {
+        "blob_sha1": "f8197ab8f5bdf5a07f292bf877e52f27522df074",
+        "path": "dataset_qiskit_test_human_eval_hard.json",
+        "sha256": "e96cb500ef9a362e86a9452b1fd7d8140fa9fadd99fb3a6ab86faa595244ad63",
+        "size": 239204
+      },
+      "normal": {
+        "blob_sha1": "12d080031252a19baef9c8e31dca90038bb08e48",
+        "path": "dataset_qiskit_test_human_eval.json",
+        "sha256": "631f212e0130627f39fab788d1e02d15ff1de5ef9e0e7acfd6079b8498399b06",
+        "size": 209190
+      }
+    }
+  },
+  "verified_platform": "Windows"
+}

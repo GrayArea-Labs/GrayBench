@@ -147,6 +147,44 @@ def test_mixed_setup_freezes_and_reconstructs_two_distinct_conditions(model, fix
     assert set(planned.families) == set(routes)
 
 
+def test_checked_in_qpy_header_recipe_keeps_the_public_request(model, fixture):
+    cache, tasks, _ = fixture
+    suite = tasks[0].public.suite
+    source = next(
+        task for task in load_suite(suite, cache) if task.public.task_id == "qiskitHumanEval/82"
+    )
+    key = task_key(source)
+    route_file = (
+        Path(__file__).resolve().parents[1] / "examples/qhe-protected-development-conditions.json"
+    )
+    condition = TASK_CONDITIONS.validate_json(route_file.read_bytes())[key]
+    assert condition == RecipeCondition(recipe="task82-file-semantic-v3")
+    parser = "sha256:" + "b" * 64
+    previous = build_setup(
+        "qpy controls",
+        model,
+        (source,),
+        IMAGE,
+        parser_image=parser,
+        task_conditions={key: RecipeCondition(recipe="task82-file-semantic-v2")},
+    )
+    updated = build_setup(
+        "qpy controls",
+        model,
+        (source,),
+        IMAGE,
+        parser_image=parser,
+        task_conditions={key: condition},
+    )
+    (selected,) = updated.tasks(cache)
+    _, manifest = updated.judge().configuration(selected)
+    assert selected.public == source.public
+    assert updated.protocol.request_digests == previous.protocol.request_digests
+    assert updated.protocol.judge_digest != previous.protocol.judge_digest
+    assert manifest["parser_image"] == parser
+    assert manifest["artifact_header_policy"] == "qpy-required-file-header-v1"
+
+
 def test_changed_or_implicit_route_fails_before_judgment(model, fixture, ledger):
     cache, source, routes = fixture
     value_key, graph_key = tuple(routes)
@@ -220,6 +258,48 @@ def test_fresh_case_policy_is_frozen_in_the_mixed_child_manifest(model, fixture)
     judge = fresh.judge()
     assert judge.configuration(value)[1]["runner"]["case_execution"] == FRESH_CASE_CONTAINERS
     assert judge.configuration(graph)[1]["track"] == routes[graph_key].recipe
+
+
+def test_bb84_checked_in_value_budget_is_frozen_without_changing_legacy_requests(model, fixture):
+    cache, sources, _ = fixture
+    suite = sources[0].public.suite
+    (source,) = (
+        task for task in load_suite(suite, cache) if task.public.task_id == "qiskitHumanEval/62"
+    )
+    key = task_key(source)
+    map_file = (
+        Path(__file__).resolve().parents[1] / "examples/qhe-protected-development-conditions.json"
+    )
+    condition = TASK_CONDITIONS.validate_json(map_file.read_bytes())[key]
+    legacy_condition = ValueCondition(
+        recipe="protected-value-v1",
+        oracle=condition.oracle,
+        case_execution=condition.case_execution,
+    )
+
+    legacy = build_setup(
+        "legacy budget", model, (source,), IMAGE, task_conditions={key: legacy_condition}
+    )
+    future = build_setup(
+        "full numeric budget", model, (source,), IMAGE, task_conditions={key: condition}
+    )
+    (prior_task,) = legacy.tasks(cache)
+    (future_task,) = future.tasks(cache)
+    _, prior_judge = legacy.judge().configuration(prior_task)
+    _, future_judge = future.judge().configuration(future_task)
+
+    assert "output_limit" not in legacy_condition.model_dump(mode="json")
+    assert legacy.output_limit == prior_judge["runner"]["output_limit"] == 1024**2
+    assert future.output_limit == future_judge["runner"]["output_limit"] == 3 * 1024**2
+    assert future_task.revised == prior_task.revised
+    assert future.protocol.request_digests == legacy.protocol.request_digests
+    assert future.protocol.task_conditions_digest != legacy.protocol.task_conditions_digest
+    assert future.protocol.judge_digest != legacy.protocol.judge_digest
+    expected = {
+        **prior_judge,
+        "runner": {**prior_judge["runner"], "output_limit": future.output_limit},
+    }
+    assert future_judge == expected
 
 
 @pytest.mark.parametrize("checkpointed", [False, True])

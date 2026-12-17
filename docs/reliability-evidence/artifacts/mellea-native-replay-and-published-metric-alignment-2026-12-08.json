@@ -1,0 +1,394 @@
+{
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "issuer_source_checkout": "6889c1517c7cb1ebb1b8dafe6c34d8287648e45e",
+  "matched_normal_tasks": 122,
+  "matched_strategies": [
+    "multi_turn",
+    "repair_template"
+  ],
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "published_exports": {
+    "baseline": {
+      "exact_pinned_checkers_by_strategy": {
+        "multi_turn": 8,
+        "repair_template": 8
+      },
+      "full_records": 302,
+      "full_source_success_flags": 302,
+      "matched_checker_syntax_errors": [],
+      "matched_nonempty_answers_by_strategy": {
+        "multi_turn": 116,
+        "repair_template": 120
+      },
+      "matched_saved_answers": 244,
+      "matched_source_success_by_strategy": {
+        "multi_turn": 122,
+        "repair_template": 122
+      },
+      "published_raw_export_sha256": "7d383a5308a2bc2bfb031d343307b1526b13d050526c9ca8e534e87b7130c2d9",
+      "same_checker_ast_ignoring_assertion_messages_by_strategy": {
+        "multi_turn": 112,
+        "repair_template": 112
+      }
+    },
+    "functional": {
+      "exact_pinned_checkers_by_strategy": {
+        "multi_turn": 38,
+        "repair_template": 38
+      },
+      "full_records": 302,
+      "full_source_success_flags": 152,
+      "matched_checker_syntax_errors": [
+        {
+          "stored_success": false,
+          "strategy": "multi_turn",
+          "task_id": "normal/qiskitHumanEval/105"
+        },
+        {
+          "stored_success": false,
+          "strategy": "repair_template",
+          "task_id": "normal/qiskitHumanEval/105"
+        },
+        {
+          "stored_success": false,
+          "strategy": "multi_turn",
+          "task_id": "normal/qiskitHumanEval/106"
+        },
+        {
+          "stored_success": false,
+          "strategy": "repair_template",
+          "task_id": "normal/qiskitHumanEval/106"
+        },
+        {
+          "stored_success": false,
+          "strategy": "multi_turn",
+          "task_id": "normal/qiskitHumanEval/107"
+        },
+        {
+          "stored_success": false,
+          "strategy": "repair_template",
+          "task_id": "normal/qiskitHumanEval/107"
+        },
+        {
+          "stored_success": false,
+          "strategy": "multi_turn",
+          "task_id": "normal/qiskitHumanEval/108"
+        },
+        {
+          "stored_success": false,
+          "strategy": "repair_template",
+          "task_id": "normal/qiskitHumanEval/108"
+        },
+        {
+          "stored_success": false,
+          "strategy": "multi_turn",
+          "task_id": "normal/qiskitHumanEval/136"
+        },
+        {
+          "stored_success": false,
+          "strategy": "repair_template",
+          "task_id": "normal/qiskitHumanEval/136"
+        }
+      ],
+      "matched_nonempty_answers_by_strategy": {
+        "multi_turn": 99,
+        "repair_template": 113
+      },
+      "matched_saved_answers": 244,
+      "matched_source_success_by_strategy": {
+        "multi_turn": 65,
+        "repair_template": 65
+      },
+      "published_raw_export_sha256": "dea8073976c2cb39d0d764b45de09e6609171287d4432f089f4970cd22e5b1e0",
+      "same_checker_ast_ignoring_assertion_messages_by_strategy": {
+        "multi_turn": 117,
+        "repair_template": 117
+      }
+    }
+  },
+  "schema": "graybench_mellea_paired_replay_and_metric_alignment_v1",
+  "source_metric_definitions": {
+    "baseline_article_84_of_302": "functional regrade of migration-lint outputs",
+    "baseline_export_success": "migration lint compliance",
+    "functional_export_success": "migration lint and functional test compliance"
+  },
+  "frozen_replay": {
+    "reports": {
+      "baseline": {
+        "evidence_chain_head": "71c929a3548a84af9fab7af5b13987d2c07c2caef68f411e29c8b7e0a904abe8",
+        "evidence_complete": true,
+        "evidence_sha256": "8ca89a076c2ac176a2e2e937fac4d863c0cfc2635da19a52e48e56c2cd9429fc",
+        "export_sha256": "f74e5fd793bce0d3b89064812738db8e44e9999e7885a33a62aade0bea17c7b3",
+        "external_answer_pass_fraction": null,
+        "generation_provenance": "exporter_declared",
+        "judged_samples": 244,
+        "model_label": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+        "outcome_counts": {
+          "candidate_error": 180,
+          "fail": 14,
+          "infrastructure_error": 6,
+          "pass": 44
+        },
+        "pending_sample": null,
+        "plan_digest": "49928b60357411ad81c31e3bb2f16e8cbe1ef5169fc4981fb2bf5de3ae38c0fc",
+        "planned_samples": 244,
+        "provider_requests": 0,
+        "publication_eligible": false,
+        "returned_samples": 244,
+        "source": "Mellea public baseline retained generated_code, archive sha256 7d383a5308a2bc2bfb031d343307b1526b13d050526c9ca8e534e87b7130c2d9"
+      },
+      "functional": {
+        "evidence_chain_head": "774446b8ed0c85360ab79f2c716579a225287028a4494416edbf02c39b066c75",
+        "evidence_complete": true,
+        "evidence_sha256": "3a3183543ea2c2bd2529cbfa27d0af6a7c860623750f6bb61449251fb375e390",
+        "export_sha256": "f9025ee9ad54d6fbb6a3d93a2da884e09c1faaf714fb7387aeb6a7372d1debfb",
+        "external_answer_pass_fraction": null,
+        "generation_provenance": "exporter_declared",
+        "judged_samples": 244,
+        "model_label": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+        "outcome_counts": {
+          "candidate_error": 163,
+          "fail": 10,
+          "infrastructure_error": 1,
+          "pass": 70
+        },
+        "pending_sample": null,
+        "plan_digest": "bd91518522d2e87c0d3c41d6e7b51007868e0be53b143df6024d25920177fe44",
+        "planned_samples": 244,
+        "provider_requests": 0,
+        "publication_eligible": false,
+        "returned_samples": 244,
+        "source": "Mellea public functional retained generated_code, archive sha256 dea8073976c2cb39d0d764b45de09e6609171287d4432f089f4970cd22e5b1e0"
+      }
+    },
+    "outcomes_by_strategy": {
+      "baseline": {
+        "multi_turn": {
+          "candidate_error": 87,
+          "fail": 8,
+          "infrastructure_error": 3,
+          "pass": 24
+        },
+        "repair_template": {
+          "candidate_error": 93,
+          "fail": 6,
+          "infrastructure_error": 3,
+          "pass": 20
+        }
+      },
+      "functional": {
+        "multi_turn": {
+          "candidate_error": 71,
+          "fail": 6,
+          "pass": 45
+        },
+        "repair_template": {
+          "candidate_error": 92,
+          "fail": 4,
+          "infrastructure_error": 1,
+          "pass": 25
+        }
+      }
+    },
+    "transitions_by_strategy": {
+      "multi_turn": {
+        "candidate_error -> candidate_error": 54,
+        "candidate_error -> fail": 5,
+        "candidate_error -> pass": 28,
+        "fail -> candidate_error": 4,
+        "fail -> fail": 1,
+        "fail -> pass": 3,
+        "infrastructure_error -> pass": 3,
+        "pass -> candidate_error": 13,
+        "pass -> pass": 11
+      },
+      "repair_template": {
+        "candidate_error -> candidate_error": 74,
+        "candidate_error -> fail": 4,
+        "candidate_error -> infrastructure_error": 1,
+        "candidate_error -> pass": 14,
+        "fail -> candidate_error": 4,
+        "fail -> pass": 2,
+        "infrastructure_error -> candidate_error": 1,
+        "infrastructure_error -> pass": 2,
+        "pass -> candidate_error": 13,
+        "pass -> pass": 7
+      }
+    },
+    "controls": {
+      "after": {
+        "evidence_chain_head": "acac57ca95fd5fd84e7ceddf3203b017b7c67b632ee356c422275fc396bbc2b3",
+        "evidence_sha256": "128729c55b22b7f9a1acdbe42c34610925f1d7c8b6dc4d61bdbf1d47124c0759",
+        "outcomes": {
+          "pass": 122
+        },
+        "passed": true,
+        "phase": "after",
+        "planned": 122,
+        "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321"
+      },
+      "before": {
+        "evidence_chain_head": "adf5dabe7212a6b8caed002c9c37f90ac7ba13b1961b8a3d654b87120e4b9d57",
+        "evidence_sha256": "1db88c04ec7ba775c56eff840fb4f7359d2d6bd02e7383f50d4c38b244b12e88",
+        "outcomes": {
+          "pass": 122
+        },
+        "passed": true,
+        "phase": "before",
+        "planned": 122,
+        "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321"
+      }
+    },
+    "verification": {
+      "execution_host": "Linux",
+      "independent_evidence_verification_host": "Windows",
+      "windows_candidate_executions": 0,
+      "linux_terminal_sha256": "7448f740b585a60ea363b5b05ec5692aea2f811639961df30eeb160db7194305",
+      "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321",
+      "exception_policy": "conservative_unattributed_v1"
+    }
+  },
+  "retained_answer_diagnostics": {
+    "author_parser_git_blob": "9ef04a7305fbe2ea96d848b175102500a0e6b91b",
+    "author_parser_path": "mellea/qiskit_code_validation/benchmarking/check_analysis.py",
+    "compile_only": true,
+    "candidate_executions": 0,
+    "results": {
+      "baseline": {
+        "evidence_sha256": "8ca89a076c2ac176a2e2e937fac4d863c0cfc2635da19a52e48e56c2cd9429fc",
+        "extraction_reasons": {
+          "Ambiguous fence delimiters": 154,
+          "Empty answer": 8
+        },
+        "held_judgments": [
+          {
+            "exception_type": "AttributeError",
+            "phase": "test",
+            "strategy": "multi_turn",
+            "task_id": "normal/qiskitHumanEval/3",
+            "worker_exit": 0
+          },
+          {
+            "exception_type": "AttributeError",
+            "phase": "test",
+            "strategy": "repair_template",
+            "task_id": "normal/qiskitHumanEval/3",
+            "worker_exit": 0
+          },
+          {
+            "exception_type": "QiskitError",
+            "phase": "test",
+            "strategy": "multi_turn",
+            "task_id": "normal/qiskitHumanEval/5",
+            "worker_exit": 0
+          },
+          {
+            "exception_type": "QiskitError",
+            "phase": "test",
+            "strategy": "repair_template",
+            "task_id": "normal/qiskitHumanEval/5",
+            "worker_exit": 0
+          },
+          {
+            "exception_type": "QiskitError",
+            "phase": "test",
+            "strategy": "multi_turn",
+            "task_id": "normal/qiskitHumanEval/6",
+            "worker_exit": 0
+          },
+          {
+            "exception_type": "QiskitError",
+            "phase": "test",
+            "strategy": "repair_template",
+            "task_id": "normal/qiskitHumanEval/6",
+            "worker_exit": 0
+          }
+        ],
+        "outcomes_by_phase": {
+          "candidate_error/candidate": 2,
+          "candidate_error/extraction": 162,
+          "candidate_error/test": 16,
+          "fail/test": 14,
+          "infrastructure_error/test": 6,
+          "pass/test": 44
+        },
+        "retained_text_shape": {
+          "ambiguous_compilable_after_author_extraction": 130,
+          "ambiguous_compilable_if_trailing_fence_removed": 0,
+          "ambiguous_ends_with_standalone_marker": 154,
+          "ambiguous_single_marker": 0,
+          "ambiguous_starts_with_marker": 130,
+          "answers": 244,
+          "author_extraction_changed": 209,
+          "author_extraction_nonempty_compilable": 209,
+          "raw_nonempty_compilable": 0
+        }
+      },
+      "functional": {
+        "evidence_sha256": "3a3183543ea2c2bd2529cbfa27d0af6a7c860623750f6bb61449251fb375e390",
+        "extraction_reasons": {
+          "Ambiguous fence delimiters": 119,
+          "Empty answer": 32,
+          "Expected one unambiguous entry-point Python code block": 3
+        },
+        "held_judgments": [
+          {
+            "exception_type": "AttributeError",
+            "phase": "test",
+            "strategy": "repair_template",
+            "task_id": "normal/qiskitHumanEval/66",
+            "worker_exit": 0
+          }
+        ],
+        "outcomes_by_phase": {
+          "candidate_error/candidate": 2,
+          "candidate_error/extraction": 154,
+          "candidate_error/test": 7,
+          "fail/test": 10,
+          "infrastructure_error/test": 1,
+          "pass/test": 70
+        },
+        "retained_text_shape": {
+          "ambiguous_compilable_after_author_extraction": 83,
+          "ambiguous_compilable_if_trailing_fence_removed": 7,
+          "ambiguous_ends_with_standalone_marker": 118,
+          "ambiguous_single_marker": 7,
+          "ambiguous_starts_with_marker": 86,
+          "answers": 244,
+          "author_extraction_changed": 159,
+          "author_extraction_nonempty_compilable": 157,
+          "raw_nonempty_compilable": 1
+        }
+      }
+    }
+  },
+  "follow_up": {
+    "arms": {
+      "baseline": {
+        "changed_answer_slots": 209,
+        "derived_export_sha256": "03b4fb8a46b2db62f1ef34302ce361e1f718354d04c69684cecbdca10787757c",
+        "derived_plan_digest": "9d2411c41c4257c8561ff42eeb6a2d7be32104a04eded4a4f2734963eca8a09a",
+        "original_export_sha256": "f74e5fd793bce0d3b89064812738db8e44e9999e7885a33a62aade0bea17c7b3",
+        "original_plan_digest": "49928b60357411ad81c31e3bb2f16e8cbe1ef5169fc4981fb2bf5de3ae38c0fc",
+        "original_replay_evidence_sha256": "8ca89a076c2ac176a2e2e937fac4d863c0cfc2635da19a52e48e56c2cd9429fc"
+      },
+      "functional": {
+        "changed_answer_slots": 159,
+        "derived_export_sha256": "3030cc177e92d1654cbdfc68c979be6e88909092417638f5f83556c9d9aa0c2e",
+        "derived_plan_digest": "0f9514b47a3a782d370f5080130f0d1841fd078142dd43aba7440f86ce2c11d3",
+        "original_export_sha256": "f9025ee9ad54d6fbb6a3d93a2da884e09c1faaf714fb7387aeb6a7372d1debfb",
+        "original_plan_digest": "bd91518522d2e87c0d3c41d6e7b51007868e0be53b143df6024d25920177fe44",
+        "original_replay_evidence_sha256": "3a3183543ea2c2bd2529cbfa27d0af6a7c860623750f6bb61449251fb375e390"
+      }
+    },
+    "controls_per_phase": 122,
+    "planned_answers": 488,
+    "provider_requests": 0,
+    "setup_digest": "45d6f5d0a78be8e43f26ce2c42bbede45610b1f4d1550ca3324e0d27fc524321",
+    "transformation_sha256": "782173a27c0ce874906a86cbd2a060ea724270c6e0e5ca825e2f7920a3adf267",
+    "method": "uniform_mellea_first_fence_then_same_frozen_native_judge",
+    "independently_verified_derivations": 488,
+    "qualification": "planned_development_replay"
+  }
+}

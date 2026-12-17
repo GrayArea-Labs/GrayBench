@@ -1,0 +1,64 @@
+{
+  "affected_case_execution": "fresh_container_per_case_v3",
+  "container_cleanup_policy": "host_managed_removal_v1",
+  "date": "2026-12-08",
+  "engine_archive_sha256": "472e440a33fe08183a6a8da5e3bd6fa69f5e47136bedc3b450ec167c51096d9f",
+  "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "engine_tree": "0697913ad01e75fdd3f6ddcbc2802b4a1a38da90",
+  "linux_smoke": {
+    "candidate_error_and_removed": 1,
+    "candidate_timeout_and_removed": 1,
+    "deliberately_delayed_startup_attempts_removed": 2,
+    "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "payloads_written_to_delayed_workers": 0,
+    "receipt_sha256": "f5667ce749a8a24a74147b6ea9b180c5fe42a43811ad8e0fcc0e49cc748c8058",
+    "returned_and_removed": 3,
+    "verified_previous_held_reports": [
+      "2d9e5c785d009b3bb018fd06b44fb33ab11aae11f7a7349a10609b4816640f70",
+      "a5198c1b0b4b1278bcdc0ac3f508472caccf42dcce6ab7900358b65e5cf59e05"
+    ]
+  },
+  "predecessor_commit": "f2c5074c9aac3da6765f680b86785f2cfdce34e7",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "python": "3.12.14",
+  "reference_qualification": {
+    "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "registration_sha256": "4a9558a95d4d24d222fa20091c9eab149112769e41dacc6a812a714c789c9330",
+    "state": "frozen_waiting_for_prior_jobs",
+    "suites": {
+      "hard": {
+        "controls_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+        "judge_digest": "50250b33e4199b80490d9cdf6197efb45b9f271c9c37be0cfacb40dfe85bfcad",
+        "opening_chain_head": "a424c0a6f71a8f94adfb974cb65fe8ca4f9b52c5cde2bcaffbb0597230c7b4f8",
+        "plan_digest": "fda2ae10fc12329a4e3c5d7c60e09e3c161de332117da20d02b9b1c7801c373a",
+        "planned": 286,
+        "provider_requests": 0,
+        "run_id": "2d94666d3e234954ab322167f229e813",
+        "setup_digest": "fa31a7048fb8a752c3b01592245aaee89a03525b21c3381fc4b15229b4f81560",
+        "suite": "hard"
+      },
+      "normal": {
+        "controls_sha256": "f96e526fe029d052feec57f1fb11debde0e2cbc99bede0a88a9bde75608f8d66",
+        "judge_digest": "38c02acf33c4f185808c2d3d7fbeb11119265e289c09a9081b71dc825d3b2aa1",
+        "opening_chain_head": "a8e76e5b7278846e10dce7fde4ccce13b43146ea53721472a840572e2b61c053",
+        "plan_digest": "7f4f17ddf2c90d98061113d3bb6e47e1da396a08c1b45411e0f9bf5caa1307d0",
+        "planned": 286,
+        "provider_requests": 0,
+        "run_id": "4cb1b6a1cafe46e39e9f645b0aba49e1",
+        "setup_digest": "cb8d3b55364b118e5ed6857d84f4e51ad7780af24932ed06700c92482cab3780",
+        "suite": "normal"
+      }
+    }
+  },
+  "schema": "graybench_protected_host_managed_cleanup_qualification_v1",
+  "windows_regression": {
+    "junit_sha256": "a916e75b42795f69591bc7837b335b6ef915814d6a1530f0b29668db054e780f",
+    "outcomes": {
+      "passed": 47,
+      "skipped": 3
+    }
+  }
+}

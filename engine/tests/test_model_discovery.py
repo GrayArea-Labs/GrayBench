@@ -4,7 +4,9 @@ from pydantic import ValidationError
 
 from graybench.adapter_provenance import adapter_code_manifest
 from graybench.campaign import GenerationRunner
+from graybench.condition_evidence import replay_model_observations
 from graybench.contracts import Generation, ModelSpec, Observation
+from graybench.identity import identity
 from graybench.model_discovery import discovery_identity, observe_run
 from graybench.provenance import source_manifest
 from graybench.providers import Adapter, Ollama, adapter
@@ -32,6 +34,93 @@ def test_volatile_load_state_does_not_change_model_identity(model):
     second = discovery_identity(model, observations(modified="tomorrow", loaded=False))
     assert first == second
     assert first["digest"] != discovery_identity(model, observations(digest="b" * 64))["digest"]
+
+
+def test_ollama_completion_observes_the_server_model_and_template(model):
+    completion_spec = model.model_copy(update={"adapter": "ollama-completion"})
+    completion = adapter("ollama-completion")
+    assert completion.discovery_requests(completion_spec) == Ollama().discovery_requests(model)
+    observed = discovery_identity(completion_spec, observations())
+    assert observed["status"] == "observed"
+    assert observed == discovery_identity(model, observations())
+    assert (
+        observed["digest"]
+        != discovery_identity(completion_spec, observations(digest="b" * 64))["digest"]
+    )
+
+
+def test_ollama_reordered_parameter_keys_preserve_fingerprint(model):
+    records = observations()
+    show = records[2].value
+    header = 'FROM checkpoint\nSYSTEM "quoted\nPARAMETER keep this literal"\n'
+    stop = "PARAMETER stop first\nPARAMETER stop second\n"
+    show["modelfile"] = header + stop + "PARAMETER temperature 0\n"
+    show["parameters"] = 'stop "first"\nstop "second"\ntemperature 0'
+    first = discovery_identity(model, records)
+
+    show["modelfile"] = header + "PARAMETER temperature 0\n" + stop
+    show["parameters"] = 'temperature 0\nstop "first"\nstop "second"'
+    assert discovery_identity(model, records) == first
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("PARAMETER temperature 0", "PARAMETER temperature 1"),
+        (
+            "PARAMETER stop first\nPARAMETER stop second",
+            "PARAMETER stop second\nPARAMETER stop first",
+        ),
+        (
+            'SYSTEM "quoted\nPARAMETER one a\nPARAMETER two b"',
+            'SYSTEM "quoted\nPARAMETER two b\nPARAMETER one a"',
+        ),
+        (
+            'TEMPLATE """quoted\nPARAMETER one a\nPARAMETER two b"""',
+            'TEMPLATE """quoted\nPARAMETER two b\nPARAMETER one a"""',
+        ),
+    ],
+)
+def test_ollama_preserves_parameter_values_repeat_order_and_quoted_text(model, old, new):
+    records = observations()
+    show = records[2].value
+    show["modelfile"] = f"FROM checkpoint\n{old}\n"
+    first = discovery_identity(model, records)
+    show["modelfile"] = f"FROM checkpoint\n{new}\n"
+    assert first["digest"] != discovery_identity(model, records)["digest"]
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_ollama_replays_current_and_historical_http_capture(ledger, protocol, legacy):
+    provider = Ollama()
+    manifest = adapter_code_manifest(provider)
+    protocol = protocol.model_copy(update={"adapter_code_manifest": manifest})
+    run = ledger.create_run(protocol)
+    model = protocol.model
+    responses = {o.name: o.value for o in observations()}
+    ordered = "FROM checkpoint\nPARAMETER temperature 0\nPARAMETER stop value\n"
+    responses["/api/show"]["modelfile"] = ordered
+
+    with httpx.Client(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json=responses[request.url.path])
+        )
+    ) as client:
+        retained = Transport(model, client).discover(
+            provider, expected_adapter_code_digest=identity(manifest)
+        )
+    fingerprint = discovery_identity(model, retained, legacy_ollama_fingerprint=legacy)
+    ledger.record_model_observation(
+        run,
+        {
+            "model_spec_digest": model.digest,
+            "identity": fingerprint,
+            "observations": [o.model_dump(mode="json") for o in retained],
+        },
+    )
+    assert len(replay_model_observations(ledger, run, protocol, provider)) == 1
+    assert retained[2].value["modelfile"] == ordered
+    assert (fingerprint["identity"]["show"]["modelfile"] == ordered) is legacy
 
 
 @pytest.mark.parametrize("digest", ["", "invalid"])

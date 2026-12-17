@@ -1,0 +1,35 @@
+{
+  "archive_fresh_extraction_verified_on": "Windows",
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "execution_platform": "Linux",
+  "independent_assessments": 0,
+  "initial_task20_expected_outcomes": 14,
+  "initial_task20_startup_interruptions": 2,
+  "linked_bell_controls": 18,
+  "original_task20_log_sha256": "3bf7bce3d2732a692d7409c3bf6429053a9807f2d4caf519202b92072de00f7f",
+  "prior_20_card_handoff_archive_sha256": "ca4ba9c6ae61d40148c47ab5831fa436103a61f9ae7b74e99bce324acd557d01",
+  "prior_20_card_handoff_receipt_sha256": "0eb4c01225c7aaa63a7a8aeaea5e4b22362ad83f21b53574a941c2ef69edb2c9",
+  "private_archive": {
+    "bytes": 13290238,
+    "file": "GrayBench-private-Protected-Task20-recovery-handoff-2026-12-08.zip",
+    "sha256": "7da0de667f030d4ae2baf0a7996156c055b282963735f84f4467eeeffff556c6"
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "recovery_log_sha256": "3d917703cfdd41800848e16fc973f145ef8a2e9a919436618ac01e7035ee96e9",
+  "recovery_registration_sha256": "5a0994663bf79888b60d1a1fa4b5914b53299990b9d994312b63e528135d0118",
+  "replayed_task20_expected_outcomes": 2,
+  "retained_value_controls_verified_across_original_and_recovery": 234,
+  "schema": "graybench_verified_task20_recovery_handoff_v1",
+  "source_plan_sha256": "0fffebef34f74e54cd5e9eb0c42bdadced167471eb460b268ccf1337884bb4c0",
+  "supplemental_task20_cards": 2,
+  "unsigned_requirement_note_cards": 20,
+  "verified_layouts_per_recovered_control": {
+    "hard/qiskitHumanEval/20/qiskit-all-layouts": 210,
+    "normal/qiskitHumanEval/20/qiskit-all-layouts": 210
+  },
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

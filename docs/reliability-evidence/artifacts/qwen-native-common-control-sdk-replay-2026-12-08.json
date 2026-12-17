@@ -1,0 +1,142 @@
+{
+  "candidate_executions_by_verifier": 0,
+  "dataset_scope": {
+    "paired_tasks_per_suite": 142,
+    "skipped_by_reference_gate": {
+      "hard": [
+        "hard/qiskitHumanEval/104"
+      ],
+      "normal": [
+        "normal/qiskitHumanEval/104"
+      ]
+    }
+  },
+  "evidence_detail": {
+    "hard": {
+      "modern_vs_archival_outcome_changes": [
+        {
+          "archived_outcome": "candidate_error",
+          "phase": "test",
+          "replay_outcome": "fail",
+          "task_key": "hard/qiskitHumanEval/99"
+        }
+      ],
+      "sdk_outcome_changes": {}
+    },
+    "normal": {
+      "modern_vs_archival_outcome_changes": [],
+      "sdk_outcome_changes": {
+        "normal/qiskitHumanEval/16": {
+          "matched-legacy": {
+            "code_sha256": "54368a71a67d813446af103d07e3ec9df0cde5cdd97f4951c9d7cf2805e2de40",
+            "completion_sha256": "cb93ed89569215a83d6bf76d3ffa8c25af9373b8c223d350de9660518d0f058b",
+            "exception": "TranspilerError",
+            "outcome": "candidate_error",
+            "phase": "test"
+          },
+          "matched-modern": {
+            "code_sha256": "54368a71a67d813446af103d07e3ec9df0cde5cdd97f4951c9d7cf2805e2de40",
+            "completion_sha256": "cb93ed89569215a83d6bf76d3ffa8c25af9373b8c223d350de9660518d0f058b",
+            "exception": null,
+            "outcome": "pass",
+            "phase": "test"
+          }
+        }
+      }
+    }
+  },
+  "full_primary_held_sha256": "df7469555a1068e7c7592a633e51c533d1d1bc2d8345dc6850bf1e744e15881c",
+  "full_windows_control_hold_sha256": "ad4dcda47e37e4281c16d87a7658cd44115e98a73c68699db73e54825365f5e3",
+  "linux_terminal_sha256": "9c0d3cd7ec211024c2be346fee0e813f55adbeef21c06adfc57fb6876f1b5cf7",
+  "provider_requests": 0,
+  "report": {
+    "plan_sha256": "5050ab8a35adc4daf456b9236dfe932372f3fc353973685fae92d79977c31ccf",
+    "primary_result_state": "sdk_replay_control_hold",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "state": "conditional_sdk_replay_finished",
+    "suites": {
+      "hard": {
+        "archived_original_outcomes_on_eligible_tasks": {
+          "candidate_error": 90,
+          "fail": 17,
+          "pass": 35
+        },
+        "cases": 284,
+        "chain_head": "42cd3b56bdaff6b9ad3826e3e888ca84b0b201717fe46562e50c30f347c70276",
+        "changed_task_outcomes": [],
+        "counts": {
+          "matched-legacy": {
+            "candidate_error": 89,
+            "fail": 18,
+            "pass": 35
+          },
+          "matched-modern": {
+            "candidate_error": 89,
+            "fail": 18,
+            "pass": 35
+          }
+        },
+        "eligible_tasks": 142,
+        "evidence_file": "hard-saved.jsonl",
+        "evidence_sha256": "6ca7c2d2dbfbe3992a94b03406aeda48da13b3d10af6f403cf43f9b368476b4c",
+        "outcome_transitions": {
+          "candidate_error -> candidate_error": 89,
+          "fail -> fail": 18,
+          "pass -> pass": 35
+        }
+      },
+      "normal": {
+        "archived_original_outcomes_on_eligible_tasks": {
+          "candidate_error": 63,
+          "fail": 19,
+          "pass": 59,
+          "timeout": 1
+        },
+        "cases": 284,
+        "chain_head": "361917cd9fb02f6e170b6c3e7d58c38eba18868576b61805f8f8b66010193407",
+        "changed_task_outcomes": [
+          {
+            "observed": {
+              "matched-legacy": "candidate_error",
+              "matched-modern": "pass"
+            },
+            "task_key": "normal/qiskitHumanEval/16"
+          }
+        ],
+        "counts": {
+          "matched-legacy": {
+            "candidate_error": 64,
+            "fail": 19,
+            "pass": 58,
+            "timeout": 1
+          },
+          "matched-modern": {
+            "candidate_error": 63,
+            "fail": 19,
+            "pass": 59,
+            "timeout": 1
+          }
+        },
+        "eligible_tasks": 142,
+        "evidence_file": "normal-saved.jsonl",
+        "evidence_sha256": "83f3d53d4f5421a2958d2e6de0be14833905faba2f4b7d9821e9931c764d7ae9",
+        "outcome_transitions": {
+          "candidate_error -> candidate_error": 63,
+          "fail -> fail": 19,
+          "pass -> candidate_error": 1,
+          "pass -> pass": 58,
+          "timeout -> timeout": 1
+        }
+      }
+    }
+  },
+  "schema": "graybench_qwen_sdk_common_support_verified_v1",
+  "sdk_versions": {
+    "matched-legacy": "2.0.0",
+    "matched-modern": "2.4.2"
+  },
+  "state": "verified_conditional_sdk_replay",
+  "verified_conditional_receipt_sha256": "333e51ba4969784c4a635d410a8eec61277f9543e9e6031e37b10aa8001f8dcd",
+  "verified_on": "Windows"
+}

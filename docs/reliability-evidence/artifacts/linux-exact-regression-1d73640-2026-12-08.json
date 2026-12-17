@@ -1,0 +1,47 @@
+{
+  "executed_platform": "Linux",
+  "producer_terminal_sha256": "69b6b0d195dd820db6ed355d73617b6de248cedb4598163f99f15021a609c30f",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_linux_complete_source_regression_independent_verification_v1",
+  "terminal": {
+    "fixture_smoke": {
+      "exit": 0,
+      "junit_sha256": "6b4cf3ffe6f707226efba76f93e1da1616408d987ffba167236ddc06c31a9055",
+      "log_sha256": "51236c8da7592325a21756b0272001ff0da118d2795bf79c46ce94ea1cb58ed4",
+      "outcomes": {
+        "passed": 4
+      },
+      "tests": 4
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "regression": {
+      "exit": 0,
+      "junit_sha256": "21185547e9da80dac451fb286f34844ce9e975278d3ea39fa7092dfb4580e464",
+      "log_sha256": "ab0d889ffd36515c3e3451b9806865ba526a16aa8ac26c48d50d7ffe317864bf",
+      "outcomes": {
+        "passed": 4576,
+        "skipped": 19,
+        "xfailed": 6
+      },
+      "tests": 4601
+    },
+    "source": {
+      "archive_sha256": "785d4fe19ac865ad02a55e1322cb25193e4f137d8b48d263b258df113a0835c1",
+      "checkpoint": "1d736401f2715f23e271d005b16ddac23bc7f93b",
+      "engine_source_digest": "38588c30c222813ec25816cbfc1192df38a743d8f3fdbe41fc5fec91e18ab68e",
+      "engine_tree": "e82496e1a5ed2406f29dfc033146e243ea7c2a75",
+      "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+      "python": "Python 3.12.14",
+      "python_ssl": "OpenSSL 3.5.8 25 Aug 2026",
+      "repo_tree": "33501ea4eac155a17f3488d77ef1bc6767b80341",
+      "verified_engine_files": 478,
+      "verified_repository_files": 1915
+    },
+    "state": "full_suite_finished"
+  },
+  "verified_platform": "Windows"
+}

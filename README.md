@@ -19,14 +19,22 @@ In the checked-in Protected plans, the public prompt differs from Native for
 own. Within a paired comparison, GrayBench checks that both models receive the
 same task text. [Paired request audit](docs/reliability-evidence/paired-comparisons.md#auditing-the-prepared-requests)
 
-Both tracks matched a passing and a failing authored control for every offline
-Normal and Hard task. Linux executed the preflight and both Linux and Windows
-verified the sealed results. The Protected handoff adds targeted control
-evidence for all 286 offline task cards. Independent review and validation on
-an independently authored holdout remain open.
-[Current qualification](docs/reliability-evidence/current-admission-review-packet.md#current-protected-preflight) ·
-[Protected review handoff](docs/reliability-evidence/current-admission-review-packet.md#complete-targeted-control-handoff) ·
+In the December 2 qualification, both tracks matched a passing and a failing
+authored control for every offline Normal and Hard task. Linux executed the
+preflight, and Linux and Windows verified the sealed results.
+
+The December 8 Protected review handoff binds all 286 offline task contracts.
+It includes 14 controls for the updated QPY file judge. Windows reproduced
+the 13 packet files from the archive. The Task 62 sandbox calibration has
+its own receipt.
+Independent review and validation on an independently authored holdout
+remain open.
+[December 2 qualification](docs/reliability-evidence/current-admission-review-packet.md#current-protected-preflight) ·
+[Protected review handoff](docs/reliability-evidence/current-admission-review-packet.md#v3-qpy-review-handoff) ·
+[Task 62 calibration](docs/reliability-evidence/current-admission-review-packet.md#task-62-output-limit-review-target) ·
 [Reliability plan](docs/RELIABILITY_PLAN.md)
+
+[Development results and published comparisons](docs/COMPARISONS.md)
 
 For a first end-to-end run, follow the [one-task Ollama walkthrough](engine/README.md#one-task-ollama-run).
 
@@ -61,14 +69,30 @@ uv run --locked --extra dataset --extra qiskit python -m graybench.cli native-pl
 uv run --locked --extra dataset --extra qiskit python -m graybench.cli native-plan examples/ollama-qwen3-8b.json ../data/datasets native-hard.json --name native-hard --label "Pinned hard offline" --suite hard --image IMAGE_ID --extraction unique_entrypoint_fence_v7 --exception-policy test_exception_is_failure_v1
 ```
 
-Both chat plans send the original task text. The v7 extractor accepts
-standalone Python or a fenced answer with an unambiguous definition of the
-requested function. For Normal, it also accepts an indented body after
-the pinned function stub. The plans freeze extraction and count pinned-test
-exceptions as failures. Report the extraction rule with the score.
+Both chat plans send the original task text. The v7 extractor accepts a
+complete, unambiguous definition of the requested function in plain text
+or a code fence. For Normal, Native executes the original public preamble
+before the returned module.
+It also accepts an indented body and appends it to the pinned function
+stub. Exceptions from the pinned test count as failures
+under the selected policy. Exceptions with candidate code in the traceback
+are recorded as candidate errors, even during the test phase. Report the
+extraction and exception policies with the score.
 [Native answer formats](docs/reliability-evidence/native-answer-format-conditions.md) ·
 [Saved-answer replay and local Qwen comparison](docs/reliability-evidence/native-normal-replay-and-qwen-baseline-2026-12-03.md) ·
 [Native chat v7 preflight](docs/reliability-evidence/ollama-generation-conformance-2026-09-27.md#offline-roster-reference-check)
+
+To keep upstream checker imports from replacing candidate imports, add
+`--namespace-policy separate_globals_v1` to `native-plan` and use the same
+option in `native-reference-scan`. This setting gives the checker its own
+Python globals within the Native worker. It creates a distinct judge
+identity. Use the same policy for both models in a comparison.
+
+Linux and Windows froze 24 plans and matched all 1,716 prepared request
+pairs across both policies, six adapters, and the two offline suites.
+Each pair used the original public task and matched the request path,
+body, and declared headers. Planning made zero provider calls.
+[Request parity receipt](docs/reliability-evidence/artifacts/native-namespace-prepared-request-parity-934c9aa-2026-12-08.json)
 
 Use `exact_prompt_suffix_v1` to reproduce a literal continuation
 protocol, where the reply is appended verbatim to the pinned stub.
@@ -82,6 +106,12 @@ GrayBench retains the original response and the extraction outcome for both
 tracks. The Protected examples use version 6 extraction, which preserves
 literal backticks in valid Python and rejects competing fenced definitions.
 [Version 6 verification](docs/reliability-evidence/current-admission-review-packet.md#checks-for-parser-v6)
+
+Linux and Windows reproduced all four plans from the current installed
+package and pinned dataset cache. The 572 prepared requests matched across
+hosts, and both Protected plans set a 3 MiB output limit for Task 62.
+Planning sent zero model requests.
+[Installed planning verification](docs/reliability-evidence/artifacts/installed-readme-plan-verification-fff1c33-2026-12-08.json)
 
 ## Run and verify
 

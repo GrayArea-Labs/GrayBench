@@ -1,0 +1,88 @@
+{
+  "bundle_manifest_sha256": "c542f55b47fbee5268e00a7c0befb0483272a3a645cd72f36b7c99e7fd98a606",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "finish_reasons": {
+    "end_turn": 143
+  },
+  "import_sha256": "5d4fa8afef32a2613128f9dc2d6ef34eb6d2e063fcfbd0c6a1f25d71e047ae55",
+  "ledger_chain_head": "c98b52b6962511c01dc8eb663b1daeb5083b4c31a72d33269368300998597c87",
+  "model_requested": "claude-fable-5-2",
+  "models_in_responses": {
+    "claude-fable-5-2": 143
+  },
+  "outcomes": [
+    {
+      "count": 2,
+      "exception_type": "AttributeError",
+      "execution_phase": "test",
+      "outcome": "candidate_error"
+    },
+    {
+      "count": 4,
+      "exception_type": "TypeError",
+      "execution_phase": "test",
+      "outcome": "candidate_error"
+    },
+    {
+      "count": 3,
+      "exception_type": null,
+      "execution_phase": null,
+      "outcome": "candidate_error"
+    },
+    {
+      "count": 18,
+      "exception_type": "AssertionError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 3,
+      "exception_type": "AttributeError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "QiskitError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 1,
+      "exception_type": "ValueError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 111,
+      "exception_type": null,
+      "execution_phase": "test",
+      "outcome": "pass"
+    }
+  ],
+  "pass_at_1": 0.7762237762237763,
+  "passed": 111,
+  "planned_answers": 143,
+  "protocol_digest": "e343cc653771abcb27de5950e45297021361f0ec0297cba8515bf5eda6304b84",
+  "publication_eligible": false,
+  "reference_control_receipts": {
+    "after": 286,
+    "before": 286
+  },
+  "report_replayed_on": [
+    "Linux",
+    "Windows"
+  ],
+  "requested_provider_metadata_status": [
+    "stable_observed"
+  ],
+  "response_extraction": "unique_entrypoint_fence_v7",
+  "returned_answers": 143,
+  "roster_digest": "659da6b45aa5d5b4e123bfdca3ff937602959c47b291fa029d38c2697c52077c",
+  "run_id": "a3deaf475f5a4ac7a907b6ca09af264c",
+  "schema": "graybench_frontier_native_batch_result_v1",
+  "score_status": "development_only",
+  "suite": "hard",
+  "track": "qhe-pinned-native-v1",
+  "transport": "anthropic-messages-v1"
+}

@@ -1,0 +1,101 @@
+{
+  "candidate_executions": 0,
+  "commit": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+  "condition_map_sha256": "6382564257700beaf435f45bf13a4d33eefbaa4971d323f921eab3c5fdd17853",
+  "engine_git_archive_sha256": "ce0d80faad057f180f565416931ff92bb04591eab823e7fc866037ad472bfdf1",
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "format": "graybench-installed-bb84-budget-qualification-v1",
+  "identical_verification_receipt_sha256": "ff0f8c40916b59643ba7025f3e6dd1299fbf301c305fbddb428042e1541e646b",
+  "previous_engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "provider_request_digests_matched": 1716,
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "suites": {
+    "hard": {
+      "adapter_request_digests_unchanged": {
+        "anthropic-messages": {
+          "request_count": 143,
+          "request_roster_sha256": "d4b4e51605f9cbdb15970e5a91efff06be4f4328ea1779eaba6b5b5b01be44a3"
+        },
+        "gemini": {
+          "request_count": 143,
+          "request_roster_sha256": "6edc47aeab7b09e5d9f6eb265352e798157607b00e321292c2082655a87901f7"
+        },
+        "ollama": {
+          "request_count": 143,
+          "request_roster_sha256": "1e9d82167f07523503b9a409c64e8ec9b7124609b15a6d78771c6f2a7ab7e6c8"
+        },
+        "openai-chat": {
+          "request_count": 143,
+          "request_roster_sha256": "20edbfd0b303d207170a58f4a2b2d36446702ef733c82d4254aac0b38d5df7c8"
+        },
+        "openai-compatible-chat": {
+          "request_count": 143,
+          "request_roster_sha256": "1b3efb57b3eb6b1a975a5ce208cac3ed09d29fd3bdd8b48c40e9e3351151b803"
+        },
+        "openai-responses": {
+          "request_count": 143,
+          "request_roster_sha256": "6104c6b0a657561954535a5f5edc16cbb61e16c42c54590c070a89ddec840d26"
+        }
+      },
+      "changed_task_judge": "hard/qiskitHumanEval/62",
+      "legacy_judge_digest": "dfa778067f2bd2f1533649935b59ca8f2af82a1f925831abc75a2dd835938c23",
+      "legacy_setup_digest": "bd05c027e349c55ca3196d2bedf653c24b461fe33aa768832e7bfd4bb211ac86",
+      "new_judge_digest": "54d829634eccdd094cf96c3a0ae7bce3bfcaeb911fe975cb69ef189d9de1e368",
+      "new_setup_digest": "d0959ccc8b1b4c43daff0955a8b1dd341ec89cb62c46bef0efa6fac79c0492be",
+      "task_count": 143
+    },
+    "normal": {
+      "adapter_request_digests_unchanged": {
+        "anthropic-messages": {
+          "request_count": 143,
+          "request_roster_sha256": "ff5135e307a58cf1d57cb01859d878342b68b5d750908fc671ff3ca5bc3d7185"
+        },
+        "gemini": {
+          "request_count": 143,
+          "request_roster_sha256": "d8185f021cc2223c309ed0e077d14a515ce83a679df829dd518c78b9705860e7"
+        },
+        "ollama": {
+          "request_count": 143,
+          "request_roster_sha256": "f8bfb6ded75cd18335438811dedb5ee3f30d498912efd2bb1c44c04d5d39ee15"
+        },
+        "openai-chat": {
+          "request_count": 143,
+          "request_roster_sha256": "6e4b80f5f5abd9a58a21f18523067e624fe3e41b95991857af775ccce2bebbcd"
+        },
+        "openai-compatible-chat": {
+          "request_count": 143,
+          "request_roster_sha256": "f20764f7871dacbf93bdd847f9c7fa0c1f3c224b2b579090448d23b5bdc8c28d"
+        },
+        "openai-responses": {
+          "request_count": 143,
+          "request_roster_sha256": "03d2f3dea4bddc9427ffd13674eda1da74113c8e2f616968cdc78aef8caf2ba8"
+        }
+      },
+      "changed_task_judge": "normal/qiskitHumanEval/62",
+      "legacy_judge_digest": "a97b9542d66eccdb91314123828f47de7f081aba08faca7a53c7922bcb9c2e8a",
+      "legacy_setup_digest": "6edb1714a882721d5184f93354742d25852dda1b793c79bcaa66974b2421816e",
+      "new_judge_digest": "62540d997bee14d157ea9385729b6450518b0b2524ccc3efb1faed789683c210",
+      "new_setup_digest": "91b93c00c36a535c3add06b43d75b16d90160c4e8a68010b7006c8788270f1aa",
+      "task_count": 143
+    }
+  },
+  "verification_platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "wheel_files": {
+    "Linux": {
+      "member_content_identity": "38d92cb0a6e87e40918fea5a79e8b9107804f66dcbe151bca423b863e5834f2d",
+      "member_count": 209,
+      "member_layout_identity": "b1b8396b6b1f9f4fd816de7ccc93a376cbc26ae6f19fc645f5722d67b6c64c17",
+      "wheel_sha256": "b2f4feb3f137934d878805abdd3fd33353b8347ad2ed6d448a125c7a0d5134de"
+    },
+    "Windows": {
+      "member_content_identity": "38d92cb0a6e87e40918fea5a79e8b9107804f66dcbe151bca423b863e5834f2d",
+      "member_count": 209,
+      "member_layout_identity": "3b9e3e0405a11707d891b46b7a7903481a075ae6a22721442c690bec26e5660c",
+      "wheel_sha256": "1349c50ecf0dda6412b8d0daa1143773e0e969bde4d336d615d086a05d3962e2"
+    }
+  }
+}

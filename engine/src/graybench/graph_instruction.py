@@ -74,6 +74,7 @@ def classes():
         WhileLoopOp,
     )
     from qiskit.circuit.library import (
+        C4XGate,
         DiagonalGate,
         GraphStateGate,
         HamiltonianGate,
@@ -95,6 +96,7 @@ def classes():
         "instruction": Instruction,
         "controlled": ControlledGate,
         "mcx": MCXGate,
+        "standard:c4x": C4XGate,
         "barrier": Barrier,
         "linear_function": LinearFunction,
         "state_preparation": StatePreparation,

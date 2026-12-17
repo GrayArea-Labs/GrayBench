@@ -200,11 +200,13 @@ class BatchJournal:
                 raise StateError("Provider batch ID is already registered")
             self._append(run_id, index, "accepted", acceptance, job_id)
 
-    def _transport_request(self, registration, index, transport):
+    def _transport_request(self, registration, index, transport, *, response_limit=None):
         model = registration.protocol.evaluation.model
         if transport.spec != model:
             raise StateError("Batch transport differs from the frozen model")
-        if transport.max_response_bytes != registration.protocol.generation.max_response_bytes:
+        if response_limit is None:
+            response_limit = registration.protocol.generation.max_response_bytes
+        if transport.max_response_bytes != response_limit:
             raise StateError("Batch transport differs from the frozen batch response limit")
 
         shard = registration.shard(index)
@@ -218,7 +220,16 @@ class BatchJournal:
         return request
 
     def _exchange(
-        self, request, transport, method, path, body=None, *, json_lines=False, upload=None
+        self,
+        request,
+        transport,
+        method,
+        path,
+        body=None,
+        *,
+        json_lines=False,
+        upload=None,
+        read_adapter_digest=None,
     ):
         http_status, evidence = transport._exchange(
             method,
@@ -227,7 +238,7 @@ class BatchJournal:
             adapter(transport.spec.adapter),
             request.public_headers,
             request.credential_header_names,
-            request.adapter_code_digest,
+            request.adapter_code_digest if read_adapter_digest is None else read_adapter_digest,
             upload=upload,
         )
         raw = evidence["response_body"]

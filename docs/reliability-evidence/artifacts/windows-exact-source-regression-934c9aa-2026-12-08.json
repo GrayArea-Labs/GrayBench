@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-08",
+  "fixture_smoke_outcomes": {
+    "passed": 7
+  },
+  "outcomes": {
+    "passed": 4088,
+    "skipped": 441
+  },
+  "provider_requests": 0,
+  "rejected_archive_sha256": "2d21483d4431873bd3ca54b4ff62f2d3284116a5c6a1498151841a6115c30328",
+  "schema": "graybench_windows_exact_source_regression_v1",
+  "terminal": {
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 441,
+      "tests": 4529
+    },
+    "exit": 0,
+    "identity": {
+      "archive_sha256": "314b41dddec8b57762840674eb87fb386f3993fe67d6ccc4bb4c984e0c79f9e9",
+      "checkout": "934c9aa843b73dd4c8accbefe894f47d28a1285f",
+      "engine_source_digest": "5f8453fd85ba40b82359f161e07f5943ca5562da611e93daae4d0309952c0e64",
+      "engine_tree": "6c38582c76322cf1aff0f2cc219257d7897ce2d9",
+      "openssl": "3.5.7",
+      "platform": "Windows",
+      "python": "Python 3.12.14",
+      "repository_tree": "fb1f2b267d602be37ba60eb84e6bc1b9bc9fd9a1",
+      "sandbox_images": {},
+      "verified_tracked_engine_files": 475,
+      "verified_tracked_repository_files": 1836
+    },
+    "junit_sha256": "9daa2377680d806cba03faceb06190cede8e87dd824fcc55e06a7be2b67501e0",
+    "log_sha256": "6216243b910d16ef72404701024535e42d565642c98a17f7ba709e45c8c97377",
+    "state": "full_suite_finished"
+  },
+  "verification": {
+    "archive_junit_and_log_digests_rechecked": true,
+    "fixture_junit_cases_independently_counted": 7,
+    "fixture_junit_sha256": "c82a901af91c754e36bca9f0e347d0d9e226b1ac46a51d875811cec76f2e3a4f",
+    "junit_cases_independently_counted": 4529,
+    "source_receipt_sha256": "e12f7cc125e2ee9254ab7ad947612100e07530e70dd0f6caf6adb18d2afa93ee"
+  }
+}

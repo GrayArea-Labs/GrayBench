@@ -32,6 +32,7 @@ from graybench.dynamic_measurement_revisions import (
     DYNAMIC_MEASUREMENT_RECIPES,
     DynamicMeasurementJudge,
 )
+from graybench.file_evidence import FILE_RECIPES
 from graybench.file_judge import QpyFileJudge
 from graybench.fixed_gate_revisions import FIXED_GATE_RECIPES, FixedGateJudge
 from graybench.gate_semantics import GateSemanticsJudge
@@ -171,6 +172,7 @@ EvaluationRecipe = Literal[
     "qhe115-target-placements-graph-v1",
     "qhe124-cairo-noise-channels-graph-v1",
     "qhe131-fake-backend-info-graph-v1",
+    "qhe131-fake-backend-info-graph-v2",
     "qhe135-readout-probabilities-graph-v1",
     "qhe28-bell-basis-histogram-graph-v1",
     "qhe29-athens-layout-figure-graph-v1",
@@ -198,6 +200,7 @@ EvaluationRecipe = Literal[
     "qhe94-qasm3-export-graph-v1",
     "task82-file-semantic-v1",
     "task82-file-semantic-v2",
+    "task82-file-semantic-v3",
     "qhe141-pauli-group-anticommutator-v1",
     "qhe113-barrier-metrics-v1",
     "qhe113-barrier-metrics-graph-v2",
@@ -367,10 +370,7 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
     return_policy = kwargs.get("graph_call_return_policy")
     if return_policy is not None and GRAPH_RETURN_POLICIES.get(recipe) != return_policy:
         raise ValueError("Recipe does not support the graph return contract")
-    if parser_image is not None and recipe not in (
-        "task82-file-semantic-v1",
-        "task82-file-semantic-v2",
-    ):
+    if parser_image is not None and recipe not in FILE_RECIPES:
         raise ValueError("parser_image is only valid for task 82 file recipes")
     if recipe in ("upstream-graph-v4", "upstream-graph-delta-v1"):
         if kwargs.pop("protocol", 4) != 4:
@@ -476,7 +476,7 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
         inner = ChoiValuesJudge(track=recipe, **kwargs)
     elif recipe in ("qhe117-unitary-basis-graph-v1", "qhe117-unitary-basis-graph-v2"):
         inner = UnitaryBasisJudge(track=recipe, **kwargs)
-    elif recipe in ("task82-file-semantic-v1", "task82-file-semantic-v2"):
+    elif recipe in FILE_RECIPES:
         inner = QpyFileJudge(
             track=recipe, parser_timeout=parser_timeout, parser_image=parser_image, **kwargs
         )

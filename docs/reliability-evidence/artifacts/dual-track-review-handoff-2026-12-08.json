@@ -1,0 +1,54 @@
+{
+  "archive": "GrayBench-private-Native-and-Proctored-review-2026-12-08.zip",
+  "archive_bytes": 37046241,
+  "archive_manifest_sha256": "83e3a7835085c5d0e59c9caec41a513b63857d369920aed39fa91af1e750d22a",
+  "archive_sha256": "9a3ed3511f10d2c078dd47cb3333a5e6b404edf897565d348fda926dd701e257",
+  "components": {
+    "components/GrayBench-private-Native-standard-1144-controls.zip": {
+      "bytes": 1872408,
+      "sha256": "7e65a4ef8bdcf359b49fc7c721cfeed391061edad51be723a2d0e373502fc3ac"
+    },
+    "components/GrayBench-private-Protected-review-handoff-v2-2026-12-08.zip": {
+      "bytes": 35166139,
+      "sha256": "1a30406635901f74e4ac4513f035921bef8f132975e352d27663af7a39b6fa67"
+    }
+  },
+  "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+  "roster_negative_control": {
+    "change": "Replace one shared-namespace Hard source task digest while keeping the original task keys and counts",
+    "outcome": "Rejected by the cross-track roster check",
+    "verified_on": "Windows"
+  },
+  "schema": "graybench_verified_dual_track_review_handoff_v1",
+  "summary": {
+    "candidate_executions": 0,
+    "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+    "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "excluded_external_service_tasks": {
+      "hard": 8,
+      "normal": 8
+    },
+    "extraction": "unique_entrypoint_fence_v7",
+    "native_controls": 1144,
+    "native_namespace_outcome_changes": {
+      "hard": {},
+      "normal": {}
+    },
+    "protected_cards_with_draft_notes": 36,
+    "protected_distinct_task_requirements": 164,
+    "protected_independent_assessments": 0,
+    "protected_reference_controls": 572,
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "source_tasks_per_suite": {
+      "hard": 143,
+      "normal": 143
+    }
+  },
+  "verification": "Fresh extraction and full ledger verification with matching task digests and exclusions",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "verifier_sha256": "b175eb1c307e5776099f23e974db094b0b69c2712ae089c427dc0553539792a8"
+}

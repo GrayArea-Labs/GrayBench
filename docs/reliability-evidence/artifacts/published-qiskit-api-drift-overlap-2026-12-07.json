@@ -1,0 +1,37 @@
+{
+  "candidate_executions": 0,
+  "overlap": {
+    "hard": {
+      "identical_raw_checker_strings": 0,
+      "identical_raw_prompt_strings": 50,
+      "ids_outside_offline_roster": [],
+      "overlapping_full_ids": 50,
+      "overlapping_offline_ids": 50
+    },
+    "normal": {
+      "identical_raw_checker_strings": 0,
+      "identical_raw_prompt_strings": 0,
+      "ids_outside_offline_roster": [],
+      "overlapping_full_ids": 50,
+      "overlapping_offline_ids": 50
+    }
+  },
+  "provider_requests": 0,
+  "source_cases": 50,
+  "source_dataset": "https://huggingface.co/datasets/arasyi/quantum-api-drift/resolve/f419797/data/benchmark.jsonl",
+  "source_paper": "https://arxiv.org/html/2607.04072v1",
+  "source_sha256": "b544591d379d225d8b61a3642c25bf51c378877db691cbdb12b9ccd051dc373c",
+  "state": "verified",
+  "version_anchored_prompts": {
+    "containing_unchanged_base_description": 150,
+    "identical_to_base_description": 0,
+    "prompt_rows": 150,
+    "source_dataset": "https://huggingface.co/datasets/arasyi/quantum-api-drift/resolve/f419797/data/version_anchored.jsonl",
+    "source_sha256": "07f244549239a4256cded818379df2d70a6682c2e0dc515fd8488895a5aaaba5",
+    "version_counts": {
+      "v0": 50,
+      "v1": 50,
+      "v2": 50
+    }
+  }
+}

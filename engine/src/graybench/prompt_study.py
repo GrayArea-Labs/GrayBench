@@ -108,7 +108,7 @@ def make_prompt_study(base, tasks, *, target=None, method: PromptStudyMethod = D
     ):
         raise StateError("Prompt study needs current source, protocol 3.3 and bound judgment")
     route = protocol.model.adapter
-    if route not in BUILTINS:
+    if route not in BUILTINS or not BUILTINS[route].supports_system_prompt:
         raise StateError("Prompt study requires a verified built-in instruction field")
     provider = adapter(route)
     if adapter_code_manifest(provider) != protocol.adapter_code_manifest:
@@ -235,7 +235,9 @@ def _read_condition(setup, public, ledger, run, *, format_only=False):
                     finish_class = "unknown_finish"
                 else:
                     if format_only:
-                        finish_class = classify_finish(provider.name, generation, raw)["finish_class"]
+                        finish_class = classify_finish(provider.name, generation, raw)[
+                            "finish_class"
+                        ]
                     try:
                         parsed = extract(
                             generation.text, public[row["task_key"]], protocol.extraction

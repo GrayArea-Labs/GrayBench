@@ -1,0 +1,62 @@
+{
+  "schema": "graybench_adapter_and_replay_regression_v1",
+  "python": "3.12.14",
+  "checkout": "bd79f1a644af5a2df27cd96dc5adfad1396e0fe1",
+  "engine_source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+  "tests": [
+    "tests/test_loopback_campaign.py",
+    "tests/test_adapter_provenance.py",
+    "tests/test_hosted_discovery.py",
+    "tests/test_model_discovery.py"
+  ],
+  "matched_node_ids_sha256": "cd872ea543c1e89b0dd9e9daae1ea02729f2c1bc1534dcb08e1e88b7000d837d",
+  "cases_by_module": {
+    "tests.test_adapter_provenance": 17,
+    "tests.test_hosted_discovery": 20,
+    "tests.test_loopback_campaign": 38,
+    "tests.test_model_discovery": 19
+  },
+  "platforms": [
+    {
+      "checkout": "bd79f1a644af5a2df27cd96dc5adfad1396e0fe1",
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 94
+      },
+      "exit": 0,
+      "junit_sha256": "5abbc7128b7dd42c5056b2a79e47836248edc67cde0b337db647eb253b05a6a1",
+      "log_sha256": "662398a88669122fedb5cbc55f367acdda619bbeaf85639ec7168c25382a1384",
+      "platform": "Linux",
+      "source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+      "tests": [
+        "tests/test_loopback_campaign.py",
+        "tests/test_adapter_provenance.py",
+        "tests/test_hosted_discovery.py",
+        "tests/test_model_discovery.py"
+      ]
+    },
+    {
+      "checkout": "bd79f1a644af5a2df27cd96dc5adfad1396e0fe1",
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 94
+      },
+      "exit": 0,
+      "junit_sha256": "ee08bc248c1939bbf74dca6c1b731ec4f0a7c837f6f84068f295be3102e83ce9",
+      "log_sha256": "8a52b3f34ed1558693998f1a1edab7f06fc7939f59989b2b5690314d67574939",
+      "platform": "Windows",
+      "source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+      "tests": [
+        "tests/test_loopback_campaign.py",
+        "tests/test_adapter_provenance.py",
+        "tests/test_hosted_discovery.py",
+        "tests/test_model_discovery.py"
+      ]
+    }
+  ],
+  "external_provider_requests": 0
+}

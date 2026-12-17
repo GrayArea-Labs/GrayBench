@@ -52,7 +52,10 @@ def file_task(task):
     )
 
 
-@pytest.mark.parametrize("recipe", ["task82-file-semantic-v1", "task82-file-semantic-v2"])
+@pytest.mark.parametrize(
+    "recipe",
+    ["task82-file-semantic-v1", "task82-file-semantic-v2", "task82-file-semantic-v3"],
+)
 def test_patched_parser_image_is_frozen_across_campaign_reconstruction(model, task, recipe):
     selected = file_task(task)
     setup = build_setup(
@@ -185,7 +188,10 @@ def test_cli_freezes_explicit_recipe_without_network(model, task, tmp_path, monk
     assert json.loads(capsys.readouterr().out)["evaluation_recipe"] == RECIPE
 
 
-@pytest.mark.parametrize("recipe", ["task82-file-semantic-v1", "task82-file-semantic-v2"])
+@pytest.mark.parametrize(
+    "recipe",
+    ["task82-file-semantic-v1", "task82-file-semantic-v2", "task82-file-semantic-v3"],
+)
 def test_cli_freezes_separate_task82_parser_image(model, task, tmp_path, monkeypatch, recipe):
     selected = file_task(task)
     monkeypatch.setattr(

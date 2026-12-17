@@ -1,0 +1,88 @@
+{
+  "schema": "graybench_astra_hard_original_hold_v1",
+  "original": {
+    "manifest_sha256": "5b803601a9c4790d4645b52531f84bb34f6493a74d3d928dccbfd5cabada448f",
+    "registration_digest": "813e38093e9720e6e92cc55a8675814070c334b135676c7fa8cf58d5d289def4",
+    "roster_digest": "0b7f4f27f88b599afd7183c82783e828a3a836cef2c08c96b33037d9c09496c9",
+    "chain_head": "64ab4407bce815d0b1bd9b50fdf4497b4d7f1dc24d58e34dbc18e5116ba48c38",
+    "imported_answers": 143,
+    "verified_on": [
+      "Linux",
+      "Windows"
+    ],
+    "score_status": "unscored",
+    "blockers": [
+      "after_controls_pending",
+      "batch_judgments_incomplete_or_unresolved"
+    ],
+    "unresolved_task": "hard/qiskitHumanEval/16",
+    "completed_candidate_verdicts": 16
+  },
+  "original_judge_diagnostic": {
+    "new_provider_requests": 0,
+    "report": {
+      "evidence_chain_head": "cb0bc0ccffc0248ba6675ed9017fc786dcc48ef5a404a64a0eb3e853eb13e8f8",
+      "evidence_complete": true,
+      "evidence_sha256": "ae8032dcd0523abdc7fbffc0bdc4b53b434f53bb6d1a7b1a2616ab79e5b67979",
+      "judged_samples": 143,
+      "outcome_counts": {
+        "candidate_error": 2,
+        "fail": 6,
+        "pass": 134,
+        "unsupported": 1
+      },
+      "pending_sample": null,
+      "plan_digest": "b6d64b1aa1771c959e6f2c53b583ab81463437821d7400573a772bccd249d9aa",
+      "planned_samples": 143,
+      "publication_eligible": false,
+      "returned_samples": 143,
+      "saved_answer_pass_fraction": null,
+      "verdict_transitions": {
+        "pass -> pass": 16,
+        "unjudged -> candidate_error": 2,
+        "unjudged -> fail": 6,
+        "unjudged -> pass": 118,
+        "unsupported -> unsupported": 1
+      }
+    },
+    "verified_on": [
+      "Linux",
+      "Windows"
+    ]
+  },
+  "required_return_diagnostic": {
+    "engine_source_digest": "8e9e4900b946698e557f75eca9b1f3942a0a1ebf34a87ceb3e3e12d69f80fe01",
+    "provider_requests": 0,
+    "verified_tasks": {
+      "astra": {
+        "calls": 1,
+        "detail": "RuntimeError: Candidate call raised before returning a value",
+        "generation_digest": "1dc6ac288c30144f83116b9e33512988f7efe7e26ba886612d73314d3188316b",
+        "judge_digest": "e40624d7a32631d55723b4a462fc7a1a53ebfb300f94b4826528e4abf7dfd760",
+        "original_outcome": "unsupported",
+        "outcome": "candidate_error",
+        "plan_digest": "fb05aaa540a27e9b172263631990709cc34ecde1b8c69876c2bcb7f869d93fdc",
+        "task": "hard/qiskitHumanEval/16"
+      },
+      "fable": {
+        "calls": 6,
+        "detail": null,
+        "generation_digest": "92f73aa4ae61189566c81f6d55040d2e4dd53df5915b1ad8affaf8580cde465a",
+        "judge_digest": "e40624d7a32631d55723b4a462fc7a1a53ebfb300f94b4826528e4abf7dfd760",
+        "original_outcome": "pass",
+        "outcome": "pass",
+        "plan_digest": "274004f9bcb5fdf2f71ba923fa3a5d5d0dc19387ae89931976f833b52de7fce9",
+        "task": "hard/qiskitHumanEval/16"
+      }
+    }
+  },
+  "regression_checks": {
+    "linux_task16": {
+      "passed": 6
+    },
+    "windows_required_return": {
+      "skipped": 88,
+      "passed": 106
+    }
+  }
+}

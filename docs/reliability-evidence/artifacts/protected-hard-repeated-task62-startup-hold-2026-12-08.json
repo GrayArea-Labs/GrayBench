@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-08",
+  "docker_daemon_signals": {
+    "first": [
+      {
+        "already_removing": true,
+        "client_cancelled": true,
+        "delete": true,
+        "http_499": true
+      }
+    ],
+    "recovery": [
+      {
+        "already_removing": true,
+        "client_cancelled": true,
+        "delete": true,
+        "http_499": true
+      }
+    ]
+  },
+  "independent_windows_receipt_sha256": "76b82e2e5ea0b5cbb4715f5c8aed28d4939a97277e6149a3068c11ca54173cd4",
+  "provider_requests": 0,
+  "recovery_reference": {
+    "case_outcomes": {
+      "fail": 143,
+      "infrastructure_error": 1,
+      "pass": 142
+    },
+    "control_plan_digest": "0b53909265e19e82f20142f6546223930ae40077d0b74a79a646041a072c2bc2",
+    "control_report_digest": "a5198c1b0b4b1278bcdc0ac3f508472caccf42dcce6ab7900358b65e5cf59e05",
+    "controls_sha256": "a3e982effa4bdf52c1d84c7da6fe96329512408129bea8e9e519be10574442bb",
+    "engine_commit": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+    "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "execution_platform": "Linux",
+    "expected_control_count": 286,
+    "expected_match_count": 285,
+    "judge_map_digest": "2d28264b1f7673377e4f0468bff1531df479c9d409781ba210fd65fd0e7c46d7",
+    "linux_receipt_sha256": "dc3bef92cbc7f14f6bedf615d709fd4944340cf984ac0820f6ff97cc4da23e6d",
+    "opening_ledger_chain_head": "05bba940c1368c84898c3077e6a260396e341a3e1c52ba12bd63794516905535",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "sandbox_image_sha256": "0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "schema": "graybench_protected_frozen_reference_qualification_v1",
+    "sealed_reference_ledger_sha256": "02b11c2f9ba3c8e4d3b0c618c52837cfda4a8972cc7eec38dde933e0ed0d63be",
+    "setup_digest": "be8a06993934a6be57d8292c50c5ded008272dff773c01abf34717fcb05a699d",
+    "state": "failed",
+    "suite": "hard",
+    "task_count": 143,
+    "terminal_ledger_chain_head": "98a9500be5d504a867c886828b2f01e9e4a5e21a7f9614e1fb949e09327374bb",
+    "verification_candidate_executions": 0,
+    "verification_platform": "Windows"
+  },
+  "release_eligible": false,
+  "runs": {
+    "first": {
+      "completed_case_receipts": 1097,
+      "failed_capture": {
+        "client_exited_before_cleanup": true,
+        "client_killed_by_host": true,
+        "exit_code": -9,
+        "output_bytes": 121,
+        "output_truncated": false,
+        "payload_writer_started": false,
+        "reason": "worker_capture_incomplete",
+        "worker_cleanup": "unverified",
+        "worker_started": false
+      },
+      "failed_case_index_one_based": 1098,
+      "output_limit_bytes": 3145728,
+      "output_total_bytes": 657294,
+      "phase_report_digest": "2d9e5c785d009b3bb018fd06b44fb33ab11aae11f7a7349a10609b4816640f70",
+      "recorded_at": "2026-12-08T08:22:06.693521+00:00",
+      "run_id": "58a4b8789ee24edf9cec3cbe0be6bd1c"
+    },
+    "recovery": {
+      "completed_case_receipts": 1241,
+      "failed_capture": {
+        "client_exited_before_cleanup": true,
+        "client_killed_by_host": true,
+        "exit_code": -9,
+        "output_bytes": 121,
+        "output_truncated": false,
+        "payload_writer_started": false,
+        "reason": "worker_capture_incomplete",
+        "worker_cleanup": "unverified",
+        "worker_started": false
+      },
+      "failed_case_index_one_based": 1242,
+      "output_limit_bytes": 3145728,
+      "output_total_bytes": 755024,
+      "phase_report_digest": "a5198c1b0b4b1278bcdc0ac3f508472caccf42dcce6ab7900358b65e5cf59e05",
+      "recorded_at": "2026-12-08T09:35:15.272852+00:00",
+      "run_id": "3bbc840800d440e6976bebec078b62fb"
+    }
+  },
+  "schema": "graybench_repeated_protected_hard_reference_hold_v1",
+  "task_key": "hard/qiskitHumanEval/62",
+  "total_cases_in_task": 1364
+}

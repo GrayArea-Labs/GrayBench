@@ -1,0 +1,62 @@
+{
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "held_task20_log_sha256": "3bf7bce3d2732a692d7409c3bf6429053a9807f2d4caf519202b92072de00f7f",
+  "hold_scope": "Task 20 retained text control group. Fourteen expected outcomes and two infrastructure interruptions before the affected candidate calls.",
+  "independent_assessments": 0,
+  "known_group_logs": {
+    "1dbe3e396fccd547f213d68ac2fa56b445fdbc4389a57ea58954f2ac909b455e": "3a6b90d3ef0f053dbcc85b5f9649a72c6fe90875978c4b48ddba7b5fa83f5892",
+    "65aa5fe8c9441d2ee6821c4bcc555ddc2b93309abdbe85cc9bf1639e624121d4": "d52f2caec98c0fa523097c0f1ed03909938a8297b888a2604c891355c31b2130",
+    "7ba0f9e1f852f626852f3effb4921e1cbb325b42d088b9c793baafa5d8f19fe1": "86546dd863c5801663e8b56302f465e6cd8039d2936c5a1314a328d5895dec70",
+    "d18f0e014b52bfc588db65441a27d71e1821a75f1bad8c7d16611bcbf4fe81e7": "d508912125c77f8a86198db11c2c5f644d9ad2b53fb5d508d669e8b65f29bfe4",
+    "e12b47c06f6c38f0c16c7422e1ef57ece25b275f90ce77da81446f5235aab497": "10a387f9cb1870cf45e4ffcfd582bc43a5ab271452786c7f82f04baf4e72a0a1"
+  },
+  "linked_bell_controls": 18,
+  "notes_sha256": "90fec49f0368897dbf32ee487e4f22b11aacfa846f1311f30f15baec624c21c6",
+  "private_archive": {
+    "bytes": 7101117,
+    "file": "GrayBench-private-current-value-review-20-cards.zip",
+    "sha256": "ca4ba9c6ae61d40148c47ab5831fa436103a61f9ae7b74e99bce324acd557d01"
+  },
+  "provider_requests": 0,
+  "public_clause_links": 92,
+  "publication_eligible": false,
+  "replayed_controls": 218,
+  "review_cards": [
+    "hard/qiskitHumanEval/116",
+    "hard/qiskitHumanEval/136",
+    "hard/qiskitHumanEval/137",
+    "hard/qiskitHumanEval/138",
+    "hard/qiskitHumanEval/139",
+    "hard/qiskitHumanEval/140",
+    "hard/qiskitHumanEval/142",
+    "hard/qiskitHumanEval/143",
+    "hard/qiskitHumanEval/144",
+    "hard/qiskitHumanEval/2",
+    "normal/qiskitHumanEval/116",
+    "normal/qiskitHumanEval/136",
+    "normal/qiskitHumanEval/137",
+    "normal/qiskitHumanEval/138",
+    "normal/qiskitHumanEval/139",
+    "normal/qiskitHumanEval/140",
+    "normal/qiskitHumanEval/142",
+    "normal/qiskitHumanEval/143",
+    "normal/qiskitHumanEval/144",
+    "normal/qiskitHumanEval/2"
+  ],
+  "schema": "graybench_current_value_review_partial_v1",
+  "source_linux_terminal_sha256": "8fc9f31e49bf242da509dd16e632c4f4ad3b0b476e409f459542e1b7de4c407a",
+  "source_replay_plan_sha256": "0fffebef34f74e54cd5e9eb0c42bdadced167471eb460b268ccf1337884bb4c0",
+  "target_sha256": "b780e84f17c53223ef44031a4ee0b70b21c1dfe08983a84d0dbfdedaa2ed1631",
+  "task20_controls_on_hold": 16,
+  "verified_groups": [
+    "1dbe3e396fccd547f213d68ac2fa56b445fdbc4389a57ea58954f2ac909b455e",
+    "65aa5fe8c9441d2ee6821c4bcc555ddc2b93309abdbe85cc9bf1639e624121d4",
+    "7ba0f9e1f852f626852f3effb4921e1cbb325b42d088b9c793baafa5d8f19fe1",
+    "d18f0e014b52bfc588db65441a27d71e1821a75f1bad8c7d16611bcbf4fe81e7",
+    "e12b47c06f6c38f0c16c7422e1ef57ece25b275f90ce77da81446f5235aab497"
+  ],
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

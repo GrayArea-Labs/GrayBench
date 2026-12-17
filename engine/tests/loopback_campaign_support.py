@@ -68,6 +68,8 @@ class AuthoredRunner:
 
 
 def provider_response(name, completion):
+    if name == "ollama-completion":
+        return {"model": "fixture", "done": True, "done_reason": "stop", "response": completion}
     if name == "ollama":
         return {
             "model": "fixture",
@@ -123,6 +125,7 @@ def endpoint(name, suite, scenario, *, completion_for=None, metadata_for=None):
     records = []
     generation_path = {
         "ollama": "/api/chat",
+        "ollama-completion": "/api/generate",
         "gemini": "/models/fixture:generateContent",
         "openai-responses": "/responses",
         "anthropic-messages": "/messages",

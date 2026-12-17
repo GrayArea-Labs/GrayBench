@@ -1,0 +1,279 @@
+{
+  "actual_sandbox_executions": 2200,
+  "archive_verification_platform": "Windows",
+  "candidate_judgment_records": 1100,
+  "checker_control_records": {
+    "closing_expected": 550,
+    "closing_observed": 550,
+    "opening_expected": 550,
+    "opening_observed": 552
+  },
+  "checker_effects_by_parser": {
+    "archived_extracted": {
+      "by_checker_difference": {
+        "assertion_messages": {
+          "candidate_error->candidate_error": 130,
+          "fail->fail": 30,
+          "pairs": 222,
+          "pass->pass": 62
+        },
+        "different_test_ast": {
+          "candidate_error->candidate_error": 8,
+          "different_outcomes": 4,
+          "different_pass_status": 4,
+          "fail->fail": 2,
+          "fail->pass": 2,
+          "pairs": 22,
+          "pass->fail": 2,
+          "pass->pass": 8
+        },
+        "identical_test_bytes": {
+          "candidate_error->candidate_error": 17,
+          "fail->fail": 3,
+          "pairs": 22,
+          "pass->pass": 2
+        }
+      },
+      "total": {
+        "candidate_error->candidate_error": 155,
+        "different_outcomes": 4,
+        "different_pass_status": 4,
+        "fail->fail": 35,
+        "fail->pass": 2,
+        "pairs": 266,
+        "pass->fail": 2,
+        "pass->pass": 72
+      }
+    },
+    "current_extractor": {
+      "by_checker_difference": {
+        "assertion_messages": {
+          "candidate_error->candidate_error": 130,
+          "fail->fail": 30,
+          "pairs": 222,
+          "pass->pass": 62
+        },
+        "different_test_ast": {
+          "candidate_error->candidate_error": 8,
+          "different_outcomes": 4,
+          "different_pass_status": 4,
+          "fail->fail": 2,
+          "fail->pass": 2,
+          "pairs": 22,
+          "pass->fail": 2,
+          "pass->pass": 8
+        },
+        "identical_test_bytes": {
+          "candidate_error->candidate_error": 17,
+          "fail->fail": 3,
+          "pairs": 22,
+          "pass->pass": 2
+        }
+      },
+      "total": {
+        "candidate_error->candidate_error": 155,
+        "different_outcomes": 4,
+        "different_pass_status": 4,
+        "fail->fail": 35,
+        "fail->pass": 2,
+        "pairs": 266,
+        "pass->fail": 2,
+        "pass->pass": 72
+      }
+    }
+  },
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "events_sha256": "28fe0e810bcb852ccbde656ffd956b912ef8669e4d3e983e497f53f0e0c85a18",
+  "gate_passed": false,
+  "holds": {
+    "qiskitHumanEval/104/pre_february": {
+      "opening": [
+        [
+          "fail",
+          "test",
+          "AssertionError"
+        ],
+        [
+          "candidate_error",
+          "test",
+          "NotImplementedError"
+        ]
+      ]
+    }
+  },
+  "mode": "full",
+  "parser_effects_by_checker": {
+    "current": {
+      "candidate_error->candidate_error": 155,
+      "different_execution_stage": 1,
+      "fail->fail": 37,
+      "pairs": 266,
+      "pass->pass": 74
+    },
+    "pre_february": {
+      "candidate_error->candidate_error": 171,
+      "different_execution_stage": 1,
+      "fail->fail": 37,
+      "pairs": 284,
+      "pass->pass": 76
+    }
+  },
+  "plan_sha256": "d668e27514c3e0aaf6caeae25eb0ebf1ef6c3839dc3ec23c30c2613ad3f801de",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "registered_execution_slots": 1656,
+  "sandbox_platform": "Linux",
+  "schema": "graybench_february_qwen_independent_paired_replay_verification_v1",
+  "state": "finished_with_holds",
+  "tasks": 143,
+  "terminal_sha256": "959c035f5878e8c1eb17643140e68fc6a1b6cc9d1cc0c13324172febbd2459ed",
+  "verdicts_per_condition": {
+    "current/archived_extracted": {
+      "candidate_error": 155,
+      "fail": 37,
+      "pass": 74
+    },
+    "current/current_extractor": {
+      "candidate_error": 155,
+      "fail": 37,
+      "pass": 74
+    },
+    "pre_february/archived_extracted": {
+      "candidate_error": 171,
+      "fail": 37,
+      "pass": 76
+    },
+    "pre_february/current_extractor": {
+      "candidate_error": 171,
+      "fail": 37,
+      "pass": 76
+    }
+  },
+  "verified_event_chain": "60d4bf412ef5485ec063e10d8ed2405ca891c94b7149f9a0899c4c233dc618ed",
+  "revised_checker_verdict_changes": [
+    {
+      "extractor": "archived_extracted",
+      "from": "fail",
+      "slot": "168f3f7ad40b",
+      "task_id": "qiskitHumanEval/71",
+      "to": "pass"
+    },
+    {
+      "extractor": "current_extractor",
+      "from": "fail",
+      "slot": "168f3f7ad40b",
+      "task_id": "qiskitHumanEval/71",
+      "to": "pass"
+    },
+    {
+      "extractor": "archived_extracted",
+      "from": "fail",
+      "slot": "bbb8b311b8ba",
+      "task_id": "qiskitHumanEval/71",
+      "to": "pass"
+    },
+    {
+      "extractor": "current_extractor",
+      "from": "fail",
+      "slot": "bbb8b311b8ba",
+      "task_id": "qiskitHumanEval/71",
+      "to": "pass"
+    },
+    {
+      "extractor": "archived_extracted",
+      "from": "pass",
+      "slot": "168f3f7ad40b",
+      "task_id": "qiskitHumanEval/9",
+      "to": "fail"
+    },
+    {
+      "extractor": "current_extractor",
+      "from": "pass",
+      "slot": "168f3f7ad40b",
+      "task_id": "qiskitHumanEval/9",
+      "to": "fail"
+    },
+    {
+      "extractor": "archived_extracted",
+      "from": "pass",
+      "slot": "bbb8b311b8ba",
+      "task_id": "qiskitHumanEval/9",
+      "to": "fail"
+    },
+    {
+      "extractor": "current_extractor",
+      "from": "pass",
+      "slot": "bbb8b311b8ba",
+      "task_id": "qiskitHumanEval/9",
+      "to": "fail"
+    }
+  ],
+  "held_historical_task104_version_control": {
+    "base_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "candidate_executions": 0,
+    "checker_expected": 194,
+    "checker_sha256": "a611b099a4aecda0256df32619e30957485bd5e4a6363b84ef4eb42d988e37b6",
+    "dataset_sha256": "d6175b35d51b9c966a8ac426924f88371325242b1d48829025f4da535a784c89",
+    "pinned": {
+      "diagnostic_backend_costs": [
+        [
+          "fake_brisbane",
+          189
+        ],
+        [
+          "fake_osaka",
+          189
+        ],
+        [
+          "fake_sherbrooke",
+          185
+        ]
+      ],
+      "executed_probe_sha256": "f297bd59d49df1ec4fdf23409006744ce75db3ac23148560894f29d4081dbe85",
+      "numpy": "2.2.4",
+      "python": "3.12.14",
+      "qiskit": "2.4.2",
+      "qiskit_distribution": "2.4.2",
+      "qiskit_ibm_runtime": "0.45.0",
+      "reference_returns": [
+        189,
+        189,
+        189
+      ]
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "qiskit_2_3_wheel_sha256": "24fd70ee3ac47fe029096e39b1c39abf3e7f145c723df90f9600468099c12aa4",
+    "qiskit_2_3_wheel_url": "https://files.pythonhosted.org/packages/de/22/fd8e7d4869641f60d9b7ce6d688b59520c8c8be8c8e4b51d76fb85b59f42/qiskit-2.3.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "qiskit_only_override": {
+      "diagnostic_backend_costs": [
+        [
+          "fake_brisbane",
+          187
+        ],
+        [
+          "fake_osaka",
+          187
+        ],
+        [
+          "fake_sherbrooke",
+          182
+        ]
+      ],
+      "executed_probe_sha256": "9f83a233017dc01d3e032e2220fbf278c84ac97977659f2a4ab7606dd9cf8883",
+      "numpy": "2.2.4",
+      "python": "3.12.14",
+      "qiskit": "2.3.0",
+      "qiskit_distribution": "2.3.0",
+      "qiskit_ibm_runtime": "0.45.0",
+      "reference_returns": [
+        187,
+        187,
+        187
+      ]
+    },
+    "reference_sha256": "fc9d1ff2a33c429076b2ee35f0574cc79ed47b91fec4b8df08f10e42a9eca89a",
+    "schema": "graybench_february_task104_sdk_version_control_v1"
+  }
+}

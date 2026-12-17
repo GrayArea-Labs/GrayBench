@@ -207,6 +207,17 @@ def _compiles(code: str) -> bool:
     return True
 
 
+def public_prompt_prefix(task: PublicTask) -> str:
+    """Return the exact public preamble before a function-completion stub."""
+    definition = next(
+        node
+        for node in ast.parse(task.prompt).body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name == task.entry_point
+    )
+    return "".join(task.prompt.splitlines(keepends=True)[: definition.lineno - 1])
+
+
 def extract(
     text: str,
     task: PublicTask,
@@ -344,15 +355,7 @@ def _assemble_candidate(
                     code = separated
                     method += "+newline"
         else:
-            prompt_tree = ast.parse(task.prompt)
-            definition = next(
-                n
-                for n in prompt_tree.body
-                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-                and n.name == task.entry_point
-            )
             # Execute the given public prefix separately so a generated future import remains
             # legal. No test/reference imports or inferred helper definitions enter this namespace.
-            prefix = "".join(task.prompt.splitlines(keepends=True)[: definition.lineno - 1])
-            return Extracted(code, method, public_prefix=prefix)
+            return Extracted(code, method, public_prefix=public_prompt_prefix(task))
     return Extracted(code, method)

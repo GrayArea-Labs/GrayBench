@@ -197,14 +197,26 @@ def test_poll_rejects_a_different_response_limit_before_the_request(ledger):
     assert ledger.verify()["events"] == 3
 
 
-@pytest.mark.parametrize("conflicting", (False, True), ids=("reordered", "conflicting"))
-def test_concurrent_terminal_polls_agree_by_result_content(ledger, conflicting):
+@pytest.mark.parametrize(
+    "change,conflicting",
+    [
+        ("reordered", False),
+        ("response", True),
+        ("counts", True),
+        ("omitted-counts", False),
+        ("zero-counts", False),
+    ],
+)
+def test_concurrent_terminal_polls_agree_by_result_content(ledger, change, conflicting):
     from graybench.batch_journal import BatchJournal
     from graybench.batch_plan import build_batch_roster
 
     provider, origin, route = ROUTES[1]
     evaluation, requests = frozen_inputs(provider, origin, tasks=1, repeats=2)
-    protocol = batch_contract(evaluation, route)
+    policy = (
+        "gemini-batch-counts-v1" if change in {"counts", "omitted-counts", "zero-counts"} else None
+    )
+    protocol = batch_contract(evaluation, route, gemini_terminal_count_policy=policy)
     roster = build_batch_roster(protocol, requests, run_id=RUN_ID)
     shard = roster.shards[0]
     journal = BatchJournal(ledger)
@@ -218,13 +230,27 @@ def test_concurrent_terminal_polls_agree_by_result_content(ledger, conflicting):
         for item in shard.items
     ]
     other_rows = first_rows[::-1]
-    if conflicting:
+    if change == "response":
         other_rows[0] = {**other_rows[0], "response": {"responseId": "different-result"}}
+    first_counts = {"requestCount": "2", "successfulRequestCount": "2"} if policy else None
+    other_counts = first_counts
+    if change == "counts":
+        other_counts = {
+            "requestCount": "2",
+            "successfulRequestCount": "1",
+            "failedRequestCount": "1",
+        }
+    elif change == "omitted-counts":
+        other_counts = None
+    elif change == "zero-counts":
+        other_counts = {"requestCount": 2, "successfulRequestCount": 2, "pendingRequestCount": 0}
     ready = Barrier(2)
 
-    def poll(rows):
+    def poll(rows, counts):
         terminal = json.loads(gemini_status(shard, state="BATCH_STATE_SUCCEEDED"))
         terminal["response"]["inlinedResponses"] = rows
+        if counts is not None:
+            terminal["metadata"]["batchStats"] = counts
 
         def provider(_request):
             ready.wait(timeout=10)
@@ -238,7 +264,10 @@ def test_concurrent_terminal_polls_agree_by_result_content(ledger, conflicting):
             BatchJournal(connection).poll(RUN_ID, 0, transport)
 
     with ThreadPoolExecutor(max_workers=2) as executor:
-        futures = [executor.submit(poll, rows) for rows in (first_rows, other_rows)]
+        futures = [
+            executor.submit(poll, first_rows, first_counts),
+            executor.submit(poll, other_rows, other_counts),
+        ]
         for future in futures:
             future.result(timeout=15)
     status = journal.status(RUN_ID, 0)

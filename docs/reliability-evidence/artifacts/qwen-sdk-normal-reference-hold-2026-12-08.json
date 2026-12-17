@@ -1,0 +1,116 @@
+{
+  "canonical_positive_repetitions": {
+    "count_per_image": 5,
+    "outcomes": {
+      "matched-legacy": {
+        "fail": 5
+      },
+      "matched-modern": {
+        "pass": 5
+      }
+    },
+    "plan_sha256": "f0e102fe4ca294d7212aa369556ecc9f1ae5ca4ae0f1d376fb0c353830f4b81c",
+    "rows": {
+      "normal/qiskitHumanEval/104/0/matched-legacy": {
+        "observed_complexity": 194,
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/0/matched-modern": {
+        "observed_complexity": null,
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/1/matched-legacy": {
+        "observed_complexity": 194,
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/1/matched-modern": {
+        "observed_complexity": null,
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/2/matched-legacy": {
+        "observed_complexity": 194,
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/2/matched-modern": {
+        "observed_complexity": null,
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/3/matched-legacy": {
+        "observed_complexity": 194,
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/3/matched-modern": {
+        "observed_complexity": null,
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/4/matched-legacy": {
+        "observed_complexity": 194,
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "normal/qiskitHumanEval/104/4/matched-modern": {
+        "observed_complexity": null,
+        "outcome": "pass",
+        "phase": "test"
+      }
+    },
+    "tape_sha256": "c1d22645fa9c49ceae297c06e8214a0ec2156e88492a7fffba194ccc259a9820"
+  },
+  "compared_versions": {
+    "matched-legacy": "2.0.0",
+    "matched-modern": "2.4.2"
+  },
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "executed_on": "Linux",
+  "images": {
+    "matched-legacy": "sha256:f401220d6f63712c5d48d5f9e941e2cbf040733336bb9e45835f853a23e311bc",
+    "matched-modern": "sha256:dcfed72e7f10906b3ea970661895afd3a97fb95f3758536b0ad33a222920ed36"
+  },
+  "normal_controls": {
+    "chain_head": "2953a7307528d1eab438743206335719c2fbe9d78bdfc34a8d1210a7d1259189",
+    "differences": [
+      {
+        "accepted_range": [
+          189,
+          191
+        ],
+        "actual": "fail",
+        "arm": "matched-legacy",
+        "code_sha256": "405d131071c17d8a2ac10b362e78bdb43bcf33fe146f24c0d48b4e43718bb8c8",
+        "control": "pass",
+        "exception": "AssertionError",
+        "observed_complexity": 194,
+        "phase": "test",
+        "task_key": "normal/qiskitHumanEval/104"
+      }
+    ],
+    "outcomes": {
+      "matched-legacy": {
+        "fail": 144,
+        "pass": 142
+      },
+      "matched-modern": {
+        "fail": 143,
+        "pass": 143
+      }
+    },
+    "tape_sha256": "c9ed7e15d7b81636f87b407dd21de469ba3ac6efb1e6193a139257e8a29136e6",
+    "views_checked": 572
+  },
+  "normal_saved_answers_adjudicated": 0,
+  "plan_sha256": "0541246432960b712e377dc1fb39d77a49a4ac03f26b7dc06c884404ccac928f",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_qwen_sdk_normal_control_hold_v1",
+  "state": "normal_saved_replay_held_by_reference_gate",
+  "verified_on": "Windows",
+  "windows_verifier_candidate_executions": 0
+}

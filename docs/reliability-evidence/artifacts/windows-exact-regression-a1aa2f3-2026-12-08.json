@@ -1,0 +1,81 @@
+{
+  "fixture_smoke_outcomes": {
+    "passed": 26
+  },
+  "outcomes": {
+    "passed": 4165,
+    "skipped": 464
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_windows_exact_source_regression_v1",
+  "selected_feature_checks": {
+    "test_checked_in_qpy_header_recipe_keeps_the_public_request[hard]": "passed",
+    "test_checked_in_qpy_header_recipe_keeps_the_public_request[normal]": "passed",
+    "test_native_ollama_completion_grades_literal_suffixes": "skipped",
+    "test_ollama_completion_uses_exact_prompt_bytes_and_supported_controls": "passed"
+  },
+  "skip_reasons": {
+    "Cached definition requires the experimental registered-storage image": 1,
+    "Explicit Task12 control image and pinned cache required": 1,
+    "Explicit Task41 control image and pinned cache required": 1,
+    "Explicit Task66 immutable control image and pinned cache required": 1,
+    "Explicitly qualified matrix runtime image and cache required": 3,
+    "Explicitly qualified statevector image and pinned cache required": 1,
+    "Historical Chat Completions claims can use legacy file evidence": 1,
+    "Immutable image required": 8,
+    "Local filesystem does not support a test symlink: OSError": 1,
+    "Needs evaluator with broken importer and identical package metadata": 1,
+    "Needs pinned image": 3,
+    "Needs pinned sampler interpreter": 1,
+    "Needs pinned suites and sampler": 4,
+    "Observed unsupported canonical PySliceContainer graph storage": 2,
+    "POSIX bind mount permissions": 1,
+    "POSIX result-file permissions": 1,
+    "Pinned Docker image required": 7,
+    "Pinned cache and Docker image required": 1,
+    "Pinned cache and image required": 5,
+    "Pinned cache and immutable Docker image required": 14,
+    "Pinned evaluator image and dataset required": 25,
+    "Pinned image and cache required": 5,
+    "Pinned image and dataset required": 86,
+    "Pinned image required": 41,
+    "Pinned native Docker image/cache not supplied": 8,
+    "Pinned source cache and Docker image required": 2,
+    "Requires immutable Docker image": 45,
+    "Requires immutable image": 86,
+    "Requires pinned Docker image": 32,
+    "Requires pinned tasks and Docker image": 1,
+    "Requires separate immutable parser image": 4,
+    "Requires the pinned native image and cached parquet": 2,
+    "Set GRAYBENCH_TEST_IMAGE to immutable Docker ID": 8,
+    "Set immutable Docker image": 1,
+    "Set immutable GRAYBENCH_TEST_IMAGE": 60
+  },
+  "terminal": {
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 464,
+      "tests": 4629
+    },
+    "exit": 0,
+    "identity": {
+      "archive_sha256": "ace79707b59da769928bf66e110c924c1c322a97d8482c80b35fb373981bbccd",
+      "checkout": "a1aa2f30f47a9a771d2026a1e05459cd80b8db9c",
+      "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+      "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+      "openssl": "OpenSSL 3.5.8 25 Aug 2026",
+      "platform": "Windows",
+      "python": "Python 3.12.14",
+      "repository_tree": "1564bf9c686706ee5f7506156fd4e6b7c34c9e78",
+      "sandbox_images": {},
+      "verified_tracked_engine_files": 478,
+      "verified_tracked_repository_files": 1939
+    },
+    "junit_sha256": "61631f4253a858d90eb8a40abb13ec2ff5c1bd5d5a038a3b63f2c1278c7b5bdc",
+    "log_sha256": "e5f9410eefa651c437df3308ec3b43f1a69c24380e013af4097cb489edc1a03b",
+    "state": "full_suite_finished"
+  },
+  "verified_receipt_sha256": "dc334c39d470165064ae3012175b11f8beed6ef376a4ed5a94a7071f0e7ca009"
+}

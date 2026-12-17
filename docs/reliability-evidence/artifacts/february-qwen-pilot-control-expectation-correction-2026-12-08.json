@@ -1,0 +1,30 @@
+{
+  "benchmark_candidate_judgments_at_registration": 0,
+  "expected_controls": [
+    [
+      "pass",
+      "test",
+      null
+    ],
+    [
+      "candidate_error",
+      "test",
+      "NotImplementedError"
+    ]
+  ],
+  "plan_sha256": "d668e27514c3e0aaf6caeae25eb0ebf1ef6c3839dc3ec23c30c2613ad3f801de",
+  "predecessor_candidate_executions": 0,
+  "predecessor_pilot_events_sha256": "f6b169a8053581a107e85c8afa88f95ce306f67fa295087751ea15a7040882aa",
+  "predecessor_pilot_outcomes": {
+    "negative_control": 10,
+    "positive_control": 10
+  },
+  "previous_plan_sha256": "041c2478f3d56bede4cab6235e674a5f375d57f1c1fbc50c331d46734b1799e4",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "same_task_case_and_judge_payloads": true,
+  "schema": "graybench_february_qwen_reference_expectation_correction_v1",
+  "successor_state_at_verification": "running",
+  "unchanged_matrix_slots": 1656,
+  "worker_sha256": "60157e3827993addebc78a95eb1ffa2f2e44d7f53c9740d845359d1bf03a1aa0"
+}

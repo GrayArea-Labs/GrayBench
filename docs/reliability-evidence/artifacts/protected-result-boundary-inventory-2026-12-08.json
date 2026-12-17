@@ -1,0 +1,43 @@
+{
+  "canonical_recomputation_sha256": "55e4803c5fe9ed9ae8485dbbbe107952d2f40e86545e81bbac86fa6e84d95e76",
+  "date": "2026-12-08",
+  "engine_commit": "2496e1679c26ef61326a48fbd6983c5389cda1f2",
+  "engine_source_digest": "b2424c4da6b8d0c76c1bd78eff1b12010ea81a561ea2c75623a3ae4f34ad48f4",
+  "matched_judge_manifests": 286,
+  "provider_request_count": 0,
+  "reference_registration_sha256": "4a9558a95d4d24d222fa20091c9eab149112769e41dacc6a812a714c789c9330",
+  "release_eligible_task_cards": 0,
+  "review_summary_sha256": "f96c1b36c70c3fe940b29cdf2e0f035d4b21b3dd72eb78543029db53a852d3b0",
+  "runtime_execution_count": 0,
+  "schema": "graybench_protected_result_boundary_inventory_v1",
+  "scope": "Frozen judge configuration and result transport, classification of the frozen configuration",
+  "signed_independent_reviews": 0,
+  "suites": {
+    "hard": {
+      "candidate_graph_transport": 116,
+      "candidate_proxy_transport": 14,
+      "candidate_value_transport": 12,
+      "explicit_file_artifact": 1,
+      "external_service_exclusion": 8,
+      "graph_with_trusted_observation_policy": 13
+    },
+    "normal": {
+      "candidate_graph_transport": 116,
+      "candidate_proxy_transport": 14,
+      "candidate_value_transport": 12,
+      "explicit_file_artifact": 1,
+      "external_service_exclusion": 8,
+      "graph_with_trusted_observation_policy": 13
+    }
+  },
+  "verification_platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "verified_packet_inputs_sha256": {
+    "coverage.json": "6c62c955cb53cfba71b71f073e78dfeebd763c41cfce9e0d4f4134f8059ef06d",
+    "inventory.json": "e4281e3fae94969558cd7d0a4dac2579176c01295d15ec77da9581d68871ba65",
+    "private-cases.json": "18aef782becb896babbf5a8082ae514c8dd526f18361236c2122b46f6cf776ae",
+    "private-recipe-oracles.json": "73ea9ee055ce05a70e1b542d76ab74f5010a581fa7517dbec0036cb6199ee746"
+  }
+}

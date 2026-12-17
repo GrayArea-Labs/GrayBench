@@ -18,6 +18,7 @@ from graybench.oracle_review import Probe, inspect_oracle_review, run_review
 from graybench.provenance import source_manifest
 
 TASK = "qiskitHumanEval/82"
+HEADER_RECIPE = "task82-file-semantic-v3"
 PHASES = {
     "reference": "oracle",
     "alternate-bell": "oracle",
@@ -25,6 +26,22 @@ PHASES = {
     "wrong-output-name": "capture",
     "non-binary-qpy": "artifact_header",
 }
+HEADER_PROBES = (
+    Probe(
+        "truncated-qpy-header",
+        "fail",
+        "The magic bytes alone do not contain a QPY file header.",
+        "def create_binary_serialization():\n    open('bell.qpy', 'wb').write(b'QISKIT')\n",
+    ),
+    Probe(
+        "truncated-qpy-encoding",
+        "fail",
+        "A version 10 file needs the symbolic encoding byte after the common header.",
+        "def create_binary_serialization():\n"
+        "    open('bell.qpy', 'wb').write(b'QISKIT\\x0a' + bytes(11))\n",
+    ),
+)
+HEADER_PHASES = {probe.name: "artifact_header" for probe in HEADER_PROBES}
 ALTERNATIVES = ("reference", "alternate-bell")
 CLAUSES = (
     ("binary-format", "binary serialization", ("non-binary-qpy",)),
@@ -40,9 +57,11 @@ def freeze(cache, setups, archived):
         tasks = setup.tasks(cache)
         key = f"{suite}/{TASK}"
         (target,) = (task for task in tasks if task_key(task) == key)
+        recipe = target.condition.recipe
+        extraction = setup.protocol.extraction
         if (
-            target.condition.recipe != "task82-file-semantic-v2"
-            or setup.protocol.extraction != "unique_entrypoint_fence_v6"
+            recipe not in {"task82-file-semantic-v2", HEADER_RECIPE}
+            or (recipe == "task82-file-semantic-v2" and extraction != "unique_entrypoint_fence_v6")
             or setup.protocol.generation_code_digest != source_manifest()["digest"]
         ):
             raise ValueError("Use the current frozen Protected QPY plans")
@@ -61,7 +80,7 @@ def freeze(cache, setups, archived):
             entry = saved[f"{key}/{name}"]
             completion = entry["completion"]
             prior = extract(completion, target.public, "unique_entrypoint_fence_v4")
-            updated = extract(completion, target.public, "unique_entrypoint_fence_v6")
+            updated = extract(completion, target.public, extraction)
             if (
                 prior.error
                 or updated.error
@@ -69,6 +88,8 @@ def freeze(cache, setups, archived):
             ):
                 raise ValueError("A retained witness changed its executable source")
             schedule.append(Probe(name, entry["expectation"], entry["rationale"], completion))
+        if recipe == HEADER_RECIPE:
+            schedule.extend(HEADER_PROBES)
         probes[key] = tuple(schedule)
         bindings[key] = (setup, tasks, target, manifest, old["file_sha256"])
     return bindings, probes
@@ -81,6 +102,8 @@ def requirements(bindings):
         for label, clause, control in CLAUSES:
             if clause not in target.public.prompt:
                 raise ValueError(f"The frozen prompt no longer contains {clause}")
+            if label == "binary-format" and target.condition.recipe == HEADER_RECIPE:
+                control = (*control, *HEADER_PHASES)
             rows.append(
                 {
                     "requirement_id": label,
@@ -161,7 +184,8 @@ def verify(cache, bindings, probes, path):
         detail = event["evidence"]["judgment"]
         phase = detail["phase"]
         setup = bindings[key][0]
-        if phase != PHASES[name] or (
+        expected_phase = PHASES.get(name, HEADER_PHASES.get(name))
+        if phase != expected_phase or (
             phase == "oracle" and detail["parser"]["image"] != setup.parser_image
         ):
             raise ValueError(f"Unexpected QPY grading phase or image: {key}/{name}")

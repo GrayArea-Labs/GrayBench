@@ -1,0 +1,179 @@
+{
+  "archive": "GrayBench-private-frontier-Native-repeatability-2026-12-08.zip",
+  "private_archive_sha256": "1912af7d939bcdd96f8d1e4cc8d3cc9a3b2bc76717a1a8036b9061b0e2080df8",
+  "registration_commit": "97c9191fb18f83ddb41b8dd8b48ebb3bbae92138",
+  "result": {
+    "archived_disagreements": {
+      "fable-normal/normal/qiskitHumanEval/110": {
+        "archived": "pass",
+        "observed": {
+          "pass": 9,
+          "timeout": 1
+        }
+      },
+      "fable-normal/normal/qiskitHumanEval/66": {
+        "archived": "pass",
+        "observed": {
+          "fail": 1,
+          "pass": 9
+        }
+      }
+    },
+    "outcome_counts": {
+      "astra-hard": {
+        "fail": 70,
+        "pass": 140
+      },
+      "astra-normal": {
+        "fail": 50,
+        "pass": 160
+      },
+      "carbon-hard": {
+        "candidate_error": 60,
+        "fail": 20,
+        "pass": 130
+      },
+      "fable-hard": {
+        "fail": 50,
+        "pass": 160
+      },
+      "fable-normal": {
+        "fail": 21,
+        "pass": 188,
+        "timeout": 1
+      }
+    },
+    "pass_count_delta_by_round": {
+      "round-01": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-02": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-03": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-04": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-05": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-06": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-07": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-08": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      },
+      "round-09": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": -2
+      },
+      "round-10": {
+        "astra-hard": 0,
+        "astra-normal": 0,
+        "carbon-hard": 0,
+        "fable-hard": 0,
+        "fable-normal": 0
+      }
+    },
+    "pass_count_delta_range": {
+      "astra-hard": {
+        "max": 0,
+        "min": 0
+      },
+      "astra-normal": {
+        "max": 0,
+        "min": 0
+      },
+      "carbon-hard": {
+        "max": 0,
+        "min": 0
+      },
+      "fable-hard": {
+        "max": 0,
+        "min": 0
+      },
+      "fable-normal": {
+        "max": 0,
+        "min": -2
+      }
+    },
+    "phase_sha256": {
+      "closing.json": "97a3d7346f9ac5c853472e10db3b0132d1392ab5e59b03c38f92c347c8ec831a",
+      "opening.json": "c17b9cd0ea527054e6e7c89e5652f22b4d6e017d201b05a43df4c5edcfe95889",
+      "round-01.json": "2f0bb0d2f684104ef5be81bde88a60001b4bacfb5b3867c665726bbbe2027c59",
+      "round-02.json": "d68d178a86452e1c66cb0e5fe09c5e79d9f86401055df4786184df20827a790c",
+      "round-03.json": "16763dab4d6912de7f8a680ef5900656499fcb1ab0211e190420c254eb15b09b",
+      "round-04.json": "63ee6ae3670e59e4c7f82aef52d3a3d5afa179696a36f216b129efa36c8f9e79",
+      "round-05.json": "aaa5258ffc605f3cfc9539a66490af6f58c8ec91a0dbabed3791e569b97ba81e",
+      "round-06.json": "a8a7354901033f15cc68e81093e8970b26f86f36cbb1b5cb69cd3166380f6f3c",
+      "round-07.json": "18d6f17b9dc6a6a2ebd6349fad76728b4ebf6709e0470d346f0d4ead3787e034",
+      "round-08.json": "448a2f20644a59f647d51528bcda1137923938973e008fd05cea6453ae596230",
+      "round-09.json": "97139d62242bce2163bc4cff7db5cadd9b26ba68822b314276afa31797ebe6ad",
+      "round-10.json": "4d455c03ed9b31d2602672797017b75ad45772eee4388c5e163a9a89f2826d4e"
+    },
+    "plan_sha256": "faae0eaf6d4197767ca1ccfea9c9b15e752dd7efc8ed56cf29f4e35c4b0ef2e0",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "reference_judgments": 84,
+    "reference_nonpasses": [],
+    "saved_answer_judgments": 1050,
+    "schema": "graybench_native_frontier_checker_repeatability_receipt_v1",
+    "unique_saved_answers": 105,
+    "variable_or_unscorable": {
+      "fable-normal/normal/qiskitHumanEval/110": {
+        "pass": 9,
+        "timeout": 1
+      },
+      "fable-normal/normal/qiskitHumanEval/66": {
+        "fail": 1,
+        "pass": 9
+      }
+    }
+  },
+  "runner_sha256": "425d5e9f422960f861eeda1185aa4c2662b4e37f200f67ea4fdd0b061953a9f6",
+  "scope": "Development replay of all selected fixed answers. Published model scores remain anchored to their original runs.",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

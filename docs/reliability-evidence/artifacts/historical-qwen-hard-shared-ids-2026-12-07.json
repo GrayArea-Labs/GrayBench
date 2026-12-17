@@ -1,0 +1,64 @@
+{
+  "candidate_executions": 0,
+  "current_native_hard": {
+    "baseline_summary_sha256": "1794950ac23f3a3f7e82cd43a4f34e8b2a9d2774cb4363e47e79a5fe72f87f24",
+    "dataset_pin": {
+      "repo": "Qiskit/qiskit_humaneval_hard",
+      "revision": "315e167a479d5c546565d7f9f8c63a644c84cb50",
+      "sha256": "3809e1faa0d9bd3b2a366f2c25b36084705602d91318f30acffbd7e0b76df8c9"
+    },
+    "passed": 35,
+    "sealed_bundle_manifest_sha256": "d6dc17199b175cc918a1f15474e8ed3dbc5c43ff625a53a8c8fd9eb392d912b4",
+    "task_count": 143,
+    "task_csv_sha256": "e8a0ac840be70e66ed7a84c00a631dfeff49c16f0df109e0930bc0b369c5713f",
+    "verified_chain_head": "5ebdd2a5b9e3977e2ed0d353b5a588c183c4da25510bb045368344d1a02cc0dc"
+  },
+  "first_historical_vs_second_historical": {
+    "both_fail": 105,
+    "both_pass": 38,
+    "left_pass_only": 0,
+    "right_pass_only": 0
+  },
+  "format": "graybench_historical_hard_qwen_comparison_v1",
+  "historical_aggregate_verdict_counts_verified": 16,
+  "historical_quantization_sha256": null,
+  "historical_qwen_runs": {
+    "168f3f7ad40b": {
+      "excluded_passed": 1,
+      "full_passed": 39,
+      "full_task_count": 151,
+      "historical_vs_current": {
+        "both_fail": 95,
+        "both_pass": 25,
+        "left_pass_only": 13,
+        "right_pass_only": 10
+      },
+      "offline_passed": 38,
+      "offline_task_count": 143,
+      "qiskit": "2.3.0",
+      "recorded_request_token_cap": 64000
+    },
+    "bbb8b311b8ba": {
+      "excluded_passed": 1,
+      "full_passed": 39,
+      "full_task_count": 151,
+      "historical_vs_current": {
+        "both_fail": 95,
+        "both_pass": 25,
+        "left_pass_only": 13,
+        "right_pass_only": 10
+      },
+      "offline_passed": 38,
+      "offline_task_count": 143,
+      "qiskit": "2.3.0",
+      "recorded_request_token_cap": 64000
+    }
+  },
+  "historical_snapshot_sha256": "c85d0a056728e0ff5c2395d2ec141a6d1b04dd10bb9c7377b0347e3ecf3de081",
+  "historical_source_db_sha256": "a3710d04b607a78371399b2aca2b25c8bde8aaac90d6a895dd8590dfa32f8de7",
+  "historical_task_results_sha256": "3e2a618cdbbf21b08415630b26dba65985eda007db7bfd2bef6382d2b04b73b9",
+  "historical_task_revision": null,
+  "matching_basis": "task_id_only",
+  "provider_requests": 0,
+  "publication_eligible": false
+}

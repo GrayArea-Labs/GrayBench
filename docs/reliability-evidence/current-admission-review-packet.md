@@ -462,6 +462,22 @@ public requirements and four documented findings. The packet contains
 with documented findings are Task 62 in Normal and Hard.
 [Position and coverage receipt](artifacts/protected-position-and-equator-controls-2026-12-02.json)
 
+### Consolidated Protected runner
+
+Linux reran 46 retained controls on Tasks 1, 14, 114 and 115 in both
+suites using the exact consolidated engine. All 16 expected passes and
+30 expected failures matched. Linux and Windows rebuilt the 13-file
+review packet with the same bytes. The packet covers 286 offline cards
+and records eight with controls bound to the consolidated source.
+
+The prior integrated packet and this packet use the same routed public
+contracts. Their trusted recipe payloads changed on Tasks 1 and 114 in
+both suites. Another 228 recipe manifests changed only in the recorded
+graph RPC and worker file hashes after excluding the shared engine source
+stamp. Those hashes bind each verdict to the runner used for execution.
+Independent review remains pending.
+[Consolidated controls and packet verification](artifacts/consolidated-protected-review-controls-2026-12-07.json)
+
 ## Reproduction
 
 The two full offline plans account for 286 tasks and 16 external-service
@@ -1212,7 +1228,7 @@ findings. Independent assessment remains open.
 
 ## Current Protected preflight
 
-The current engine completed the frozen offline Protected Normal and Hard
+The December 2 engine completed the frozen offline Protected Normal and Hard
 plans with `unique_entrypoint_fence_v6`. Each suite matched 143 passing and
 143 failing authored controls, one of each for every offline task. Across
 both suites, 524 controls used recipe judges and 48 used fresh value calls.
@@ -1359,3 +1375,621 @@ copies reproduced the base review targets, both BB84 addenda and the
 complete 286-card worklist. Verification used the archive, pinned dataset
 cache and documented repository scripts.
 [Fresh extraction receipt](artifacts/protected-handoff-replay-1328ce-2026-12-02.json)
+
+### Task 128 review update
+
+Linux and Windows reproduced the transition across all 286 offline task
+configurations. For 260 recipe routes the frozen execution inputs matched.
+For 24 structured-value routes the inputs matched and the formatted
+contract module had the same Python syntax tree. The two Task 128 routes
+changed only the exception policy in their trusted payloads. Both public
+contracts retained their exact digests.
+
+The updated private packet binds two passing and two failing authored
+controls for Task 128 to the current judge. Linux executed all four.
+Linux and Windows rebuilt the same 13 packet files and agreed on the
+bundle verification report. The earlier receipts remain bound to their
+recorded source and judge identities. Independent task assessment and
+holdout qualification remain pending.
+[Task 128 review transition receipt](artifacts/protected-task128-review-transition-2026-12-07.json)
+
+### Complete repository regression before Task 131
+
+Linux and Windows ran the complete test collection on Python 3.12.14 from
+the same 1,787-file Git snapshot at `bd79f1a`. Five fixture checks passed
+on each host before the full runs. Linux reported 4,475 passes, 19 skips,
+and six expected failures with the pinned sandbox and parser images.
+Windows reported 4,065 passes and 435 skips without Docker integration.
+Both suites finished with zero unexpected failures or errors. The
+verifier matched the sources, parsed the original JUnit files, and checked
+the log hashes. [Cross-platform receipt](artifacts/task128-head-repository-regression-2026-12-07.json)
+
+### Task 131 review update
+
+The revised Protected plans retain all 286 public task contracts and
+update the exception policy for Task 131 in both suites. Linux exercised
+eight Task 131 controls. Four correct implementations passed, two
+incorrect answers failed, and two unexpected exceptions received
+candidate-error verdicts. The correct controls include a `ValueError`
+subclass raised for an unknown backend.
+
+Linux and Windows independently verified the same 13-file private
+review packet. The packet binds the unchanged public task text, revised
+judge, and new control log. It remains unsigned development evidence.
+[Task 131 review receipt](artifacts/protected-task131-review-transition-2026-12-07.json)
+
+The complete 4,502-case regression at `2536bbb` reported the same two
+failures on Linux and Windows. Both route tests expected the older Task 131
+recipe. Commit `2ead6da` updated the test fixture to the active recipe.
+On the corrected `b9ade5e` snapshot, all 52 backend-profile tests
+passed on each host. The full Windows run finished with **4,077 passes,
+443 skips, and zero failures**. It passed both Normal and Hard route tests
+that failed before the fixture update. A separate local OpenSSL rerun
+passed both timestamp tests that had been skipped for a missing executable.
+The original run counts and skips remain intact. The complete Linux
+requalification is still pending. The later Task 62 budget change has
+separate focused checks.
+[Regression transition receipt](artifacts/task131-backend-profile-regression-transition-2026-12-07.json) ·
+[Completed Windows baseline](artifacts/corrected-b9ade5e-windows-regression-2026-12-07.json)
+
+### Required-return review update
+
+The latest private review packet preserves all 286 public task contracts
+and binds the revised conditions for Tasks 31, 47, and 63 in both suites.
+It includes fresh controls for those six cards and both Task 131 cards.
+Linux reproduced all 26 expected verdicts. Ten valid answers passed,
+eight incorrect answers failed the checks, and eight unexpected exceptions
+received candidate-error verdicts. Windows independently rebuilt and
+verified the same 13 packet files.
+
+The packet remains available for independent review. Its hash and the
+targeted control summary are public.
+Linux and Windows also rebuilt the same 24-card signed-review target
+from the current bundle and private oracle roster. With zero supplied
+signatures, the admission verifier rejected the assessment on both hosts.
+The development packet remains available for independent review.
+[Required-return review receipt](artifacts/protected-required-return-review-packet-2026-12-07.json)
+
+### Prompt rendering on the required-return revision
+
+On the engine in `b9ade5e`, Linux and Windows reproduced the same audit
+of 1,812 locally prepared requests. Each of the six built-in adapters
+preserved the pinned user prompt in its request body across all 151 Normal
+and 151 Hard prompts. The audit used the full prompt collection, including
+the 16 external-service prompts that remain outside offline scoring.
+It made zero provider requests.
+
+The admission inventory matches the tested engine source. It binds 286
+Protected public contracts and judges, and contains zero signed reviews.
+The publication gate remains closed.
+[Current-source prompt and admission receipt](artifacts/current-original-prompt-release-audit-dfa041f-2026-12-07.json)
+
+### Task 62 output limit review target
+
+Linux and Windows rebuilt the same 12 files from fresh Python 3.12
+installs of the Task 62 revision. The packet covers all 286 offline
+task records and records the 16 external-service exclusions. It binds
+262 recipe judges and 24 structured-value judges. Both Task 62 cards
+bind the unchanged 1,364-case domain to the judge manifest with a
+3 MiB output limit.
+
+The private archive contains the packet, both frozen plans, and the
+verification report. The public receipt records their digests.
+This packet has zero independent approvals and zero new sandbox
+controls. The archived controls and prior signed-review targets retain
+their original source identities. Task 62's sandbox qualification
+remains pending.
+[Current unsigned review receipt](artifacts/task62-current-unsigned-review-packet-2026-12-07.json)
+
+### Reference checks for the current judge
+
+The current plans register 572 authored controls, with one expected
+pass and one expected fail for every offline task in Normal and Hard.
+Both reference ledgers start with zero model attempts. The reference
+run started after Task 62 calibration passed under the exact current
+judge identities.
+
+The legacy Task 62 sandbox reproduced the output-cap failure with an
+authored reference. It reached 1 MiB after 770 case receipts and returned
+zero case verdicts. The same reference passed all 1,364 cases in each
+suite under the 3 MiB budget. Linux captured 2,088,842 bytes per suite,
+including 1,866,510 bytes of answer JSON. Windows checked every state
+against independently computed amplitudes and verified both input domains,
+the captured bytes, and their recorded digests.
+[Independent Normal sandbox verification](artifacts/task62-normal-independent-sandbox-verification-2026-12-08.json) ·
+[Independent Hard sandbox verification](artifacts/task62-hard-independent-sandbox-verification-2026-12-08.json)
+
+The Qwen Normal replay matched the frozen Normal reference judge.
+It preserved the previous replay plan's 143 request envelopes, matched
+the path, body, and public headers of all 105 retained attempts, and
+judged all 143 saved answers after the current Normal reference checks
+passed. Five unsupported judgments keep the replay unscored.
+[Replay registration](artifacts/fff1c33-protected-reference-and-qwen-replay-registration-2026-12-08.json) ·
+[Verified replay](artifacts/qwen-protected-normal-complete-replay-fff1c33-2026-12-08.json)
+
+Protected Normal completed all **286** opening reference controls on the
+current `fff1c33` engine. The Linux sandbox accepted one correct control
+and rejected one incorrect control for each of 143 tasks. Windows
+independently rebuilt the judge map and control plan from the frozen
+inputs, verified all 286 receipts against their cases, and recomputed the
+phase report from the sealed ledger. The ledger contains zero provider
+attempts and zero generations.
+[Protected Normal reference receipt](artifacts/protected-normal-current-reference-qualification-fff1c33-2026-12-08.json)
+
+### Protected Hard reference hold
+
+Protected Hard matched **285/286** expected outcomes on the same engine.
+Windows independently verified all receipts. The Task 62 positive control
+returned successfully on the first 1,097 cases. For case 1,098, the host
+recorded incomplete Docker capture before the worker reported readiness
+or the host began sending its input. Cleanup was unverified. The capture
+used 657,294 bytes against the 3 MiB limit. The runner left the opening
+phase failed and the ledger contains zero model attempts.
+
+A fresh ledger has the exact same setup, authored controls, and judge plan.
+Its 286-control check is queued behind the active local sandbox jobs. The
+previous ledger and phase report remain tied to the infrastructure failure.
+[Hard reference hold and recovery plans](artifacts/protected-hard-reference-hold-and-recovery-fff1c33-2026-12-08.json)
+
+The recovery also matched **285/286** controls. Windows verified
+the new ledger and its frozen plan. Task 62 recorded its first 1,241
+case receipts and stopped at case 1,242, compared with case 1,098 in the
+original held run. Both failures occurred before readiness and before
+the host started the input writer. The second run captured 755,024 bytes
+against its 3 MiB limit.
+
+For each affected container, the Docker daemon reported that removal
+was already in progress when the host cancelled the explicit removal
+request. The runner recorded cleanup as unverified, so its per-case
+startup recheck stayed closed. Both ledgers preserve the infrastructure
+outcomes and contain zero model attempts. The exact cause of startup
+delay remains open.
+[Repeated Task 62 hold](artifacts/protected-hard-repeated-task62-startup-hold-2026-12-08.json)
+
+### Host-managed cleanup for fresh Protected workers
+
+The Protected per-case recovery runner now uses explicit host removal
+as the single cleanup path. It records the policy in its manifest and
+requires verified teardown for a returned value, candidate error, or
+candidate timeout. A startup recheck still requires verified teardown
+and evidence that the host never started sending the payload.
+Unverified cleanup holds the case as an infrastructure error.
+
+On the pinned Docker image, three returning workers, one candidate
+exception, and one candidate timeout all had verified removal. A
+deliberately delayed test worker hit the startup deadline twice. Both
+containers were removed and neither received the candidate payload.
+The two original Hard reference ledgers still verify with their
+recorded holds. The Windows regression recorded 47 passes and three
+skips. Both suites have fresh 286-control plans and separate
+ledgers. Qualification on the revised runner is pending.
+[Cleanup and qualification receipt](artifacts/protected-host-managed-cleanup-2026-12-08.json)
+
+### Portable Protected Normal review evidence
+
+The private reviewer archive combines the current unsigned admission
+packet with the sealed Protected Normal reference ledger, frozen setup,
+authored controls, and recorded outcomes. The archive includes commands
+for verifying the sealed ledger against its manifest and rebuilding the
+286-case reference plan byte for byte.
+
+Windows and Linux verified the same 11 file identities and ledger chain.
+These checks executed zero candidate programs and made zero provider
+requests. The archive is intended for controlled review because it
+contains the reference controls and private judge material.
+[Portable archive verification](artifacts/protected-normal-portable-review-fff1c33-2026-12-08.json)
+
+### Cross-platform regression for the Protected review checkpoint
+
+The exact `fff1c33` archive verified all 1,810 tracked repository files,
+including 475 engine files, against Git. Both hosts ran Python 3.12.14,
+passed seven fixture checks each, and collected 4,522 regression cases
+each. Linux used the pinned evaluator and parser images. Windows ran
+without Docker integration.
+
+| Host | Passed | Skipped | Expected failures | Unexpected failures or errors |
+| --- | ---: | ---: | ---: | ---: |
+| Linux | 4,497 | 19 | 6 | 0 |
+| Windows | 4,081 | 441 | 0 | 0 |
+
+A second check matched the log and JUnit digests and paired 4,520 cases by
+exact JUnit identity. Linux passed 418 cases Windows skipped. Windows
+passed two extended-length path checks specific to Windows. Both hosts
+passed two additional NumPy cases whose parameter IDs differ by platform.
+The six expected Linux failures cover unresolved candidate-output
+integrity checks. This regression records the tested coverage at
+`fff1c33`. No model provider requests were made.
+[Cross-platform receipt](artifacts/fff1c33-exact-cross-platform-regression-2026-12-08.json) ·
+[Windows skip reasons](artifacts/windows-exact-source-regression-fff1c33-2026-12-08.json)
+
+Windows also finished the full suite at the newer Native namespace
+checkpoint `934c9aa` on Python 3.12.14. It recorded 4,088 passes, 441
+skips, and zero failures or errors across 4,529 cases, plus seven separate
+fixture checks. Verification matched the exact source archive and independently
+recounted the JUnit results. This run did not exercise Docker integration.
+[Windows `934c9aa` source and regression receipt](artifacts/windows-exact-source-regression-934c9aa-2026-12-08.json)
+
+The Windows run at `bc1122b` used Python 3.12.14 and the complete
+1,848-file Git archive. It recorded **4,109 passes, 451 skips, and zero
+failures or errors** across 4,560 cases, plus 22 passing fixture checks.
+A separate verification matched each archive file to its Git blob and
+recounted both JUnit files after checking the log and JUnit hashes. Docker
+integration was outside this run. The run made zero model requests.
+[Windows `bc1122b` source and regression receipt](artifacts/windows-exact-source-regression-bc1122b-2026-12-08.json)
+
+### Protected packet for the five required-return updates
+
+The complete saved-answer replay on the revised Protected Normal judge
+matched all 286 opening controls and judged 143 archived Qwen answers.
+It resolved the five previously unsupported exception judgments as candidate
+errors and left the other 138 verdicts unchanged. Linux executed the replay
+and Windows checked the sealed source bindings and verdicts.
+[Full Qwen Normal replay receipt](artifacts/qwen-protected-normal-full-replay-2274dff-2026-12-08.json)
+
+The private packet at 2274dff binds all 286 offline Normal and Hard
+task contracts and retains the 16 external-service exclusions. It
+records the updated candidate exception policy for Tasks 9, 33, 48,
+77, and 81 in both suites. Linux and Windows independently built and
+verified 12 identical files, including the private calls and judge
+manifests for those ten conditions.
+
+The archive contains both frozen plans, the packet, and verification
+instructions. It has zero signed approvals. The packet retains
+historical controls with their original provenance, and the current
+reference run is registered separately. The packet build made zero
+provider requests and executed zero candidates.
+[Packet and archive verification](artifacts/protected-review-packet-2274dff-2026-12-08.json)
+
+### Protected packet for the host-managed cleanup checkpoint
+
+The private packet at `2496e16` binds the exact Normal and Hard setups and
+sentinel plans for the registered reference qualification. It preserves all
+286 public task contracts, task conditions, and 16 external-service exclusions
+from the `2274dff` packet. The judge identity changed for all 286 offline
+tasks, so the new packet carries its own review target.
+
+Linux and Windows rebuilt all 12 packet files byte for byte and verified
+the same registered setup and sentinel digests. The packet retains historical
+control evidence. The current-run control results are recorded separately, and
+the packet has zero signed approvals. Building and checking it made zero model
+requests and executed zero candidates.
+[Packet verification and registered run bindings](artifacts/protected-review-packet-2496e16-2026-12-08.json)
+
+### Completed Protected Hard controls at the cleanup checkpoint
+
+Linux matched **286/286** expected outcomes at `2496e16`. All 143
+canonical controls passed and all 143 incorrect controls failed.
+Windows rebuilt the frozen Hard plan and independently verified the
+sealed ledger and all checkpointed receipts. The Task 62 positive
+control included **1,364 returned cases**. The recorded cleanup for
+each confirmed removal or absence of its worker container.
+
+The Hard receipt matches the setup and sentinel plan bound to the
+current review packet. The earlier held Hard runs remain historical
+evidence. This run made zero model requests and supplies control
+qualification for Hard at this checkpoint.
+[Verified Protected Hard controls](artifacts/protected-hard-host-managed-reference-verified-2026-12-08.json)
+
+### Completed Protected Normal and Hard controls
+
+Linux matched all **572/572** expected outcomes at `2496e16`. Each offline
+suite had 143 canonical answers pass and 143 incorrect answers fail.
+Windows independently verified both sealed ledgers. Each Task 62 positive
+control recorded 1,364 returned cases with worker cleanup confirmed.
+The Hard total includes the same run as the earlier standalone Hard receipt.
+The reference runs made zero model requests.
+
+The [reference verifier](verify_protected_reference_packet.py) rechecked
+all 12 files in the existing unsigned packet and linked one positive and
+one negative checkpoint to each of its 286 offline cards. Each link binds
+the source task, exposed prompt, declared contract, and exact judge.
+Linux and Windows produced identical task matrices and summaries.
+The verifier rejected a Normal/Hard directory swap before writing evidence.
+[Both-suite control receipt](artifacts/protected-normal-hard-host-managed-reference-verified-2026-12-08.json)
+
+Reviewers can use the frozen engine at `2496e16`, the pinned Qiskit
+HumanEval cache, the existing private packet, and the accompanying sealed
+reference evidence:
+
+```text
+python -BP verify_protected_reference_packet.py \
+  protected-review-packet-2496e16-2026-12-08.json packet \
+  reference-registered.json reference-terminal.json \
+  reference-independently-verified.json DATASET_CACHE \
+  normal hard task-matrix.json summary.json
+```
+
+The reference checks show that the frozen judge distinguishes the two
+registered controls for each task. The admission gates still require
+independent review of the private cases and the allowed result channels,
+signed approvals, and a fresh holdout. The earlier packet and its review
+target are preserved byte for byte.
+
+### Start an independent review
+
+The private portable package combines the exact `2496e16` engine and
+dependency lock, unsigned review packet, both sealed reference runs,
+verification script, and two focused signing targets. After a fresh
+extraction, Linux and Windows reproduced the same 572 control results,
+task matrix, summary, and signing targets without calling a model or
+executing a candidate. The public receipt identifies the archive and
+all task and reference evidence by hash.
+[Portable archive verification](artifacts/portable-protected-review-2496e16-2026-12-08.json)
+
+The included `START-HERE.md` lays out four initial cards. Task 2 covers
+the explicit Bell-state value contract in both suites. Task 82 covers
+the QPY file contract in both suites. Reviewers can inspect the relevant
+private calls and control receipts, record the scope and gaps they
+found, then sign an assessment using their own key.
+[Signature and trust policy](signed-admission-reviews.md#prepare-and-verify-an-assessment)
+
+These four cards offer a focused starting assignment. The package
+also carries evidence for the other 282 offline cards. Its verification
+confirms the handoff and the exact evidence. Admission still requires
+independent judgments and the complete set of signatures.
+
+### Review packet for the current engine source
+
+The packet at `1d73640` binds 143 Normal and 143 Hard offline tasks to
+the current engine source. Linux and Windows independently rebuilt the
+same setups and per-task bindings. The public tasks, task conditions,
+runtime images, and prepared request fields match the earlier packet.
+The request hashes include the bound adapter code digest, which changes
+with the engine source.
+
+All 262 recipe judge identities changed. The 24 value judge identities
+matched their earlier bindings. The previous 572 reference outcomes
+remain attached to their original checkout. The same 286 authored
+controls per suite are queued against the current setups after the
+exact Linux regression. They use no model requests.
+
+Windows verified the bundle and rebuilt all 12 packet files byte for byte.
+The current packet has zero signed independent assessments. Keep its
+private calls and oracle payloads in the private review handoff.
+[Packet verification and control registration](artifacts/protected-review-packet-1d73640-2026-12-08.json)
+
+The current private review archive packages the frozen engine, setups,
+and all 286 offline review cards. It includes focused Normal and Hard
+targets for the Bell-state value contract (Task 2) and the QPY artifact
+contract (Task 82), plus separate full targets for the 24 value cards
+and 262 recipe cards. Linux and Windows independently unpacked and
+verified all 502 files and rebuilt the four targets byte for byte.
+The archive is unsigned. The reference supplement binds both sealed
+control runs to the same packet. At `1d73640`, Linux matched all 286 Normal
+controls and all 286 Hard controls, with one expected pass and one expected
+failure per task. Windows rebuilt the 286-card result matrix from the
+sealed ledgers. Each Task 62 positive control returned all 1,364 cases.
+The runs used V6 extraction and the V2 QPY rule.
+[Both-suite reference supplement](artifacts/protected-reference-normal-hard-1d73640-2026-12-08.json)
+[Portable current-engine handoff verification](artifacts/portable-protected-review-1d73640-2026-12-08.json)
+
+### V3 QPY review handoff
+
+The packet for `05ebc74` covers all 286 offline task cards and records 16
+service exclusions. It includes separate review targets for the 262 recipe
+cards and 24 structured-value cards, plus smaller Task 2 and Task 82 targets.
+Both Task 82 cards use the V3 QPY file rule. Fourteen fresh controls bind to
+those cards and supply evidence for six public requirements. Linux verified
+the packet, and Windows rebuilt all 13 packet files byte for byte.
+
+We also compared V6 and V7 extraction on the 572 planned reference inputs
+from `1d73640`. The extracted code, public prefix and error were identical
+for every input. The receipt records the exact control rosters. Full-suite
+execution results remain tied to their own frozen checkpoints. The handoff
+is unsigned and records zero independent approvals and zero provider
+requests. [V3 handoff and extraction verification receipt](artifacts/protected-qpy-v3-review-handoff-2026-12-08.json)
+
+The full V3 reference run matched all 286 controls in each suite. Linux
+executed one passing and one failing control per offline task. The verified
+matrix links each outcome to its task card, public contract, and judge digest.
+The run uses V7 extraction and the V3 QPY rule, with zero provider requests.
+The private supplement contains the sealed ledgers, control rosters, and
+verifier. Fresh extractions on Windows and Linux reproduced the full matrix
+and summary from the saved evidence. [V3 full reference receipt](artifacts/protected-v3-full-reference-packet-2026-12-08.json)
+
+### Full regression at the V3 engine checkpoint
+
+Both hosts tested the same complete `a1aa2f3` checkout with Python 3.12.14.
+
+| Host | Passed | Skipped | Expected failures | Unexpected failures or errors |
+| --- | ---: | ---: | ---: | ---: |
+| Windows | 4,165 | 464 | 0 | 0 |
+| Linux | 4,604 | 19 | 6 | 0 |
+
+Linux used the pinned evaluator and parser. It passed the raw Ollama completion
+loopback test and the V2 and V3 QPY controls in both suites. The six expected
+failures belong to the historical Task 2 object recipe. Retained test IDs
+reproduced their prior outcomes on each platform. The paired verifier checked
+the source archive, JUnit reports, and log digests.
+[Cross-platform regression receipt](artifacts/cross-platform-exact-regression-a1aa2f3-2026-12-08.json) ·
+[Windows skip reasons](artifacts/windows-exact-regression-a1aa2f3-2026-12-08.json)
+
+The private regression archive contains both frozen source archives, source
+receipts, test logs, JUnit reports, and the combined verifier. Fresh extractions
+on Windows and Linux reproduced the exact cross-platform receipt by reading
+the saved evidence. [Portable verification receipt](artifacts/portable-regression-proof-a1aa2f3-2026-12-08.json)
+
+### What crosses the Protected judge boundary
+
+Linux and Windows matched every scheduled task in the `2496e16` packet
+to its exact judge manifest. Both suites have the same distribution.
+
+| Result channel | Normal | Hard |
+| --- | ---: | ---: |
+| Candidate-side graph transport | 116 | 116 |
+| Candidate-side proxy transport | 14 | 14 |
+| Candidate-side value transport | 12 | 12 |
+| Explicit QPY file artifact | 1 | 1 |
+
+Thirteen graph tasks per suite declare a trusted observation policy.
+Those observations still consume circuit data returned through the graph
+transport. Each of the 12 value tasks per suite uses a fresh container per
+case. Its worker still serializes the candidate's returned value inside
+that container. The three candidate-side routes cover 142 tasks per suite.
+The external oracle can evaluate the received data. Claims about the
+original Python object or how it was produced require separate evidence.
+
+Task 82 in each suite grades the submitted QPY file. A separate pinned
+parser interprets that file for the trusted judge. This provides a
+concrete reference for artifact-based contracts where the submitted
+artifact is itself the answer. All 286 task cards remain pending
+independent review.
+[Result-channel verification](artifacts/protected-result-boundary-inventory-2026-12-08.json)
+
+### Current Task 2 value controls
+
+The full Protected roster selects the Bell-amplitude value contract for
+Task 2 in both suites. It asks for four finite real/imaginary pairs for
+Phi+ and permits global phase. The frozen evaluator checks the submitted
+data using a host-side norm and amplitude calculation. Its evidence
+records the answer as a submitted value.
+
+Linux ran five authored answers per suite through the exact registered
+judge and pinned image. Both global-phase variants passed. The relative
+phase change and unnormalized state failed. The three-pair answer received
+a candidate error for its shape. Windows independently calculated the
+expected outcomes and verified all ten execution receipts and judge
+bindings. This focused control run made zero provider requests.
+
+The six expected integrity failures in the earlier Linux regression
+belong to the separately named `qhe2-bell-statevector-v1` object recipe.
+Its test records retain those failures. The current value controls
+establish observed answer correctness for this explicit Task 2 contract.
+They leave independent review and the remaining result-channel work open.
+[Current Task 2 qualification](artifacts/protected-task2-value-boundary-2026-12-08.json) ·
+[Earlier object recipe](task2-statevector-revision.md)
+
+### Current Task 63 BB84 review evidence
+
+The Protected Task 63 supplement uses the supplied receiver bases and the
+current Normal and Hard judges. The replay matched all 16 expected
+outcomes, including rejection of the archived constant answer in both
+suites. The target and unsigned notes bind six public requirement links
+and the relevant finding in each suite. Linux and Windows reproduced the
+same notes. Independent assessments are still pending.
+[Task 63 controls and review scope](task63-explicit-bases-revision.md#current-protected-review-supplement) ·
+[Supplement receipt](artifacts/protected-task63-current-review-2026-12-08.json)
+
+### Current recipe review expansion
+
+The December 8 replay reserved 130 authored controls for Tasks 9, 23, 24,
+36, 65, 78, 108 and 112 in both suites. Before execution, GrayBench checked
+the historical case hashes and extracted code against the current 16 public
+contracts. It bound the replay to the exact current judges and review cards.
+
+Linux matched every expected verdict. All 38 correct controls passed and
+all 92 wrong answers failed. Windows independently verified the saved
+verdicts and rebuilt the 82 unsigned requirement links byte for byte. The
+private supplement contains the archived inputs, current logs, review target
+and replay commands. Task 9's known finding still requires an explicit
+reviewer disposition. The other requirement links also remain unsigned.
+[Current recipe review supplement receipt](artifacts/protected-current-recipe-review-expansion-2026-12-08.json)
+
+### Task 9 cross-track false-pass controls
+
+The December 8 check froze five authored programs on the same Qiskit 2.4.2
+image for Native with shared globals, Native with separate globals, and
+Proctored. All three conditions accepted the Qiskit constructor and a
+hand-built equivalent in both suites. Both Native conditions also
+accepted three incorrect circuits per suite. The Proctored judge rejected
+all three.
+
+The incorrect circuits included a reconstruction of the RX-only finding,
+an RX-only variant with two full-width barriers, and the otherwise valid
+construction with the entangling layer removed. Each program's bytes
+matched across all six judgments. The first variant reproduces the
+reported circuit structure. The other two test the rotation and
+entangling-layer requirements with the barrier shape held fixed.
+
+Linux executed the 30 cross-track controls and six additional Proctored
+review controls. Windows verified the frozen evidence and rebuilt
+identical unsigned notes linking two requirements to the known finding
+in each suite. The historical Native test continues to measure acceptance
+by the pinned upstream checker. Independent assessment remains pending.
+[Cross-track replay and review packet receipt](artifacts/task9-native-protected-known-finding-2026-12-08.json)
+
+### Consolidated private reviewer handoff
+
+The December 8 handoff combines the current review archive, full reference
+supplement, and the Task 63, Task 9 and eight-family recipe supplements.
+The worklist links all 286 offline cards to 572 verified reference
+checkpoints. Twenty cards have unsigned draft notes covering 96 distinct
+task requirements. Six of the 106 cards with known findings have explicit
+draft links to controls for those findings. Independent assessments remain
+open for all 286 cards.
+
+Linux and Windows verified the component manifests and independently
+reconstructed the same worklist from the sealed evidence. The verifier
+rejected a worklist with an invented assessment even after its manifest
+hash had been recomputed. It verifies the saved evidence locally and
+makes zero model requests.
+[Consolidated handoff receipt](artifacts/consolidated-protected-review-handoff-2026-12-08.json) ·
+[Portable verifier](verify_consolidated_protected_review.py)
+
+### Current Task 2 value review supplement
+
+All 18 Bell-amplitude controls matched their declared outcomes under the
+exact current Normal and Hard judges. The controls exercise correct
+states, global phase, relative phase, normalization, value shape, and
+sampled differences on either side of the published amplitude
+tolerance. Linux executed the controls. Windows verified every result and
+reconstructed the ten unsigned requirement links. The focused packet binds
+both known-finding links to the current private value case and keeps the
+base inventory and coverage hashes fixed.
+[Task 2 coverage and outcome details](protected-task2-value-development.md#review-controls-on-the-current-protected-judge) ·
+[Supplement receipt](artifacts/protected-task2-current-value-review-2026-12-08.json)
+
+### Current structured-value replay
+
+The frozen replay covers 234 authored controls across 20 offline value
+cards. Windows independently rebuilt the complete Linux plan with the
+same bytes. The plan binds the earlier and current public records,
+private case rosters, extracted programs, and exact current judge
+identities. All retained results are judged again on the current source.
+
+The first three groups matched all 152 expected outcomes across 14 cards.
+They cover Tasks 136, 137, 138, 140, 142, 143 and 144 in both suites. The
+review supplement also incorporates the 18 independently verified Bell
+controls, for 170 controls and 68 unsigned requirement links on 16 cards.
+Windows reproduced the three sealed group receipts and every note byte.
+The replay and verification used zero model requests.
+
+The execution sealed five groups with 218 expected outcomes on 18 cards,
+adding both suites of Tasks 116 and 139. Windows verified all five logs.
+The updated handoff combines those groups with the 18 Bell controls and
+contains 92 unsigned requirement links for 20 cards. Both platforms
+reconstructed the same notes. Independent assessments remain open.
+[Expanded value handoff receipt](artifacts/current-value-review-20-cards-2026-12-08.json)
+
+### Task 20 startup recovery
+
+Fourteen of the 16 Task 20 controls matched in the original retained
+replay. Two positive controls stopped before the sandbox signaled
+readiness for the affected call. The host recorded incomplete captures
+and unverified cleanup. Both interruptions remain in the original log.
+
+Linux replayed the same two programs with their original judge identities.
+Each passed all 210 layouts. Windows independently rebuilt the result
+from the sealed logs and verified the recovery archive from a fresh
+extraction. Together the five sealed groups and Task 20 recovery verify
+all 234 preregistered retained controls. The handoff includes the earlier
+18 Bell controls, unsigned notes for 20 cards, and the two Task 20
+evidence records. Independent assessment remains open.
+[Task 20 recovery receipt](artifacts/task20-protected-control-recovery-2026-12-08.json)
+
+
+### Consolidated handoff with structured-value notes
+
+The expanded handoff adds 170 verified structured-value controls and
+their unsigned notes to the original recipe and QPY evidence. One
+worklist now covers all 286 offline cards, with drafts for 36 cards
+and 164 distinct requirements. Each draft binds to the frozen contract,
+judge, and applicable control evidence. Independent reviews remain
+open for the entire roster.
+
+Linux and Windows verified the expanded handoff. The updated verifier
+also reproduced the earlier archive's worklist. It rejected a value
+note whose linked private case was changed even after the affected
+manifests and note hashes were recomputed.
+[Expanded archive receipt](artifacts/consolidated-protected-review-handoff-v2-2026-12-08.json) ·
+[Portable verifier](verify_consolidated_protected_review.py)

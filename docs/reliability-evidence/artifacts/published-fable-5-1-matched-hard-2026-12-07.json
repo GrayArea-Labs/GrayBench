@@ -1,0 +1,107 @@
+{
+  "exact_test_bytes_analysis": {
+    "new_provider_requests": 0,
+    "source_evidence_sha256": "37dcf3788a8895c594fd4fae4b89dea0acaa078da637230db2902fdc4aa419b9",
+    "strata": {
+      "assertion_messages_only": {
+        "answers": 555,
+        "gained": 39,
+        "graybench_passes": 378,
+        "lost": 15,
+        "published_passes": 354
+      },
+      "exact_bytes": {
+        "answers": 55,
+        "gained": 0,
+        "graybench_passes": 33,
+        "lost": 0,
+        "published_passes": 33
+      },
+      "other_test_code_changed": {
+        "answers": 55,
+        "gained": 10,
+        "graybench_passes": 27,
+        "lost": 5,
+        "published_passes": 22
+      }
+    }
+  },
+  "result": {
+    "comparisons": 665,
+    "excluded_offline_task_keys": [
+      "hard/qiskitHumanEval/14",
+      "hard/qiskitHumanEval/40",
+      "hard/qiskitHumanEval/41",
+      "hard/qiskitHumanEval/56",
+      "hard/qiskitHumanEval/102",
+      "hard/qiskitHumanEval/104",
+      "hard/qiskitHumanEval/112",
+      "hard/qiskitHumanEval/137",
+      "hard/qiskitHumanEval/139",
+      "hard/qiskitHumanEval/141"
+    ],
+    "export_sha256": "93ec93dd9d6da2024d69647302fb8e75b88309e11921a644293ad2f4cc73dde9",
+    "inputs": {
+      "answers": [
+        "leaderboard/problem_content/QiskitHumanEvalHard.json",
+        "29623997a1cee388c00242ff7f2123766ea9aa638880292e948d5a4e9639d8cd"
+      ],
+      "flags": [
+        "data/results/claude-fable-5-1/qiskit_humaneval_hard/results_20260910_090152.json",
+        "f41a0f6bb70a3e6149f04ccff58a3756626ed2a9939df3097de59cd57669c12d"
+      ],
+      "tasks": [
+        "data/benchmarks/dataset_qiskit_test_human_eval_hard.json",
+        "d6bacd0504e3bcc46384bcfa111dd72fb28e151ad0e22a56cb0f03285dc42bd5"
+      ]
+    },
+    "interrupted_evidence_sha256": "226f120e68be3a5f6f26284927cb787c5944e1959586fc0a280894d96154e340",
+    "matched_source_tests": {
+      "different_test_bytes": 122,
+      "unchanged_test_bytes": 11
+    },
+    "model": "claude-fable-5-1",
+    "new_model_requests": 0,
+    "offline_verification": {
+      "evidence_chain_head": "eca234743b310c7b6b59d5ded283e8d0502cb775f7266655c24c50aacc90bc4c",
+      "evidence_complete": true,
+      "evidence_sha256": "37dcf3788a8895c594fd4fae4b89dea0acaa078da637230db2902fdc4aa419b9",
+      "export_sha256": "93ec93dd9d6da2024d69647302fb8e75b88309e11921a644293ad2f4cc73dde9",
+      "external_answer_pass_fraction": 0.6586466165413534,
+      "generation_provenance": "exporter_declared",
+      "judged_samples": 665,
+      "model_label": "Claude Fable 5.1",
+      "outcome_counts": {
+        "candidate_error": 58,
+        "fail": 169,
+        "pass": 438
+      },
+      "pending_sample": null,
+      "plan_digest": "913df2f474e5fb124ccd6a6807bdec51aec6f1cf37c21df3618f638647ac54da",
+      "planned_samples": 665,
+      "provider_requests": 0,
+      "publication_eligible": false,
+      "returned_samples": 665,
+      "source": "https://raw.githubusercontent.com/QSCSoftwareEcosystem/quantum-leaderboard/1c4a349094524b15e99171fa57c10a05d09e3f71/leaderboard/problem_content/QiskitHumanEvalHard.json"
+    },
+    "plan_sha256": "913df2f474e5fb124ccd6a6807bdec51aec6f1cf37c21df3618f638647ac54da",
+    "published_passes": 409,
+    "published_revision": "1c4a349094524b15e99171fa57c10a05d09e3f71",
+    "published_to_local_outcomes": {
+      "nonpass -> candidate_error": 43,
+      "nonpass -> fail": 164,
+      "nonpass -> pass": 49,
+      "pass -> candidate_error": 15,
+      "pass -> fail": 5,
+      "pass -> pass": 389
+    },
+    "resumed_verdict_log": "resumed-verdicts.jsonl",
+    "setup_sha256": "65e29ce4fa69ae57cbac7e50b249845855ef30c2f205c409edc45940e63bc40c",
+    "suite": "hard"
+  },
+  "schema": "graybench_published_fable_5_1_matched_hard_v1",
+  "verifier_platforms": [
+    "Linux",
+    "Windows"
+  ]
+}

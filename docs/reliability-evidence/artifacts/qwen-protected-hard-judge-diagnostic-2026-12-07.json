@@ -1,0 +1,741 @@
+{
+  "checkpoint_diagnostic": {
+    "controls_executed": 0,
+    "exception_diagnostics": {
+      "hard/qiskitHumanEval/31": {
+        "archived_judgment_sha256": "001b05d6468947e1f5c55180077a3678c06fb81dfe141c3075aa533b8e3e4f7e",
+        "archived_outcome": "unsupported",
+        "completion_sha256": "792e729f2454fa0256f1be17e7f70ed87ac04097d5f44545eeb55eac4ee83bd5",
+        "diagnostic_outcome": "unsupported",
+        "exception_class": "AttributeError",
+        "extracted_code_sha256": "d5dacf6b5ef276c36e9d39d18ef1fb637e5c871cf6be2b54384fff7b517e2f30",
+        "public_task_digest": "3149850830b6f792df09926dd43e8ae28e421fc68ef8e81ae71976df684bfe98"
+      },
+      "hard/qiskitHumanEval/47": {
+        "archived_judgment_sha256": "9cd37ce4412dd2c095766fce2ed15efb772e6a4ead55b2ce17af845add0c2424",
+        "archived_outcome": "unsupported",
+        "completion_sha256": "48271994e1bf80647189041eddd1befbc99ca78e8ada7bb35480458dda43106c",
+        "diagnostic_outcome": "unsupported",
+        "exception_class": "AttributeError",
+        "extracted_code_sha256": "a3bcba8d238ac0d44b96d5f5b6436fb621a37d89b962ca586563c7c4faf042b0",
+        "public_task_digest": "f51f157f094a83a7b990db5a932b365ac24b71248a7e559b01ddeadb9190a336"
+      },
+      "hard/qiskitHumanEval/63": {
+        "archived_judgment_sha256": "4a12768bd6277f1c4d4c2975c68f744ecc44531a9c43f68cc6621ef69cf67afc",
+        "archived_outcome": "unsupported",
+        "completion_sha256": "b55d55005c1f1f0b21397f7c895c3d52e646e8301775d8a97539257e9e472377",
+        "diagnostic_outcome": "unsupported",
+        "exception_class": "QiskitError",
+        "extracted_code_sha256": "5df7a737bfc31e7899f6a0bee8ae59c4fae13d9f5cff72d324ce4c009e379e63",
+        "public_task_digest": "6971fad3ba6dd1f6671544b7398f5b305ea6423f3641a4202954c8b8a0c3243e"
+      }
+    },
+    "frozen_judgments_observed": 137,
+    "model": "graybench-qwen25-14b-qiskit:q4_k_m-6448d4f",
+    "model_requests": 0,
+    "saved_candidates_executed": 3,
+    "schema": "graybench_local_exception_and_extraction_diagnostic_v1",
+    "scope": "checkpoint of a live ledger",
+    "startup_compiler_reproduced": 54,
+    "startup_syntax_cases": 54,
+    "startup_syntax_outcomes": {
+      "syntax_error": 54
+    },
+    "suite": "hard",
+    "syntax_records": [
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "41d92ce25b471b8f245a6422813664e70d1032414e40ea30bfd913424043ce24",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/10",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "e9a241ba6f5ed38a915a903c18dc24a1417c897265decd34f4626e0ca0f49c7e",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/100",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "5ced4fedaf2f66d7ceeac04d0b1c9c2d5a05fc22078d22a932b51d4efd6b30fe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "487d5d2fc75422f2c6c54a198bd4c9713e3495465e40ccb0064bca7a694d79c7",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/101",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "032da5f3ef81a0a65987ace5da06a90e6e2aad3654fb1b6f156c631af7b4df5e",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/102",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "8fcc72817e0fb11848f639dd5dd05f60b85ba689cfebdaecb8b265101abb2f76",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/103",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "eadcf90be8304c367fcb6ee4ecce595aee0aa20cb4f441874de4153f68428b6d",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/104",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2da3052ed0263aea970d5a5fd95d970ef6ba9fd9355b0c83d8c34e3fb9e08f3d",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "fbf0c969b78f04bda12bd0dd6e442321630182792e40a5d32f1f343d62a10a6f",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/105",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2da3052ed0263aea970d5a5fd95d970ef6ba9fd9355b0c83d8c34e3fb9e08f3d",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "4f3969aac100eaa02a82bfb1ab425cdae7774287d649ad7ad5f092adc49cf6bd",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/106",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "9c6347799a2b3e5964e66d8a99a0768168edf3857dcdbf51be090e401d3261f7",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/109",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "b39618fa43dbe6de623b002de5cda66758da9c0118a4b8b09d8bfb62e86396fb",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "d66e77795094fcc40d57a003f550445d0ca9cc15512888477541cf78eb73786d",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/110",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "fb241b05eebfe3da382642289c21d5c8dcfa995105f0fc20b99edd805540f1a9",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/111",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2da3052ed0263aea970d5a5fd95d970ef6ba9fd9355b0c83d8c34e3fb9e08f3d",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "2480bb872d8eccf02f52e6fcc5393b96f7f923fa4c3e7e8f2982e5b50318ce2c",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/112",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "d6fc396a5f2c50fd2a41753c961969c38bb16385e3bdb0eb8fa0a8e30683e28e",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/115",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "89ad1aa47b544c4c18cf4db7d83ff7bc66b2d77de91a156a045492be28f6f26e",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/119",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "04888db93ff358723f4dc791730c3e83ce3887e0ae8b702dbfc24511cf8f7564",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/12",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "8e825e6e7cff571cfa6d03e4387b0b26f6ed02bf78ff85142b70aa20faa06346",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/123",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "175f501941763f34458c6c99ee4a220416c090af3e47160181a3b99a3634bf3b",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "ee522b6ed3d8ff67db815b783572a97b871e84f6690106c102c36fed34b078e6",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/124",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "11f0a1adb1065398ee232fb4cb0fdcf14199e9c586fd47526028dc5dee21defe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "b971b99bc688f97b3b585d3b89890db4c69e6a50609628d0a6a641eb9dd40616",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/126",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "18bbdc138e165140aea47e1a314d4b90b5937ab4d99c909e17ae394052be7917",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "dedc9be355a64f03e96624714d50b5086cb7c1b5193647b681233d0fa9b170f0",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/132",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "5ced4fedaf2f66d7ceeac04d0b1c9c2d5a05fc22078d22a932b51d4efd6b30fe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "dc78642edde60df4f8195286eb237125d62bd9159338d01477b0fd9686a82af2",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/135",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2da3052ed0263aea970d5a5fd95d970ef6ba9fd9355b0c83d8c34e3fb9e08f3d",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "723b7cc9e20f7704db5b82f80f0992c9fc3470221658b1af5711dd791e034ee2",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/148",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "a29876c22b90fb6e6d9f137a29f64ffd1b468a7e34f948c7f4f6414a363c0533",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/15",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "0346049cd4b28a33aa0d674aabab6c5779194f2ca02f9faaeffcf9f14cde12e8",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/16",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "c9c75f10ad2c1187d9d4bd3db4a1165fbb41ea2f4e742e1240e2ada550c0282c",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/17",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "8c5c84db9a54f928014ce62874c40603be92b85ffeeee8ce9956c02fcda40fe0",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/18",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "0ff6e64cf9a7f60ae7a1e6601753e30242b8dd8e08ef729e4332c684c7334a9f",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/19",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "24530c4fc52f3a293c5c367e8f9d4af7259714943b6ebcaeb5b992e10d9fccb0",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/21",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "d6170f014b3dee515275a17e283ee85378826b70615994e2540069355340beab",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/22",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "11f0a1adb1065398ee232fb4cb0fdcf14199e9c586fd47526028dc5dee21defe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "d8dae8ce8e8c8c2c89d448eb2c0059640252ba9799f6f0047ead640de36bfc9e",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/24",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "5ced4fedaf2f66d7ceeac04d0b1c9c2d5a05fc22078d22a932b51d4efd6b30fe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "fa3cc0128e91d600821fd317e73ab2f70cda6f507a1baccdd735aa733761b7bd",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/25",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "e429ba6adced31f659bca086aed61417c283605fdf3d1e6c161b1bc4e84c360d",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/26",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2da3052ed0263aea970d5a5fd95d970ef6ba9fd9355b0c83d8c34e3fb9e08f3d",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "79525925cd41251b270dfca35625dcd2e3062f13777139abdaddd8eb003f4e7b",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/27",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "a0096d4b0241206130e929bf8982a449aa50311a6b02b88e5a75e1d211e630ec",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/28",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "3558c3c24985b6ce48a97524834536b652c326d9b2a771f601b6a5abfa9c3e96",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/30",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "8786d18010f8319e24e08469aa306d73da556323635ec604d93133994bf9d5e0",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/32",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "18bbdc138e165140aea47e1a314d4b90b5937ab4d99c909e17ae394052be7917",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "f6b34a3c362d79a99446e4877b139b51d23d431ee5bf28ffd7ae27c9d7195803",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/34",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "18bbdc138e165140aea47e1a314d4b90b5937ab4d99c909e17ae394052be7917",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "a557538e2148a4a285dad142c9ea2506539ac4f0b6d8a828a293d71b27d8519c",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/35",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "e5588690fe979cbf1d10ce1c8d487d87a8cb1edfc2cb9a7fa545f95cfca639e5",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/36",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "01554b6b1ddefbad21de1304ec8873a86815397ac7c4e3702d5fd16221770c91",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/37",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "bba009ddb5e0a5c794a600b4919e658ae34de0960bee7c84c4c20b227d553f94",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/40",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "8cd6f2ae947ad7c57bec71650b0be415988173cfcbe3a10579ba53da41fc0567",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/45",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "9ea833b77d370d0d35a1e690f7c7c5840a8f52e22b5243068d20b35efeec828f",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/46",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "18bbdc138e165140aea47e1a314d4b90b5937ab4d99c909e17ae394052be7917",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "bdaab9ac75191a6e8e20e3bf83d856f5af0374fbc197ef643f72391a8992eae4",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/51",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "dc7b9559084457a12a76453410451d47d9249c88734398f754c5fe950d25cf72",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "b555245de18aed56966490ce23f2df5228fe43c36218abf4e2ca4e7668607079",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/64",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "2a73c94456872b49102c611ecdef7a0c0508b30251509ead5a53d869ca17fbba",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/65",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "5ced4fedaf2f66d7ceeac04d0b1c9c2d5a05fc22078d22a932b51d4efd6b30fe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "f466a9d701a7853e74755b6dc60c84a45b71299826bad09b92949afe8ed51cf9",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/68",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "97eecc232773b6b4fef86ffcf5a14a7d285d136b4f8526a3bd2538666433d0bd",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "ebe9dfc2c3dd6402d6158850a24d2d7fd43a1c54654f7c81a1182baa13923006",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/72",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "24009d9f1bad72806211481a7ebe8f9e5faaa940e2f80c21cf8285aaf2976004",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/73",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "11f0a1adb1065398ee232fb4cb0fdcf14199e9c586fd47526028dc5dee21defe",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "f7806dff0e5cb649a6883acecda724a8da00f3d99d65d739197c4d0e4831d566",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/74",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "d8270c6863606b38ec51bba4df04c6d615422cacce72d98a3068952f0f212b5f",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/77",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "fdba1fbcce03e7a3c67789fbe9e438876c2dbc2fdbc489a0496d6ac6dfe4b97f",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/78",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "a622eb58b724082456600aa53b504997345adb7a820d9fe6d548a41e1a1a05cd",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "fe6501b61bc6db724828790ce7391f6649948adf4d3e4678d2b972b3c0995b63",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/79",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "2e6dd580142448d4ed4f00e057a56304aeae55e019f4b8148560fe8de07587a9",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "5b808f1191cd8227732f8a8e15736bb1621f143e4665793ce88a78cec23e076d",
+        "same_extracted_code": true,
+        "syntax_category": "invalid syntax",
+        "task": "hard/qiskitHumanEval/80",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      },
+      {
+        "completion_sha256": "50ef5512e065d87bfc9c9a32948ff9d2d3888844170ac95fbbb2c386e82a125a",
+        "frozen_compile": "syntax_error",
+        "frozen_extraction": "raw",
+        "judgment_sha256": "b471d97df21ee381f89b52b427dc666bc4a791b0f465ef38da345bcfe8e55a94",
+        "same_extracted_code": true,
+        "syntax_category": "unterminated string literal (detected at line 1)",
+        "task": "hard/qiskitHumanEval/85",
+        "v7_compile": "syntax_error",
+        "v7_extraction": "raw"
+      }
+    ]
+  },
+  "cohort_transition": {
+    "candidate_executions": 0,
+    "current_checkout": "a5e48fb1f64d230ae52e1fedc1da9175e4633c83",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "preserved_public_tasks": 286,
+    "preserved_routed_conditions": 280,
+    "previous_checkout": "2536bbb21c25be4be644d456fd6449883dce63eb",
+    "projection_sha256": {
+      "previous": "c844225e8551b86addff7f4eacafff1e40efe4e0d983c74d82625d7eec8f8df6",
+      "revised": "a80e7b364dcdfd283e4c1080ef9a283bfd3e992a700d13f90dc82fc4cc8f93f2"
+    },
+    "provider_requests": 0,
+    "revised_exception_policies": {
+      "hard/qiskitHumanEval/31": {
+        "new_judge_digest": "848ce914505959c7adac05fa6d14ea03fe0aa14eaa17405a1717bad552be20a4",
+        "old_judge_digest": "0c6a14826d6f6b33c8c73be9307ccaa79c33d0290d6159242c29044987cc8cd4",
+        "public_task_digest": "3149850830b6f792df09926dd43e8ae28e421fc68ef8e81ae71976df684bfe98"
+      },
+      "hard/qiskitHumanEval/47": {
+        "new_judge_digest": "8dcf3192dfc92bc85ec97130a62358122a1102423d787ea5ae6cf6cfeec0115d",
+        "old_judge_digest": "164c61b30fc10cc81f7b3a2c3e7300d47c7688d30c8fae81e9aa0035e70f1736",
+        "public_task_digest": "f51f157f094a83a7b990db5a932b365ac24b71248a7e559b01ddeadb9190a336"
+      },
+      "hard/qiskitHumanEval/63": {
+        "new_judge_digest": "79c02ebf1f28afb7c68795bf32bfecd012ae38b3d23b81617eaf83d83bd507f7",
+        "old_judge_digest": "ecdc2c4ba792c4f43af3b826ad5c6e26ef85c27b0f84923179f63ad240049e3e",
+        "public_task_digest": "6971fad3ba6dd1f6671544b7398f5b305ea6423f3641a4202954c8b8a0c3243e"
+      },
+      "normal/qiskitHumanEval/31": {
+        "new_judge_digest": "a386d19abe0534d0a4a6a1e81e9a0f5278be7e9258c1c6f14b12b42e73ef8e96",
+        "old_judge_digest": "50b48d93365d6a23deca8c62e2ecdb45aca06fad1d6c779a8343c99a1190924d",
+        "public_task_digest": "ecd396c9760f6add8790a2c9e2bd61514552c0a064065669e752f10b0cbec532"
+      },
+      "normal/qiskitHumanEval/47": {
+        "new_judge_digest": "76d849eb2545a4c8acf1d1876219d893cdedf31f7f2571821892c94291b11034",
+        "old_judge_digest": "7cdecd65994591fd46ff78160e200aa9931fa69551b6ffbb5fe51148f290762b",
+        "public_task_digest": "b31b4aa94db0a07b5c7a228cadacb94816e7de2b4c4fd8bebe7ba0d45f3e1791"
+      },
+      "normal/qiskitHumanEval/63": {
+        "new_judge_digest": "17c73b7b85bf52638c1b807ba06f50fbbfc79af303f1af6e5dbff73e653bd194",
+        "old_judge_digest": "24bf60e27631c3987d7714fff755343589430001cb2ea53c8755c875641e82c7",
+        "public_task_digest": "7d49b24bdb5da5bdbf12cd1713c42c20702a1d62eb067d55e7143f7ef189fe43"
+      }
+    },
+    "schema": "graybench_protected_return_contract_projection_v1",
+    "source_digests": {
+      "previous": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+      "revised": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4"
+    },
+    "state": "verified"
+  },
+  "focused_regression": {
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 40
+    },
+    "host": "Linux",
+    "junit_sha256": "85171861ea80507f0875d0713abf8abb1ec4d5b5e9dc0697eee19387fd1b9c62"
+  },
+  "revised_judgment_replay": {
+    "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "model_requests": 0,
+    "result": {
+      "hard/qiskitHumanEval/31": {
+        "completion_sha256": "792e729f2454fa0256f1be17e7f70ed87ac04097d5f44545eeb55eac4ee83bd5",
+        "exception_class": "AttributeError",
+        "extracted_code_sha256": "d5dacf6b5ef276c36e9d39d18ef1fb637e5c871cf6be2b54384fff7b517e2f30",
+        "judge_digest": "9e50b6330a9c36b0c5f02dcae3de8bdef765bc6b6c1851787e7f1a87191fa691",
+        "original": "unsupported",
+        "public_task_digest": "3149850830b6f792df09926dd43e8ae28e421fc68ef8e81ae71976df684bfe98",
+        "rejudged": "candidate_error"
+      },
+      "hard/qiskitHumanEval/47": {
+        "completion_sha256": "48271994e1bf80647189041eddd1befbc99ca78e8ada7bb35480458dda43106c",
+        "exception_class": "AttributeError",
+        "extracted_code_sha256": "a3bcba8d238ac0d44b96d5f5b6436fb621a37d89b962ca586563c7c4faf042b0",
+        "judge_digest": "320243c189b7cd81fb6913f05ee05e638a9f98bc2f19a7289d2a4b7452dc2a01",
+        "original": "unsupported",
+        "public_task_digest": "f51f157f094a83a7b990db5a932b365ac24b71248a7e559b01ddeadb9190a336",
+        "rejudged": "candidate_error"
+      },
+      "hard/qiskitHumanEval/63": {
+        "completion_sha256": "b55d55005c1f1f0b21397f7c895c3d52e646e8301775d8a97539257e9e472377",
+        "exception_class": "QiskitError",
+        "extracted_code_sha256": "5df7a737bfc31e7899f6a0bee8ae59c4fae13d9f5cff72d324ce4c009e379e63",
+        "judge_digest": "bca883f0ec0f1f17b093a5d2c19dec7f41aafd5a57fe0bc6cba9a5e9cc4fac3c",
+        "original": "unsupported",
+        "public_task_digest": "6971fad3ba6dd1f6671544b7398f5b305ea6423f3641a4202954c8b8a0c3243e",
+        "rejudged": "candidate_error"
+      }
+    },
+    "source": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "state": "verified"
+  }
+}

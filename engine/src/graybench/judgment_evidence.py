@@ -8,12 +8,14 @@ import hashlib
 import json
 import re
 
-from graybench.contracts import PRIVATE_HOLDOUT_TRACK
+from graybench.contracts import NATIVE_TIMING_POLICY, PRIVATE_HOLDOUT_TRACK
 from graybench.identity import canonical, identity
+from graybench.native_startup import verify_native_startup
 from graybench.protected_value_contract import (
     FRESH_CANDIDATE_TIME_FLOOR_PER_CASE,
     FRESH_CASE_CONTAINERS_V3,
     FRESH_CASE_EXECUTIONS,
+    HOST_MANAGED_REMOVAL,
     MAX_FRESH_TIMEOUT_SECONDS,
     SEPARATE_TIMING_CASE_EXECUTIONS,
     WORKER_NAME,
@@ -25,6 +27,7 @@ from graybench.protected_value_contract import (
     validate_value,
     value_check_outcome,
     value_payload,
+    verified_worker_cleanup,
 )
 from graybench.upstream_evidence import (
     OUTCOMES,
@@ -134,6 +137,11 @@ def validate_fresh_case_receipts(outcome, evidence, *, completion=None):
         type(runner.get("startup_recheck_limit")) is not int or runner["startup_recheck_limit"] != 1
     ):
         raise ValueError("Invalid fresh case startup recheck policy")
+    require_worker_cleanup = "container_cleanup_policy" in runner
+    if require_worker_cleanup and (
+        not recover_startup or runner["container_cleanup_policy"] != HOST_MANAGED_REMOVAL
+    ):
+        raise ValueError("Invalid fresh case worker cleanup policy")
     if separate_timing:
         seconds = runner.get("timeout_seconds")
         if (
@@ -189,6 +197,12 @@ def validate_fresh_case_receipts(outcome, evidence, *, completion=None):
             raise ValueError("Invalid fresh case receipt output count")
         total += count
         status = receipt.get("outcome")
+        if (
+            require_worker_cleanup
+            and status in ("returned", "candidate_error", "timeout")
+            and not verified_worker_cleanup(capture)
+        ):
+            raise ValueError("Fresh case receipt lacks verified worker cleanup")
         if (
             recover_startup
             and (
@@ -336,8 +350,22 @@ def validate_judgment_result(
     elif require_completion:
         raise ValueError("Missing returned completion text")
     # Native results are parsed observations, not trusted-process attestations.
+    manifest = evidence["manifest"]
     if (
-        evidence["manifest"].get("track") == "qhe-pinned-native-v1"
+        manifest.get("track") == "qhe-pinned-native-v1"
+        and manifest.get("timing_policy") == NATIVE_TIMING_POLICY
+    ):
+        ran_worker = outcome in {"pass", "fail", "timeout"} or (
+            outcome == "candidate_error"
+            and ("exit_code" in evidence or "worker_result" in evidence)
+        )
+        if ran_worker and evidence.get("native_execution_started") is not True:
+            raise ValueError("Scored native verdict lacks observed native execution start")
+        if outcome == "timeout" and evidence.get("reason") != "native_timeout":
+            raise ValueError("Native timeout must bind the execution deadline")
+        verify_native_startup(evidence, ran_worker)
+    if (
+        manifest.get("track") == "qhe-pinned-native-v1"
         and outcome in {"pass", "fail"}
         and "worker_result" not in evidence
     ):

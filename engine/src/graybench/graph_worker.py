@@ -12,6 +12,7 @@ from graybench.graph_limits import validate_transport
 from graybench.graph_rpc import (
     MATPLOTLIB_FIGURE,
     QISKIT_COUPLING_MAP,
+    RETURN_OR_VALUE_ERROR,
     RETURN_REQUIRED,
     check_call_return,
     exception_name,
@@ -35,8 +36,7 @@ def _read_request(line):
         raise SystemExit(125) from None
 
 
-def execute_positional_batch(entry_point, args, kwargs):
-    """Validate every case before invoking the candidate's ordinary function."""
+def _positional_batch_cases(args, kwargs):
     if type(args) is not tuple or len(args) != 1 or type(kwargs) is not dict or kwargs:
         raise WireError("Invalid positional batch argument roots")
     cases = args[0]
@@ -46,7 +46,12 @@ def execute_positional_batch(entry_point, args, kwargs):
         or any(type(case) is not tuple for case in cases)
     ):
         raise WireError("Invalid positional batch cases")
-    return tuple(entry_point(*case) for case in cases)
+    return cases
+
+
+def execute_positional_batch(entry_point, args, kwargs):
+    """Validate every case before invoking the candidate's ordinary function."""
+    return tuple(entry_point(*case) for case in _positional_batch_cases(args, kwargs))
 
 
 def main():
@@ -129,25 +134,36 @@ def main():
                 validate_root_shapes(expanded)
                 roots = arena.commit(prepared)
                 validate_arguments(roots)
+                # Keep invalid transport input outside candidate exception handling.
+                cases = _positional_batch_cases(roots["args"], roots["kwargs"]) if batch else ()
                 phase = "execution"
                 result, raised, raised_args = None, None, None
                 try:
                     entry_point = namespace[request["entry_point"]]
                     result = (
-                        execute_positional_batch(entry_point, roots["args"], roots["kwargs"])
+                        tuple(entry_point(*case) for case in cases)
                         if batch
                         else entry_point(*roots["args"], **roots["kwargs"])
                     )
                     if request["discard_result"]:
                         result = None
                 except BaseException as exc:
-                    if exception_policy == RETURN_REQUIRED and isinstance(exc, Exception):
+                    if exception_policy == RETURN_OR_VALUE_ERROR and issubclass(
+                        type(exc), ValueError
+                    ):
+                        # The oracle observes only whether ValueError was raised.
+                        raised, raised_args = "ValueError", ()
+                    elif exception_policy in (
+                        RETURN_REQUIRED,
+                        RETURN_OR_VALUE_ERROR,
+                    ) and isinstance(exc, Exception):
                         raise RuntimeError(
                             "Candidate call raised before returning a value"
                         ) from None
-                    phase = "encoding"
-                    raised = exception_name(exc)
-                    raised_args = exc.args
+                    else:
+                        phase = "encoding"
+                        raised = exception_name(exc)
+                        raised_args = exc.args
                 if return_policy is not None and raised is None and not request["discard_result"]:
                     phase = "return_contract"
                     check_call_return(result, return_policy, expected_type=expected_type)

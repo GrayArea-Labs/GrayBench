@@ -11,10 +11,6 @@ from functools import partial
 from pathlib import Path
 
 import pytest
-from graybench.fs_paths import executable_on_absolute_path
-from graybench.identity import canonical
-from graybench.ledger import Ledger
-from graybench.ledger_bundle import export_ledger_bundle
 from test_batch_pair import (
     CACHE,
     CODES,
@@ -29,6 +25,10 @@ from test_binary_comparison import binary_fixture
 from test_comparison import setup
 from test_protocol_identity import archived_run
 
+from graybench.fs_paths import executable_on_absolute_path
+from graybench.identity import canonical
+from graybench.ledger import Ledger
+from graybench.ledger_bundle import export_ledger_bundle
 from graybench.providers import Ollama
 
 SCRIPT = Path(__file__).parents[2] / "docs/reliability-evidence/verify_comparison_timestamp.py"

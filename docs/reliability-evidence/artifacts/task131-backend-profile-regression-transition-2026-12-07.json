@@ -1,0 +1,147 @@
+{
+  "corrected_module": {
+    "archive_sha256": "4a02255313f2dfa3bad4d5c83e6d7a9f49398ebaa8fd27ec181544567be66997",
+    "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "pytest_target": "tests/test_backend_profile_revisions.py",
+    "tested_checkout": "b9ade5e8f5371e7f74bc5c06c3f21b855e99b30b",
+    "tests": {
+      "Linux": {
+        "junit_sha256": "ef007cce64f478f259d42aaf76c5454ea71a39e0262eb66db9baa6ab4e75b65c",
+        "passed": 52
+      },
+      "Windows": {
+        "junit_sha256": "0b078993df96b98233cef6c243944ffcaee961f2d5a148edfcefa79b72a6fbef",
+        "passed": 52
+      }
+    }
+  },
+  "fixture_correction_commit": "2ead6da",
+  "full_corrected_regression_status": "pending",
+  "original_full_regression": {
+    "archive_sha256": "9ef37d365477a0bd2b03f4d5790ac8023b08cbe44b009ae3a1d595a912500b4e",
+    "checkpoint": "2536bbb21c25be4be644d456fd6449883dce63eb",
+    "schema": "graybench_complete_repository_regression_v1",
+    "tests": {
+      "Linux": {
+        "errors": [
+          {
+            "case": "tests.test_backend_profile_revisions::test_backend_routes_freeze_both_suites[normal]",
+            "outcome": "failed"
+          },
+          {
+            "case": "tests.test_backend_profile_revisions::test_backend_routes_freeze_both_suites[hard]",
+            "outcome": "failed"
+          }
+        ],
+        "exit": 1,
+        "fixture_smoke": {
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 5
+          },
+          "exit": 0,
+          "identity": {
+            "archive_sha256": "9ef37d365477a0bd2b03f4d5790ac8023b08cbe44b009ae3a1d595a912500b4e",
+            "checkout": "2536bbb21c25be4be644d456fd6449883dce63eb",
+            "engine_source_digest": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+            "engine_tree": "b7042c1ab3542bf4ece99b0c708dfcbe0a8cc596",
+            "platform": "Linux",
+            "python": "Python 3.12.14",
+            "repository_tree": "13c45a7d54fcd5fcd6f5f7bd60ca20a3765f61cb",
+            "sandbox_images": {
+              "GRAYBENCH_TEST_IMAGE": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+              "GRAYBENCH_TEST_PARSER_IMAGE": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356"
+            },
+            "verified_tracked_engine_files": 475,
+            "verified_tracked_repository_files": 1791
+          },
+          "junit_sha256": "f279b3dc04788123395e976bf76a4fe6f2dc018ebf30365e262faecc044b81d6",
+          "log_sha256": "bb0e8ca37d9f7078dc7abf603fdee6ef16920a1fcce69f9cbd8619744be0fac7"
+        },
+        "junit_sha256": "f541d1206dc95afe94085d4002440e80f744857931d531ef15e649f48ef2f8e2",
+        "log_sha256": "c16ce9bdd27d0adf98ee24ecd410fe2b54d3653ff5d19c913ba9a3645972e7bb",
+        "outcomes": {
+          "failed": 2,
+          "passed": 4475,
+          "skipped": 19,
+          "xfailed": 6
+        },
+        "source": {
+          "archive_sha256": "9ef37d365477a0bd2b03f4d5790ac8023b08cbe44b009ae3a1d595a912500b4e",
+          "checkout": "2536bbb21c25be4be644d456fd6449883dce63eb",
+          "engine_source_digest": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+          "engine_tree": "b7042c1ab3542bf4ece99b0c708dfcbe0a8cc596",
+          "platform": "Linux",
+          "python": "Python 3.12.14",
+          "repository_tree": "13c45a7d54fcd5fcd6f5f7bd60ca20a3765f61cb",
+          "sandbox_images": {
+            "GRAYBENCH_TEST_IMAGE": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+            "GRAYBENCH_TEST_PARSER_IMAGE": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356"
+          },
+          "verified_tracked_engine_files": 475,
+          "verified_tracked_repository_files": 1791
+        },
+        "tests": 4502
+      },
+      "Windows": {
+        "errors": [
+          {
+            "case": "tests.test_backend_profile_revisions::test_backend_routes_freeze_both_suites[normal]",
+            "outcome": "failed"
+          },
+          {
+            "case": "tests.test_backend_profile_revisions::test_backend_routes_freeze_both_suites[hard]",
+            "outcome": "failed"
+          }
+        ],
+        "exit": 1,
+        "fixture_smoke": {
+          "counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 5
+          },
+          "exit": 0,
+          "identity": {
+            "archive_sha256": "9ef37d365477a0bd2b03f4d5790ac8023b08cbe44b009ae3a1d595a912500b4e",
+            "checkout": "2536bbb21c25be4be644d456fd6449883dce63eb",
+            "engine_source_digest": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+            "engine_tree": "b7042c1ab3542bf4ece99b0c708dfcbe0a8cc596",
+            "platform": "Windows",
+            "python": "Python 3.12.14",
+            "repository_tree": "13c45a7d54fcd5fcd6f5f7bd60ca20a3765f61cb",
+            "sandbox_images": {},
+            "verified_tracked_engine_files": 475,
+            "verified_tracked_repository_files": 1791
+          },
+          "junit_sha256": "ab909d149f422111e570fb2ff1cd02e9257e235ddc82b790f6c5df014a75e4aa",
+          "log_sha256": "b122a86931e541dc90d0cce268fa84b0e8857242d60335cd667d8229cf4f0108"
+        },
+        "junit_sha256": "84a9c1d9f81d64451e1565cf1a292e8000989b3f1e572ff36d2422f6555e6adf",
+        "log_sha256": "22e0e7a1d3dd37f5d7c854366621cc896f9f680b9906417b422e12bd3271548e",
+        "outcomes": {
+          "failed": 2,
+          "passed": 4063,
+          "skipped": 437
+        },
+        "source": {
+          "archive_sha256": "9ef37d365477a0bd2b03f4d5790ac8023b08cbe44b009ae3a1d595a912500b4e",
+          "checkout": "2536bbb21c25be4be644d456fd6449883dce63eb",
+          "engine_source_digest": "bf089bba5886b2e71d5aec55cbb7e99de076ff80a920e238fb4c9603899b255f",
+          "engine_tree": "b7042c1ab3542bf4ece99b0c708dfcbe0a8cc596",
+          "platform": "Windows",
+          "python": "Python 3.12.14",
+          "repository_tree": "13c45a7d54fcd5fcd6f5f7bd60ca20a3765f61cb",
+          "sandbox_images": {},
+          "verified_tracked_engine_files": 475,
+          "verified_tracked_repository_files": 1791
+        },
+        "tests": 4502
+      }
+    }
+  },
+  "schema": "graybench_task131_backend_profile_regression_transition_v1"
+}

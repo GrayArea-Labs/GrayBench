@@ -1,0 +1,79 @@
+{
+  "answers_per_family_and_model": 3,
+  "answers_per_model": 429,
+  "import_only_arithmetic": {
+    "gpt_archived_import_failures": 211,
+    "gpt_two_legacy_aer_routes": 142,
+    "if_all_import_failures_passed": 256,
+    "if_only_legacy_aer_failures_all_passed": 187,
+    "new_grading_executions": 0,
+    "other_verdicts_held_fixed": true,
+    "remaining_pass_gap_if_all_import_failures_passed": 26
+  },
+  "inputs_sha256": {
+    "gemini-replay.json": "53dc1062063ae653fe9639cc983edda86050c950331bcc74ed9f160d8e8bc9b6",
+    "native-openai-import-diagnostic.json": "5d1edeca793c005470ff18172761ad9a887495a97f4866de864b56caaa4c99fa",
+    "native-outcome-diagnostic.json": "a7536878714060bc0fca239dc46fcb7ae39dcfc8013acdc086342d0c51b15e7a",
+    "openai-replay.json": "cac8ac2e4b8739850360b9477ceb54be3ae5d67c6c8dd795ba2bdf079ae5a181",
+    "paired-report.json": "a99b0391cad76696e1ebe96385561cacf0977acc1fc50e3a4867a0f9c0439412",
+    "registered-plan.json": "cc3caa5550a27750c619f933638b658ccbf43cdc40e95734d4ca2e56e5571115"
+  },
+  "matching_verdict_views": {
+    "gemini": {
+      "replay_summary_sha256": "53dc1062063ae653fe9639cc983edda86050c950331bcc74ed9f160d8e8bc9b6",
+      "verified_per_task_totals": 143
+    },
+    "openai": {
+      "replay_summary_sha256": "cac8ac2e4b8739850360b9477ceb54be3ae5d67c6c8dd795ba2bdf079ae5a181",
+      "verified_per_task_totals": 143
+    }
+  },
+  "observed_models": [
+    {
+      "id": "gpt-4o-mini-2024-07-18",
+      "passes": 45
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "passes": 282
+    }
+  ],
+  "paired_effect": {
+    "archived_left_minus_right_draws_sha256": "ddb6263cfe1c3b73bbffff6759147864ad3741c02fd1002a306a94176e9be052",
+    "conditional_95pct_interval_fraction": [
+      0.4731934731934732,
+      0.6293706293706294
+    ],
+    "confidence_level": 0.95,
+    "difference_fraction": 0.5524475524475524,
+    "difference_passes": 237,
+    "direction": "Gemini minus GPT",
+    "families": {
+      "GPT higher": 2,
+      "Gemini higher": 93,
+      "tied": 48
+    },
+    "generation_uncertainty": {
+      "interval": null,
+      "interval_unavailable_reason": "batch_answer_independence_unverified"
+    },
+    "resamples": 10000,
+    "seed": 52
+  },
+  "plan_digest": "cc3caa5550a27750c619f933638b658ccbf43cdc40e95734d4ca2e56e5571115",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "report_sha256": "a99b0391cad76696e1ebe96385561cacf0977acc1fc50e3a4867a0f9c0439412",
+  "schema": "graybench_native_hard_archived_comparison_audit_v1",
+  "task_families": 143,
+  "verification": {
+    "canonical_recomputation_sha256": "5b1595583576c3ace69dcfe5bfb7ff0e60a82f9fefc2d3b50cc232d03f9019d9",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "python": "3.12.14",
+    "scope": "Registered batch plan, roster and run links, both archived replay summaries, per-family result counts, bootstrap draw digest and interval, and archived import counts",
+    "verifier_sha256": "d608f3cdbebf4a087c48af2b8e4e57931e8d0fce02463b57ee6976dc80e209de"
+  }
+}

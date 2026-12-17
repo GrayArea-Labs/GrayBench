@@ -110,6 +110,24 @@ The run roster, verdict log and Task 37 cross-check have SHA-256 digests
 `867537f8fe36ea4869b04c895567a9e12cd7f784718fbafb55c967b100faa58f` and
 `35c96473e8d03aa095db85ba82661071646bae80618e7f3b528cae40f3dbc78c`.
 
+### Frontier saved answers on the three changed checkers
+
+A follow-up replay used one archived answer per model, suite, and task
+for GPT-6.2 Astra and Claude Fable 5.2 on Tasks 37, 67, and 111. The same
+12 saved answers were graded with the pinned Hugging Face checker and
+the checker from Qiskit's GitHub commit `555f329`. The public prompt,
+entry point, extracted code, and sandbox were held fixed. All 24
+reference and negative controls matched.
+
+All 12 verdicts agreed across the two checker versions and with their
+archived outcomes. Five answers passed, six failed at the test, and one
+received a candidate error. This measures checker sensitivity on these
+answers. The earlier Task 37 reference result still demonstrates that
+the two checkers can disagree. Linux ran the replay and Windows verified
+the verdicts against the previously verified batch plans, with zero new
+model requests.
+[Frontier checker replay receipt](artifacts/frontier-native-qiskit-checker-revision-replay-2026-12-08.json)
+
 ## Interpret the results
 
 - `condition_checks` compares declared fields. `matches` means the compared
@@ -247,6 +265,91 @@ unreleased request records.
 | Windows-verified verdict log | `59f448f30d50ddd2ca897660002af9e5f9c15709d987bd5853fa9b5a0c954d52` |
 | Timeout and image-dependency check | `7a76f2e3a01a8c64f51ca3743063e2cf38e3ee5814b94e107a4c9e7d9b512572` |
 
+### All released runs and checker alignment
+
+Linux and Windows recomputed the seven Standard run totals directly
+from the pinned per-task records. The timestamp is the value retained
+in the result filename.
+
+| Reported model | Timestamp | Context | Published pass |
+| --- | --- | --- | ---: |
+| Claude Opus 4.6 | 20260210_110315 | No retrieval | 96/151 (63.58%) |
+| Gemini 3 Flash Preview | 20260209_234106 | No retrieval | 94/151 (62.25%) |
+| Gemini 3 Flash Preview | 20260210_094345 | No retrieval | 94/151 (62.25%) |
+| Gemini 3 Flash Preview | 20260210_144039 | Static documentation | 94/151 (62.25%) |
+| Claude Opus 4.6 | 20260210_184650 | Context7 | 107/151 (70.86%) |
+| Gemini 3 Flash Preview | 20260210_163102 | Context7 | 107/151 (70.86%) |
+| Gemini 3 Flash Preview | 20260210_204214 | Context7 | 103/151 (68.21%) |
+
+The two no-retrieval Gemini runs share 92 passes. Each passes two tasks
+the other fails. Taking a pass from any of the three Context7 runs
+covers 120/151 tasks (79.47%). The pinned directory has no Hard run
+records. [Published result directory](https://github.com/JDerekLomas/quantuminspire/tree/08396a50516dc9ed0d4a329a061a7d717c1d36e4/benchmark_results) ·
+[Experiment and raw data](https://quantuminspire.vercel.app/blog/quantum-code-benchmark#raw-data)
+
+Across the 143 shared offline Normal IDs, 127 have exactly matching
+task text and entry points. Of those, 11 have byte-identical checkers,
+108 differ only in assertion messages in the parsed tests, and eight
+have other checker changes. Among the 108 message changes, 32 change
+only literal or omitted messages. The other 76 include at least one
+changed Python expression in a message. In Hard, 133 offline IDs have
+matching task text and entry points. Their checker counts are 11
+byte-identical, 111 with only message changes, and 11 with other
+changes.
+
+The first Gemini baseline recorded 86/127 passes and the Opus
+baseline recorded 87/127 on the prompt-and-entry-point-matched
+Normal roster. These are recalculated published labels. The isolated
+GrayBench replay above covers the 11 exact checker matches.
+[Cross-platform alignment and published-run receipt](artifacts/vibecoding-published-task-alignment-2026-12-08.json)
+
+### Paired replay registration
+
+The larger replay freezes the two no-retrieval published runs on all
+127 offline tasks with matching Normal prompts and entry points.
+Linux and Windows independently reproduced the plan byte for byte.
+It uses the published harness's body indentation rule to recover the
+candidate program, then gives the identical program to each checker
+revision in the same pinned Native runtime. It schedules 508 answer
+executions for 254 saved answers, plus 12 opening and 12 closing
+controls. The 11 exact-checker tasks are included in both arms to
+measure whether repeated runs change outcomes even with identical
+checker bytes.
+
+The plan keeps the published labels separate from both replay arms.
+The historical request bytes and original runtime identity are
+unavailable. The queued run can measure checker effects under the
+common runtime. At registration it made zero model calls and recorded
+zero sandbox results.
+[Frozen paired plan and source hashes](artifacts/vibecoding-published-task-alignment-2026-12-08.json)
+
+### Completed paired replay
+
+Linux ran both checker revisions on each of the 254 archived answers.
+All 24 opening and closing controls matched. Windows rebuilt the frozen
+plan and verified every result chain and the aggregate from the Linux
+run. Each row uses the same 127 prompt-and-entry-point-matched tasks
+throughout.
+
+| Model | Published labels | Study checker in GrayBench | Pinned checker in GrayBench |
+| --- | ---: | ---: | ---: |
+| Claude Opus 4.6 | 87/127 (68.50%) | 92/127 (72.44%) | 93/127 (73.23%) |
+| Gemini 3 Flash Preview | 86/127 (67.72%) | 90/127 (70.87%) | 91/127 (71.65%) |
+
+Changing the checker flipped the pass status of two answers out of 254.
+Both were Task 71, where the study checker requires a three-qubit circuit
+and the pinned checker requires two qubits. Both archived answers passed
+the two-qubit check. Opus Task 110 changed from a failure to a timeout
+and remained a non-pass. All 22 pairs with byte-identical checkers agreed.
+
+With the study checker held fixed, Opus gained five passes relative to
+the historical labels. Gemini gained five and lost one. Most of the net
+pass-count gap was therefore already present before switching checker
+revisions. The archived records leave the historical execution
+environment unresolved, so the replay cannot assign that gap to a
+single cause. It used zero model requests.
+[Verified paired replay and exact transition counts](artifacts/vibecoding-paired-checker-replay-2026-12-08.json)
+
 ## Quantum Leap Hard dependency check
 
 On the 11 offline Hard tasks with matching prompt text after whitespace
@@ -315,6 +418,41 @@ modules, four fake backend import failures and five missing QASM importers.
 Both scores on that subset use the same 610 answers (284 paper passes and
 328 GrayBench passes).
 
+### Changing only IBM Runtime availability
+
+We replayed all 38 saved answers with a published missing-IBM-Runtime
+error and all five with a published fake-backend import error. Both arms
+used the exact saved replies, pinned Native Hard tests and original
+extraction policy. The second image hid `qiskit_ibm_runtime` from Python
+while retaining the original image layers, installed distribution
+versions and runtime configuration. Qiskit 2.4.2, Aer 0.17.0 and the
+OpenQASM 3 importer remained available in both arms.
+
+| Frozen group | Cases | Passed with IBM Runtime | Passed after masking IBM Runtime | Error after masking |
+| --- | ---: | ---: | ---: | --- |
+| Published missing IBM Runtime | 38 | 38 | 0 | 38 identical missing-module errors |
+| Published fake-backend import error | 5 | 5 | 0 | 5 identical missing symbols and import modules |
+| Canonical references on affected tasks | 13 | 13 | 0 | 13 missing-module errors |
+| Agreed pass and fail controls on other tasks | 8 | 4 | 4 | The same four passes and four failures |
+
+For the 38 missing-module cases, 21 errors occurred in candidate code and
+17 in the tests. The masked runtime also reproduced the archived missing
+fake-backend symbols in `qiskit.providers.fake_provider` for all five saved
+programs that used that fallback. Of the 43 published logs reproduced,
+39 came from tasks with matching prompts, entry points and checker
+syntax after normalizing assertion messages.
+
+Linux executed all 128 paired judgments. Windows rebuilt the plan from
+the archived inputs, verified the verdict roster and answer bindings,
+and reproduced the result counts. The replay holds the judge and answers
+fixed to measure the effect of this dependency. It made zero new model
+requests.
+[Verified report](artifacts/quantum-leap-ibm-runtime-replay-2026-12-08.json) ·
+[Frozen plan](artifacts/quantum-leap-ibm-runtime-plan-2026-12-08.json) ·
+[Per-arm receipts](artifacts/quantum-leap-ibm-runtime-verdicts-2026-12-08.jsonl) ·
+[Replay runner](replay_quantum_leap_ibm_runtime.py) ·
+[Image change](artifacts/quantum-leap-ibm-runtime-mask.Dockerfile)
+
 ### Changing only the test bytes
 
 A paired replay held the saved answer, extraction policy, GrayBench
@@ -344,6 +482,123 @@ or reproduce its generation configuration.
 | Frozen two-arm plan | `90459894dfce98b27e7051d6bbf4976e12019e0ecb805444d2925bf66de3f5a4` |
 | 266 execution receipts | `78b9e411adcf00b780e261c95c6bf4b234f9de9ec9cfcc6a1eaa750586941d4e` |
 | Verified report | `ed9139ff2ffe24846a224efa626b72328cfb10d067bef23cc4461b2f0583932b` |
+
+### Full Hard replay with the released tests
+
+The plan covers every one of the 715 saved Gemini 3.6 Flash answers on
+the 143 offline task IDs. Both conditions use the released prompt
+metadata, exact released test bytes and the same answer extractor. Task
+104 uses the authors' published entry point, which differs from the one
+in GrayBench's pinned dataset. One condition keeps the pinned image.
+The other hides only `qiskit_ibm_runtime` and `qiskit_qasm3_import`.
+The two images have the same distribution versions and runtime
+configuration. The prior Native regrade and the published labels remain
+available for per-answer comparison.
+
+Windows and Linux rebuilt the same plan. It schedules 1,430 judgments,
+with four identical extraction rejections per condition and 1,422
+container judgments. In the pilot, both answers passed in the pinned
+image. Masking the dependencies reproduced the fake-backend import
+failure on Task 19 and the missing OpenQASM importer on Task 94. The
+verifier rejected altered worker labels and a partial receipt set. The
+full execution uses zero new model requests.
+[Frozen registration and pilot](artifacts/quantum-leap-hard-environment-registration-2026-12-08.json) ·
+[Replay runner](replay_quantum_leap_hard_environment.py) ·
+[Single-layer image change](artifacts/quantum-leap-hard-environment-mask.Dockerfile)
+
+Add the released Hard dataset as `published-dataset.json` to the
+three archived files described below. From the engine directory, use
+the pinned cache and the image receipt from the registration's
+`images` field. Run execution on Linux with the two verified images
+available locally.
+
+```sh
+uv run --locked --extra dataset python ../docs/reliability-evidence/replay_quantum_leap_hard_environment.py plan INPUTS CACHE IMAGES.json RUN
+uv run --locked --extra dataset python ../docs/reliability-evidence/replay_quantum_leap_hard_environment.py run INPUTS CACHE IMAGES.json RUN
+uv run --locked --extra dataset python ../docs/reliability-evidence/replay_quantum_leap_hard_environment.py verify INPUTS CACHE IMAGES.json RUN
+```
+
+#### Completed full-roster replay
+
+Linux produced all 1,430 verdict records. Windows independently replayed
+the frozen plan and reproduced the report.
+
+| Evaluation on the same 715 answers | Passes | Pass fraction | Agreement with published labels |
+| --- | ---: | ---: | ---: |
+| Published labels on the offline roster | 308 | 43.08% | 715/715 |
+| Released tests with the pinned image | 361 | 50.49% | 662/715 |
+| Released tests with the two dependencies masked | 313 | 43.78% | 710/715 |
+
+Masking the dependencies reversed 48 passes. All 308 published passes
+still passed, and every remaining label difference was one of the five
+Task 125 answers. The two arms each timed out on the same Task 140 answer.
+The published paper reports 308/755 (40.8%) on its 151-task roster.
+
+The full-roster replay uses shared globals. An earlier [Task 125
+diagnostic](published-qhe-replication-2026-12-01.md#why-task-125-produces-a-missing-function-error)
+reproduced the published `circ_to_gate` errors by giving Python's test
+`exec` call separate globals and locals mappings. The historical runner
+and its exact environment remain open provenance questions.
+[Full replay receipt](artifacts/quantum-leap-hard-environment-verified-2026-12-08.json)
+
+#### Two checker namespace conditions on the masked image
+
+The follow-up pilot froze ten archived answers, the exact published tests,
+and the same image with both dependencies masked. Linux executed both
+conditions and Windows verified all 20 records and their input bindings.
+
+| Saved answers | Paper | Supported separate-globals mode | Split `exec` diagnostic |
+| --- | --- | --- | --- |
+| Task 0 positive controls | 3 pass | 3 pass | 3 `QuantumCircuit` name errors |
+| Task 125 residual cases | 5 nonpass | 5 pass | 5 `circ_to_gate` name errors |
+| Task 19 dependency control | Nonpass | Import error | Import error |
+| Task 94 dependency control | Nonpass | Missing OpenQASM importer | `QuantumCircuit` name error |
+
+GrayBench's supported separate-globals mode binds the submitted function
+in the checker namespace and executes imports and checker definitions in
+that same namespace. The split `exec` diagnostic instead puts top-level
+names in the locals mapping while checker functions resolve globals in
+a different mapping. It reproduced five exact Task 125 errors and also
+introduced failures on known passing answers. The pilot therefore
+supports a local explanation for those five errors and leaves the
+historical runner unresolved. The diagnostic stopped after the pilot.
+Both pilot conditions used zero model calls.
+[Cross-platform pilot receipt](artifacts/quantum-leap-hard-namespace-pilot-2026-12-08.json)
+
+The full supported-mode replay then judged all 715 saved answers with
+both dependencies masked. Every outcome agreed with the earlier
+shared-globals run. Both produced 313 passes, 147 test failures, 254
+candidate errors, and one timeout. Against the 308 published passes on
+these task IDs, 710 of 715 pass/nonpass labels agreed. The five remaining
+differences were the Task 125 answers from the pilot.
+
+Linux executed the replay and Windows rebuilt the plan and checked all
+715 receipts. The masked image, original answer bytes, test bytes,
+extractor and limits matched the earlier run. This confirms that the
+supported namespace setting leaves the remaining discrepancy in place.
+The historical scorer remains unresolved. The replay used zero model
+requests. [Full separate-globals replay](artifacts/quantum-leap-hard-separate-globals-verified-2026-12-08.json)
+
+#### Task 125 across the released model roster
+
+The pinned Hard archive contains five Task 125 answers per model for
+15 models. Its published labels mark all 75 as nonpasses. Forty-six
+answers across 12 models show the same missing `circ_to_gate` name error.
+Each of those archived code samples has a top-level definition of
+`circ_to_gate`. In the corresponding Normal archive, 53 of 75 answers
+for the same task ID have passing labels.
+[Released Hard records](https://github.com/QSCSoftwareEcosystem/quantum-leaderboard/blob/1c4a349094524b15e99171fa57c10a05d09e3f71/leaderboard/problem_content/QiskitHumanEvalHard.json) ·
+[Released Normal records](https://github.com/QSCSoftwareEcosystem/quantum-leaderboard/blob/1c4a349094524b15e99171fa57c10a05d09e3f71/leaderboard/problem_content/QiskitHumanEval.json)
+
+Linux replayed the 75 Hard answers with the released test bytes,
+the dependency-masked image and the same extraction policy as the
+full Gemini replay. The opening reference passed and the wrong-return
+control failed. All 46 name-error answers passed the replay. The other
+29 produced 25 candidate errors and four test failures. Windows
+independently verified every record. The original scoring environment
+remains unresolved. This is a single-task audit with zero model calls.
+[Cross-model receipt](artifacts/quantum-leap-hard-task125-all-models-2026-12-08.json) ·
+[Replay and verification script](audit_quantum_leap_task125_all_models.py)
 
 For offline verification, put the released result flags and Hard answer
 archive in `INPUTS` as `published-run.json` and `published-problem-content.json`.

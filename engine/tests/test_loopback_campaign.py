@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -10,12 +11,14 @@ from loopback_campaign_support import IMAGE, SECRET, AuthoredRunner, answer, end
 from provider_fixtures import fixture_settings
 
 from graybench.campaign import GenerationRunner
-from graybench.campaign_setup import build_setup
+from graybench.campaign_setup import build_setup, execution_context
 from graybench.contracts import ModelSpec, Protocol
-from graybench.datasets import JudgeTask, load_suite
+from graybench.datasets import EXTERNAL_IDS, JudgeTask, load_suite
 from graybench.identity import canonical
 from graybench.ledger import Ledger
 from graybench.model_discovery import observe_run
+from graybench.native_campaign import NativeCampaign, build_native_setup
+from graybench.native_cohort import freeze_native_cohort, task_key
 from graybench.protected_campaign import (
     ProtectedCampaign,
     ProtectedCampaignSetup,
@@ -28,6 +31,89 @@ from graybench.providers import BUILTINS, adapter
 from graybench.transport import Transport
 
 CACHE = os.environ.get("GRAYBENCH_TEST_CACHE")
+NATIVE_IMAGE = os.environ.get("GRAYBENCH_TEST_IMAGE")
+
+
+@pytest.mark.skipif(not CACHE or not NATIVE_IMAGE, reason="Requires pinned tasks and Docker image")
+def test_native_ollama_completion_grades_literal_suffixes(tmp_path, monkeypatch):
+    cache = Path(CACHE)
+    pinned = load_suite("normal", cache)
+    task = next(task for task in pinned if task.public.task_id == "qiskitHumanEval/0")
+    key = task_key(task)
+    cohort = freeze_native_cohort(
+        (task,),
+        cache=cache,
+        suite="normal",
+        population="custom_development",
+        label="Raw continuation loopback",
+        image=NATIVE_IMAGE,
+        extraction="exact_prompt_suffix_v1",
+        exception_policy="test_exception_is_failure_v1",
+        excluded={
+            f"normal/qiskitHumanEval/{number}": (
+                "external_service" if number in EXTERNAL_IDS else "out_of_scope_development"
+            )
+            for number in range(151)
+            if number != 0
+        },
+    )
+    answers = (task.canonical_solution, "\n    return QuantumCircuit(0)\n")
+    scheduled = iter(answers)
+    monkeypatch.setenv("GRAYBENCH_TEST_LOOPBACK_CREDENTIAL", SECRET)
+    with endpoint(
+        "ollama-completion", "normal", "returned", completion_for=lambda _: next(scheduled)
+    ) as (url, path, records):
+        model = ModelSpec(
+            adapter="ollama-completion",
+            model="fixture",
+            base_url=url,
+            credential_env="GRAYBENCH_TEST_LOOPBACK_CREDENTIAL",
+            credential_scope_id="fixture/loopback",
+        )
+        setup = build_native_setup(
+            "Raw continuation loopback", model, cohort, (task,), cache=cache, repeats=2
+        )
+        with (
+            closing(Ledger(tmp_path / "raw-native.sqlite")) as ledger,
+            closing(Transport(model, timeout_seconds=10)) as transport,
+        ):
+            run = ledger.create_run(setup.protocol, execution_context(setup))
+            assert observe_run(ledger, run, transport)["status"] == "stable_observed"
+            campaign = NativeCampaign(
+                ledger,
+                run,
+                setup,
+                cache,
+                transport,
+                docker=os.environ.get("GRAYBENCH_DOCKER", "docker"),
+            )
+            steps = [campaign.step() for _ in range(5)]
+            assert [step["state"] for step in steps] == [
+                "dispatched",
+                "judged",
+                "dispatched",
+                "judged",
+                "judgments_complete",
+            ]
+            assert [step["outcome"] for step in steps if step["state"] == "judged"] == [
+                "pass",
+                "fail",
+            ]
+            assert ledger.verify()["integrity"] == "verified"
+            assert setup.protocol.task_keys == (key,)
+            assert (
+                tuple(
+                    ledger.blob(row[0])["text"]
+                    for row in ledger.db.execute("SELECT content FROM generations ORDER BY rowid")
+                )
+                == answers
+            )
+    assert path == "/api/generate"
+    expected = {"model": "fixture", "prompt": task.public.prompt, "raw": True, "stream": False}
+    assert [record["body"] for record in records if record["path"] == path] == [
+        canonical(expected),
+        canonical(expected),
+    ]
 
 
 @pytest.mark.parametrize("drift", [False, True])
@@ -216,6 +302,13 @@ def test_real_http_campaign_restart_binds_answers_and_never_replays_uncertain_de
             for request, delivery in zip(requests, deliveries, strict=True):
                 public = json.loads(request["body"])
                 assert request["body"] == canonical(public)
+                if name == "ollama-completion":
+                    assert public == {
+                        "model": "fixture",
+                        "raw": True,
+                        "stream": False,
+                        "prompt": task.contract.public.prompt,
+                    }
                 assert json.dumps(task.contract.public.prompt)[1:-1] in json.dumps(public)
                 assert json.dumps(pinned.upstream_test)[1:-1] not in json.dumps(public)
                 assert json.dumps(pinned.canonical_solution)[1:-1] not in json.dumps(public)

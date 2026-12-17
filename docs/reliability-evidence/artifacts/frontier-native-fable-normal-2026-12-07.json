@@ -1,0 +1,64 @@
+{
+  "bundle_manifest_sha256": "460e078e9a84bc4d0f48c8a2ddb0480fe9139691529bcb93f400dc9091254a0e",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "finish_reasons": {
+    "end_turn": 143
+  },
+  "import_sha256": "c981e0597cf916f5cfd5615966d57508f276ad5b83978a6f0431573742b9a178",
+  "ledger_chain_head": "67aaa423c7baf6658be0658141801f5c768035ff776f2547fe3441fa1c885768",
+  "model_requested": "claude-fable-5-2",
+  "models_in_responses": {
+    "claude-fable-5-2": 143
+  },
+  "outcomes": [
+    {
+      "count": 1,
+      "exception_type": "ValueError",
+      "execution_phase": "test",
+      "outcome": "candidate_error"
+    },
+    {
+      "count": 8,
+      "exception_type": "AssertionError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 3,
+      "exception_type": "AttributeError",
+      "execution_phase": "test",
+      "outcome": "fail"
+    },
+    {
+      "count": 131,
+      "exception_type": null,
+      "execution_phase": "test",
+      "outcome": "pass"
+    }
+  ],
+  "pass_at_1": 0.916083916083916,
+  "passed": 131,
+  "planned_answers": 143,
+  "protocol_digest": "94f8939493c4690fc4f3c8df6a8291b3cbc75e64e5f5680cf53ac59e0d89acba",
+  "publication_eligible": false,
+  "reference_control_receipts": {
+    "after": 286,
+    "before": 286
+  },
+  "report_replayed_on": [
+    "Linux",
+    "Windows"
+  ],
+  "requested_provider_metadata_status": [
+    "stable_observed"
+  ],
+  "response_extraction": "unique_entrypoint_fence_v7",
+  "returned_answers": 143,
+  "roster_digest": "312913443dbe90ea684e67e9f85df8496cdbb5c70c251411550794c566158e5b",
+  "run_id": "b911adf438874685bd2764528f28bf9d",
+  "schema": "graybench_frontier_native_batch_result_v1",
+  "score_status": "development_only",
+  "suite": "normal",
+  "track": "qhe-pinned-native-v1",
+  "transport": "anthropic-messages-v1"
+}

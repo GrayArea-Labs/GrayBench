@@ -1,0 +1,63 @@
+{
+  "engine_source_digest": "5a0f69b050116009bce6fb7726c5b604dc48a5bccd564b0f4591cc6e2e40e9ad",
+  "file_sha256": {
+    "engine/README.md": "c42e743aabe5f3231a4c890d399c9f5ae4d78d8864f8098eba19504b243b0853",
+    "engine/src/graybench/contracts.py": "f35d64997151d41a7f1f65013ef71556d6f1fd8b023a4ec0df6d3f038a9e4566",
+    "engine/src/graybench/judgment_evidence.py": "d9224e37882d58df9767c2a8ec5d727d5b8334ecd17aabd432268d339e0c831f",
+    "engine/src/graybench/native_judge.py": "802773d1ca8294338576bdaf5ea68403e19e2756bbf5dbde307ca33641e14577",
+    "engine/src/graybench/native_worker.py": "539071b9f73391dfa8e1c481cede09b03b858e6c4ddcd4d266bca9c4f2cc5aa3",
+    "engine/tests/test_campaign_judgment_binding.py": "5d849f0300c0c6ea318109f45bb3f2c5a6baffbcaea908b79f19e18ba8f1e6d6",
+    "engine/tests/test_native_campaign.py": "6e3def92441ddb6c7f0264076d891b43587a507308b10588d591d9b35c08197c",
+    "engine/tests/test_native_judge.py": "53fbcaa826745df99717d8c9085035061abccc0e4b7b77b5cb3412064ee2f944",
+    "engine/tests/test_reference_scan.py": "978e822d4e8757960dd13249ddebe048613bfedd48ce76302ed4d833c10d3edd"
+  },
+  "final_fixture_checks": {
+    "changed_test_file_sha256": {
+      "engine/tests/test_campaign_judgment_binding.py": "a54d07e839c505f6b9c06892da0a2be4b55e5ed58298c66a3cbaa8fe13591b9d",
+      "engine/tests/test_native_judge.py": "ae9d2cfa5ff3e2de47423817d9f6ad353284b82b8453f42d0465324e316565f8"
+    },
+    "junit_sha256": {
+      "Linux": "8d921dcdce5ad512f276a8abb2d6ed4250301c81cad25d0bf81e1ce0b60af96c",
+      "Windows": "019e46107db93ee286ca00f6633673adf31a631cb7f8c3d75390243fe518332b"
+    },
+    "outcomes": {
+      "Linux": {
+        "passed": 46
+      },
+      "Windows": {
+        "passed": 38,
+        "skipped": 8
+      }
+    }
+  },
+  "junit_sha256": {
+    "Linux": "33b6461b5c860957fe9a928f28607e600a236088a9ad08990810862fff9f5252",
+    "Windows": "4b09849735eecb031827a7b8b1d9a672bad5f568752cd689ee570615f3f54042"
+  },
+  "outcomes": {
+    "Linux": {
+      "passed": 168
+    },
+    "Windows": {
+      "passed": 146,
+      "skipped": 22
+    }
+  },
+  "pinned_linux_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "provider_requests": 0,
+  "same_collected_cases": 168,
+  "schema": "graybench_native_execution_timing_cross_platform_v1",
+  "test_files": [
+    "tests/test_native_judge.py",
+    "tests/test_native_worker.py",
+    "tests/test_native_cohort.py",
+    "tests/test_native_campaign.py",
+    "tests/test_campaign_judgment_binding.py",
+    "tests/test_reference_scan.py",
+    "tests/test_docker_runtime.py",
+    "tests/test_campaign_cli.py",
+    "tests/test_batch_cli.py",
+    "tests/test_saved_answer_judging.py"
+  ],
+  "timing_policy": "begin_at_native_worker_marker_v1"
+}

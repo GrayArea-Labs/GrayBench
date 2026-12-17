@@ -7,15 +7,21 @@ from graybench.circuit_wire import WireError
 from graybench.graph_instruction import InstructionCodec, attributes
 
 
-@cache
-def singleton_classes():
-    from qiskit.circuit.library import get_standard_gate_name_mapping
+def singleton_factories():
+    from qiskit.circuit.library import C4XGate, get_standard_gate_name_mapping
 
+    # C4X is a fixed public singleton but is absent from Qiskit's name map.
+    factories = {**get_standard_gate_name_mapping(), "c4x": C4XGate()}
     return {
-        name: type(value)
-        for name, value in sorted(get_standard_gate_name_mapping().items())
+        name: value
+        for name, value in sorted(factories.items())
         if not value.mutable
     }
+
+
+@cache
+def singleton_classes():
+    return {name: type(value) for name, value in singleton_factories().items()}
 
 
 @dataclass(frozen=True)

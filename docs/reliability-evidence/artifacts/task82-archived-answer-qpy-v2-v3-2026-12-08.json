@@ -1,0 +1,209 @@
+{
+  "archive_reverification_host": "Linux",
+  "archived_cases": 3,
+  "candidate_executions_in_verification": 0,
+  "candidate_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "cases": [
+    {
+      "archive_ledger_sha256": "37c3748e7461fc5ac630f6e8f6f6533b62b5a1d63bfa51744477072e22a258c2",
+      "archive_manifest_sha256": null,
+      "arms": {
+        "task82-file-semantic-v2": {
+          "artifact": {
+            "bytes": 238,
+            "sha256": "0f97e12f27b123ddd69c501b3626eb1c17c48b79cf8a509b9a859ad53a6f9cb0"
+          },
+          "evidence_sha256": "0e0701d91300025136c6f5042537558786993ba2952df5d0367977607c0bf6ce",
+          "extraction_method": "single_fence",
+          "judge_digest": "005310d6a5f356e54fa0a7ce780948c68cae9f227822709c500e7eecc48c0665",
+          "outcome": "pass",
+          "phase": "oracle"
+        },
+        "task82-file-semantic-v3": {
+          "artifact": {
+            "bytes": 238,
+            "sha256": "0f97e12f27b123ddd69c501b3626eb1c17c48b79cf8a509b9a859ad53a6f9cb0"
+          },
+          "evidence_sha256": "0348e2ae48d2f160211b32f016989fe75a015d101f9493dcd438a1c5e04227b4",
+          "extraction_method": "single_fence",
+          "judge_digest": "d5a8adb018d41b5d2b2afdf32ba444830ca70ca4338d49ebc5580ecd868f23a1",
+          "outcome": "pass",
+          "phase": "oracle"
+        }
+      },
+      "artifact_identity_equal": true,
+      "batch_binding": null,
+      "case": "qwen-normal",
+      "chain_head": "e56b2904b29cc195227bf35cfbbd24d0798bf5cf30f584623eca9d866437eff3",
+      "completion_sha256": "250558b5048e43b664dfce2af4f715b1d3ed009a0ac3aaea9203189e6d5088ee",
+      "generation_digest": "403f1539d6aaae8df54d6b524dc35985153f005fe2dc78f0b9264c8496328bd8",
+      "model": "graybench-qwen25-14b-qiskit:q4_k_m-6448d4f",
+      "original_judgment_digest": "a8fc856ae3d4610b3771ef411b332a50320bea8a9380f415718dfb7ff993eccb",
+      "original_judgment_verification": {
+        "source_artifact": {
+          "bytes": 238,
+          "sha256": "0f97e12f27b123ddd69c501b3626eb1c17c48b79cf8a509b9a859ad53a6f9cb0"
+        },
+        "source_artifact_equal_to_both_arms": true,
+        "source_judge": "task82-file-semantic-v2",
+        "source_judge_digest": "42fba857ab1ceda619a707448f8c0c1d68d683913bb16c104f9d18332b8bf231",
+        "source_phase": "oracle"
+      },
+      "original_outcome": "pass",
+      "phase_changed": false,
+      "protocol_digest": "c917abcfac381474ec4939043133d69ae7a8083775bf5c587246928c73416442",
+      "public_contract_digest": "b9fd92ed91373a174a4774979021622af213a8890f88084c1278603bf9034221",
+      "request_digest": "1671d3a80b9a071b1d9221a838c3081ecdc0b66b5d1e17b66b1b0dcafa05ac7e",
+      "run_id": "7483c3042a3f48f3aa35a2d7470f346e",
+      "sample_id": "58eccf4aeb29c1bb128a8dfffeb70e6ed4ea686c0c9d4ba6b24ce1155f8c0432",
+      "source_extraction": "unique_entrypoint_fence_v6",
+      "source_protocol_name": "ibm-qwen-protected-required-return-normal",
+      "suite": "normal",
+      "task_key": "normal/qiskitHumanEval/82",
+      "verdict_changed": false
+    },
+    {
+      "archive_ledger_sha256": "ddd543a23a0db1857b13b3878e07f3670ea7f77818e2f1ed78e4e3db256e2487",
+      "archive_manifest_sha256": "9817b9b2176c308b6d086301e9a2bc72a8d0a607cef321619cc689ceb5488fc1",
+      "arms": {
+        "task82-file-semantic-v2": {
+          "artifact": {
+            "bytes": 238,
+            "sha256": "165eac1683a2ec2ec9e0503c3d5d4d4fc6d2e91262b0c7874e48401f7323fd5f"
+          },
+          "evidence_sha256": "e2e1de6a9404bd7b9b8b0419f9739ccc2a9e2e47610b27fec97290253dd56606",
+          "extraction_method": "single_fence",
+          "judge_digest": "fdec263d74234ec015d295460a1e6b3a435a13c8a8dca4c94bc3b3275c7cbdc7",
+          "outcome": "pass",
+          "phase": "oracle"
+        },
+        "task82-file-semantic-v3": {
+          "artifact": {
+            "bytes": 238,
+            "sha256": "165eac1683a2ec2ec9e0503c3d5d4d4fc6d2e91262b0c7874e48401f7323fd5f"
+          },
+          "evidence_sha256": "bcc8f83a671029b81955a57ded22ce7e1203b34f584cec360965d24a000772f3",
+          "extraction_method": "single_fence",
+          "judge_digest": "17a28dae813a34b919669c446d72ba8e6383459d0834e7045c79627706efcf53",
+          "outcome": "pass",
+          "phase": "oracle"
+        }
+      },
+      "artifact_identity_equal": true,
+      "batch_binding": null,
+      "case": "qwen-hard",
+      "chain_head": "6a86349bf123bea3af2d7abe8f17897103b806f84c7f2eb1ebe36ce16eba7a74",
+      "completion_sha256": "adbf772838ad432e54cea3373c32a6a0e1fb37d253af005d67de3e53377cc3e4",
+      "generation_digest": "ac3dbe68a240e654b3d1deea06f96b01cce48fe1df139f1e06cf806ed29a9149",
+      "model": "graybench-qwen25-14b-qiskit:q4_k_m-6448d4f",
+      "original_judgment_digest": "7f56e0458437ae3859a6000b0bdbc16443522ce2800185b314443eb8a5d80ab4",
+      "original_judgment_verification": {
+        "source_artifact": {
+          "bytes": 238,
+          "sha256": "165eac1683a2ec2ec9e0503c3d5d4d4fc6d2e91262b0c7874e48401f7323fd5f"
+        },
+        "source_artifact_equal_to_both_arms": true,
+        "source_judge": "task82-file-semantic-v2",
+        "source_judge_digest": "9919db7fd268a4281aad3ce7b3cb6000c36344bc484cf78e58523ee66eb340a1",
+        "source_phase": "oracle"
+      },
+      "original_outcome": "pass",
+      "phase_changed": false,
+      "protocol_digest": "4332de2bc271ec47191aa20f384f4fb511ca804c403ce506b1eb63d784bc7708",
+      "public_contract_digest": "d252c25fea99462356777cc92861811d40fb49cf1e44893db680736b44816156",
+      "request_digest": "ad0ee4f8f2d329eb4e0fb9700e248ed1a97978505509d7520b0e3a19996ed00a",
+      "run_id": "38655d7c7a2345039dfdca45a92c063d",
+      "sample_id": "772526df7bd28a234ad643fd060955c3f1e0bb8161bfa4c8de82346ad447640f",
+      "source_extraction": "unique_entrypoint_fence_v6",
+      "source_protocol_name": "ibm-qwen-protected-requalified-full-hard",
+      "suite": "hard",
+      "task_key": "hard/qiskitHumanEval/82",
+      "verdict_changed": false
+    },
+    {
+      "archive_ledger_sha256": "326e9432777ea39cba6183b77999a262fbfbe428814136ad5bc9ab39f93c320b",
+      "archive_manifest_sha256": "8cb255d42db20c0a11abbe3e156b345f87c80cafcdb0cd546bdcdf68856b29f1",
+      "arms": {
+        "task82-file-semantic-v2": {
+          "artifact": {
+            "bytes": 238,
+            "sha256": "0f97e12f27b123ddd69c501b3626eb1c17c48b79cf8a509b9a859ad53a6f9cb0"
+          },
+          "evidence_sha256": "f06423bfe6f454f57c234659a8a5f673b5a341a3b9b6d29334252402665f9bdd",
+          "extraction_method": "single_fence",
+          "judge_digest": "005310d6a5f356e54fa0a7ce780948c68cae9f227822709c500e7eecc48c0665",
+          "outcome": "pass",
+          "phase": "oracle"
+        },
+        "task82-file-semantic-v3": {
+          "artifact": {
+            "bytes": 238,
+            "sha256": "0f97e12f27b123ddd69c501b3626eb1c17c48b79cf8a509b9a859ad53a6f9cb0"
+          },
+          "evidence_sha256": "ae073b31892350ae2c30dd43157c29fcf63e0d4cd37752fbd09c24e1a11fad10",
+          "extraction_method": "single_fence",
+          "judge_digest": "d5a8adb018d41b5d2b2afdf32ba444830ca70ca4338d49ebc5580ecd868f23a1",
+          "outcome": "pass",
+          "phase": "oracle"
+        }
+      },
+      "artifact_identity_equal": true,
+      "batch_binding": {
+        "import_digest": "d5937c2995c3f210e68d3e65de3b798c6bcd065c2f2ba73464c432bf3bbea6b5",
+        "registration_digest": "2598bd85099a9136459bf07bdfd59599064de7fc4183d39ebc9f3fa82666be7c"
+      },
+      "case": "astra-normal",
+      "chain_head": "97f5328e6f98f82dec6634e8fdbb245e75c3fdc04815da2a32ccba4124c9e1d9",
+      "completion_sha256": "4ccffcef3cd31ae0b14f58eb948f643c11c7169857b1d1376b9677aa3df08d41",
+      "generation_digest": "d5bf696e217a34f4635923766a5e136dab1bbedc41d8d196b4fa84028548c815",
+      "model": "gpt-6.2-astra",
+      "original_judgment_digest": "dabca39d120bec62cf4e9e521463bde2679bb1f0764c39243032c71a12925db0",
+      "original_judgment_verification": {
+        "source_artifact": {
+          "bytes": 238,
+          "sha256": "0f97e12f27b123ddd69c501b3626eb1c17c48b79cf8a509b9a859ad53a6f9cb0"
+        },
+        "source_artifact_equal_to_both_arms": true,
+        "source_judge": "task82-file-semantic-v2",
+        "source_judge_digest": "49d0e261d432469d8c0a52554169ce5eb325e2af9d99a5f2c2cd9b72845fc4cf",
+        "source_phase": "oracle"
+      },
+      "original_outcome": "pass",
+      "phase_changed": false,
+      "protocol_digest": "e0f028fdf78bb976a619b097c5b49ca383dbe2a6455964aca7c5408a5bf084e6",
+      "public_contract_digest": "b9fd92ed91373a174a4774979021622af213a8890f88084c1278603bf9034221",
+      "request_digest": "56db0834106d21049f62cc259627e265390dd8a494034948c9dc4d1a5a4ad5db",
+      "run_id": "685a634fa0d64b44b7d77a67a823bbeb",
+      "sample_id": "gb-84bf1dc98e4a7e6cc00ebf1b33be5f7e",
+      "source_extraction": "unique_entrypoint_fence_v7",
+      "source_protocol_name": "frontier-protected-normal-astra",
+      "suite": "normal",
+      "task_key": "normal/qiskitHumanEval/82",
+      "verdict_changed": false
+    }
+  ],
+  "engine_commit": "b9831bdd2ae8cffc34a52c66c9dd2ab92793c0c1",
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "execution_candidate_count": 6,
+  "execution_host": "Linux",
+  "extraction": "unique_entrypoint_fence_v7",
+  "outcome_transitions_v2_to_v3": {
+    "pass -> pass": 3
+  },
+  "pair_verification_hosts": [
+    "Linux",
+    "Windows"
+  ],
+  "parser_image": "sha256:91e10653e197a3811829f66abfab56c273830e18c0e6e205ee358a9b7cb8d356",
+  "plan_sha256": "d568900b68344079c885ad555006163f2ef7f7d28a6102da4532acda6eaa0256",
+  "private_verdicts_sha256": "04f7377ff4e472cac414baa9b8584611cb73055aba942aceedfbad588521aaf2",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_task82_archived_answer_qpy_pair_v1",
+  "scope": "Three selected Task 82 answers from protected development runs. Paired file rule diagnostic.",
+  "verifier_receipts_sha256": {
+    "linux": "daefc2e149424d5b9bbefd966e15ff5bedf4945a2423597e68560ae462ab60f7",
+    "source_judgments": "0936d9798bef01709dd24eea6d48af183bbe815dfa79ccba711bd596adacbba7",
+    "windows": "521ffe38bfd9994e2c6ec07202b37d051b353a14130826db3e0ed5b7795f5638"
+  }
+}

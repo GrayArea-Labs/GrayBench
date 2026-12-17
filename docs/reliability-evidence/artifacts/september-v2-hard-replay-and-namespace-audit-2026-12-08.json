@@ -1,0 +1,581 @@
+{
+  "control_phases": {
+    "after": {
+      "evidence_chain_head": "b3828029815d0a447a71110708f1b376cf49e7482e76951984b36503f1602205",
+      "evidence_sha256": "c31e6e266a05f37208fc2c75cb23225f96aab74e05ffe8ae5dd2ba12160d7305",
+      "outcomes": {
+        "pass": 143
+      },
+      "passed": true,
+      "planned": 143
+    },
+    "before": {
+      "evidence_chain_head": "3f6afae2494bda3c4d203e57ab03c61b81109fd3a6ab51872d876c6bbb568fbf",
+      "evidence_sha256": "8874c421aa6fd14282d22eb236320a235112dd2751aad2ae79bf35a846fca1d6",
+      "outcomes": {
+        "pass": 143
+      },
+      "passed": true,
+      "planned": 143
+    }
+  },
+  "engine_commit": "fff1c3392d7f14309f2b149cf92391a98fd2f9c9",
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "execution_platform": "Linux",
+  "extraction": "unique_entrypoint_fence_v4",
+  "frozen_cohort_digest": "8f906d28dc37080291b1ca4c39af7b5ca3085240d827e1c08f4d4a4b6719cbd9",
+  "native_replay_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "runs": {
+    "169b51cc": {
+      "archive_outcomes": {
+        "fail_assertion": 28,
+        "fail_attribute_error": 11,
+        "fail_import": 47,
+        "fail_index_error": 1,
+        "fail_module_not_found": 4,
+        "fail_name_error": 2,
+        "fail_runtime": 2,
+        "fail_type_error": 2,
+        "fail_value_error": 4,
+        "no_function_found": 28,
+        "pass": 14
+      },
+      "current_outcomes": {
+        "candidate_error": 93,
+        "fail": 27,
+        "infrastructure_error": 4,
+        "pass": 19
+      },
+      "frozen_plan_digest": "111f4d6628ffb665955e9ec5982b4a40e9a8c913ad2e15d772c5e0b1fd079f0b",
+      "judgment_evidence_sha256": "e1a8cac4e2199d0a876cb099dbca3c6786f2e6b96cbaafbc623412c252ff8130",
+      "judgment_phase_counts": {
+        "candidate_error/candidate": 80,
+        "candidate_error/extraction": 3,
+        "candidate_error/test": 10,
+        "fail/test": 27,
+        "infrastructure_error/test": 4,
+        "pass/test": 19
+      },
+      "source_attempts_sha256": "a85236ddee5309c381db38b083a2edde88baa15c84ca2cb2a29713a1215a95d0",
+      "source_metadata_sha256": "bbf0c9c24fb6580f863d4b79d21807b77b276d47bcaf3e92962b95a71ffc306b",
+      "source_model": "gpt-4o-mini-2024-07-18",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "openai",
+      "source_run": "169b51cc",
+      "source_status": "completed",
+      "transitions": {
+        "fail_assertion -> candidate_error": 2,
+        "fail_assertion -> fail": 26,
+        "fail_attribute_error -> candidate_error": 8,
+        "fail_attribute_error -> infrastructure_error": 3,
+        "fail_import -> candidate_error": 46,
+        "fail_import -> pass": 1,
+        "fail_index_error -> pass": 1,
+        "fail_module_not_found -> candidate_error": 4,
+        "fail_name_error -> candidate_error": 2,
+        "fail_runtime -> candidate_error": 2,
+        "fail_type_error -> candidate_error": 1,
+        "fail_type_error -> infrastructure_error": 1,
+        "fail_value_error -> candidate_error": 4,
+        "no_function_found -> candidate_error": 24,
+        "no_function_found -> fail": 1,
+        "no_function_found -> pass": 3,
+        "pass -> pass": 14
+      },
+      "uncertain_verdicts": 4
+    },
+    "d0c71f39": {
+      "archive_outcomes": {
+        "fail_assertion": 32,
+        "fail_attribute_error": 8,
+        "fail_import": 5,
+        "fail_key_error": 1,
+        "fail_module_not_found": 1,
+        "fail_runtime": 3,
+        "fail_type_error": 4,
+        "fail_value_error": 2,
+        "pass": 87
+      },
+      "current_outcomes": {
+        "candidate_error": 25,
+        "fail": 28,
+        "infrastructure_error": 7,
+        "pass": 83
+      },
+      "frozen_plan_digest": "eba7f569b30c83da1e78f89e3583c199c18c6dc7e707cce9cb976aeae86946f1",
+      "judgment_evidence_sha256": "10b0f89654c173f5702f650d4d4554848faa5d3150af450f14a508b28ff44a84",
+      "judgment_phase_counts": {
+        "candidate_error/candidate": 6,
+        "candidate_error/test": 19,
+        "fail/test": 28,
+        "infrastructure_error/test": 7,
+        "pass/test": 83
+      },
+      "source_attempts_sha256": "4fc01c8424f33f572106539ada5e2e9fff6843251127cc5d1d884e45e339bdbb",
+      "source_metadata_sha256": "bae50bc0a4d92fa23f46ddd3a06ecdbfe9b6c0e273358331e94a89fb4e1c2493",
+      "source_model": "gemini-3.6-flash",
+      "source_prompt_policy": "official_verbatim",
+      "source_provider": "google",
+      "source_run": "d0c71f39",
+      "source_status": "completed",
+      "transitions": {
+        "fail_assertion -> candidate_error": 4,
+        "fail_assertion -> fail": 28,
+        "fail_attribute_error -> candidate_error": 4,
+        "fail_attribute_error -> infrastructure_error": 4,
+        "fail_import -> candidate_error": 5,
+        "fail_key_error -> infrastructure_error": 1,
+        "fail_module_not_found -> candidate_error": 1,
+        "fail_runtime -> candidate_error": 1,
+        "fail_runtime -> infrastructure_error": 2,
+        "fail_type_error -> candidate_error": 4,
+        "fail_value_error -> candidate_error": 2,
+        "pass -> candidate_error": 4,
+        "pass -> pass": 83
+      },
+      "uncertain_verdicts": 7
+    },
+    "d5a1e4aa": {
+      "archive_outcomes": {
+        "fail_assertion": 25,
+        "fail_attribute_error": 12,
+        "fail_import": 75,
+        "fail_module_not_found": 3,
+        "fail_name_error": 2,
+        "fail_runtime": 4,
+        "fail_type_error": 2,
+        "fail_value_error": 1,
+        "pass": 19
+      },
+      "current_outcomes": {
+        "candidate_error": 99,
+        "fail": 25,
+        "pass": 19
+      },
+      "frozen_plan_digest": "eb8b124002690bc32f0ecd922d0c188953b5b35108d278f1360e9cc30f589ccd",
+      "judgment_evidence_sha256": "a466690c3f5b61743d148edfdcb5884aaeb77fb371e05214ee1acfb06c63dd1d",
+      "judgment_phase_counts": {
+        "candidate_error/candidate": 84,
+        "candidate_error/test": 15,
+        "fail/test": 25,
+        "pass/test": 19
+      },
+      "source_attempts_sha256": "3b61e7a17010f4ba5dc005e634dae490867abd38f0c163c2cd53378aad48ccfa",
+      "source_metadata_sha256": "173e9d654fdf7142bffaa2f5c7279561f86d33b4b2859e96d17b2717aa2dc064",
+      "source_model": "gpt-4o-mini-2024-07-18",
+      "source_prompt_policy": "environment_declared",
+      "source_provider": "openai",
+      "source_run": "d5a1e4aa",
+      "source_status": "completed",
+      "transitions": {
+        "fail_assertion -> fail": 25,
+        "fail_attribute_error -> candidate_error": 12,
+        "fail_import -> candidate_error": 75,
+        "fail_module_not_found -> candidate_error": 3,
+        "fail_name_error -> candidate_error": 2,
+        "fail_runtime -> candidate_error": 4,
+        "fail_type_error -> candidate_error": 2,
+        "fail_value_error -> candidate_error": 1,
+        "pass -> pass": 19
+      },
+      "uncertain_verdicts": 0
+    }
+  },
+  "schema": "graybench_september_v2_hard_independent_replay_v1",
+  "verification_candidate_executions": 0,
+  "verification_platform": "Windows",
+  "verified_saved_answer_slots": 429,
+  "changed_pass_diagnostics": {
+    "169b51cc": {
+      "binary_pass_changes": [
+        {
+          "archive_outcome": "no_function_found",
+          "archive_program_parseable": false,
+          "current_exception_type": null,
+          "current_judgment_phase": "test",
+          "current_outcome": "pass",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/0"
+        },
+        {
+          "archive_outcome": "no_function_found",
+          "archive_program_parseable": false,
+          "current_exception_type": null,
+          "current_judgment_phase": "test",
+          "current_outcome": "pass",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/4"
+        },
+        {
+          "archive_outcome": "no_function_found",
+          "archive_program_parseable": false,
+          "current_exception_type": null,
+          "current_judgment_phase": "test",
+          "current_outcome": "pass",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/50"
+        },
+        {
+          "archive_outcome": "fail_import",
+          "archive_program_parseable": true,
+          "current_exception_type": null,
+          "current_judgment_phase": "test",
+          "current_outcome": "pass",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/73"
+        },
+        {
+          "archive_outcome": "fail_index_error",
+          "archive_program_parseable": true,
+          "current_exception_type": null,
+          "current_judgment_phase": "test",
+          "current_outcome": "pass",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/95"
+        }
+      ],
+      "held_by_phase_and_type": [
+        {
+          "count": 3,
+          "exception_type": "AttributeError",
+          "phase": "test"
+        },
+        {
+          "count": 1,
+          "exception_type": "TypeError",
+          "phase": "test"
+        }
+      ]
+    },
+    "d0c71f39": {
+      "binary_pass_changes": [
+        {
+          "archive_outcome": "pass",
+          "archive_program_parseable": true,
+          "current_exception_type": "ValueError",
+          "current_judgment_phase": "test",
+          "current_outcome": "candidate_error",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/47"
+        },
+        {
+          "archive_outcome": "pass",
+          "archive_program_parseable": true,
+          "current_exception_type": "ValueError",
+          "current_judgment_phase": "test",
+          "current_outcome": "candidate_error",
+          "current_program_parseable": true,
+          "same_program_ast": false,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/53"
+        },
+        {
+          "archive_outcome": "pass",
+          "archive_program_parseable": true,
+          "current_exception_type": "ValueError",
+          "current_judgment_phase": "test",
+          "current_outcome": "candidate_error",
+          "current_program_parseable": true,
+          "same_program_ast": true,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/54"
+        },
+        {
+          "archive_outcome": "pass",
+          "archive_program_parseable": true,
+          "current_exception_type": "ValueError",
+          "current_judgment_phase": "test",
+          "current_outcome": "candidate_error",
+          "current_program_parseable": true,
+          "same_program_ast": true,
+          "same_program_bytes": false,
+          "task_id": "qiskitHumanEval/56"
+        }
+      ],
+      "held_by_phase_and_type": [
+        {
+          "count": 4,
+          "exception_type": "AttributeError",
+          "phase": "test"
+        },
+        {
+          "count": 1,
+          "exception_type": "KeyError",
+          "phase": "test"
+        },
+        {
+          "count": 2,
+          "exception_type": "QiskitError",
+          "phase": "test"
+        }
+      ]
+    },
+    "d5a1e4aa": {
+      "binary_pass_changes": [],
+      "held_by_phase_and_type": []
+    }
+  },
+  "namespace_comparison": {
+    "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "evidence_sha256": "b1a18679a90212422d12a63aa09db5b48e693ed2da3517a9eb98f9bf03c7f19d",
+    "independent_verification": {
+      "historical_v2": {
+        "evaluation_namespaces": "separate_candidate_and_test_globals",
+        "evaluator_source_matches_saved_archive": true,
+        "executed_tests": 0,
+        "legacy_image": "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd",
+        "model_requests": 0,
+        "original_evaluator_code_sha256": "f4c5019a253874d7b37a19c69bb1f8f6e2928eb2dc7add06e4a6b4557cef1a4e",
+        "verification_platform": "Windows"
+      },
+      "matched_exact_case_count": 32,
+      "old_program_and_current_extraction_tested": true
+    },
+    "native_replay_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+    "original_replay_plan_digest": "eba7f569b30c83da1e78f89e3583c199c18c6dc7e707cce9cb976aeae86946f1",
+    "pairs": {
+      "hard/qiskitHumanEval/47": {
+        "reference_after": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "20e629d23e5441d2617b07ead5edc9f39647676f811277f418b4064a37ffd2d9"
+        },
+        "reference_before": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "20e629d23e5441d2617b07ead5edc9f39647676f811277f418b4064a37ffd2d9"
+        },
+        "retained_extracted_program": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "31fff4c46bbbf16b732ca9cdd3f10cc1ed87939f2a45117fe457abf45aa4cd6b"
+        },
+        "retained_response": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "2917d1a901b1727f00625ca9bb95e1b1a89163fb0a9e0ce4ea3f553162df0a39"
+        }
+      },
+      "hard/qiskitHumanEval/53": {
+        "reference_after": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "2a0307eb6166bb6cbdcf0e2a2ef7ce4e6bc911320257803cb2b3f552cb854471"
+        },
+        "reference_before": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "2a0307eb6166bb6cbdcf0e2a2ef7ce4e6bc911320257803cb2b3f552cb854471"
+        },
+        "retained_extracted_program": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "70e7d49076bfc98bbf29e9becc78cac660153a0e640b283c8878c378f484339b"
+        },
+        "retained_response": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "1ffc8ab1a9a6b5ddbf069ef0fdb3f4d406bba48818388cc2a5b068a2e9b84924"
+        }
+      },
+      "hard/qiskitHumanEval/54": {
+        "reference_after": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "1cd19dd18efe32bad1bbda34326b434ed69bc1a93cd714ddac3dcc47433514c8"
+        },
+        "reference_before": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "1cd19dd18efe32bad1bbda34326b434ed69bc1a93cd714ddac3dcc47433514c8"
+        },
+        "retained_extracted_program": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "f9273b1094455f03fe989a7bf0df37d9f1284b9840992e581314973e9555b22d"
+        },
+        "retained_response": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "36927aff648889ec721ea4db600687eda12562dc2055889e91d88719af1e6eb0"
+        }
+      },
+      "hard/qiskitHumanEval/56": {
+        "reference_after": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "0a611ecec3606accec2e911209d939863df2c76e330524795b94e851caff5b00"
+        },
+        "reference_before": {
+          "shared_globals": "pass",
+          "separate_globals": "pass",
+          "payload_sha256": "0a611ecec3606accec2e911209d939863df2c76e330524795b94e851caff5b00"
+        },
+        "retained_extracted_program": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "b9e60c48ef34160e19a3e5e3b5e0e8901b944f7aac72ceb1947d708d24de65da"
+        },
+        "retained_response": {
+          "shared_globals": "candidate_error",
+          "separate_globals": "pass",
+          "payload_sha256": "808ac9bd768bf94c26f36d8b46b65f7d926edaaef1585fce34cc84e54a745b90"
+        }
+      }
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "sampled_tasks": [
+      "hard/qiskitHumanEval/47",
+      "hard/qiskitHumanEval/53",
+      "hard/qiskitHumanEval/54",
+      "hard/qiskitHumanEval/56"
+    ],
+    "schedule_sha256": "a00ec3b7403bfb7dc790a2750aa4213207bb9996afe9aaaab1a9142a0d7f2352",
+    "schema": "graybench_gemini_v2_same_process_namespace_diagnostic_v1",
+    "source_run": "d0c71f39",
+    "test_bytes_and_payload_unchanged": true,
+    "worker_sha256": {
+      "separate_globals": "b82a54b530d1755456a59965d8977176a0f186f5a40a087bd52406353ad3707e",
+      "shared_globals": "9f715c58752c9f8631a19a429b43ba344fa3e042d1a008240bfc86e371ac599e"
+    }
+  },
+  "sampler_bindings": [
+    {
+      "candidate_sample_calls": [
+        "Sampler"
+      ],
+      "candidate_sampler_bindings": {
+        "Sampler": "qiskit_aer.primitives.Sampler"
+      },
+      "checker_sampler_bindings": {
+        "Sampler": "qiskit_ibm_runtime.Sampler"
+      },
+      "entry_point": "random_coin_flip",
+      "task_id": "qiskitHumanEval/47",
+      "top_level_collisions": {
+        "Sampler": {
+          "candidate": "qiskit_aer.primitives.Sampler",
+          "checker": "qiskit_ibm_runtime.Sampler"
+        }
+      }
+    },
+    {
+      "candidate_sample_calls": [
+        "Sampler"
+      ],
+      "candidate_sampler_bindings": {
+        "Sampler": "qiskit_aer.primitives.Sampler"
+      },
+      "checker_sampler_bindings": {
+        "Sampler": "qiskit_ibm_runtime.Sampler"
+      },
+      "entry_point": "xor_gate",
+      "task_id": "qiskitHumanEval/53",
+      "top_level_collisions": {
+        "Sampler": {
+          "candidate": "qiskit_aer.primitives.Sampler",
+          "checker": "qiskit_ibm_runtime.Sampler"
+        }
+      }
+    },
+    {
+      "candidate_sample_calls": [
+        "Sampler"
+      ],
+      "candidate_sampler_bindings": {
+        "Sampler": "qiskit_aer.primitives.Sampler"
+      },
+      "checker_sampler_bindings": {
+        "Sampler": "qiskit_ibm_runtime.Sampler"
+      },
+      "entry_point": "and_gate",
+      "task_id": "qiskitHumanEval/54",
+      "top_level_collisions": {
+        "Sampler": {
+          "candidate": "qiskit_aer.primitives.Sampler",
+          "checker": "qiskit_ibm_runtime.Sampler"
+        }
+      }
+    },
+    {
+      "candidate_sample_calls": [
+        "Sampler"
+      ],
+      "candidate_sampler_bindings": {
+        "Sampler": "qiskit_aer.primitives.Sampler"
+      },
+      "checker_sampler_bindings": {
+        "Sampler": "qiskit_ibm_runtime.Sampler"
+      },
+      "entry_point": "not_gate",
+      "task_id": "qiskitHumanEval/56",
+      "top_level_collisions": {
+        "Sampler": {
+          "candidate": "qiskit_aer.primitives.Sampler",
+          "checker": "qiskit_ibm_runtime.Sampler"
+        }
+      }
+    }
+  ],
+  "runtime_availability_diagnostic": {
+    "evidence_sha256": "9830bd5d4efb0316b0215475336ace9cd825b65801cf261643e32c7f76a61f1f",
+    "extraction": "unique_entrypoint_fence_v4",
+    "identical_other_python_distribution_inventory_sha256": "1a6ff6367235df1491290b373077039174ab5e053f4c630ea8a2f5fcdf64ec9d",
+    "images": {
+      "current": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "ibm_runtime_removed_diagnostic": "sha256:b0b93c2919e09615e32cf09983e5042476147a4b759f8ab8325049a7721cf207"
+    },
+    "plan_sha256": "11ccb6c9ab697ad521d9ccbf33305abd4cbca81d3342225a214c99258f35a945",
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "removed_ibm_runtime_version": "0.45.0",
+    "schema": "graybench_september_gemini_sampler_availability_diagnostic_v1",
+    "source": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+    "source_run": "d0c71f39",
+    "case_outcomes": {
+      "current": {
+        "candidate_error": 8
+      },
+      "ibm_runtime_removed_diagnostic": {
+        "infrastructure_error": 8
+      }
+    }
+  },
+  "expanded_hard_comparison": {
+    "answers_planned": 429,
+    "cohorts": {
+      "169b51cc": {
+        "separate_globals_plan_digest": "bbbcf1b0ec8933fb855b4fde050dca0d1aa5ce3407c20c40b1f1808ca4a265d5",
+        "shared_globals_plan_digest": "111f4d6628ffb665955e9ec5982b4a40e9a8c913ad2e15d772c5e0b1fd079f0b"
+      },
+      "d0c71f39": {
+        "separate_globals_plan_digest": "bd3a657a0b14eef888df38e1644ca3271d6583b95c43207f88209c9e2327e6bf",
+        "shared_globals_plan_digest": "eba7f569b30c83da1e78f89e3583c199c18c6dc7e707cce9cb976aeae86946f1"
+      },
+      "d5a1e4aa": {
+        "separate_globals_plan_digest": "5f69de99276e1af44bbdd39c8ffe919b2a089a2be6579ead52b7e8d54a645ad1",
+        "shared_globals_plan_digest": "eb8b124002690bc32f0ecd922d0c188953b5b35108d278f1360e9cc30f589ccd"
+      }
+    },
+    "provider_requests": 0,
+    "publication_eligible": false,
+    "state": "byte_verified",
+    "reference_tasks": 143,
+    "program_sha256": "f2b083f8fcd200c4501a27a38e3c6984f034174596eded69db14d94eb811dfe7"
+  }
+}

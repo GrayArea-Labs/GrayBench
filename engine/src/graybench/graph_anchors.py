@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 
 from graybench.circuit_wire import WireError, WireLimitError, fields
+from graybench.graph_singleton import singleton_factories
 from graybench.graph_types import SCALAR_MISSING, codec_for, scalar_record
 from graybench.graph_wire import wire_bytes
 
@@ -23,17 +24,11 @@ class PublicAnchorRegistry:
     @classmethod
     def capture(cls, *, max_nodes=10000, max_bytes=1048576):
         """Call once before user code; recapture must never redefine session anchors."""
-        from qiskit.circuit.library import get_standard_gate_name_mapping
-
         if type(max_nodes) is not int or not 1 <= max_nodes <= 10000:
             raise WireError("Invalid public anchor node budget")
         if type(max_bytes) is not int or not 1 <= max_bytes <= 1048576:
             raise WireError("Invalid public anchor byte budget")
-        factories = {
-            name: value
-            for name, value in sorted(get_standard_gate_name_mapping().items())
-            if not value.mutable
-        }
+        factories = singleton_factories()
         singleton_names = {id(value): name for name, value in reversed(list(factories.items()))}
         identities, objects, records, pending = {}, {}, {}, deque()
         edges = 0

@@ -1,0 +1,35 @@
+{
+  "answers_per_checker": 199,
+  "archive_verification_platform": "Windows",
+  "assertion_failures": 15,
+  "candidate_error_phase_counts": {
+    "candidate": 1,
+    "test": 64
+  },
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "identical_verdicts": 199,
+  "label_agreement": {
+    "correct": 119,
+    "wrong": 80
+  },
+  "matched_normal_tasks": 10,
+  "missing_archived_slots": 1,
+  "outcomes_per_checker": {
+    "candidate_error": 65,
+    "fail": 15,
+    "pass": 119
+  },
+  "plan_digest": "4c167b80268a80295138e7b3b18c1b72462cd857020db88db06eee47938251ef",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "reference_controls_passed": 20,
+  "reference_receipt_sha256": "1295ca5b85faef49ddcfb68258e0a77c0183e5c917d72396dd744db3a449d9af",
+  "replay_event_sha256": "d5fd93dece5938d123adc2c1079db39066e1b0dcfdad9b28cc168a5d9ef6766f",
+  "replay_terminal_sha256": "c8840b053848cc64f0d91e11eba79850385489f1375786d9c2189bf1affeb6af",
+  "sandbox_platform": "Linux",
+  "schema": "graybench_qtestbench_paired_replay_verified_v1",
+  "source_revision": "7b7063fa509dae1108180b69d8c29fe9d000ec4f",
+  "static_audit_sha256": "4f136d88c8886e5196d35b88e3ffb735b6977dabbdbea5e59c9d5667ea13e487",
+  "verified_event_chain_sha256": "dc3d4991a4b80dc444d8e1cf11c59cf3a0c6991dd53fdff6ba8f6e39c70f30b7"
+}

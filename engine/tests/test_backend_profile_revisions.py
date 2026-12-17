@@ -19,7 +19,7 @@ RECIPES = {
     114: "qhe114-directed-coupling-map-graph-v1",
     115: "qhe115-target-placements-graph-v1",
     124: "qhe124-cairo-noise-channels-graph-v1",
-    131: "qhe131-fake-backend-info-graph-v1",
+    131: "qhe131-fake-backend-info-graph-v2",
     135: "qhe135-readout-probabilities-graph-v1",
 }
 ARGUMENTS = {

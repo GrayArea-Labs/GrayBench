@@ -1,0 +1,16 @@
+{
+  "candidate_reference_checks": 286,
+  "controls": {
+    "canonical_must_pass": 143,
+    "incorrect_must_be_rejected": 143
+  },
+  "date": "2026-12-08",
+  "full_cohort_sha256": "9deed5a54fe82386cad93067905a15beb86b1744d5081be479b59d0913d8d0a7",
+  "gate": "Complete independent verification of the six-task paired pilot",
+  "hosted_provider_requests": 0,
+  "plan_sha256": "56dafb72aaed7f9abe2614ef99aa2ebbff799232a3d081b749bc28b3027ccaae",
+  "publication_eligible": false,
+  "reference_program_sha256": "81e22a0a9330dd75e1721f1e5c6a0bd5e9b3f0fe22877c15f4550f5cd64cc169",
+  "schema": "graybench_adaptive_minds_full_hard_reference_registration_v1",
+  "state": "registered_waiting_for_verified_pilot"
+}

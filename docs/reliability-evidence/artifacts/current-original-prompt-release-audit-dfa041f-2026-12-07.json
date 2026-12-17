@@ -1,0 +1,71 @@
+{
+  "adapter_rendering": {
+    "anthropic-messages": {
+      "request_manifest_digest": "8b3dc479d267ffa900027d25eb157a5f3f4c17ab3285c96fcbac2b3177d50e1c",
+      "requests": 302
+    },
+    "gemini": {
+      "request_manifest_digest": "451b8d92e26798e31a6d4b22c183c0857ad1a903d8639b5a2e13ffd4b4d36095",
+      "requests": 302
+    },
+    "ollama": {
+      "request_manifest_digest": "0f44dbd0d24b614b9cc66bff5dd1c059118d7f975f8d03d8323fb5ec311156ee",
+      "requests": 302
+    },
+    "openai-chat": {
+      "request_manifest_digest": "ed3d8ea19e85d07555462b4cff1de4bfdeb84afd9a554d3a480584a01d520e4a",
+      "requests": 302
+    },
+    "openai-compatible-chat": {
+      "request_manifest_digest": "c5db1f22503a5e24d3a0a4905f7d1477fabb23f51cfa595bc5427e194e7fcaff",
+      "requests": 302
+    },
+    "openai-responses": {
+      "request_manifest_digest": "f169b7d6d4b3bd9ba2d5c7da7ae0067e2e198c6b9c9339b74fb9cd973f9b6b0d",
+      "requests": 302
+    }
+  },
+  "admission": {
+    "cards": 302,
+    "cards_with_protected_judge": 286,
+    "cards_with_public_contract": 286,
+    "cards_with_review": 0,
+    "cards_without_structural_blockers": 0,
+    "inventory_digest": "0a539cb855290f1617376d3b01369ee6b7ef0d3c586da3b5f86ac7145c3e14e9",
+    "inventory_matches_current_source": true,
+    "inventory_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+    "publication_eligible": false
+  },
+  "archive_sha256": "4a02255313f2dfa3bad4d5c83e6d7a9f49398ebaa8fd27ec181544567be66997",
+  "audit_script_sha256": "915707501cc9cbdf2b6fdd16f405107a8486407694d512a2a21c5e72e81c6253",
+  "engine_source_digest": "dfa041f136e6f841500fb2fdda841a1df03b46ff76d8d841d3a27a74845431b4",
+  "kind": "graybench_current_release_audit_v1",
+  "matched_audit_sha256": "c9f100415b50a42a502dcaa0b947d856f53965924dd8a46252bc7d6adcc45703",
+  "offline_tasks_per_suite": 143,
+  "protected_value_task_families": [
+    "qiskitHumanEval/116",
+    "qiskitHumanEval/136",
+    "qiskitHumanEval/137",
+    "qiskitHumanEval/138",
+    "qiskitHumanEval/139",
+    "qiskitHumanEval/140",
+    "qiskitHumanEval/142",
+    "qiskitHumanEval/143",
+    "qiskitHumanEval/144",
+    "qiskitHumanEval/2",
+    "qiskitHumanEval/20",
+    "qiskitHumanEval/62"
+  ],
+  "provider_requests": 0,
+  "reproduced_on": [
+    "Linux",
+    "Windows"
+  ],
+  "scope": "local pinned data and adapter preparation; no model or Docker call",
+  "suite_tasks": {
+    "hard": 151,
+    "normal": 151
+  },
+  "tested_checkout": "b9ade5e8f5371e7f74bc5c06c3f21b855e99b30b",
+  "verification_input_sha256": "0a539cb855290f1617376d3b01369ee6b7ef0d3c586da3b5f86ac7145c3e14e9"
+}

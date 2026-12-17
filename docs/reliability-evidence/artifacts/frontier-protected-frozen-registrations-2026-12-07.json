@@ -1,0 +1,143 @@
+{
+  "engine_source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+  "linux_registrations": {
+    "model_requests": 0,
+    "opening_controls": "pending",
+    "provider_jobs": 0,
+    "state": "verified_offline",
+    "suites": {
+      "hard": {
+        "max_items_per_batch": 48,
+        "max_response_bytes_per_batch": 33554432,
+        "models": {
+          "astra": {
+            "controls": 286,
+            "judge_digest": "f626896f11b9dbf034979c9071f04036bfdabde19457c9a3125e2421a1d74422",
+            "ledger_chain_head": "59fdc36a11f357cb1b114fa27723cb2e76c9b2872ab9cfa62094b90af2353470",
+            "model": "gpt-6.2-astra",
+            "roster_digest": "b22a721058d97bd427d05b9826c3d4e2f3b80e7ea872718db53a8fd76dccfe38",
+            "run_id": "cc0a49d83ff74555b5aea0abfa2195c3",
+            "setup_sha256": "6fd4b0987f14a52a1894adef763fc6ac816897e62a83d49b470fae55f5dd069c",
+            "task_conditions_digest": "bb8664ca48c78a0d4d5673ab26de36bd433524b9c622556a6501b4e9345e8ee2"
+          },
+          "carbon": {
+            "controls": 286,
+            "judge_digest": "f626896f11b9dbf034979c9071f04036bfdabde19457c9a3125e2421a1d74422",
+            "ledger_chain_head": "d4c4eff4338e73b8ba349b4ee8d3cd5eecca93f27e87ae73f9926dc5b17ca796",
+            "model": "gemini-4-carbon",
+            "roster_digest": "4988187125182e41fbc752021644ca1664b58643be568aff344beb8ed8459f75",
+            "run_id": "8784baccecd8443caf28b8720a7ae167",
+            "setup_sha256": "e28c65c687c964b55ff43d225850aa83f31b2f37ee49053fd8284676931357a5",
+            "task_conditions_digest": "bb8664ca48c78a0d4d5673ab26de36bd433524b9c622556a6501b4e9345e8ee2"
+          },
+          "fable": {
+            "controls": 286,
+            "judge_digest": "f626896f11b9dbf034979c9071f04036bfdabde19457c9a3125e2421a1d74422",
+            "ledger_chain_head": "885a429a347a22a0c9dfc7ded7d2635fb98d531970cb719f556ecbb0e291319a",
+            "model": "claude-fable-5-2",
+            "roster_digest": "5b2d4207b304e6fc5e59bd4da673393cdf59b9d95f84096f9b56a775be879a86",
+            "run_id": "b89d9bd0f1f74b4b9f64ff83dac638b7",
+            "setup_sha256": "74136bc8b7814f9d3a34db2ea1eac9bbde1e970f62ffddd187997c1af2655b0b",
+            "task_conditions_digest": "bb8664ca48c78a0d4d5673ab26de36bd433524b9c622556a6501b4e9345e8ee2"
+          }
+        },
+        "pair_plan_sha256": "ffe0c3554315ab9956fa862dc758d72a50db35852fb1529a3bf7dcc8915d813b",
+        "public_task_count": 143,
+        "public_task_digests_sha256": "ac6cf86006d26110aa2a9ba4d1a65580977d0c928ab235092f0b207c54a38f68"
+      },
+      "normal": {
+        "max_items_per_batch": 48,
+        "max_response_bytes_per_batch": 33554432,
+        "models": {
+          "astra": {
+            "controls": 286,
+            "judge_digest": "ebd8359742e52cc9faa95a07e83b730d4f89c307ecacf9afbc360590675331b9",
+            "ledger_chain_head": "f63fbed186c48a5cff880467133c727541bd54e604510f424be58a5004d50b55",
+            "model": "gpt-6.2-astra",
+            "roster_digest": "ed4fbe38f84a766289fb856691d84ae4825465310f43b5fc1871d4b4f3e2279e",
+            "run_id": "685a634fa0d64b44b7d77a67a823bbeb",
+            "setup_sha256": "81b87da9ff0cf85c4cb5aa94bed3c111d046d6753ef8ed2a1d945f9c0e3f15df",
+            "task_conditions_digest": "7ad64af47b7ca0f8abb8c3e5783e28cba272a757cc235f856a5db131312b09f6"
+          },
+          "carbon": {
+            "controls": 286,
+            "judge_digest": "ebd8359742e52cc9faa95a07e83b730d4f89c307ecacf9afbc360590675331b9",
+            "ledger_chain_head": "29e1d678293eb2600937b8725725c25bbf5c1c1a82dc150a24fd2356c1a9c1cf",
+            "model": "gemini-4-carbon",
+            "roster_digest": "8c261068ee86c5f291bfea3af8db4b97af91c9090aa7f67ef880a21055610028",
+            "run_id": "5b3d227461714bd4a7f2d9c6ec174564",
+            "setup_sha256": "f61ae5ede543313b66482f5404684098336ff21270f3d578d5de5cd4c2e043ad",
+            "task_conditions_digest": "7ad64af47b7ca0f8abb8c3e5783e28cba272a757cc235f856a5db131312b09f6"
+          },
+          "fable": {
+            "controls": 286,
+            "judge_digest": "ebd8359742e52cc9faa95a07e83b730d4f89c307ecacf9afbc360590675331b9",
+            "ledger_chain_head": "23b12ab1fb41e46dfb7ee0ed18f4b5123eef79ca5d16cfcd9d71617fceddee6a",
+            "model": "claude-fable-5-2",
+            "roster_digest": "83723d57e248e95fb8e2471cf0e59a4f675a6e4adfac67a3c76d016508d04cc4",
+            "run_id": "1b766f9ba03a4a8f8461817e973160c4",
+            "setup_sha256": "81dc657ebd296e80cf061a528ce03b4ff32ba81f1759ab7a4e133ccb920cf1b0",
+            "task_conditions_digest": "7ad64af47b7ca0f8abb8c3e5783e28cba272a757cc235f856a5db131312b09f6"
+          }
+        },
+        "pair_plan_sha256": "0420b01c889a9adde5c9b871ee31ff5fc877cde4f86cd83da49aeaad73f5633a",
+        "public_task_count": 143,
+        "public_task_digests_sha256": "44ccec28ce60328e58d6778abf475e3dcd987c2191e1e40cca963d9fdef70cb2"
+      }
+    }
+  },
+  "planned_answers": 858,
+  "schema": "graybench_frontier_protected_registration_v1",
+  "source_revision": "b2e0ce750f9be0a0817136008297b70dd883f580",
+  "windows_roster_and_pair_reproduction": {
+    "engine_source_digest": "e7fd76610a3f80b19e81421745e1ddeaca2cdbf0adc6c70d8334a53906cb38ff",
+    "new_provider_requests": 0,
+    "state": "verified",
+    "suites": {
+      "hard": {
+        "exact_pair_recomputed": true,
+        "models": {
+          "claude-fable-5-2": {
+            "judge_digest": "f626896f11b9dbf034979c9071f04036bfdabde19457c9a3125e2421a1d74422",
+            "public_requests": 143,
+            "roster_digest": "5b2d4207b304e6fc5e59bd4da673393cdf59b9d95f84096f9b56a775be879a86"
+          },
+          "gemini-4-carbon": {
+            "judge_digest": "f626896f11b9dbf034979c9071f04036bfdabde19457c9a3125e2421a1d74422",
+            "public_requests": 143,
+            "roster_digest": "4988187125182e41fbc752021644ca1664b58643be568aff344beb8ed8459f75"
+          },
+          "gpt-6.2-astra": {
+            "judge_digest": "f626896f11b9dbf034979c9071f04036bfdabde19457c9a3125e2421a1d74422",
+            "public_requests": 143,
+            "roster_digest": "b22a721058d97bd427d05b9826c3d4e2f3b80e7ea872718db53a8fd76dccfe38"
+          }
+        },
+        "pair_plan_sha256": "ffe0c3554315ab9956fa862dc758d72a50db35852fb1529a3bf7dcc8915d813b",
+        "public_task_digests_sha256": "ac6cf86006d26110aa2a9ba4d1a65580977d0c928ab235092f0b207c54a38f68"
+      },
+      "normal": {
+        "exact_pair_recomputed": true,
+        "models": {
+          "claude-fable-5-2": {
+            "judge_digest": "ebd8359742e52cc9faa95a07e83b730d4f89c307ecacf9afbc360590675331b9",
+            "public_requests": 143,
+            "roster_digest": "83723d57e248e95fb8e2471cf0e59a4f675a6e4adfac67a3c76d016508d04cc4"
+          },
+          "gemini-4-carbon": {
+            "judge_digest": "ebd8359742e52cc9faa95a07e83b730d4f89c307ecacf9afbc360590675331b9",
+            "public_requests": 143,
+            "roster_digest": "8c261068ee86c5f291bfea3af8db4b97af91c9090aa7f67ef880a21055610028"
+          },
+          "gpt-6.2-astra": {
+            "judge_digest": "ebd8359742e52cc9faa95a07e83b730d4f89c307ecacf9afbc360590675331b9",
+            "public_requests": 143,
+            "roster_digest": "ed4fbe38f84a766289fb856691d84ae4825465310f43b5fc1871d4b4f3e2279e"
+          }
+        },
+        "pair_plan_sha256": "0420b01c889a9adde5c9b871ee31ff5fc877cde4f86cd83da49aeaad73f5633a",
+        "public_task_digests_sha256": "44ccec28ce60328e58d6778abf475e3dcd987c2191e1e40cca963d9fdef70cb2"
+      }
+    }
+  }
+}

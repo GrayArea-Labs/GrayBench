@@ -1,0 +1,90 @@
+{
+  "engine_source_digest": "2da1f6872988daf2560815361d5455cbd2f1b8a9da22278c00724190d9f60210",
+  "engine_tree": "4070f67dfd7b540c64dddd40f1713ba61db2cb45",
+  "exception_policy": "test_exception_is_failure_v1",
+  "executed_on": "Linux",
+  "extraction": "unique_entrypoint_fence_v7",
+  "groups": {
+    "separate-hard": {
+      "before_sha256": "ca936bb7536328d923bc323101ecd1bbe78f63a127d86167f153862d9db81b2b",
+      "bundle_manifest_sha256": "aaa5e66e359c8e2eeb0fadfd72903c6ce22144f26ddb2a5ef8287149a5a44890",
+      "controls": 286,
+      "ledger_chain_head": "1d6c3be0c47ecca25390a20347d66b22beea0e16c255d44b1efd2aefce40efa3",
+      "outcomes": {
+        "fail": 143,
+        "pass": 143
+      },
+      "plan_digest": "03bbf775fd9123e79017901b1a2fdc59057c441b12941d48a945f28e0996c86a",
+      "provider_requests": 0,
+      "run_id": "652c8fe66b2d40e29b04994997e8586d",
+      "state": "passed",
+      "unexpected": {}
+    },
+    "separate-normal": {
+      "before_sha256": "39a721caa8e38be0e62955e3d9e2366099788ef919e78ee7534efadab6733669",
+      "bundle_manifest_sha256": "38eb6fdc254632a45b23f092b731f3d42516486f4c6e59da4dbf77080e087b15",
+      "controls": 286,
+      "ledger_chain_head": "756cd33e9d9dc8ad86053491d0fdf5cda7ab9f9f46b7897aa133530f0f3a7c19",
+      "outcomes": {
+        "fail": 143,
+        "pass": 143
+      },
+      "plan_digest": "e0d1dd0abc64c597b59433517ad71c78d889ef9c07a771d1bb7c79d72b85f27a",
+      "provider_requests": 0,
+      "run_id": "ef51a5f1d33141feb8eb12abe7074d78",
+      "state": "passed",
+      "unexpected": {}
+    },
+    "shared-hard": {
+      "before_sha256": "510a2be85f055d54213736c69e8520c12307836e74da74cef8974882e71429e6",
+      "bundle_manifest_sha256": "11e5f435ffdac7364c66f6181aa85b811d1bb2c979c4baf9990cf08344c3aff5",
+      "controls": 286,
+      "ledger_chain_head": "e1e199fc62ba1aff4f001b9d1bf791bef7356e5ba3536c8a63a4216c7867b96c",
+      "outcomes": {
+        "fail": 143,
+        "pass": 143
+      },
+      "plan_digest": "84b6a58850b15a1400e17c9eddf03ad9195323884e1f7a0142db76298bf729e4",
+      "provider_requests": 0,
+      "run_id": "09f23b2f421b4233af65ed3f4494922b",
+      "state": "passed",
+      "unexpected": {}
+    },
+    "shared-normal": {
+      "before_sha256": "8bb3392c0b518b5af927f08250ea9d6c4c1d11ff0632c13a11631adfe0c68f98",
+      "bundle_manifest_sha256": "6f51b9d0251eb0420e645db53f4c248987d6bc0730c7c9cefc345afbc57862b5",
+      "controls": 286,
+      "ledger_chain_head": "c0658aceeb43f3987d7d916b4ae0f7455b2e432a7820093a5db2362b035f91b2",
+      "outcomes": {
+        "fail": 143,
+        "pass": 143
+      },
+      "plan_digest": "f5c67c7e6e0771f561c4771f7e101416202d4caaefe938e3827336e25483465a",
+      "provider_requests": 0,
+      "run_id": "a22edcc4283f41abaa134eb17d1605f3",
+      "state": "passed",
+      "unexpected": {}
+    }
+  },
+  "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "linux_terminal_sha256": "430b3a35859ccc491bad2a0ebc9bd1259459aa8c7953fed6bcb7c6beab523ebc",
+  "namespace_outcome_changes": {
+    "hard": {},
+    "normal": {}
+  },
+  "private_archive": {
+    "bytes": 1872408,
+    "file": "GrayBench-private-Native-standard-1144-controls.zip",
+    "manifest_sha256": "dba43244a6971e2ac0ffb3e2cb4c72249eae98ae51a9dabbd6532516cbc478d4",
+    "sha256": "7e65a4ef8bdcf359b49fc7c721cfeed391061edad51be723a2d0e373502fc3ac"
+  },
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "registration_sha256": "c498a33c675b172741575a2bd62917dfdc4dcaf70a7cf3b8709f193a715259da",
+  "schema": "graybench_current_native_standard_controls_v1",
+  "state": "passed",
+  "verified_controls": 1144,
+  "verified_on": "Windows",
+  "windows_candidate_executions": 0,
+  "windows_terminal_sha256": "a1dc62d57fc9fe44824409d02ad0760aca3b6901e6dc39dfb147cf92aa6ca4db"
+}

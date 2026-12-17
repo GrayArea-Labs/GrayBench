@@ -1,0 +1,531 @@
+{
+  "candidate_judgments": 46,
+  "checker_preamble_restored_passes": [
+    "normal/qiskitHumanEval/10",
+    "normal/qiskitHumanEval/110",
+    "normal/qiskitHumanEval/112",
+    "normal/qiskitHumanEval/116",
+    "normal/qiskitHumanEval/119",
+    "normal/qiskitHumanEval/141",
+    "normal/qiskitHumanEval/142",
+    "normal/qiskitHumanEval/143",
+    "normal/qiskitHumanEval/144",
+    "normal/qiskitHumanEval/148",
+    "normal/qiskitHumanEval/17",
+    "normal/qiskitHumanEval/27",
+    "normal/qiskitHumanEval/89"
+  ],
+  "date": "2026-12-08",
+  "evidence_sha256": "fa347bbd98e4b6b7a8f4824c73b1bc9b8cd2a372f44ea13de5b80e885abf39ff",
+  "execution": "Linux",
+  "pairs": [
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "8714c4baa718d3339d869773c21f02a990116dddc1ed7f7f5303789c9071e499",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "91c472e3ba06d5abd97beecd7ea508660a19aa209eb04788cc82d8a6113b18db",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "e5926b2096234c9d38464d5c3d9826a8cbaa11e3de82dc873fccb1e70850a7cb",
+        "generation_digest": "a26783105432d8313e3593670bd33d6821388d2335c75bd3978cbc62dba3f786",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/10"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "4c77f4e7d45f185f2b50d23916515f1583cf6d43307b5d07d9202c0d326825f5",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "f7b3b849fcb18cdaed39729ed76a53d8af033222f94238fa02571805289a42ba",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "5f7a33f1e5698f17151f43dabeb537ae7f7fafcf11388f8d7b4dcc3790d1a2d0",
+        "generation_digest": "06e2710aa0be6c2249e2fa1d1aa84a4966208637fd28f84ea3cba14dcd680919",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/100"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "f500eaa950694d8aab8e50f989c9e83aa5f53d078b26fcdf5b287f21a69e1f3a",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "8f383d02aa38f99fc3b71d367dd1c8b67e48dcf8a444498d07451b5443671a75",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "83f495134be02be7a2f395e001c5ee89bc899b275fd8f501f14aff8463f04e18",
+        "generation_digest": "8fa8cbf06295cd1611a09b7796d6737c2714ef4e2ff0501484595e6a27d90fd1",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/101"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "1dc59805c9780670f8e4ab724ee854bff4b7d58671ecbe1f868f764197fcdeff",
+        "outcome": "candidate_error",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "7c66735a3063f6f2b61a25a5ecfd9a33b6decae7ced71d97f57d1e989f9635b2",
+        "outcome": "candidate_error",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "1b3fa865d26b7ba34aeb411213c1d407088fb05fc450b0a47dce679569630600",
+        "generation_digest": "2deab02cd5a240b9f5e52317b436fa3ee82a6c2f4df2278991c86fe7ff33da6f",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/102"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "a62e64ce55eefa738319eddeefd4d566cb51a585e956b54eb617a8fd4401557b",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "5dfa2bed36b603716f89e8c151f6cba713a9d61a63e6f521513c94a4e8561e39",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "3c65ef7b56a12f3273e7202c0a39a6a6f5e28e4cdcc91873e9f834b4dce8155d",
+        "generation_digest": "fe0d97723554d464fa5566c7e177b11d84f4cdddb3b323a4fc4fc3c46497e701",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/110"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "db1bbd5e49a9e92c412d52393495aa52336985fd9a57f10c9474093068873f7c",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "b31884a44e5f97566cf0d68324f490cbaa18d7af727d94f6bb0452af574f6f13",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "da57ad316e34a05385843b32b64fd403c0c9df0c22f3d8ef97d8c33992f41f06",
+        "generation_digest": "c127bb12b3d05fa3dbfe33f0ea7f789659f982a1e285256d3304d2c59603633e",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/112"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "05d6f0a8fc2a838db6f810d814cf02eb14d2500a6ba8a33223e728a7aef59b28",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "363c99ae89db28dd406639f8264a7c4fc21566e7e8f5f4351e6559181e28c36e",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "d8b21ed71a50cd9fa5af4eda19506a799378a11b4db5fb848c90b040d0f24ffb",
+        "generation_digest": "fee0341b6bfb8937e3730689f0c9b0c4515a257330a3d6bb60db6691cd47e829",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/116"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "431ba0daa5ddbeaa161f777ab73e8bb45133608e1d8e4400525bf64fec270290",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "b451a48f5e987a1ccafb0a01e38c80f15898b953edc12662f35b387c2bf25e27",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "e1efefcf39b6735ad566b2f00b3aaf9ff1e9fca581b5a3335fb5e89a8196abb6",
+        "generation_digest": "7599713a33c715d7567770399204b50f0a549940d796c125497b6bd9eb8e44d6",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/117"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "77c31c05752be5a0a6415716cb317eb1fcf46fda83542811432f5392bd47c0b1",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "9a58cffbdf973a7030cfabf7fab3e6a0ad8478c4874e57aae268020c70bc62c3",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "9ab953bdf48a988ea729b5af7b82633ed0702b0867dd7c4f3d50fcc5e6157d01",
+        "generation_digest": "b87b7047d023f0f8707c7497dfc2101b322b4e3ba3c5067e090bab733970056e",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/119"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "fb82bffa4d4a847633fd904a12e16f3493eff96b31e1625d817d936e22306ac1",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "99c183e8de24b11991015064d1a58bbae30326cbd94c1cec187308db0ef0eefb",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "3eb2a7850e0d2f653a67c908ba2aa3eddcf64e2404b3cb300e302a39cc27be19",
+        "generation_digest": "03f67aaa79cda5d80603e8b60f27cd5b1cfa7f13bfb51a64b17b03590712b703",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/120"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "721774772e73b133dab7d272d61014eb84daf69562fadae3674ed4c6e8e7300f",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "a2300077ce87b5ffd5b0ad5619466de3f8504ddc1c819427d3889b4e1073a910",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "d2e63a9002aa7fd87c765499328971a394eccd11bd96bf9cc0f4b621e033e9dc",
+        "generation_digest": "17f7acb646f08bab84d0eb46356118e1c4311ecb198f5f42acb3fabfe3558b9f",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/141"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "8250626e0b495e10e5eb62c81b6a41b3c3b579b7cff854739b7ac7b7848f7c10",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "b2333762adc9cee755a9b4a51691e89b8cd73015bbe343e6e4279c2126f6e712",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "4b108daa574ff037a36bd25f2bf0ef755f6e3e55e849e25763f442b18e42ce48",
+        "generation_digest": "ac70e9559d91306d63a3d74fd9c218d298cb3aaf9c1e9827f3e8d7739bfe03db",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/142"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "9e3a144cdde9a58943827966fd3e6636b51252988e218982dde3ba95b03a1fc3",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "5d86e7a13e3a34e2d7e155b901999d40bbe443836b046f2291fb440ea36d998c",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "cf19f7ff7fbf41383861de55fd2493c89fd23c471ba2415c250d7fe442b1d3c3",
+        "generation_digest": "c0ea6d6e5ab03408dda35075a6b653640a42dc5cf81c04838e08220fe054c0e5",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/143"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "ff6fa5c3633e917e5454a5c17c6797021a5245c7af60ee1c72c532d280e7aae1",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "8e4a8e1cdbe2a2504f5123e6d734ad42803a355373e4515609cf7d4b46b263a4",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "b8b614ddd924bbe73b1904ffb17d61558b03b148144ca02f1fe369ba4b28ea30",
+        "generation_digest": "5ec50ab733c9601d8bb266b0c05e02c009320d088576f1cec5e8b2218d25dab7",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/144"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "8243d8784231c93099b364c31d486aaa0ecc55714e578a3e2b6075fa6352b72e",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "4e540347330d6c3e7019123d654df89312983cb61913c17b43096b6840a12075",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "5aec5674624c9e349e79bee04f8ff840d45890f46941af100c8cf8d59b80c601",
+        "generation_digest": "ec18a6e5a02c02438a08e8cd9c69a78cc0956caee1753491fc12397f9546d258",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/145"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "477c77afd17bab919614488215d88dab4fcf1c4308ed61096121e35d0fe500fc",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "2675727628712ffdda68d6475abf659c25854c5e8d3ccf10abe7c4f9a734b07d",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "ac8a520c8640130c2d7a61055bc46e024a023b92cd31278b290be179cd4705fa",
+        "generation_digest": "367eb47fb34916100e5fed80567ed9ff94682e726d629987bcb175ae01c99c25",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/148"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "55abe1302225bc69946874cb3cf442619ec092b440cc35f592aefa1307f00b99",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "31e002972dd2f73b11449f2a968ca15637e116b35c5504b361c715473f7bcb0a",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "3c9f734224effbcd69f7e33f406ec1294c8dc966cd42a7020e5324feb888dfa0",
+        "generation_digest": "c77b00eb6522f7b80e98eb7db57fde4d4d3cfb187d14d62ec741967bf5410080",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/17"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "881ee8648ee9008c9231b57ffd02b6cff9d0dc07992b966ddda2da1136d7beea",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "1792e9e92104dcaaa0cb2bf9d24688980335d5218f326b6d4ae9a6a6a5a3d09f",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "6f5bd981e924a4db950638a3eb7b4e6bfbfc35144297a04bf99007947ae15897",
+        "generation_digest": "da6aa5cc5d4d3b32dacab6080cf5c3097393c3089e50751e1e53ef0c37e8be2a",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/20"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "4bacd54b4b8d6dfb5ef46b06a6744e6843d1d69540924ac2922a512b2489e6bf",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "2357d6916fcc4b6f152b3337cedc14d0b3423e4a450daacf1a55d750bd623550",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "e0a931a99b52cda9a6adad1c8b338092e98b1ef8ad9f0740ce15aea0b68fadbb",
+        "generation_digest": "1900bb199828535082e7ac726cfec2097d424bf53ed203c85c8c067bde4d4b0f",
+        "old_frozen": "fail",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/26"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "ebfa19269dffe546021ba9a3f41f387879a9007b887f4bd6ac9a7c012eea0941",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "14bc4f4e5957a524bf3ab17d97c634711bb6dcf970a7408313c9e65e15edd6c9",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "349a24ac8090cc45f393e7bf0790a7d7402a6e4ccae4774b930eacadfb554bf9",
+        "generation_digest": "1d7ab75907e9e42c9b5f1d6257d45459784dfca1b0e8db6c8c53fb707b4241aa",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/27"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "3f04c55bdc4d4b5a1a0a99464f7ec5ee78c146bd6deda12f7b0805de60fbac78",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "506dbe8b1291967e8147bedcb1ce6c38437f28a312036b9318e899e50c7aec5c",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "2b657d704b7a6ab566e87a8f89a66106ece6a6cdac75f982138c49dd03cebf75",
+        "generation_digest": "bbe606604b7cc20194653c850ff2e7907e8c31f5de43ba7c21e4b0708ea4aeb9",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/29"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "13cb42467245536f5831c53072d87f0d67b7e69f4225ed59eea209a8223a4eb3",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "0897c9152af76877a2456af6aae58d555272eaa14c395ff3d189dab46047ad8c",
+        "outcome": "candidate_error",
+        "phase": "candidate"
+      },
+      "old": {
+        "code_sha256": "7761f6d1449bbdf68d911c33c4c553b51b6e6219a1db165075ce33252e5bfbcb",
+        "generation_digest": "8ad07d0ea26fdda77011050d5555159410e2a0d5595142f7ba9f9f614185013e",
+        "old_frozen": "pass",
+        "old_omission": "candidate_error"
+      },
+      "task_key": "normal/qiskitHumanEval/76"
+    },
+    {
+      "checker_with_preamble": {
+        "exception_type": null,
+        "judge_digest": "26d246d14f784d96fb8c28f6930138f8a40107949bab72eb94ec08fd21667f19",
+        "outcome": "pass",
+        "phase": "test"
+      },
+      "checker_without_preamble": {
+        "exception_type": "NameError",
+        "judge_digest": "8000c26094f7a3b5b9a2abe4e8e3d82246bf10ae8e714fb9c192a9bb1512f58e",
+        "outcome": "fail",
+        "phase": "test"
+      },
+      "old": {
+        "code_sha256": "6f55b6504bfb4b8254b7615194002f2cc01818656b9e6b7c0e3780ed8bc06776",
+        "generation_digest": "0b5d2010aff275b298eaeaf8f15f0601020946a80a61bf341a20ce48f8a7d2ee",
+        "old_frozen": "pass",
+        "old_omission": "fail"
+      },
+      "task_key": "normal/qiskitHumanEval/89"
+    }
+  ],
+  "plan_sha256": "ba2b8229a571e236af1e225cb50d4336dd02db6d9e49a24b4cc795f0584343db",
+  "previously_passing_answers_still_rejected_after_checker_restore": [
+    "normal/qiskitHumanEval/100",
+    "normal/qiskitHumanEval/101",
+    "normal/qiskitHumanEval/102",
+    "normal/qiskitHumanEval/117",
+    "normal/qiskitHumanEval/120",
+    "normal/qiskitHumanEval/145",
+    "normal/qiskitHumanEval/20",
+    "normal/qiskitHumanEval/29",
+    "normal/qiskitHumanEval/76"
+  ],
+  "prior_verifier_sha256": "81970fd0e30c6e679a88b7ce205572c70c8e5f7805498b75f18a53517fcdc607",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "same_candidate_code_and_no_candidate_preamble_in_both_arms": true,
+  "schema": "graybench_native_normal_checker_only_preamble_verification_v1",
+  "scope": "23 Astra replies with changed verdicts in the initial shared-preamble ablation",
+  "stage_state": "finished",
+  "verification": "Windows",
+  "verified_controls": 2,
+  "verified_transitions": {
+    "candidate_error -> candidate_error": 10,
+    "fail -> pass": 13
+  }
+}

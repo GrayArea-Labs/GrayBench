@@ -1,11 +1,13 @@
 import json
 import sys
+from sqlite3 import connect
 
 import pytest
 from test_native_cohort import cache as _native_cache
 
 from graybench.cli import main
 from graybench.datasets import JudgeTask
+from graybench.identity import canonical, identity
 from graybench.judge import Judgment
 from graybench.native_judge import NativeJudge
 from graybench.reference_scan import (
@@ -148,6 +150,128 @@ def test_native_reference_scan_cli_requires_explicit_answer_format(
         main()
     assert exc.value.code == 2
     assert not output.exists()
+
+
+@pytest.fixture
+def interrupted_native_scan(native_cache, tmp_path, monkeypatch):
+    original = tmp_path / "interrupted.jsonl"
+    attempts = []
+    settings = {
+        "suite": "normal",
+        "image": "sha256:" + "a" * 64,
+        "extraction": "exact_prompt_suffix_v1",
+        "task_keys": ("normal/qiskitHumanEval/4", "normal/qiskitHumanEval/5"),
+    }
+
+    def execute(self, wire, digest, evidence):
+        key = evidence["manifest"]["task_key"]
+        attempts.append(key)
+        if len(attempts) == 2:
+            raise KeyboardInterrupt
+        observation = {"completed": True, "status": "pass", "phase": "check"}
+        return Judgment(
+            "pass",
+            digest,
+            {
+                **evidence,
+                "native_container": "graybench-native-" + "a" * 32,
+                "native_payload_sha256": identity(json.loads(wire)),
+                "native_worker_ready": True,
+                "native_payload_released": True,
+                "native_execution_started": True,
+                "native_cleanup_verified": True,
+                "worker_result": observation,
+                "result_artifact": {
+                    "name": "result.json",
+                    "size": len(canonical(observation)),
+                    "sha256": identity(observation),
+                    "capture": "isolated-ephemeral-host-bind-v1",
+                },
+            },
+        )
+
+    monkeypatch.setattr(NativeJudge, "_execute", execute)
+    with pytest.raises(KeyboardInterrupt):
+        run_native_reference_scan(native_cache, original, **settings)
+    return original, settings, attempts
+
+
+def test_native_reference_scan_resumes_only_unfinished_case(
+    native_cache, interrupted_native_scan, tmp_path, monkeypatch, capsys
+):
+    original, settings, attempts = interrupted_native_scan
+    before = original.read_bytes()
+    output = tmp_path / "continued.jsonl"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "graybench",
+            "native-reference-scan",
+            str(native_cache),
+            str(output),
+            "--suite",
+            settings["suite"],
+            "--image",
+            settings["image"],
+            "--extraction",
+            settings["extraction"],
+            "--task",
+            settings["task_keys"][0],
+            "--task",
+            settings["task_keys"][1],
+            "--resume-from",
+            str(original),
+        ],
+    )
+    main()
+    report = json.loads(capsys.readouterr().out)
+    assert report["complete"] and report["results"] == dict.fromkeys(settings["task_keys"], "pass")
+    assert attempts == [*settings["task_keys"], settings["task_keys"][1]]
+    assert original.read_bytes() == before
+    assert output.read_bytes().startswith(before)
+    monkeypatch.setattr(sys, "argv", ["graybench", "reference-inspect", str(output)])
+    main()
+    assert json.loads(capsys.readouterr().out)["complete"]
+    extra_output = tmp_path / "completed-continuation.jsonl"
+    with pytest.raises(ValueError, match="already complete"):
+        run_native_reference_scan(native_cache, extra_output, **settings, resume_from=output)
+    assert not extra_output.exists()
+    assert len(attempts) == 3
+
+
+def test_native_reference_scan_rejects_another_configuration_before_resuming(
+    native_cache, interrupted_native_scan, tmp_path
+):
+    original, settings, attempts = interrupted_native_scan
+    output = tmp_path / "other-condition.jsonl"
+    with pytest.raises(ValueError, match="frozen Native reference scan"):
+        run_native_reference_scan(
+            native_cache,
+            output,
+            **{**settings, "namespace_policy": "separate_globals_v1"},
+            resume_from=original,
+        )
+    assert attempts == list(settings["task_keys"])
+    assert not output.exists()
+
+
+def test_native_reference_scan_refuses_live_source_and_same_output(
+    native_cache, interrupted_native_scan, tmp_path
+):
+    original, settings, attempts = interrupted_native_scan
+    lock = connect(original.with_name(original.name + ".replay-lock"), isolation_level=None)
+    try:
+        lock.execute("BEGIN IMMEDIATE")
+        with pytest.raises(ValueError, match="new evidence path"):
+            run_native_reference_scan(native_cache, original, **settings, resume_from=original)
+        output = tmp_path / "live-continuation.jsonl"
+        with pytest.raises(ValueError, match="Native reference evidence is already in use"):
+            run_native_reference_scan(native_cache, output, **settings, resume_from=original)
+        assert not output.exists()
+    finally:
+        lock.close()
+    assert attempts == list(settings["task_keys"])
 
 
 def private(task):

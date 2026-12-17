@@ -1,9 +1,13 @@
 import hashlib
 import os
+import subprocess
+import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
+from graybench import native_judge
 from graybench.contracts import PublicTask
 from graybench.datasets import PINS, JudgeTask, load_suite
 from graybench.native_assembly import native_payload
@@ -151,6 +155,143 @@ def test_native_result_rejects_symlink_and_oversized_file(tmp_path):
         linked.unlink()
     linked.write_bytes(b"x" * (16 * 1024 + 1))
     assert judge._result(linked, "a" * 64, {}).outcome == "infrastructure_error"
+
+
+@pytest.mark.parametrize(
+    ("script", "startup_timeout", "outcome", "reason", "started"),
+    [
+        ("time.sleep(60)", 0.35, "infrastructure_error", "native_startup_timeout", False),
+        (
+            "sys.stdout.buffer.write(b'graybench-native-worker-ready-v1\\n');"
+            "sys.stdout.flush();sys.stdin.buffer.read();"
+            "sys.stdout.buffer.write(b'graybench-native-execution-start-v1\\n');"
+            "sys.stdout.flush();time.sleep(60)",
+            3,
+            "timeout",
+            "native_timeout",
+            True,
+        ),
+        (
+            "sys.stdout.buffer.write(b'pre-worker output' * 2048);sys.stdout.flush()",
+            3,
+            "infrastructure_error",
+            "native_startup_output_limit",
+            False,
+        ),
+        (
+            "time.sleep(0.35);sys.stdout.buffer.write(b'graybench-native-worker-ready-v1\\n');"
+            "sys.stdout.flush();sys.stdin.buffer.read();"
+            "sys.stdout.buffer.write(b'graybench-native-execution-start-v1\\n');"
+            "sys.stdout.flush()",
+            3,
+            "candidate_error",
+            "missing_native_completion",
+            True,
+        ),
+    ],
+)
+def test_native_deadline_and_output_require_worker_execution_start(
+    tmp_path, monkeypatch, script, startup_timeout, outcome, reason, started
+):
+    task = synthetic_task()
+    runtime = SimpleNamespace(executable="fixture-docker", environment=lambda: os.environ.copy())
+    monkeypatch.setattr(native_judge, "bind_local_docker", lambda *_: runtime)
+
+    def spawn(_command, **kwargs):
+        return subprocess.Popen([sys.executable, "-c", "import sys, time;" + script], **kwargs)
+
+    monkeypatch.setattr(
+        native_judge,
+        "subprocess",
+        SimpleNamespace(
+            Popen=spawn,
+            PIPE=subprocess.PIPE,
+            DEVNULL=subprocess.DEVNULL,
+            TimeoutExpired=subprocess.TimeoutExpired,
+            run=lambda *_args, **_kwargs: SimpleNamespace(returncode=0),
+        ),
+    )
+    judge = NativeJudge(
+        synthetic_cohort(task),
+        (task,),
+        cache=tmp_path,
+        timeout=0.2,
+        startup_timeout=startup_timeout,
+        output_limit=1024,
+    )
+    result = judge._execute(b"synthetic payload", "a" * 64, {})
+    assert result.outcome == outcome, result.evidence
+    assert result.evidence["reason"] == reason
+    assert result.evidence["native_execution_started"] is started
+    if outcome == "timeout":
+        assert result.evidence["output_bytes"] == 0
+
+
+@pytest.mark.parametrize(
+    ("first", "removed", "recover", "released", "second_stalls"),
+    [
+        ("time.sleep(60)", True, True, False, False),
+        ("time.sleep(60)", True, True, False, True),
+        ("time.sleep(60)", False, False, False, False),
+        (
+            "sys.stdout.buffer.write(b'graybench-native-worker-ready-v1\\n');"
+            "sys.stdout.flush();sys.stdin.buffer.read();time.sleep(60)",
+            True,
+            False,
+            True,
+            False,
+        ),
+    ],
+)
+def test_native_rechecks_only_an_unreleased_and_removed_startup(
+    tmp_path, monkeypatch, first, removed, recover, released, second_stalls
+):
+    task = synthetic_task()
+    names = []
+    runtime = SimpleNamespace(executable="fixture-docker", environment=lambda: os.environ.copy())
+    monkeypatch.setattr(native_judge, "bind_local_docker", lambda *_: runtime)
+    monkeypatch.setattr(native_judge, "validate_native_cohort", lambda *_args, **_kwargs: None)
+
+    def spawn(command, **kwargs):
+        names.append(command[command.index("--name") + 1])
+        if len(names) == 1 or second_stalls:
+            program = [sys.executable, "-c", "import sys, time;" + first]
+        else:
+            result_mount = next(arg for arg in command if arg.endswith(",target=/result"))
+            result_dir = Path(
+                result_mount.removeprefix("type=bind,source=").removesuffix(",target=/result")
+            )
+            program = [sys.executable, str(WORKER), str(result_dir / "result.json"), command[-1]]
+        return subprocess.Popen(program, **kwargs)
+
+    monkeypatch.setattr(
+        native_judge,
+        "subprocess",
+        SimpleNamespace(
+            Popen=spawn,
+            PIPE=subprocess.PIPE,
+            DEVNULL=subprocess.DEVNULL,
+            TimeoutExpired=subprocess.TimeoutExpired,
+            run=lambda *_args, **_kwargs: SimpleNamespace(returncode=0 if removed else 1),
+        ),
+    )
+    judge = NativeJudge(synthetic_cohort(task), (task,), cache=tmp_path, startup_timeout=0.75)
+    result = judge.evaluate(task, task.canonical_solution)
+    if recover:
+        assert result.outcome == ("infrastructure_error" if second_stalls else "pass"), (
+            result.evidence
+        )
+        assert len(set(names)) == len(names) == 2
+        prior = result.evidence["native_startup_recheck"]
+        assert prior["native_container"] == names[0]
+        assert prior["native_payload_sha256"] == result.evidence["native_payload_sha256"]
+        assert prior["native_payload_released"] is False
+        assert prior["native_cleanup_verified"] is True
+    else:
+        assert result.outcome == "infrastructure_error", result.evidence
+        assert len(names) == 1
+        assert result.evidence["native_payload_released"] is released
+        assert "native_startup_recheck" not in result.evidence
 
 
 @pytest.mark.skipif(not IMAGE or not CACHE, reason="Pinned native Docker image/cache not supplied")

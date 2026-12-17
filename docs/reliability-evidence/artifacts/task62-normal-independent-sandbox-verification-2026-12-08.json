@@ -1,0 +1,32 @@
+{
+  "calibration_plan_sha256": "7a242de7332e039feaec9cc34e0e25a50c67a33970967566c9e54baf3fb91658",
+  "completion_sha256": "58bf0bc2235ca370eb74e2d693272ffb7fa4e9b1634f2bc13e5aae259b0d1669",
+  "engine_source_digest": "64a5b107be3370e4418dcc47e5cb55312eceee9f2a9ebc3c8f320ca407d1bae7",
+  "expanded": {
+    "budget_bytes": 3145728,
+    "captured_bytes": 2088842,
+    "full_judgment_sha256": "7a4e842374b7af937b5c3bb599ef57edd4fdd37d6c8755a9bd3ae193f80788e0",
+    "judge_sha256": "62540d997bee14d157ea9385729b6450518b0b2524ccc3efb1faed789683c210",
+    "outcome": "pass",
+    "passing_cases_verified": 1364,
+    "processed_cases": 1364,
+    "resource_receipt_sha256": "8c16a5ca18d7312b945638b00ada8c318c211152038745e248270e274d282be1",
+    "stdout_json_bytes": 1866510
+  },
+  "legacy": {
+    "captured_bytes": 1048576,
+    "full_judgment_sha256": "9f9f8581afcfc10ea2d0831f3803443a960f72467f35ec354ef87676708d56c7",
+    "judge_sha256": "a97b9542d66eccdb91314123828f47de7f081aba08faca7a53c7922bcb9c2e8a",
+    "outcome": "candidate_error",
+    "processed_cases": 770,
+    "recorded_case_verdicts": 0
+  },
+  "max_absolute_phase_aligned_error": 1.9960665288350186e-16,
+  "max_norm_error": 2.220446049250313e-16,
+  "numeric_verification_platform": "Windows",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "sandbox_platform": "Linux",
+  "schema": "graybench_task62_normal_sandbox_independent_value_verification_v1",
+  "suite": "normal"
+}
