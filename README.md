@@ -57,20 +57,21 @@ the [evaluator and parser recipe](engine/runtime/README.md).
 Planning freezes those identities. Dispatch checks that the selected images are available.
 
 ```sh
-uv run --locked --extra dataset --extra qiskit python -m graybench.cli native-plan examples/ollama-qwen3-8b.json ../data/datasets native-normal.json --name native-normal --label "Pinned normal offline" --suite normal --image IMAGE_ID --extraction exact_prompt_suffix_v1 --exception-policy test_exception_is_failure_v1
+uv run --locked --extra dataset --extra qiskit python -m graybench.cli native-plan examples/ollama-qwen3-8b.json ../data/datasets native-normal.json --name native-normal --label "Pinned normal offline" --suite normal --image IMAGE_ID --extraction unique_entrypoint_fence_v7 --exception-policy test_exception_is_failure_v1
 uv run --locked --extra dataset --extra qiskit python -m graybench.cli native-plan examples/ollama-qwen3-8b.json ../data/datasets native-hard.json --name native-hard --label "Pinned hard offline" --suite hard --image IMAGE_ID --extraction unique_entrypoint_fence_v7 --exception-policy test_exception_is_failure_v1
 ```
 
-Normal appends the reply verbatim to the pinned function stub. Hard
-accepts standalone Python or a fenced answer with an unambiguous
-definition of the requested function. Both use the original task text.
-The plans freeze extraction and count pinned-test exceptions as failures.
+Both chat plans send the original task text. The v7 extractor accepts
+standalone Python or a fenced answer with an unambiguous definition of the
+requested function. For Normal, it also accepts an indented body after
+the pinned function stub. The plans freeze extraction and count pinned-test
+exceptions as failures. Report the extraction rule with the score.
 [Native answer formats](docs/reliability-evidence/native-answer-format-conditions.md) ·
-[Current Native preflight](docs/reliability-evidence/artifacts/native-current-preflight-1328ce-2026-12-02.json)
+[Saved-answer replay and local Qwen comparison](docs/reliability-evidence/native-normal-replay-and-qwen-baseline-2026-12-03.md) ·
+[Native chat v7 preflight](docs/reliability-evidence/ollama-generation-conformance-2026-09-27.md#offline-roster-reference-check)
 
-For a chat-oriented Normal comparison that accepts complete functions,
-select `unique_entrypoint_fence_v7` for every model in that comparison.
-Report the extraction rule with the score.
+Use `exact_prompt_suffix_v1` to reproduce a literal continuation
+protocol, where the reply is appended verbatim to the pinned stub.
 
 ```sh
 uv run --locked --extra dataset --extra qiskit python -m graybench.cli campaign-plan examples/ollama-qwen3-8b.json ../data/datasets protected-normal.json --name protected-normal --image IMAGE_ID --parser-image PARSER_IMAGE_ID --task-conditions examples/qhe-protected-development-conditions.json --offline-suite normal --protocol-version 3.3 --extraction unique_entrypoint_fence_v6

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "id": "ibm-qwen-qiskit-q4-k-m-normal",
+  "source_url": "https://huggingface.co/Qiskit/Qwen2.5-Coder-14B-Qiskit-GGUF/blob/6448d4fec9561f0fd45d90677eaba3633befb05b/README.md",
+  "source_location": "Benchmark Results (Base vs GGUF), QiskitHumanEval row, GGUF column",
+  "source_accessed": "2026-12-03",
+  "model_label": "Qwen2.5-Coder-14B-Qiskit-GGUF Q4_K_M",
+  "score_percent": 35.1,
+  "metric_label": "QiskitHumanEval percentage",
+  "conditions": {
+    "suite": "normal",
+    "model_checkpoint": "Qiskit/Qwen2.5-Coder-14B-Qiskit-GGUF@6448d4fec9561f0fd45d90677eaba3633befb05b, Q4_K_M, SHA-256 c301051c97092b4fcfa957fa0a93805f25f36577b9cf22f003c6b3fd400e1b86"
+  },
+  "source_notes": [
+    {
+      "url": "https://huggingface.co/Qiskit/Qwen2.5-Coder-14B-Qiskit-GGUF/blob/6448d4fec9561f0fd45d90677eaba3633befb05b/Qwen2.5-Coder-14B-Qiskit.Q4_K_M.gguf",
+      "observation": "The release identifies one Q4_K_M GGUF and publishes its SHA-256."
+    },
+    {
+      "url": "https://huggingface.co/Qiskit/Qwen2.5-Coder-14B-Qiskit-GGUF/tree/6448d4fec9561f0fd45d90677eaba3633befb05b",
+      "observation": "The release includes template, system, and params files. The scored run's effective settings and software are undisclosed."
+    },
+    {
+      "url": "https://huggingface.co/Qiskit/Qwen2.5-Coder-14B-Qiskit-GGUF/discussions/3",
+      "observation": "The metrics change publishes aggregate scores. The scored task IDs and per-task verdicts are undisclosed."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "changed_engine_sources": [
+    "datasets.py",
+    "evaluation_campaign.py",
+    "native_campaign.py",
+    "protected_campaign.py",
+    "providers.py"
+  ],
+  "current_coverage_sha256": "5b76e5140792e0b76fc6bf23a741c7035cabecfcc5dedd71f67e6148ecb12975",
+  "current_finding_links": 10,
+  "current_packet_manifest_sha256": "c39497673b39d4a264b647c165e04db1679b898c8e1ba46a9e16f8e9b95030dc",
+  "current_public_clause_links": 30,
+  "engine_source_digest": "903e729fa045f52750b8d35acc2346e53c08b3f97df93bef827f04876bfd37dc",
+  "fresh_controls_for_changed_findings": 42,
+  "frozen_review_targets": {
+    "all-recipe": {
+      "cards": 262,
+      "digest": "16fbae19ded5fe7df1a7538bcf08cfd8b419b8a2bcdae9a575d3f8729bf3230b"
+    },
+    "all-value": {
+      "cards": 24,
+      "digest": "c2e3f62e560bc4703a65a4341a41293329b122437d12119ec7fabc3723b40d87"
+    },
+    "new-finding-recipes": {
+      "cards": 6,
+      "digest": "9522f00fe03c7250575f2a8be4451f9145abd766a77f19215bd5175499b67b05"
+    }
+  },
+  "independent_reviews": 0,
+  "negative_check_rejected_missing_finding": true,
+  "new_finding_card_counts": {
+    "hard/qiskitHumanEval/28": 2,
+    "hard/qiskitHumanEval/51": 2,
+    "hard/qiskitHumanEval/96": 1,
+    "normal/qiskitHumanEval/28": 2,
+    "normal/qiskitHumanEval/51": 2,
+    "normal/qiskitHumanEval/96": 1
+  },
+  "new_finding_requirements_sha256": "87209438d0286ffc6d0eac1132b4b927b13ba38eee01c6a7cc9b7ef6d24f76a0",
+  "offline_cards_with_retained_evidence": 286,
+  "packet_files_reproduced": 14,
+  "portable_private_handoff_sha256": "ce932224f2c4a1619d384f1308b8c8b483dbf98478d8d86c10702bd94745a94e",
+  "predecessor_source_digest": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+  "prior_full_archive_sha256": "c6532d94cc65ebaf78db60233b8bc1cd37b57b61df0e3e0f72d824feb3981b23",
+  "prior_recipe_execution_projection_digest": "2cca928ac138d6fc287cea46ee4b0ea1e6136e8a9a304f9098c5a85693bdda7e",
+  "prior_recipe_execution_projections_matching": 262,
+  "prior_value_cases_matching": 24,
+  "prior_worklist_sha256": "f3971daaeeb4d2eba39d7b78f0f5ed0a05672f99dc1aefad627b8d86beb22089",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "schema": "graybench_integrated_protected_review_handoff_v1",
+  "unsigned_notes_sha256": "5524d72e4b28376fa90d7780e1ec7e792377e0ba3414d92de29cf437ecb54566",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "worklist_sha256": "1165a9d40db4eca86f00b4621d0ba17fd8d4e44213880afd84f8ed74f5c20d7f"
+}

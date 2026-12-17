@@ -1,0 +1,56 @@
+{
+  "bundle_chain_head": "8a6ef3da4042a1ffcef6ce14fbea40ea317f735af86cb5829cb5d671e8273aed",
+  "bundle_manifest_sha256": "01b65cdac6e73b6f03cc40f6d19d743df5bc86d69662887b7b80a3611860764d",
+  "control_count": 286,
+  "control_outcomes": {
+    "fail/fail": 143,
+    "pass/pass": 143
+  },
+  "control_payload_comparison": {
+    "same_bytes": 286
+  },
+  "control_sha256": "3d5fd83bc443c39691a3f72964f7a0adaafd28406a7ed068a354d5274d6b012e",
+  "cross_platform_receipt_replay": true,
+  "dataset_digest": "6826d56512c5577d45c8968e253a05b93c24df498ea665c5f64d54c06b924e74",
+  "design_sha256": "b97b8eb945b89eb8b355f7c731be06e8e878422a28857a892a88655359377b38",
+  "extraction": "unique_entrypoint_fence_v7",
+  "finished_at": "2026-12-03T20:26:12.227913+00:00",
+  "frozen_at": "2026-12-03T20:19:08.448777+00:00",
+  "hard_quickstart_continuity": {
+    "control_outcomes": {
+      "fail": 143,
+      "pass": 143
+    },
+    "current_task_count": 143,
+    "original_bundle_chain_head": "bc29b991689818beea61c3b249bfaf06f4fe816b509460a78aa54c043df90070",
+    "original_bundle_manifest_sha256": "5fe368a569e86c4b1ad66a92c609d31d340d8f5f0ec162454f1492a506bd8852",
+    "original_cohort_label": "Native current hard preflight",
+    "provider_requests": 0,
+    "quickstart_cohort_label": "Pinned hard offline",
+    "same_execution_manifest_ignoring_cohort_name": true,
+    "same_frozen_http_requests": true
+  },
+  "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "judge_digest": "ad5b2cf8fa79f1d58446140a4257a78d09028fa4326f2bedc7019f17f7396d16",
+  "ledger_chain_before_execution": "6a1619936f7075e98383df5d3a936a19deb26846d83317f647fc5629bb61a1ab",
+  "mismatch_diagnostics": {},
+  "prior_extraction": "exact_prompt_suffix_v1",
+  "prior_setup_sha256": "0392056de0e79106bc65efc3f7277119e695ea0ba38134c6a9d3885fbe7624ae",
+  "provider_requests": 0,
+  "publication_eligible": false,
+  "run_id": "5a9e05bfb25c4ba2852a6250940034eb",
+  "runtime_execution_platform": "Linux",
+  "same_prepared_requests": true,
+  "schema": "graybench_native_normal_chat_v7_preflight_v1",
+  "sentinel_plan_digest": "4ab9e02dae4d090c7669494645b2b4b6f68ad833ba623b5449a62b0cb0e10d3c",
+  "setup_sha256": "be40ea1943dce507ad51fddb71f6285ad271aebec26e1634c4634184d7f98c42",
+  "source_digest": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+  "state": "passed",
+  "task_count": 143,
+  "unexpected": {},
+  "verification_script_sha256": "20139515ffea8cb1b9fe56329332f6291326234c6012512727e015d04fafe242",
+  "verified_on": [
+    "Linux",
+    "Windows"
+  ]
+}

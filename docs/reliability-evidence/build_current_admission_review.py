@@ -142,7 +142,7 @@ def build(
 ):
     if recipe_schema_version not in ("1", *BOUND_RECIPE_SCHEMA_VERSIONS):
         raise ValueError("Unsupported recipe oracle packet version")
-    archive = Path(archive)
+    archive = readable_path(Path(archive))
     output = readable_path(output)
     if output.exists():
         raise FileExistsError(output)

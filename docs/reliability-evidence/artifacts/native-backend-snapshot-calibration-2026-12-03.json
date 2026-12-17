@@ -1,0 +1,30 @@
+{
+  "cases": 64,
+  "controls_sha256": "39d933e13cec5f82af0c2db965679ddbc6eae532f25232121fd6b0d5a3c52809",
+  "driver_sha256": "a648be35588ec0ad84e532ad3d4736bb1137e9060709b9f0d9bac91313d109d0",
+  "engine_source_digest": "264798c22b4ff423eb063b0549247b5455c1e43add9fd167b1b06d637bd179de",
+  "expected_matches": 64,
+  "fixture_assets": {
+    "FakeKyoto": {
+      "configuration_sha256": "548333db6f1d9040c18c79eb68229bafa202c656d26281c5fb2e0cf21058de2b",
+      "properties_sha256": "95f71c6656f9fffb436b9ab68461d475d5cff9dbabcb30f23c04a5a69cfc32c7",
+      "qubits": 127
+    },
+    "FakeManilaV2": {
+      "configuration_sha256": "f73e604ae003fb189cfdb35f7bafa818707cb8b80ff590fb07aa0ae032b636d9",
+      "properties_sha256": "5c1e0fe721a8e2fc00584007740db1b3d14cdf0c03cd033369187d4d4e2b1c24",
+      "qubits": 5
+    }
+  },
+  "hardware_jobs": 0,
+  "hosted_requests": 0,
+  "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "network": "none",
+  "observed_counts": {
+    "accepted": 32,
+    "rejected": 32
+  },
+  "plan_sha256": "c6c0699eb90a5023e24a0234c1e23f21435920f32834486f156b66708d2fd8e2",
+  "publication_eligible": false,
+  "worker_sha256": "c062e796665b6ba6767344e17b8607d39a7c17eb60dd4839d7cefcfef1136659"
+}

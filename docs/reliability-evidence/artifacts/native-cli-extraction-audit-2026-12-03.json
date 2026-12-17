@@ -1,0 +1,75 @@
+{
+  "assembly_audit_sha256": "10828b25be39c3834367d6f45bdb79e864f867dd65343f1d43aabcb59a28bcd0",
+  "candidate_executions": 0,
+  "cohorts": {
+    "gemini": {
+      "chat_v7_compilable": 133,
+      "legacy_compilable": 122,
+      "recorded_v7_outcomes_for_newly_compilable": {
+        "correctness": 2,
+        "pass": 9
+      },
+      "saved_answers": 135,
+      "transitions": {
+        "extraction_rejection -> compilable": 11,
+        "extraction_rejection -> extraction_rejection": 2,
+        "identical_compilable": 122
+      }
+    },
+    "openai": {
+      "chat_v7_compilable": 426,
+      "legacy_compilable": 367,
+      "recorded_v7_outcomes_for_newly_compilable": {
+        "correctness": 11,
+        "execution": 24,
+        "imports": 13,
+        "pass": 11
+      },
+      "saved_answers": 429,
+      "transitions": {
+        "compilation_SyntaxError -> compilation_SyntaxError": 3,
+        "extraction_rejection -> compilable": 59,
+        "identical_compilable": 367
+      }
+    },
+    "qwen-hard": {
+      "chat_v7_compilable": 132,
+      "legacy_compilable": 131,
+      "recorded_v7_outcomes_for_newly_compilable": {
+        "imports": 1
+      },
+      "saved_answers": 143,
+      "transitions": {
+        "compilation_SyntaxError -> compilation_SyntaxError": 11,
+        "extraction_rejection -> compilable": 1,
+        "identical_compilable": 131
+      }
+    },
+    "qwen-normal": {
+      "chat_v7_compilable": 140,
+      "legacy_compilable": 134,
+      "recorded_v7_outcomes_for_newly_compilable": {
+        "correctness": 1,
+        "execution": 4,
+        "imports": 1
+      },
+      "saved_answers": 143,
+      "transitions": {
+        "extraction_rejection -> compilable": 6,
+        "extraction_rejection -> extraction_rejection": 3,
+        "identical_compilable": 134
+      }
+    }
+  },
+  "engine_source_digest": "903e729fa045f52750b8d35acc2346e53c08b3f97df93bef827f04876bfd37dc",
+  "exact_policies": [
+    "raw_or_single_python_fence_v1",
+    "unique_entrypoint_fence_v7"
+  ],
+  "provider_requests": 0,
+  "scope": "Static assembly and compilation comparison with archived v7 outcomes",
+  "source_evidence_sha256": {
+    "native-normal-diagnostic.json": "fc5cec4689c0f67ffe616e3d76f9bc0c21ee637fe5223073471f4f212e7eeb2a",
+    "qwen-baseline-results.json": "1794950ac23f3a3f7e82cd43a4f34e8b2a9d2774cb4363e47e79a5fe72f87f24"
+  }
+}

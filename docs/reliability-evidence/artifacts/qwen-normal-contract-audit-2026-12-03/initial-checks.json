@@ -1,0 +1,77 @@
+{
+  "0": {
+    "claim": "Returned circuit has the requested qubit count.",
+    "check": "from qiskit import QuantumCircuit\nfor n in (1, 4, 7):\n    got = candidate(n)\n    must(isinstance(got, QuantumCircuit) and got.num_qubits == n, 'requested circuit width')",
+    "wrong": "def create_quantum_circuit(n_qubits):\n    from qiskit import QuantumCircuit\n    return QuantumCircuit(3)"
+  },
+  "2": {
+    "claim": "The statevector represents phi-plus.",
+    "check": "from qiskit.quantum_info import Statevector\nfrom math import sqrt\ngot = candidate()\nwant = Statevector([1/sqrt(2), 0, 0, 1/sqrt(2)])\nmust(type(got) is Statevector and want.equiv(got), 'phi-plus statevector')",
+    "wrong": "def create_bell_statevector():\n    from qiskit.quantum_info import Statevector\n    return Statevector.from_label('00')"
+  },
+  "11": {
+    "claim": "The output statevector reflects the supplied circuit.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Statevector\nfor wire in (0, 1):\n    circuit = QuantumCircuit(2)\n    circuit.x(wire)\n    want = Statevector.from_instruction(circuit)\n    got = candidate(circuit)\n    must(isinstance(got, Statevector) and want.equiv(got), 'statevector of the supplied circuit')",
+    "wrong": "def get_statevector(circuit):\n    from qiskit.quantum_info import Statevector\n    return Statevector.from_label('00')"
+  },
+  "46": {
+    "claim": "The generated linear function uses the requested width.",
+    "check": "from qiskit.circuit.library import LinearFunction\nfor n, seed in ((2, 3), (4, 5), (5, 7)):\n    got = candidate(n, seed)\n    must(isinstance(got, LinearFunction) and got.num_qubits == n, 'linear function width')",
+    "wrong": "def get_random_linear_function(n_qubits, seed):\n    from qiskit.circuit.library import LinearFunction\n    return LinearFunction([[1, 0, 0], [0, 1, 0], [0, 0, 1]])"
+  },
+  "86": {
+    "claim": "Both circuits retain the nontrivial action of one CX chain.",
+    "check": "import numpy as np\nfrom qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Operator\npair = candidate()\nmust(isinstance(pair, (list, tuple)) and len(pair) == 2, 'two circuits')\na, b = pair\nmust(all(isinstance(c, QuantumCircuit) and c.num_qubits == 5 for c in pair), 'five-qubit circuits')\nleft, right = Operator(a), Operator(b)\nmust(not left.equiv(Operator(np.eye(32))) and left.equiv(right), 'nonidentity action preserved across block widths')",
+    "wrong": "def collect_linear_blocks_with_and_without_limit():\n    from qiskit import QuantumCircuit\n    return QuantumCircuit(5), QuantumCircuit(5)"
+  },
+  "113": {
+    "claim": "Barrier removal computes input-dependent depths and returns a PropertySet.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.transpiler import PropertySet\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.barrier()\nqc.h(1)\ngot = candidate(qc)\nmust(isinstance(got, PropertySet), 'PropertySet return type')\nmust(tuple(got[k] for k in ('depth_before','depth_after','width')) == (2, 1, 2), 'depth after barrier removal for the supplied circuit')",
+    "wrong": "def calculate_depth_after_barrier_removal(qc):\n    from qiskit.transpiler import PropertySet\n    return PropertySet({'depth_before':4,'depth_after':4,'width':6})"
+  },
+  "114": {
+    "claim": "The coupling map includes the specified physical qubit and edges.",
+    "check": "from qiskit.transpiler import CouplingMap\ngot = candidate()\nwant = {(0,1),(1,2),(2,3),(3,4),(4,5),(5,6)}\nmust(isinstance(got, CouplingMap) and set(got.physical_qubits) == set(range(8)) and set(got.get_edges()) == want, 'specified directed graph and physical qubit 7')",
+    "wrong": "def create_and_modify_coupling_map():\n    from qiskit.transpiler import CouplingMap\n    m = CouplingMap([[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]])\n    m.add_physical_qubit(8)\n    return m"
+  },
+  "116": {
+    "claim": "The circuit has the evolution action for the supplied Pauli and time.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.circuit.library import PauliEvolutionGate\nfrom qiskit.quantum_info import Operator, Pauli\nfor word,t in (('Y', 0.31), ('ZX', -0.43)):\n    got = candidate(word, t)\n    want = Operator(PauliEvolutionGate(Pauli(word), time=t))\n    must(isinstance(got, QuantumCircuit) and want.equiv(Operator(got)), 'requested Pauli evolution action')",
+    "wrong": "def synthesize_evolution_gate(pauli_string, time):\n    from qiskit import QuantumCircuit\n    return QuantumCircuit(len(pauli_string))"
+  },
+  "119": {
+    "claim": "The resulting circuit implements the CDKM adder for the supplied width and kind.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.circuit.library import CDKMRippleCarryAdder\nfrom qiskit.quantum_info import Operator\nfor kind in ('half','full','fixed'):\n    got = candidate(2, kind)\n    want = Operator(CDKMRippleCarryAdder(2, kind=kind))\n    must(isinstance(got, QuantumCircuit) and want.equiv(Operator(got)), 'CDKM adder for requested kind at width 2')",
+    "wrong": "def create_ripple_carry_adder_circuit(num_state_qubits, kind):\n    from qiskit.circuit.library import CDKMRippleCarryAdder\n    return CDKMRippleCarryAdder(3, kind='full')"
+  },
+  "125": {
+    "claim": "Returned gates preserve the action of varied input circuits.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.circuit import Gate\nfrom qiskit.quantum_info import Operator\nfor wire in (0, 1):\n    circuit = QuantumCircuit(3)\n    circuit.x(wire)\n    circuit.cx(wire, 2)\n    want = Operator(circuit)\n    got = candidate(circuit)\n    must(isinstance(got, Gate) and want.equiv(Operator(got)), 'equivalence to the supplied three-qubit circuit')",
+    "wrong": "def circ_to_gate(circ):\n    from qiskit import QuantumCircuit\n    return QuantumCircuit(circ.num_qubits).to_gate()"
+  },
+  "130": {
+    "claim": "The specified inverse circuit has the requested number of qubits.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Operator\nfor n in (5, 7):\n    source = QuantumCircuit(n)\n    source.h(1); source.h(2); source.cx(1,3); source.cx(2,4)\n    got = candidate(n)\n    must(isinstance(got, QuantumCircuit) and got.num_qubits == n, 'requested inverse circuit width')\n    must(Operator(source.inverse()).equiv(Operator(got)), 'requested inverse circuit action')",
+    "wrong": "def inv_circuit(n):\n    from qiskit import QuantumCircuit\n    q = QuantumCircuit(5)\n    q.h(1); q.h(2); q.cx(1,3); q.cx(2,4)\n    return q.inverse()"
+  },
+  "140": {
+    "claim": "The returned vectors are normalized probability distributions with entropy above the requested threshold.",
+    "check": "import numpy as np\nfrom qiskit.quantum_info import shannon_entropy\nfor threshold in (2.0, 3.0):\n    got = candidate(threshold)\n    must(isinstance(got, list) and len(got) == 10, 'ten probability vectors')\n    for value in got:\n        p = np.asarray(value)\n        must(p.shape == (16,) and np.all(np.isfinite(p)) and np.all(p >= 0) and np.isclose(p.sum(), 1, atol=1e-9, rtol=1e-9), 'normalized length-16 probability vector')\n        must(shannon_entropy(p) > threshold, 'strictly above the requested entropy threshold')",
+    "wrong": "def shannon_entropy_data(ε):\n    return [[1/8] * 16 for _ in range(10)]"
+  },
+  "142": {
+    "claim": "All ten density matrices are one-qubit with purity strictly above 0.5.",
+    "check": "from qiskit.quantum_info import DensityMatrix, purity\ngot = candidate()\nmust(isinstance(got, list) and len(got) == 10, 'ten density matrices')\nfor value in got:\n    must(isinstance(value, DensityMatrix) and value.dims() == (2,) and value.is_valid(), 'valid single-qubit density matrix')\n    must(purity(value) > 0.5, 'purity strictly above 0.5')",
+    "wrong": "def purity_dataset():\n    from qiskit.quantum_info import DensityMatrix\n    return [DensityMatrix.from_label('00') for _ in range(10)]"
+  },
+  "143": {
+    "claim": "All ten pairs are one-qubit statevectors with fidelity strictly above 0.9.",
+    "check": "from qiskit.quantum_info import Statevector, state_fidelity\ngot = candidate()\nmust(isinstance(got, list) and len(got) == 10, 'ten statevector pairs')\nfor a,b in got:\n    must(all(isinstance(v, Statevector) and v.dims() == (2,) and v.is_valid() for v in (a,b)), 'valid one-qubit statevectors')\n    must(state_fidelity(a,b) > 0.9, 'fidelity strictly above 0.9')",
+    "wrong": "def fidelity_dataset():\n    from qiskit.quantum_info import Statevector\n    state = Statevector.from_label('00')\n    return [(state, state) for _ in range(10)]"
+  },
+  "145": {
+    "claim": "At positive widths the returned circuit has inverse QFT action.",
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.circuit.library import QFTGate\nfrom qiskit.quantum_info import Operator\nfor n in (1,2,3):\n    got = candidate(n)\n    must(isinstance(got, QuantumCircuit) and got.num_qubits == n and Operator(QFTGate(n).inverse()).equiv(Operator(got)), 'positive-width inverse QFT')",
+    "wrong": "def qft_inverse(n):\n    from qiskit import QuantumCircuit\n    return QuantumCircuit(n)"
+  }
+}

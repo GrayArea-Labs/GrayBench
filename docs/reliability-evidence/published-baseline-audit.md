@@ -23,6 +23,23 @@ The per-study records keep unknown model revisions, generation settings and
 evaluator identities explicit. The local offline cohort has 143 tasks per suite.
 Exact matched comparisons require per-task outcomes for the 143 shared IDs.
 
+The IBM Q4_K_M records pin the revision that added the published GGUF
+scores and the checkpoint SHA-256. The task roster, evaluation runtime,
+and effective decoding remain unknown. The Ollama alias from the local
+plan is a separate label for the verified weights.
+[Normal record](baselines/ibm-qwen-qiskit-q4-k-m-normal.json) ·
+[Hard record](baselines/ibm-qwen-qiskit-q4-k-m-hard.json) ·
+[Local run evidence](native-normal-replay-and-qwen-baseline-2026-12-03.md)
+
+Linux and Windows produced identical audit reports from the actual full
+Qwen campaign setups. The suite labels match. The published task count,
+runtime, decoding and extraction are unknown in both reports.
+
+| Q4_K_M plan | Baseline audit SHA-256 |
+| --- | --- |
+| Normal | `513670c89fe0702bbea462480a4e6269c88ea99e70dda6cc4b98ed573e76c237` |
+| Hard | `d516800c55bc214530372c80ebb46a1765c75125e6f2232db0811f7c0cf0b502` |
+
 The [December 1 replication audit](published-qhe-replication-2026-12-01.md)
 traces the published-to-local score gaps using the same candidate answers,
 task IDs and recorded judgment conditions where available.

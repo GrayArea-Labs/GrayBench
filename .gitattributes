@@ -1,5 +1,9 @@
 engine/** text eol=lf
 docs/reliability-evidence/rejudge_v2_pilot.py text eol=lf
+docs/reliability-evidence/audit-backend-snapshots.py text eol=lf
+docs/reliability-evidence/artifacts/native-backend-snapshot-calibration-2026-12-03.json text eol=lf
+docs/reliability-evidence/audit_qwen_normal_contracts.py text eol=lf
+docs/reliability-evidence/artifacts/qwen-normal-contract-audit-2026-12-03/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/artifacts/admission-2026-09-28/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/artifacts/admission-2026-09-28/*.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/artifacts/admission-bindings-2026-09-28/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

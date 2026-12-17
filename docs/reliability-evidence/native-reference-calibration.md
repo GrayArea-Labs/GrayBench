@@ -1,5 +1,9 @@
 # Native reference calibration, 2026-09-27
 
+The [December 2026 external-service audit](native-external-service-diagnostic-2026-12-03.md)
+replayed the eight excluded task IDs in both suites and recorded their account
+and dependency blockers, including the retired backend named by Task 122.
+
 The later [2026-10-05 current-source calibration](artifacts/native-reference-current-2026-10-05/README.md)
 reran all 286 offline canonical answers under the current engine and pinned
 image. Both suites passed 143/143, with a verifier that binds every result to

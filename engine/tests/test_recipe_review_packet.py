@@ -3,13 +3,13 @@
 import importlib.util
 import json
 import os
+import shutil
 import stat
 import sys
 from hashlib import sha256
 from pathlib import Path
 
 import pytest
-
 from graybench.campaign_setup import build_setup
 from graybench.datasets import load_suite
 from graybench.fs_paths import readable_path
@@ -72,10 +72,19 @@ def test_recipe_packet_binds_the_frozen_private_input(
         paths.append(path)
 
     destination = tmp_path / "review"
+    archive_options = {}
+    if os.name == "nt" and not use_frozen_map:
+        archive = tmp_path / ("historical-" + "a" * 90)
+        shutil.copytree(readable_path(module.ARCHIVE), readable_path(archive))
+        manifest = json.loads((readable_path(archive) / "manifest.json").read_bytes())
+        assert all(len(str(archive / review["file"])) > 260 for review in manifest["reviews"])
+        archive_options = {"archive": archive}
     if use_frozen_map:
         with pytest.raises(ValueError, match="current full Protected offline plan"):
             module.build(cache, *paths, destination, include_recipe_oracles=True)
-    report = module.build(cache, *paths, destination, include_recipe_oracles=True, **map_options)
+    report = module.build(
+        cache, *paths, destination, include_recipe_oracles=True, **archive_options, **map_options
+    )
     if os.name == "posix":
         assert stat.S_IMODE(destination.stat().st_mode) == 0o700
     recipe_path = destination / "private-recipe-oracles.json"

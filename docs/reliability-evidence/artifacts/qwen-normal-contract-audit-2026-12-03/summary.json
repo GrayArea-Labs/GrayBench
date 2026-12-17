@@ -1,0 +1,89 @@
+{
+  "archived_engine_wheel_sha256": "65c8e0cfcb6c78fe65a3c56426eca46235e53c6bd8112d8f5db6fb512071c952",
+  "archived_passes": 59,
+  "archived_tasks": 143,
+  "checks_executed_on": "Linux",
+  "diagnostic_only": true,
+  "driver_sha256": "7308c4fb7fb070a4ed255441e1775fde64c7cc529f1976a5eb6349752b2d0d4b",
+  "evidence_verified_on": "Windows",
+  "hosted_model_requests": 0,
+  "outcomes": {
+    "0": "confirmed_prompt_violation",
+    "11": "passes_checked_clause",
+    "113": "passes_checked_clause",
+    "114": "passes_checked_clause",
+    "116": "passes_checked_clause",
+    "119": "passes_checked_clause",
+    "125": "passes_checked_clause",
+    "130": "passes_checked_clause",
+    "140": "passes_checked_clause",
+    "142": "passes_checked_clause",
+    "143": "passes_checked_clause",
+    "145": "passes_checked_clause",
+    "2": "passes_checked_clause",
+    "46": "passes_checked_clause",
+    "86": "passes_checked_clause"
+  },
+  "rules": {
+    "follow-up": {
+      "cases": {
+        "0": "confirmed_prompt_violation",
+        "114": "passes_checked_clause"
+      },
+      "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "qualified_rules": 2,
+      "receipt_sha256": "617dc7d3e5a21a0e1117735406b0333a3ef30ff29e4eb43d69b27ff04f807bf9",
+      "selected_task_ids": [
+        0,
+        114
+      ],
+      "source_digest": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+      "source_ledger_sha256": "014dfdac245e81857cbb662a2a81ce8036bcccc0fd1ed0b77f7d8c9d3e92bd1d",
+      "spec_sha256": "0a9a13e467e4447efce0e76124c3f4b9e39f3efd9b6a6b11e3461bd8db51f0fd",
+      "task_0_assertion": "documented contract: valid one-qubit input raised CircuitError 'duplicate bit arguments'",
+      "task_0_original_verdict_sha256": "153134ed789e4654b90f13a5a4e23f0ffc765f4cd6562d798b6232e1e405b307"
+    },
+    "initial": {
+      "cases": {
+        "0": "unresolved",
+        "11": "passes_checked_clause",
+        "113": "passes_checked_clause",
+        "114": "uncalibrated",
+        "116": "passes_checked_clause",
+        "119": "passes_checked_clause",
+        "125": "passes_checked_clause",
+        "130": "passes_checked_clause",
+        "140": "passes_checked_clause",
+        "142": "passes_checked_clause",
+        "143": "passes_checked_clause",
+        "145": "passes_checked_clause",
+        "2": "passes_checked_clause",
+        "46": "passes_checked_clause",
+        "86": "passes_checked_clause"
+      },
+      "image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+      "qualified_rules": 14,
+      "receipt_sha256": "30904fda62bfd23a2e81ef79f05de7eb0e3c49831aeb5edce3bd6f3ad3730fdd",
+      "selected_task_ids": [
+        0,
+        2,
+        11,
+        46,
+        86,
+        113,
+        114,
+        116,
+        119,
+        125,
+        130,
+        140,
+        142,
+        143,
+        145
+      ],
+      "source_digest": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+      "source_ledger_sha256": "014dfdac245e81857cbb662a2a81ce8036bcccc0fd1ed0b77f7d8c9d3e92bd1d",
+      "spec_sha256": "14ad5e25960b10967890229419fc0af58fd7c539369b41aa346447edc91e6086"
+    }
+  }
+}

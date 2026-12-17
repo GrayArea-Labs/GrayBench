@@ -114,3 +114,36 @@ The local requests used the same declared settings and each suite used
 identical task text across tracks. These are workflow checks on a single
 task family. They made zero hosted requests.
 [Installed Ollama and extraction receipt](artifacts/ollama-installed-workflow-1328ce-2026-12-02.json)
+
+## Version 7 chat walkthrough
+
+The documented Native walkthrough sent one Task 0 request per suite to
+local Qwen3 8B on Ollama 0.40.19. Both answers passed the pinned Native
+tests with `unique_entrypoint_fence_v7`. The expected pass and fail
+controls matched before and after dispatch in each suite. Linux and
+Windows verified both ledger bundles against the exported manifest digests.
+
+The root README commands each planned 143 offline tasks. All 286
+planned requests and both delivered requests carried the exact pinned
+prompt as their sole user message. The plan check ran with the locked
+installed engine. There were two local model requests and zero hosted
+model requests. These were workflow checks on one task per suite.
+[Walkthrough receipt](artifacts/ollama-native-chat-quickstart-2026-12-03.json)
+
+### Offline roster reference check
+
+The full Native Normal v7 quickstart plan matched all 286 expected
+verdicts across 143 tasks. It used the same frozen reference answers as
+the earlier Normal literal-suffix run. All 286 assembled reference
+programs and test payloads were byte-identical under the two policies,
+and all 143 prepared model requests matched. Linux ran the controls in
+the pinned evaluator, and Linux and Windows both verified the sealed
+ledger. The control run made zero model requests.
+
+The archived Hard v7 ledger records 143 accepted positive controls
+and 143 rejected negative controls. Its 143 prepared requests match
+the Hard quickstart. The task and execution manifests match apart from
+the cohort digest, which incorporates the descriptive label.
+
+[Full-roster v7 evidence](artifacts/native-normal-chat-v7-preflight-2026-12-03.json) ·
+[Archived Normal suffix and Hard v7 preflights](artifacts/native-current-preflight-1328ce-2026-12-02.json)

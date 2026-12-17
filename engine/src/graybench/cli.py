@@ -76,7 +76,7 @@ from graybench.contracts import (
 )
 from graybench.datasets import EXTERNAL_IDS, inventory, load_suite
 from graybench.evaluation_recipes import RECIPES
-from graybench.extraction import EXTRACTION_POLICIES
+from graybench.extraction import EXTRACTION_POLICIES, SINGLE_FENCE_GUARD_POLICY
 from graybench.holdout import screen_holdout
 from graybench.holdout_admission import (
     load_holdout_admission_target,
@@ -1372,7 +1372,10 @@ def main():
         "--task", action="append", help="Exact suite/task key for a custom cohort"
     )
     native_plan.add_argument(
-        "--extraction", choices=EXTRACTION_POLICIES, default="raw_or_single_python_fence_v1"
+        "--extraction",
+        choices=EXTRACTION_POLICIES,
+        default=SINGLE_FENCE_GUARD_POLICY,
+        help=f"Answer extraction rule (default: {SINGLE_FENCE_GUARD_POLICY})",
     )
     native_plan.add_argument(
         "--exception-policy",

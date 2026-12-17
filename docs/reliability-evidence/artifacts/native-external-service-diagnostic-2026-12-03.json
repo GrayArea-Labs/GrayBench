@@ -1,0 +1,186 @@
+{
+  "chain_verification_platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "chains": {
+    "pinned-evaluator": {
+      "hard": {
+        "chain_head": "c3a4085fdd0d3e7a95f9e6a2d4a61e6950ac27aa6f714d0dabd616882ebe33fa",
+        "results": {
+          "hard/qiskitHumanEval/122": {
+            "exception": "ModuleNotFoundError",
+            "first_blocker": "transpiler_package_missing",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "candidate"
+          },
+          "hard/qiskitHumanEval/129": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "fail",
+            "worker_phase": "test"
+          },
+          "hard/qiskitHumanEval/133": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "hard/qiskitHumanEval/134": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "hard/qiskitHumanEval/146": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "hard/qiskitHumanEval/43": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "hard/qiskitHumanEval/97": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "fail",
+            "worker_phase": "test"
+          },
+          "hard/qiskitHumanEval/98": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "fail",
+            "worker_phase": "test"
+          }
+        },
+        "sha256": "6663ede38e0c2780b3902f244468fe3093cbd036b2753da33884a681bb432521"
+      },
+      "normal": {
+        "chain_head": "17af6e77c47c1e5b1a96ec1a2fb175df829ad8da3234dce299365efb9a41281f",
+        "results": {
+          "normal/qiskitHumanEval/122": {
+            "exception": "ModuleNotFoundError",
+            "first_blocker": "transpiler_package_missing",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "candidate"
+          },
+          "normal/qiskitHumanEval/129": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "fail",
+            "worker_phase": "test"
+          },
+          "normal/qiskitHumanEval/133": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "normal/qiskitHumanEval/134": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "normal/qiskitHumanEval/146": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "normal/qiskitHumanEval/43": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          },
+          "normal/qiskitHumanEval/97": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "fail",
+            "worker_phase": "test"
+          },
+          "normal/qiskitHumanEval/98": {
+            "exception": "AccountNotFoundError",
+            "first_blocker": "ibm_runtime_account_required",
+            "recorded_outcome": "fail",
+            "worker_phase": "test"
+          }
+        },
+        "sha256": "b5a01d5c875c5dddba38c1f15419e62b0764896bb4b1df27b8700782d6d6c12b"
+      }
+    },
+    "transpiler-dependency-only": {
+      "hard": {
+        "chain_head": "94c8cf69561e076f6ea5230657ace6cc57b78d00e05e19a8b05789ddd51a0d7f",
+        "results": {
+          "hard/qiskitHumanEval/122": {
+            "exception": "Exception",
+            "first_blocker": "transpiler_service_credentials_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          }
+        },
+        "sha256": "af7c9625a3142f8e981f10446781b49c086c8aa75b26afddac6d14f7af97076d"
+      },
+      "normal": {
+        "chain_head": "ba467f351882add1e3e483a5195252ec8f825202ef6586aad3b82641f919fe17",
+        "results": {
+          "normal/qiskitHumanEval/122": {
+            "exception": "Exception",
+            "first_blocker": "transpiler_service_credentials_required",
+            "recorded_outcome": "candidate_error",
+            "worker_phase": "test"
+          }
+        },
+        "sha256": "08a8d37ca3e5ea02938d5f34ea4ebbb2247567db7511eeb2e5fc6d08660e30f2"
+      }
+    }
+  },
+  "dependency_lock_sha256": "a80bf057ddff7980726b088fc6feb49a030e9854ec32103b20991d365d20be21",
+  "diagnostic_only": true,
+  "engine_source_digest": "0232105673ae895ad87443167bccde70c84f0b7dea32175db7af3a8554e81203",
+  "excluded_ids": [
+    43,
+    97,
+    98,
+    122,
+    129,
+    133,
+    134,
+    146
+  ],
+  "external_behavior": {
+    "122": "Cloud AI transpilation targets ibm_brisbane",
+    "129": "Reference and checker read backend RZ error properties",
+    "133": "Reference queries account job history",
+    "134": "Reference and checker enumerate accessible backends",
+    "146": "Reference and checker select a backend for layout",
+    "43": "Pass manager uses a service-selected backend",
+    "97": "Checker reads coupling data from a service-selected backend",
+    "98": "Checker reads live backend readout error properties"
+  },
+  "hardware_jobs": 0,
+  "head": "56b18496600d79b58c91bd686b789e7e80e7b62b",
+  "historical_processor": {
+    "name": "ibm_brisbane",
+    "retired": "2025-11-03",
+    "source": "https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/retired-qpus"
+  },
+  "model_requests": 0,
+  "network": "none",
+  "normal_and_hard_reference_records": 16,
+  "pinned_evaluator": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "reference_execution": "Linux Docker on WSL",
+  "responses": "pinned canonical reference solutions from both suites",
+  "selection": "diagnostic subset",
+  "transpiler_dependency_additions": [
+    "qiskit-ibm-transpiler==0.11.0 --hash=sha256:0e085d93b0d60b6eef0b79843cbdc7c0917ff2889648fa3e9ec52d3f582865f0",
+    "backoff==2.2.1 --hash=sha256:63579f9a0628e06278f7e47b7d7d5b6ce20dc65c5e96a6f3ca99a6adca0396e8"
+  ],
+  "transpiler_dependency_image": "sha256:954e58837e3f27673f230854918eb3977dfeade2f6a83726812c04fc4cc834d0"
+}

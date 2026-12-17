@@ -1,0 +1,60 @@
+{
+  "bundle_verified_on": [
+    "Linux",
+    "Windows"
+  ],
+  "engine_base_commit": "d61085711ec80ebca16347ea76728ce35a40fdbb",
+  "evaluator_image": "sha256:0d88e239fa099cd2b4977da5c09e2033a2b26e261f15fc205e748d1d36ece7ac",
+  "hosted_provider_requests": 0,
+  "local_model_requests": 2,
+  "model": "qwen3:8b",
+  "model_artifacts_verified": 5,
+  "model_manifest_sha256": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "ollama_version": "0.40.19",
+  "requested_sampling_settings": {},
+  "result": {
+    "hard": {
+      "before_and_after": {
+        "requested-width": "pass",
+        "zero-width": "fail"
+      },
+      "bundle_manifest_sha256": "97eb05ef8f6a2dffa0d8d1b594dce9e1141410174cccd563b04cc2e4cbcce26e",
+      "chain_head": "9bf40514cd281f708a91a43239ae053b1551229888624690e09d9bd1e68b463f",
+      "extraction": "unique_entrypoint_fence_v7",
+      "extraction_method": "unique_entrypoint_fence_v7",
+      "finish_reason": "stop",
+      "full_plan_samples": 143,
+      "full_plan_sha256": "328bd52c8b5c6a0b69917064c63c6681bde43abad790d739f36827e16186336e",
+      "generation_code_digest": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+      "outcome": "pass",
+      "prompt_sha256": "1e0e49eaede14c231f04c937812e80e2c1c874b81c909c54ce00e7d15f822029",
+      "request_bound": true,
+      "request_content_sha256": "4a5a292291ba22f10354b948144bc8abaa3190dae0f409017e2da6f024c279cd",
+      "script_sha256": "0a2d71885dfcb785735cbb3af34e9e0fe151671237ecc7702512e1310153d03a",
+      "setup_sha256": "d5fd2f661c38a34e9e135ca535f1f179a64c5b885ff430e5eeb4ca3bd5a38845",
+      "task": "hard/qiskitHumanEval/0"
+    },
+    "normal": {
+      "before_and_after": {
+        "requested-width": "pass",
+        "zero-width": "fail"
+      },
+      "bundle_manifest_sha256": "32655f49303f31769032159461e7e453ac76e2dbeb9f481aa2cc926957bae0f7",
+      "chain_head": "11beed995c3046787251c11328aa3a018128ff2897978d3dbc52bc72c5c5e4cc",
+      "extraction": "unique_entrypoint_fence_v7",
+      "extraction_method": "single_fence",
+      "finish_reason": "stop",
+      "full_plan_samples": 143,
+      "full_plan_sha256": "be40ea1943dce507ad51fddb71f6285ad271aebec26e1634c4634184d7f98c42",
+      "generation_code_digest": "1328ce312e5b5aea20e00f9d27bf8f457c88e0b5719d824356d04fb010d42d6a",
+      "outcome": "pass",
+      "prompt_sha256": "203b6287035f57a6e0953d19c49460d41524f501b2826baca32264bc8d4e70fc",
+      "request_bound": true,
+      "request_content_sha256": "fa81604d75c791920f7c9a8a19b42f2e363af4c2373664367dd84594b0a5d5bc",
+      "script_sha256": "2bec927f9088cf49bc6b6e3a556cf17c832cd9f72cad34bf990ba3cb40b26abe",
+      "setup_sha256": "2ff58f8f204a30b2679958254e62cb185d47c71ef9ac9e9a53f24019a5736ea9",
+      "task": "normal/qiskitHumanEval/0"
+    }
+  },
+  "schema": "graybench_ollama_native_chat_quickstart_v1"
+}

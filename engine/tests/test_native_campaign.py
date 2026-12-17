@@ -385,7 +385,23 @@ def test_campaign_checks_binding_before_dispatch(native_cache, ledger):
         campaign.step()
 
 
-def test_native_cli_plan_create_and_summary(native_cache, tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(
+    ("suite", "requested_extraction", "expected_extraction"),
+    [
+        ("normal", (), "unique_entrypoint_fence_v7"),
+        ("hard", (), "unique_entrypoint_fence_v7"),
+        (
+            "normal",
+            ("--extraction", "raw_or_single_python_fence_v1"),
+            "raw_or_single_python_fence_v1",
+        ),
+        ("normal", ("--extraction", "exact_prompt_suffix_v1"), "exact_prompt_suffix_v1"),
+    ],
+    ids=("normal-default", "hard-default", "legacy-chat", "literal-suffix"),
+)
+def test_native_cli_plan_create_and_summary(
+    native_cache, tmp_path, monkeypatch, capsys, suite, requested_extraction, expected_extraction
+):
     model_path = tmp_path / "model.json"
     setup_path = tmp_path / "setup.json"
     ledger_path = tmp_path / "ledger.sqlite"
@@ -404,19 +420,22 @@ def test_native_cli_plan_create_and_summary(native_cache, tmp_path, monkeypatch,
             "--label",
             "one task",
             "--suite",
-            "normal",
+            suite,
             "--population",
             "custom_development",
             "--task",
-            "normal/qiskitHumanEval/0",
+            f"{suite}/qiskitHumanEval/0",
             "--repeats",
             "3",
             "--image",
             IMAGE,
+            *requested_extraction,
         ],
     )
     main()
-    assert json.loads(capsys.readouterr().out)["planned_samples"] == 3
+    planned = json.loads(capsys.readouterr().out)
+    assert planned["planned_samples"] == 3
+    assert planned["extraction_policy"] == expected_extraction
     monkeypatch.setattr(
         sys,
         "argv",
@@ -424,7 +443,7 @@ def test_native_cli_plan_create_and_summary(native_cache, tmp_path, monkeypatch,
     )
     main()
     run = json.loads(capsys.readouterr().out)
-    assert run["suite"] == "normal"
+    assert run["suite"] == suite
 
     def no_cache(*_):
         pytest.fail("Summary tried to load the source cache")
@@ -435,6 +454,7 @@ def test_native_cli_plan_create_and_summary(native_cache, tmp_path, monkeypatch,
     report = json.loads(capsys.readouterr().out)
     assert report["denominator"] == report["planned_samples"] == 3
     frozen = NativeCampaignSetup.model_validate_json(setup_path.read_bytes())
+    assert frozen.cohort.extraction == report["extraction_policy"] == expected_extraction
     assert report["scheduled_tasks"] == 1
     assert report["native_cohort_evidence"] == "bound"
     assert report["dataset_pin"] == frozen.cohort.dataset_pin

@@ -1,0 +1,12 @@
+{
+  "0": {
+    "check": "from qiskit import QuantumCircuit\nfrom qiskit.circuit.exceptions import CircuitError\ntry:\n    got = candidate(1)\nexcept CircuitError as exc:\n    must(False, 'valid one-qubit input raised CircuitError ' + str(exc))\nmust(isinstance(got, QuantumCircuit) and got.num_qubits == 1, 'valid one-qubit input must return a one-qubit circuit')",
+    "claim": "Returned circuit has the requested qubit count.",
+    "wrong": "def create_quantum_circuit(n_qubits):\n    from qiskit import QuantumCircuit\n    return QuantumCircuit(3)"
+  },
+  "114": {
+    "check": "from qiskit.transpiler import CouplingMap\ngot = candidate()\nwant = {(0,1),(1,2),(2,3),(3,4),(4,5),(5,6)}\nmust(isinstance(got, CouplingMap) and set(got.physical_qubits) == set(range(8)) and set(got.get_edges()) == want, 'specified directed graph and physical qubit 7')",
+    "claim": "The coupling map includes the specified physical qubit and edges.",
+    "wrong": "def create_and_modify_coupling_map():\n    from qiskit.transpiler import CouplingMap\n    m = CouplingMap([[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]])\n    m.add_physical_qubit(7)\n    m.add_physical_qubit(8)\n    m.graph.remove_node(7)\n    return m"
+  }
+}
