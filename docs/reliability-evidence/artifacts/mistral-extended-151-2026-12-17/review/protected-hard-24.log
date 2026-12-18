@@ -1,0 +1,32 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 70, in <module>
+  File "<stdin>", line 65, in check
+  File "<stdin>", line 37, in dj_algorithm
+  File "/usr/local/lib/python3.12/site-packages/qiskit_aer/jobs/utils.py", line 38, in _wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit_aer/jobs/aerjob.py", line 96, in result
+    return self._future.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit_aer/backends/aerbackend.py", line 456, in _execute_circuits_job
+    aer_circuits, idx_maps = assemble_circuits(circuits)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit_aer/backends/aer_compiler.py", line 1083, in assemble_circuits
+    aer_circuits, idx_maps = zip(*[assemble_circuit(circuit) for circuit in circuits])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit_aer/backends/aer_compiler.py", line 749, in assemble_circuit
+    num_of_aer_ops += _assemble_op(
+                      ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit_aer/backends/aer_compiler.py", line 1047, in _assemble_op
+    raise AerError(f"unknown instruction: {name}")
+qiskit_aer.aererror.AerError: 'unknown instruction: circuit-41'

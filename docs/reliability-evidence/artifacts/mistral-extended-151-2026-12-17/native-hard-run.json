@@ -1,0 +1,10 @@
+{
+  "run_id": "4995279e49bb4423bb044e58750f9bfa",
+  "track": "qhe-pinned-native-v1",
+  "suite": "hard",
+  "population": "extended_151",
+  "extraction_policy": "unique_entrypoint_fence_v7",
+  "exception_policy": "test_exception_is_failure_v1",
+  "namespace_policy": "shared_globals_v1",
+  "publication_eligible": false
+}

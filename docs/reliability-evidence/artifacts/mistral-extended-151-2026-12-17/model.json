@@ -1,0 +1,10 @@
+{
+  "adapter": "ollama",
+  "model": "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest",
+  "base_url": "http://127.0.0.1:11500",
+  "settings": [
+    {"name": "num_predict", "value": 2048, "support": "documented", "evidence": "Ollama chat options num_predict; matches the 2,048-token output limit used for Qwen2.5-Coder-14B-Qiskit"},
+    {"name": "num_ctx", "value": 8192, "support": "documented", "evidence": "Ollama chat options num_ctx; the model's built-in Qiskit system prompt is about 4,400 tokens"},
+    {"name": "stream", "value": true, "support": "documented", "evidence": "Ollama chat stream; records token counts and timing"}
+  ]
+}

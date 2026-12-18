@@ -1,0 +1,9 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 60, in <module>
+  File "<stdin>", line 51, in check
+  File "<stdin>", line 14, in get_graph_state
+  File "/usr/local/lib/python3.12/site-packages/qiskit/providers/fake_provider/generic_backend_v2.py", line 163, in __init__
+    raise QiskitError(
+qiskit.exceptions.QiskitError: 'The number of qubits (got 127) must match the size of the provided coupling map (got 115).'

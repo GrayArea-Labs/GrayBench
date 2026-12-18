@@ -1,0 +1,16 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 64, in <module>
+  File "<stdin>", line 58, in check
+  File "<stdin>", line 37, in dj_algorithm
+  File "/usr/local/lib/python3.12/site-packages/qiskit/circuit/quantumcircuit.py", line 4575, in measure
+    return self.append(Measure(), [qubit], [cbit], copy=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit/circuit/quantumcircuit.py", line 2915, in append
+    expanded_cargs = [self._cbit_argument_conversion(carg) for carg in cargs or []]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit/circuit/quantumcircuit.py", line 2798, in _cbit_argument_conversion
+    return self._data._cbit_argument_conversion(clbit_representation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qiskit.circuit.exceptions.CircuitError: 'Index 0 out of range for size 0.'

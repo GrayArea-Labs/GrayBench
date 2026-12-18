@@ -1,0 +1,7043 @@
+{
+  "run_id": "3ee676b599c749ef8029be0867743728",
+  "protocol_digest": "857f2e48b1c4630d68abbc40fb1e60068a592759ce7c8bf83e7d64fc64611894",
+  "interpreted_protocol_digest": "857f2e48b1c4630d68abbc40fb1e60068a592759ce7c8bf83e7d64fc64611894",
+  "evaluation_recipe": "mixed-explicit-v1",
+  "task_conditions": {
+    "normal/qiskitHumanEval/0": {
+      "recipe": "qhe0-size-domain-v1"
+    },
+    "normal/qiskitHumanEval/1": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe1-trusted-bell-counts-graph-v1"
+    },
+    "normal/qiskitHumanEval/10": {
+      "recipe": "qhe10-xx-level-one-basis-graph-v1"
+    },
+    "normal/qiskitHumanEval/100": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe100-clifford-t-approximation-graph-v1"
+    },
+    "normal/qiskitHumanEval/101": {
+      "recipe": "qhe101-kyoto-stabilizer-state-graph-v1"
+    },
+    "normal/qiskitHumanEval/102": {
+      "graph_call_exception_policy": "return-required-v1",
+      "graph_call_return_policy": "backend-ranking-name-v1",
+      "recipe": "qhe102-verified-backend-instruction-ranking-graph-v1"
+    },
+    "normal/qiskitHumanEval/103": {
+      "recipe": "qhe103-fake-operation-catalog-graph-v2"
+    },
+    "normal/qiskitHumanEval/104": {
+      "graph_call_exception_policy": "return-required-v1",
+      "graph_call_return_policy": "backend-ranking-cost-v1",
+      "recipe": "qhe104-verified-backend-qft-cost-graph-v1"
+    },
+    "normal/qiskitHumanEval/105": {
+      "recipe": "qhe105-dihedral-action-values-v1"
+    },
+    "normal/qiskitHumanEval/106": {
+      "recipe": "qhe106-composed-dihedral-action-values-v1"
+    },
+    "normal/qiskitHumanEval/107": {
+      "recipe": "qhe107-scalar-composition-values-v1"
+    },
+    "normal/qiskitHumanEval/108": {
+      "recipe": "qhe108-choi-values-graph-v3"
+    },
+    "normal/qiskitHumanEval/109": {
+      "recipe": "qhe109-equator-coverage-values-v1"
+    },
+    "normal/qiskitHumanEval/11": {
+      "recipe": "qhe11-statevector-action-graph-v2"
+    },
+    "normal/qiskitHumanEval/110": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe110-clifford-list-graph-v2"
+    },
+    "normal/qiskitHumanEval/111": {
+      "recipe": "qhe111-bloch-sphere-coverage-values-v1"
+    },
+    "normal/qiskitHumanEval/112": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe112-ordered-pauli-evolution-graph-v1"
+    },
+    "normal/qiskitHumanEval/113": {
+      "recipe": "qhe113-barrier-metrics-graph-v2"
+    },
+    "normal/qiskitHumanEval/114": {
+      "graph_call_return_policy": "qiskit-coupling-map-v1",
+      "recipe": "qhe114-directed-coupling-map-graph-v1"
+    },
+    "normal/qiskitHumanEval/115": {
+      "recipe": "qhe115-target-placements-graph-v1"
+    },
+    "normal/qiskitHumanEval/116": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task116-pauli-evolution-matrix-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/117": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe117-unitary-basis-graph-v2"
+    },
+    "normal/qiskitHumanEval/118": {
+      "recipe": "qhe118-c3sx-placement-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/119": {
+      "recipe": "qhe119-ripple-carry-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/12": {
+      "recipe": "qhe12-explicit-bell-operator-values-v1"
+    },
+    "normal/qiskitHumanEval/120": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe120-diagonal-graph-v2"
+    },
+    "normal/qiskitHumanEval/121": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe121-conditional-correction-graph-v1"
+    },
+    "normal/qiskitHumanEval/122": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/123": {
+      "graph_call_exception_policy": "return-required-v1",
+      "graph_call_return_policy": "matplotlib-figure-v1",
+      "recipe": "qhe123-calibration-error-map-graph-v1"
+    },
+    "normal/qiskitHumanEval/124": {
+      "recipe": "qhe124-cairo-noise-channels-graph-v1"
+    },
+    "normal/qiskitHumanEval/125": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe125-gate-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/126": {
+      "recipe": "qhe126-phase-fidelity-graph-v1"
+    },
+    "normal/qiskitHumanEval/127": {
+      "recipe": "qhe127-measured-seeded-circuit-graph-v1"
+    },
+    "normal/qiskitHumanEval/128": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe128-parity-preparation-graph-v1"
+    },
+    "normal/qiskitHumanEval/129": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/13": {
+      "recipe": "qhe13-u-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/130": {
+      "recipe": "qhe130-inverse-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/131": {
+      "recipe": "qhe131-fake-backend-info-graph-v2"
+    },
+    "normal/qiskitHumanEval/132": {
+      "recipe": "qhe132-trusted-manila-batches-graph-v1"
+    },
+    "normal/qiskitHumanEval/133": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/134": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/135": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe135-readout-probabilities-graph-v1"
+    },
+    "normal/qiskitHumanEval/136": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task136-one-qubit-entropy-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/137": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task137-two-qubit-formation-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/138": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task138-two-qubit-mutual-information-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/139": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task139-four-qubit-schmidt-terms-v2",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/14": {
+      "recipe": "qhe14-bell-sampling-request-graph-v2"
+    },
+    "normal/qiskitHumanEval/140": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task140-probability-entropy-values-v2",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/141": {
+      "recipe": "qhe141-pauli-group-anticommutator-v1"
+    },
+    "normal/qiskitHumanEval/142": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task142-one-qubit-purity-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/143": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task143-one-qubit-fidelity-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/144": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task144-two-qubit-concurrence-values-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/145": {
+      "recipe": "qhe145-inverse-qft-wide-graph-v2"
+    },
+    "normal/qiskitHumanEval/146": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/147": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe147-controlled-y-graph-v1"
+    },
+    "normal/qiskitHumanEval/148": {
+      "recipe": "qhe148-logical-routing-graph-v1"
+    },
+    "normal/qiskitHumanEval/149": {
+      "recipe": "qhe149-most-common-bitstring-v1"
+    },
+    "normal/qiskitHumanEval/15": {
+      "recipe": "qhe15-trusted-belem-counts-graph-v1"
+    },
+    "normal/qiskitHumanEval/150": {
+      "recipe": "qhe150-conditional-loop-graph-v1"
+    },
+    "normal/qiskitHumanEval/16": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe16-cairo-physical-compilation-graph-v1"
+    },
+    "normal/qiskitHumanEval/17": {
+      "recipe": "qhe17-exact-unrolled-basis-graph-v1"
+    },
+    "normal/qiskitHumanEval/18": {
+      "recipe": "qhe18-sydney-ghz-readout-graph-v1"
+    },
+    "normal/qiskitHumanEval/19": {
+      "recipe": "qhe19-toronto-ghz-compilation-graph-v1"
+    },
+    "normal/qiskitHumanEval/2": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task2-two-qubit-phi-plus-amplitudes-v1",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/20": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task20-seven-qubit-ghz-amplitudes-all-layouts-v2",
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/21": {
+      "recipe": "qhe21-oslo-dense-bell-graph-v1"
+    },
+    "normal/qiskitHumanEval/22": {
+      "recipe": "qhe22-auckland-alap-schedule-graph-v2"
+    },
+    "normal/qiskitHumanEval/23": {
+      "recipe": "qhe23-constant-oracle-graph-v1"
+    },
+    "normal/qiskitHumanEval/24": {
+      "recipe": "qhe24-oracle-classification-graph-v1"
+    },
+    "normal/qiskitHumanEval/25": {
+      "recipe": "qhe25-lookahead-logical-routing-graph-v1"
+    },
+    "normal/qiskitHumanEval/26": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe26-bell-wire-dag-graph-v1"
+    },
+    "normal/qiskitHumanEval/27": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe27-hadamard-append-dag-graph-v1"
+    },
+    "normal/qiskitHumanEval/28": {
+      "graph_call_exception_policy": "return-required-v1",
+      "graph_call_return_policy": "matplotlib-figure-v1",
+      "recipe": "qhe28-bell-basis-histogram-graph-v1"
+    },
+    "normal/qiskitHumanEval/29": {
+      "recipe": "qhe29-athens-layout-figure-graph-v2"
+    },
+    "normal/qiskitHumanEval/3": {
+      "recipe": "qhe3-ghz-raster-graph-v1"
+    },
+    "normal/qiskitHumanEval/30": {
+      "graph_call_exception_policy": "return-required-v1",
+      "graph_call_return_policy": "matplotlib-figure-v1",
+      "recipe": "qhe30-bell-density-city-graph-v1"
+    },
+    "normal/qiskitHumanEval/31": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe31-trusted-seeded-bell-counts-graph-v1"
+    },
+    "normal/qiskitHumanEval/32": {
+      "recipe": "qhe32-bell-observable-vector-graph-v1"
+    },
+    "normal/qiskitHumanEval/33": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe33-trusted-seeded-circuit-batch-graph-v1"
+    },
+    "normal/qiskitHumanEval/34": {
+      "recipe": "qhe34-trusted-algiers-bell-batch-graph-v1"
+    },
+    "normal/qiskitHumanEval/35": {
+      "recipe": "qhe35-seeded-auckland-estimation-graph-v1"
+    },
+    "normal/qiskitHumanEval/36": {
+      "recipe": "qhe36-bv-oracle-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/37": {
+      "recipe": "qhe37-trusted-bv-sampling-graph-v1"
+    },
+    "normal/qiskitHumanEval/38": {
+      "recipe": "qhe38-controlled-rotation-graph-v1"
+    },
+    "normal/qiskitHumanEval/39": {
+      "recipe": "qhe39-uniform-statevector-values-v1"
+    },
+    "normal/qiskitHumanEval/4": {
+      "recipe": "qhe4-matrix-unitary-graph-v1"
+    },
+    "normal/qiskitHumanEval/40": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe40-trusted-vector-counts-graph-v1"
+    },
+    "normal/qiskitHumanEval/41": {
+      "recipe": "qhe41-explicit-pauli-subsystems-values-v1"
+    },
+    "normal/qiskitHumanEval/42": {
+      "recipe": "qhe42-pauli-combination-values-v1"
+    },
+    "normal/qiskitHumanEval/43": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/44": {
+      "recipe": "qhe44-tensor-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/45": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe45-seeded-clifford-tableau-graph-v1"
+    },
+    "normal/qiskitHumanEval/46": {
+      "recipe": "qhe46-seeded-linear-map-graph-v1"
+    },
+    "normal/qiskitHumanEval/47": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe47-trusted-coin-flips-graph-v1"
+    },
+    "normal/qiskitHumanEval/48": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe48-trusted-random-bytes-graph-v1"
+    },
+    "normal/qiskitHumanEval/49": {
+      "recipe": "qhe49-interferometer-operator-graph-v1"
+    },
+    "normal/qiskitHumanEval/5": {
+      "recipe": "qhe5-basis-index-one-graph-v1"
+    },
+    "normal/qiskitHumanEval/50": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe50-remove-position-graph-v1"
+    },
+    "normal/qiskitHumanEval/51": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe51-teleportation-channel-graph-v1"
+    },
+    "normal/qiskitHumanEval/52": {
+      "recipe": "qhe52-superdense-protocol-graph-v1"
+    },
+    "normal/qiskitHumanEval/53": {
+      "recipe": "qhe53-reversible-xor-graph-v1"
+    },
+    "normal/qiskitHumanEval/54": {
+      "recipe": "qhe54-reversible-and-graph-v1"
+    },
+    "normal/qiskitHumanEval/55": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe55-reversible-or-graph-v1"
+    },
+    "normal/qiskitHumanEval/56": {
+      "recipe": "qhe56-reversible-not-graph-v1"
+    },
+    "normal/qiskitHumanEval/57": {
+      "recipe": "qhe57-swap-cx-graph-v1"
+    },
+    "normal/qiskitHumanEval/58": {
+      "recipe": "qhe58-ch-cx-ry-graph-v1"
+    },
+    "normal/qiskitHumanEval/59": {
+      "recipe": "qhe59-cz-cx-h-graph-v1"
+    },
+    "normal/qiskitHumanEval/6": {
+      "recipe": "qhe6-basis-preparation-graph-v1"
+    },
+    "normal/qiskitHumanEval/60": {
+      "recipe": "qhe60-cy-one-cx-graph-v1"
+    },
+    "normal/qiskitHumanEval/61": {
+      "recipe": "qhe61-measurement-registers-graph-v1"
+    },
+    "normal/qiskitHumanEval/62": {
+      "case_execution": "fresh_container_per_case_v3",
+      "oracle": "task62-bb84-sender-amplitudes-all-inputs-v2",
+      "output_limit": 3145728,
+      "recipe": "protected-value-v1"
+    },
+    "normal/qiskitHumanEval/63": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe63-explicit-bases-v2"
+    },
+    "normal/qiskitHumanEval/64": {
+      "recipe": "qhe64-simon-period-distribution-graph-v1"
+    },
+    "normal/qiskitHumanEval/65": {
+      "recipe": "qhe65-forward-qft-basis-graph-v1"
+    },
+    "normal/qiskitHumanEval/66": {
+      "recipe": "qhe66-symmetric-w-measurement-graph-v1"
+    },
+    "normal/qiskitHumanEval/67": {
+      "recipe": "qhe67-chsh-measurement-graph-v1"
+    },
+    "normal/qiskitHumanEval/68": {
+      "recipe": "qhe68-repeated-observation-probability-graph-v1"
+    },
+    "normal/qiskitHumanEval/69": {
+      "recipe": "qhe69-controlled-s-sequence-graph-v1"
+    },
+    "normal/qiskitHumanEval/7": {
+      "recipe": "qhe7-symbolic-rx-graph-v1"
+    },
+    "normal/qiskitHumanEval/70": {
+      "recipe": "qhe70-fredkin-sequence-graph-v1"
+    },
+    "normal/qiskitHumanEval/71": {
+      "recipe": "qhe71-controlled-root-x-sequence-graph-v1"
+    },
+    "normal/qiskitHumanEval/72": {
+      "recipe": "qhe72-conditional-gate-truth-table-graph-v1"
+    },
+    "normal/qiskitHumanEval/73": {
+      "recipe": "qhe73-x-basis-measurement-graph-v1"
+    },
+    "normal/qiskitHumanEval/74": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe74-split-barriers-graph-v1"
+    },
+    "normal/qiskitHumanEval/75": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe75-trusted-shot-bools-graph-v1"
+    },
+    "normal/qiskitHumanEval/76": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe76-hxh-wire-rewrite-graph-v1"
+    },
+    "normal/qiskitHumanEval/77": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe77-distribution-state-graph-v1"
+    },
+    "normal/qiskitHumanEval/78": {
+      "recipe": "qhe78-swapless-inverse-qft-graph-v1"
+    },
+    "normal/qiskitHumanEval/79": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe79-count-instructions-graph-v1"
+    },
+    "normal/qiskitHumanEval/8": {
+      "recipe": "qhe8-bound-rx-graph-v1"
+    },
+    "normal/qiskitHumanEval/80": {
+      "recipe": "qhe80-count-gates-graph-v1"
+    },
+    "normal/qiskitHumanEval/81": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe81-qasm2-bell-conversion-graph-v1"
+    },
+    "normal/qiskitHumanEval/82": {
+      "recipe": "task82-file-semantic-v3"
+    },
+    "normal/qiskitHumanEval/83": {
+      "recipe": "qhe83-bell-density-concurrence-values-v1"
+    },
+    "normal/qiskitHumanEval/84": {
+      "recipe": "qhe84-controlled-unitary-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/85": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe85-qasm2-export-graph-v1"
+    },
+    "normal/qiskitHumanEval/86": {
+      "recipe": "qhe86-linear-block-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/87": {
+      "recipe": "qhe87-delay-sequence-graph-v1"
+    },
+    "normal/qiskitHumanEval/88": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe88-conditional-measurement-graph-v1"
+    },
+    "normal/qiskitHumanEval/89": {
+      "recipe": "qhe89-two-control-h-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/9": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe9-efficient-su2-layers-graph-v1"
+    },
+    "normal/qiskitHumanEval/90": {
+      "recipe": "qhe90-disjoint-control-composite-graph-v1"
+    },
+    "normal/qiskitHumanEval/91": {
+      "recipe": "qhe91-bell-measurement-instruction-graph-v1"
+    },
+    "normal/qiskitHumanEval/92": {
+      "recipe": "qhe92-bell-stabilizer-values-v1"
+    },
+    "normal/qiskitHumanEval/93": {
+      "recipe": "qhe93-seeded-clifford-action-graph-v1"
+    },
+    "normal/qiskitHumanEval/94": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe94-qasm3-export-graph-v1"
+    },
+    "normal/qiskitHumanEval/95": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe95-remove-barriers-graph-v1"
+    },
+    "normal/qiskitHumanEval/96": {
+      "recipe": "qhe96-trusted-kyoto-counts-graph-v1"
+    },
+    "normal/qiskitHumanEval/97": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/98": {
+      "recipe": "ibm-snapshot-graph-v1"
+    },
+    "normal/qiskitHumanEval/99": {
+      "graph_call_exception_policy": "return-required-v1",
+      "recipe": "qhe99-remove-unbound-gates-graph-v1"
+    }
+  },
+  "track": "strengthened",
+  "ibm_snapshot_digest": "aac51c85e97cb522eff468cf2872a47a90cdbe6028225a3447ba4e4a5ac4a008",
+  "extended_qhe": {
+    "suite": "normal",
+    "offline_143": {
+      "tasks": 143,
+      "planned_samples": 143,
+      "passes": null,
+      "pass_at_1": null
+    },
+    "revised_8": {
+      "tasks": 8,
+      "planned_samples": 8,
+      "passes": null,
+      "pass_at_1": null
+    }
+  },
+  "generation_checkout": {
+    "format": "graybench-engine-checkout-v1",
+    "source_digest": "636002c3d05742c3cc900ce266f5dbbabac883a5dd00a2280b529abb2b866aa6",
+    "commit": "180904a78911d55a051f3d70abb6001d03a7090c",
+    "source_matches_commit": true,
+    "dependencies_match_commit": true,
+    "dependency_sha256": {
+      "pyproject.toml": "d634a4799bde196447f61a18ef5365e3032d756c9f1a722e7a3d17b10caf0e96",
+      "uv.lock": "7b93b1042cfa5a87458d9cc629adb0a9c7f5ec52da1313d056251325844d2bb2"
+    }
+  },
+  "extraction_policy": "unique_entrypoint_fence_v7",
+  "scheduled_tasks": 151,
+  "planned_samples": 151,
+  "sentinels": {
+    "plan_digest": "74082ded7d362b8a19ae2c0354551e965953e033add218ddc8836f06e364def7",
+    "before": "passed",
+    "after": "passed",
+    "reports": {
+      "after": "3b55a233bda82ba470bc638cfa03cf3d9dedee47110e0d864992f021a61c89af",
+      "before": "ede39d1852dddd53f4ebadc866205f67185ad6903ca2cb5e758b4aadecd63aa2"
+    }
+  },
+  "observed_samples": 151,
+  "returned_samples": 151,
+  "judged_samples": 151,
+  "complete": false,
+  "passes": 51,
+  "pass_at_1": null,
+  "score_status": "unscored",
+  "score_blockers": [
+    "unsupported"
+  ],
+  "outcome_counts": {
+    "pass": 51,
+    "fail": 30,
+    "candidate_error": 63,
+    "timeout": 0,
+    "unsupported": 7,
+    "infrastructure_error": 0,
+    "unjudged": 0
+  },
+  "request_evidence_binding": {
+    "bound": 151,
+    "unbound": 0
+  },
+  "judgment_evidence_policy": "cohort-bound-v1",
+  "judgment_evidence_binding": {
+    "bound": 151,
+    "legacy_unbound": 0
+  },
+  "cohort": {
+    "missing": [],
+    "unexpected": []
+  },
+  "per_task": [
+    {
+      "task_key": "normal/qiskitHumanEval/0",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/1",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/2",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/3",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/4",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/5",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/6",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/7",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/8",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/9",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/10",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/11",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/12",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/13",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/14",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/15",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/16",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/17",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/18",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/19",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/20",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/21",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/22",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/23",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/24",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/25",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/26",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/27",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/28",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/29",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/30",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/31",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/32",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/33",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/34",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/35",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/36",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/37",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/38",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/39",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/40",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/41",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/42",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/43",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/44",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/45",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/46",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/47",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/48",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/49",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/50",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/51",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/52",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/53",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/54",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/55",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/56",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/57",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/58",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/59",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/60",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/61",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/62",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/63",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/64",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/65",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/66",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/67",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/68",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/69",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/70",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/71",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/72",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/73",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/74",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/75",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/76",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/77",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/78",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/79",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/80",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/81",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/82",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/83",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/84",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/85",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/86",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/87",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/88",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/89",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/90",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/91",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/92",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/93",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/94",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/95",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/96",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/97",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/98",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/99",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/100",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/101",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/102",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/103",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/104",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/105",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/106",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/107",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/108",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/109",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/110",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/111",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/112",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/113",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/114",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/115",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/116",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/117",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/118",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/119",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "unsupported"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/120",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/121",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/122",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/123",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/124",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/125",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/126",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/127",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/128",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/129",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/130",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/131",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/132",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/133",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/134",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/135",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/136",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/137",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/138",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/139",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/140",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/141",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/142",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/143",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/144",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/145",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 1,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/146",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/147",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/148",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "fail"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/149",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    },
+    {
+      "task_key": "normal/qiskitHumanEval/150",
+      "planned_samples": 1,
+      "observed_samples": 1,
+      "passes": 0,
+      "outcomes": [
+        {
+          "replicate": 0,
+          "outcome": "candidate_error"
+        }
+      ]
+    }
+  ],
+  "estimator": "mean single-attempt success across frozen task/replicate slots",
+  "certification": "not_certified",
+  "publication_eligible": false,
+  "publication_blockers": [
+    "reviewed_task_and_protocol_admission_required",
+    "independent_reproducibility_required",
+    "provider_capability_profile_missing",
+    "provider_effective_settings_not_attested"
+  ],
+  "ledger_integrity": {
+    "events": 1063,
+    "chain_head": "ba9f748008614bae67ab48c51831185fac92bf72b623d26a76a8da6c622eaedb",
+    "integrity": "verified",
+    "external_anchor": "not_checked",
+    "row_bindings": {
+      "status": "verified",
+      "tables": [
+        "runs",
+        "run_contexts",
+        "model_observations",
+        "attempts",
+        "attempt_dispatch_aborts",
+        "attempt_observations",
+        "deliveries",
+        "post_observation_claims",
+        "post_observation_checks",
+        "generations",
+        "judgments",
+        "judgment_claims",
+        "run_sentinel_events"
+      ],
+      "version": 1
+    }
+  },
+  "analysis_identity": {
+    "frozen": "636002c3d05742c3cc900ce266f5dbbabac883a5dd00a2280b529abb2b866aa6",
+    "observed": "636002c3d05742c3cc900ce266f5dbbabac883a5dd00a2280b529abb2b866aa6",
+    "matched": true
+  },
+  "model_identity": {
+    "status": "matched_declared_names",
+    "accepted_names": [
+      "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest"
+    ],
+    "observed_names": [
+      "hf.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF:latest"
+    ],
+    "missing": 0,
+    "mismatched": 0,
+    "weights_identity": "not_verified"
+  },
+  "model_discovery": {
+    "status": "stable_observed",
+    "observations": 302,
+    "digest": "4c1928e219434d18c39b979aa9891e111c4683878b79b34923ff1c59547af72d"
+  },
+  "provider_capability": {
+    "status": "missing",
+    "profile_digest": null,
+    "profile": null,
+    "probe_digests": [],
+    "probe_artifacts_status": "no_probe_claims",
+    "requested_settings": [
+      {
+        "name": "num_predict",
+        "value": 2048,
+        "support": "documented",
+        "evidence": "Ollama chat options num_predict; matches the 2,048-token output limit used for Qwen2.5-Coder-14B-Qiskit"
+      },
+      {
+        "name": "num_ctx",
+        "value": 8192,
+        "support": "documented",
+        "evidence": "Ollama chat options num_ctx; the model's built-in Qiskit system prompt is about 4,400 tokens"
+      },
+      {
+        "name": "stream",
+        "value": true,
+        "support": "documented",
+        "evidence": "Ollama chat stream; records token counts and timing"
+      }
+    ],
+    "effective_settings_status": "not_attested"
+  },
+  "attempt_model_observations": {
+    "status": "complete",
+    "attempts": 151,
+    "missing_pre": [],
+    "missing_post": [],
+    "missing_post_check": [],
+    "timing_gaps": [
+      {
+        "attempt_id": "e49829dcc7784d3b9acbef667f6aa904",
+        "phase": "pre",
+        "gap_seconds": 0.021964,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "e49829dcc7784d3b9acbef667f6aa904",
+        "phase": "delivery",
+        "gap_seconds": 2.566985,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "e49829dcc7784d3b9acbef667f6aa904",
+        "phase": "post",
+        "gap_seconds": 1.170506,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "e49829dcc7784d3b9acbef667f6aa904",
+        "phase": "post_commit",
+        "gap_seconds": 1.175134,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "e49829dcc7784d3b9acbef667f6aa904",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004628,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5207a7c4085b4d4bbe24c3f133cb5f88",
+        "phase": "pre",
+        "gap_seconds": 0.032399,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "5207a7c4085b4d4bbe24c3f133cb5f88",
+        "phase": "delivery",
+        "gap_seconds": 18.684339,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5207a7c4085b4d4bbe24c3f133cb5f88",
+        "phase": "post",
+        "gap_seconds": 1.161624,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5207a7c4085b4d4bbe24c3f133cb5f88",
+        "phase": "post_commit",
+        "gap_seconds": 1.165626,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5207a7c4085b4d4bbe24c3f133cb5f88",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004002,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "007dcdb2ea444677b3a273e8e244ec97",
+        "phase": "pre",
+        "gap_seconds": 0.041637,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "007dcdb2ea444677b3a273e8e244ec97",
+        "phase": "delivery",
+        "gap_seconds": 4.59634,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "007dcdb2ea444677b3a273e8e244ec97",
+        "phase": "post",
+        "gap_seconds": 1.158608,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "007dcdb2ea444677b3a273e8e244ec97",
+        "phase": "post_commit",
+        "gap_seconds": 1.16233,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "007dcdb2ea444677b3a273e8e244ec97",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003722,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ecc8e58c8df645a9a7a0c65beb84acd3",
+        "phase": "pre",
+        "gap_seconds": 0.050981,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ecc8e58c8df645a9a7a0c65beb84acd3",
+        "phase": "delivery",
+        "gap_seconds": 21.969232,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ecc8e58c8df645a9a7a0c65beb84acd3",
+        "phase": "post",
+        "gap_seconds": 1.369604,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ecc8e58c8df645a9a7a0c65beb84acd3",
+        "phase": "post_commit",
+        "gap_seconds": 1.376583,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ecc8e58c8df645a9a7a0c65beb84acd3",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.006979,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "15fccbf4ff2948bda15ff3fe30423f0f",
+        "phase": "pre",
+        "gap_seconds": 0.058036,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "15fccbf4ff2948bda15ff3fe30423f0f",
+        "phase": "delivery",
+        "gap_seconds": 10.62955,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "15fccbf4ff2948bda15ff3fe30423f0f",
+        "phase": "post",
+        "gap_seconds": 1.308954,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "15fccbf4ff2948bda15ff3fe30423f0f",
+        "phase": "post_commit",
+        "gap_seconds": 1.312637,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "15fccbf4ff2948bda15ff3fe30423f0f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003683,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "60b9b510c8e4472bb598505c15c6f99a",
+        "phase": "pre",
+        "gap_seconds": 0.08275,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "60b9b510c8e4472bb598505c15c6f99a",
+        "phase": "delivery",
+        "gap_seconds": 18.124576,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "60b9b510c8e4472bb598505c15c6f99a",
+        "phase": "post",
+        "gap_seconds": 1.105807,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "60b9b510c8e4472bb598505c15c6f99a",
+        "phase": "post_commit",
+        "gap_seconds": 1.109808,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "60b9b510c8e4472bb598505c15c6f99a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f671433f05a34db0ac6bb1b75c9b0dda",
+        "phase": "pre",
+        "gap_seconds": 0.101649,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f671433f05a34db0ac6bb1b75c9b0dda",
+        "phase": "delivery",
+        "gap_seconds": 13.198076,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f671433f05a34db0ac6bb1b75c9b0dda",
+        "phase": "post",
+        "gap_seconds": 1.13832,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f671433f05a34db0ac6bb1b75c9b0dda",
+        "phase": "post_commit",
+        "gap_seconds": 1.142465,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f671433f05a34db0ac6bb1b75c9b0dda",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004145,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7dad0fe95a7a438c9e29100b8c0cae05",
+        "phase": "pre",
+        "gap_seconds": 0.094659,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "7dad0fe95a7a438c9e29100b8c0cae05",
+        "phase": "delivery",
+        "gap_seconds": 45.033009,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7dad0fe95a7a438c9e29100b8c0cae05",
+        "phase": "post",
+        "gap_seconds": 1.201891,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7dad0fe95a7a438c9e29100b8c0cae05",
+        "phase": "post_commit",
+        "gap_seconds": 1.205891,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7dad0fe95a7a438c9e29100b8c0cae05",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "46416424f0564e789c81a2a53b7f7320",
+        "phase": "pre",
+        "gap_seconds": 0.106958,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "46416424f0564e789c81a2a53b7f7320",
+        "phase": "delivery",
+        "gap_seconds": 6.183264,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "46416424f0564e789c81a2a53b7f7320",
+        "phase": "post",
+        "gap_seconds": 1.172635,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "46416424f0564e789c81a2a53b7f7320",
+        "phase": "post_commit",
+        "gap_seconds": 1.177143,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "46416424f0564e789c81a2a53b7f7320",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004508,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5cfc2d9c3e544db7b2d877338240607f",
+        "phase": "pre",
+        "gap_seconds": 0.11673,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "5cfc2d9c3e544db7b2d877338240607f",
+        "phase": "delivery",
+        "gap_seconds": 8.504243,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5cfc2d9c3e544db7b2d877338240607f",
+        "phase": "post",
+        "gap_seconds": 1.233201,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5cfc2d9c3e544db7b2d877338240607f",
+        "phase": "post_commit",
+        "gap_seconds": 1.237384,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5cfc2d9c3e544db7b2d877338240607f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004183,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "cfba7f989b184db18ef271eba8f44632",
+        "phase": "pre",
+        "gap_seconds": 0.129127,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "cfba7f989b184db18ef271eba8f44632",
+        "phase": "delivery",
+        "gap_seconds": 5.665095,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "cfba7f989b184db18ef271eba8f44632",
+        "phase": "post",
+        "gap_seconds": 1.142593,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "cfba7f989b184db18ef271eba8f44632",
+        "phase": "post_commit",
+        "gap_seconds": 1.147792,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "cfba7f989b184db18ef271eba8f44632",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005199,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1e70830f8b084ab8a998a6e20e45ba4a",
+        "phase": "pre",
+        "gap_seconds": 0.131975,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1e70830f8b084ab8a998a6e20e45ba4a",
+        "phase": "delivery",
+        "gap_seconds": 13.593103,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1e70830f8b084ab8a998a6e20e45ba4a",
+        "phase": "post",
+        "gap_seconds": 1.145458,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1e70830f8b084ab8a998a6e20e45ba4a",
+        "phase": "post_commit",
+        "gap_seconds": 1.150691,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1e70830f8b084ab8a998a6e20e45ba4a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005233,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "390bdc72dcd94c19b42a621f105a200e",
+        "phase": "pre",
+        "gap_seconds": 0.149489,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "390bdc72dcd94c19b42a621f105a200e",
+        "phase": "delivery",
+        "gap_seconds": 10.047684,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "390bdc72dcd94c19b42a621f105a200e",
+        "phase": "post",
+        "gap_seconds": 1.109403,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "390bdc72dcd94c19b42a621f105a200e",
+        "phase": "post_commit",
+        "gap_seconds": 1.11363,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "390bdc72dcd94c19b42a621f105a200e",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004227,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ee242f1793c64bd0bb99dcace5057507",
+        "phase": "pre",
+        "gap_seconds": 0.239379,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ee242f1793c64bd0bb99dcace5057507",
+        "phase": "delivery",
+        "gap_seconds": 17.866173,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ee242f1793c64bd0bb99dcace5057507",
+        "phase": "post",
+        "gap_seconds": 1.340622,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ee242f1793c64bd0bb99dcace5057507",
+        "phase": "post_commit",
+        "gap_seconds": 1.347571,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ee242f1793c64bd0bb99dcace5057507",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.006949,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6d9a8d8b47164fb89047a0e76c97f0da",
+        "phase": "pre",
+        "gap_seconds": 0.179793,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "6d9a8d8b47164fb89047a0e76c97f0da",
+        "phase": "delivery",
+        "gap_seconds": 13.814348,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6d9a8d8b47164fb89047a0e76c97f0da",
+        "phase": "post",
+        "gap_seconds": 1.22796,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6d9a8d8b47164fb89047a0e76c97f0da",
+        "phase": "post_commit",
+        "gap_seconds": 1.232572,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6d9a8d8b47164fb89047a0e76c97f0da",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004612,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "32c306dce592435ba396e17db755de3d",
+        "phase": "pre",
+        "gap_seconds": 0.187536,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "32c306dce592435ba396e17db755de3d",
+        "phase": "delivery",
+        "gap_seconds": 6.377474,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "32c306dce592435ba396e17db755de3d",
+        "phase": "post",
+        "gap_seconds": 1.291977,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "32c306dce592435ba396e17db755de3d",
+        "phase": "post_commit",
+        "gap_seconds": 1.297285,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "32c306dce592435ba396e17db755de3d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005308,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "53e258efd27442ab8a80e790ea44481a",
+        "phase": "pre",
+        "gap_seconds": 0.186697,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "53e258efd27442ab8a80e790ea44481a",
+        "phase": "delivery",
+        "gap_seconds": 13.195552,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "53e258efd27442ab8a80e790ea44481a",
+        "phase": "post",
+        "gap_seconds": 1.157691,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "53e258efd27442ab8a80e790ea44481a",
+        "phase": "post_commit",
+        "gap_seconds": 1.162745,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "53e258efd27442ab8a80e790ea44481a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005054,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f5f46a0befef4befa8cc63dd8c54d980",
+        "phase": "pre",
+        "gap_seconds": 0.193948,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f5f46a0befef4befa8cc63dd8c54d980",
+        "phase": "delivery",
+        "gap_seconds": 11.399264,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f5f46a0befef4befa8cc63dd8c54d980",
+        "phase": "post",
+        "gap_seconds": 1.124866,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f5f46a0befef4befa8cc63dd8c54d980",
+        "phase": "post_commit",
+        "gap_seconds": 1.129001,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f5f46a0befef4befa8cc63dd8c54d980",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004135,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a6150507e244464390b51d879f244dc3",
+        "phase": "pre",
+        "gap_seconds": 0.20175,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a6150507e244464390b51d879f244dc3",
+        "phase": "delivery",
+        "gap_seconds": 3.60469,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a6150507e244464390b51d879f244dc3",
+        "phase": "post",
+        "gap_seconds": 1.121655,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a6150507e244464390b51d879f244dc3",
+        "phase": "post_commit",
+        "gap_seconds": 1.126368,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a6150507e244464390b51d879f244dc3",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004713,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8694370af0ca4213b9a399ef8d2b57e7",
+        "phase": "pre",
+        "gap_seconds": 0.217752,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "8694370af0ca4213b9a399ef8d2b57e7",
+        "phase": "delivery",
+        "gap_seconds": 10.288369,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8694370af0ca4213b9a399ef8d2b57e7",
+        "phase": "post",
+        "gap_seconds": 1.102292,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8694370af0ca4213b9a399ef8d2b57e7",
+        "phase": "post_commit",
+        "gap_seconds": 1.107441,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8694370af0ca4213b9a399ef8d2b57e7",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005149,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1b0b02482e624440b4cdaf3462fb9f7c",
+        "phase": "pre",
+        "gap_seconds": 0.230518,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1b0b02482e624440b4cdaf3462fb9f7c",
+        "phase": "delivery",
+        "gap_seconds": 11.152574,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1b0b02482e624440b4cdaf3462fb9f7c",
+        "phase": "post",
+        "gap_seconds": 1.113264,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1b0b02482e624440b4cdaf3462fb9f7c",
+        "phase": "post_commit",
+        "gap_seconds": 1.117385,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1b0b02482e624440b4cdaf3462fb9f7c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004121,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a14cf9928afc43d393d56d75819e74c3",
+        "phase": "pre",
+        "gap_seconds": 0.248076,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a14cf9928afc43d393d56d75819e74c3",
+        "phase": "delivery",
+        "gap_seconds": 12.575848,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a14cf9928afc43d393d56d75819e74c3",
+        "phase": "post",
+        "gap_seconds": 1.220661,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a14cf9928afc43d393d56d75819e74c3",
+        "phase": "post_commit",
+        "gap_seconds": 1.224637,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a14cf9928afc43d393d56d75819e74c3",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003976,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "346bcf2de5874be2b315e888edf4442d",
+        "phase": "pre",
+        "gap_seconds": 0.247788,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "346bcf2de5874be2b315e888edf4442d",
+        "phase": "delivery",
+        "gap_seconds": 8.391516,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "346bcf2de5874be2b315e888edf4442d",
+        "phase": "post",
+        "gap_seconds": 1.196969,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "346bcf2de5874be2b315e888edf4442d",
+        "phase": "post_commit",
+        "gap_seconds": 1.20097,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "346bcf2de5874be2b315e888edf4442d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9f85f952af1a435abbf1eb8b012bd14d",
+        "phase": "pre",
+        "gap_seconds": 0.265848,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "9f85f952af1a435abbf1eb8b012bd14d",
+        "phase": "delivery",
+        "gap_seconds": 25.73123,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9f85f952af1a435abbf1eb8b012bd14d",
+        "phase": "post",
+        "gap_seconds": 1.117539,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9f85f952af1a435abbf1eb8b012bd14d",
+        "phase": "post_commit",
+        "gap_seconds": 1.121742,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9f85f952af1a435abbf1eb8b012bd14d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004203,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b249b872d0cf4c1b8c53c752d21c8621",
+        "phase": "pre",
+        "gap_seconds": 0.277643,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b249b872d0cf4c1b8c53c752d21c8621",
+        "phase": "delivery",
+        "gap_seconds": 7.48969,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b249b872d0cf4c1b8c53c752d21c8621",
+        "phase": "post",
+        "gap_seconds": 1.121398,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b249b872d0cf4c1b8c53c752d21c8621",
+        "phase": "post_commit",
+        "gap_seconds": 1.125619,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b249b872d0cf4c1b8c53c752d21c8621",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004221,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5d53c452b02848668bf442e67d24a597",
+        "phase": "pre",
+        "gap_seconds": 0.293285,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "5d53c452b02848668bf442e67d24a597",
+        "phase": "delivery",
+        "gap_seconds": 5.77064,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5d53c452b02848668bf442e67d24a597",
+        "phase": "post",
+        "gap_seconds": 1.123214,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5d53c452b02848668bf442e67d24a597",
+        "phase": "post_commit",
+        "gap_seconds": 1.127299,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5d53c452b02848668bf442e67d24a597",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004085,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f6da6c176c5d49c39ce5ee182202d3e1",
+        "phase": "pre",
+        "gap_seconds": 0.294701,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f6da6c176c5d49c39ce5ee182202d3e1",
+        "phase": "delivery",
+        "gap_seconds": 8.311001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f6da6c176c5d49c39ce5ee182202d3e1",
+        "phase": "post",
+        "gap_seconds": 1.130434,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f6da6c176c5d49c39ce5ee182202d3e1",
+        "phase": "post_commit",
+        "gap_seconds": 1.135432,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f6da6c176c5d49c39ce5ee182202d3e1",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004998,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f31a326054b7431db2f43b399d1f878c",
+        "phase": "pre",
+        "gap_seconds": 0.310053,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f31a326054b7431db2f43b399d1f878c",
+        "phase": "delivery",
+        "gap_seconds": 17.471775,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f31a326054b7431db2f43b399d1f878c",
+        "phase": "post",
+        "gap_seconds": 1.237296,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f31a326054b7431db2f43b399d1f878c",
+        "phase": "post_commit",
+        "gap_seconds": 1.240805,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f31a326054b7431db2f43b399d1f878c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003509,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8d666f70ff9a46d892bfb488f85d896a",
+        "phase": "pre",
+        "gap_seconds": 0.333545,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "8d666f70ff9a46d892bfb488f85d896a",
+        "phase": "delivery",
+        "gap_seconds": 17.732307,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8d666f70ff9a46d892bfb488f85d896a",
+        "phase": "post",
+        "gap_seconds": 1.122689,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8d666f70ff9a46d892bfb488f85d896a",
+        "phase": "post_commit",
+        "gap_seconds": 1.12569,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8d666f70ff9a46d892bfb488f85d896a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ffee3724238648f5a3e906b3679b26ae",
+        "phase": "pre",
+        "gap_seconds": 0.346202,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ffee3724238648f5a3e906b3679b26ae",
+        "phase": "delivery",
+        "gap_seconds": 4.484002,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ffee3724238648f5a3e906b3679b26ae",
+        "phase": "post",
+        "gap_seconds": 1.15951,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ffee3724238648f5a3e906b3679b26ae",
+        "phase": "post_commit",
+        "gap_seconds": 1.164024,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ffee3724238648f5a3e906b3679b26ae",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004514,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "4aafa36145dc4773b7a343a99cf65129",
+        "phase": "pre",
+        "gap_seconds": 0.357487,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "4aafa36145dc4773b7a343a99cf65129",
+        "phase": "delivery",
+        "gap_seconds": 5.519195,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "4aafa36145dc4773b7a343a99cf65129",
+        "phase": "post",
+        "gap_seconds": 1.146149,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "4aafa36145dc4773b7a343a99cf65129",
+        "phase": "post_commit",
+        "gap_seconds": 1.150271,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "4aafa36145dc4773b7a343a99cf65129",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004122,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "26c2081f2d74491f918e003d02e3fe22",
+        "phase": "pre",
+        "gap_seconds": 0.343138,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "26c2081f2d74491f918e003d02e3fe22",
+        "phase": "delivery",
+        "gap_seconds": 10.279759,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "26c2081f2d74491f918e003d02e3fe22",
+        "phase": "post",
+        "gap_seconds": 1.136314,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "26c2081f2d74491f918e003d02e3fe22",
+        "phase": "post_commit",
+        "gap_seconds": 1.141399,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "26c2081f2d74491f918e003d02e3fe22",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005085,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "269231e6736841eca7116a7c1b9e918a",
+        "phase": "pre",
+        "gap_seconds": 0.362466,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "269231e6736841eca7116a7c1b9e918a",
+        "phase": "delivery",
+        "gap_seconds": 6.392991,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "269231e6736841eca7116a7c1b9e918a",
+        "phase": "post",
+        "gap_seconds": 1.167158,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "269231e6736841eca7116a7c1b9e918a",
+        "phase": "post_commit",
+        "gap_seconds": 1.171239,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "269231e6736841eca7116a7c1b9e918a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004081,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a4f4a6cfe664460889332ffbf7bfa58d",
+        "phase": "pre",
+        "gap_seconds": 0.366545,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a4f4a6cfe664460889332ffbf7bfa58d",
+        "phase": "delivery",
+        "gap_seconds": 11.660508,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a4f4a6cfe664460889332ffbf7bfa58d",
+        "phase": "post",
+        "gap_seconds": 1.20059,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a4f4a6cfe664460889332ffbf7bfa58d",
+        "phase": "post_commit",
+        "gap_seconds": 1.204397,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a4f4a6cfe664460889332ffbf7bfa58d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003807,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ea7fa0a427d84eb7950c6b2533bcde07",
+        "phase": "pre",
+        "gap_seconds": 0.386673,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ea7fa0a427d84eb7950c6b2533bcde07",
+        "phase": "delivery",
+        "gap_seconds": 6.085521,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ea7fa0a427d84eb7950c6b2533bcde07",
+        "phase": "post",
+        "gap_seconds": 1.254809,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ea7fa0a427d84eb7950c6b2533bcde07",
+        "phase": "post_commit",
+        "gap_seconds": 1.259448,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ea7fa0a427d84eb7950c6b2533bcde07",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004639,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "726e25f9e7344bf0b2bb0ed42cf7f582",
+        "phase": "pre",
+        "gap_seconds": 0.385789,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "726e25f9e7344bf0b2bb0ed42cf7f582",
+        "phase": "delivery",
+        "gap_seconds": 4.046764,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "726e25f9e7344bf0b2bb0ed42cf7f582",
+        "phase": "post",
+        "gap_seconds": 1.217845,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "726e25f9e7344bf0b2bb0ed42cf7f582",
+        "phase": "post_commit",
+        "gap_seconds": 1.228991,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "726e25f9e7344bf0b2bb0ed42cf7f582",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.011146,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2c05118e19284c10af17f1c22e09fcea",
+        "phase": "pre",
+        "gap_seconds": 0.406163,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "2c05118e19284c10af17f1c22e09fcea",
+        "phase": "delivery",
+        "gap_seconds": 7.300746,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2c05118e19284c10af17f1c22e09fcea",
+        "phase": "post",
+        "gap_seconds": 1.124696,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2c05118e19284c10af17f1c22e09fcea",
+        "phase": "post_commit",
+        "gap_seconds": 1.127696,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2c05118e19284c10af17f1c22e09fcea",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "04344548df3b40d1bcaa156360108559",
+        "phase": "pre",
+        "gap_seconds": 0.40468,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "04344548df3b40d1bcaa156360108559",
+        "phase": "delivery",
+        "gap_seconds": 45.181899,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "04344548df3b40d1bcaa156360108559",
+        "phase": "post",
+        "gap_seconds": 1.159407,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "04344548df3b40d1bcaa156360108559",
+        "phase": "post_commit",
+        "gap_seconds": 1.164497,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "04344548df3b40d1bcaa156360108559",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.00509,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c65f439576124979aa57ce11575fc130",
+        "phase": "pre",
+        "gap_seconds": 0.438145,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "c65f439576124979aa57ce11575fc130",
+        "phase": "delivery",
+        "gap_seconds": 8.079861,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c65f439576124979aa57ce11575fc130",
+        "phase": "post",
+        "gap_seconds": 1.147282,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c65f439576124979aa57ce11575fc130",
+        "phase": "post_commit",
+        "gap_seconds": 1.152449,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c65f439576124979aa57ce11575fc130",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005167,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "edc8e382792f4195815f0a248ab5c6e7",
+        "phase": "pre",
+        "gap_seconds": 0.445935,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "edc8e382792f4195815f0a248ab5c6e7",
+        "phase": "delivery",
+        "gap_seconds": 5.410453,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "edc8e382792f4195815f0a248ab5c6e7",
+        "phase": "post",
+        "gap_seconds": 1.115329,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "edc8e382792f4195815f0a248ab5c6e7",
+        "phase": "post_commit",
+        "gap_seconds": 1.119329,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "edc8e382792f4195815f0a248ab5c6e7",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "eb55d3e7f9644dd59198b67b71313f14",
+        "phase": "pre",
+        "gap_seconds": 0.425422,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "eb55d3e7f9644dd59198b67b71313f14",
+        "phase": "delivery",
+        "gap_seconds": 6.121916,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "eb55d3e7f9644dd59198b67b71313f14",
+        "phase": "post",
+        "gap_seconds": 1.10455,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "eb55d3e7f9644dd59198b67b71313f14",
+        "phase": "post_commit",
+        "gap_seconds": 1.10855,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "eb55d3e7f9644dd59198b67b71313f14",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "52393056bed043ebbeb4f678299b3ce6",
+        "phase": "pre",
+        "gap_seconds": 0.468608,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "52393056bed043ebbeb4f678299b3ce6",
+        "phase": "delivery",
+        "gap_seconds": 6.223202,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "52393056bed043ebbeb4f678299b3ce6",
+        "phase": "post",
+        "gap_seconds": 1.117875,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "52393056bed043ebbeb4f678299b3ce6",
+        "phase": "post_commit",
+        "gap_seconds": 1.1214,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "52393056bed043ebbeb4f678299b3ce6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003525,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5f200765e3e847ff93d02dd273368326",
+        "phase": "pre",
+        "gap_seconds": 0.485613,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "5f200765e3e847ff93d02dd273368326",
+        "phase": "delivery",
+        "gap_seconds": 7.1995,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "5f200765e3e847ff93d02dd273368326",
+        "phase": "post",
+        "gap_seconds": 1.101401,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5f200765e3e847ff93d02dd273368326",
+        "phase": "post_commit",
+        "gap_seconds": 1.105463,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "5f200765e3e847ff93d02dd273368326",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004062,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b77f2ae44866493e8f08a75acea1b7b9",
+        "phase": "pre",
+        "gap_seconds": 0.482451,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b77f2ae44866493e8f08a75acea1b7b9",
+        "phase": "delivery",
+        "gap_seconds": 9.963256,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b77f2ae44866493e8f08a75acea1b7b9",
+        "phase": "post",
+        "gap_seconds": 1.185918,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b77f2ae44866493e8f08a75acea1b7b9",
+        "phase": "post_commit",
+        "gap_seconds": 1.190918,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b77f2ae44866493e8f08a75acea1b7b9",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "07abcd6ec1a74c4eac79ae4d5a588a8f",
+        "phase": "pre",
+        "gap_seconds": 0.481222,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "07abcd6ec1a74c4eac79ae4d5a588a8f",
+        "phase": "delivery",
+        "gap_seconds": 8.358017,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "07abcd6ec1a74c4eac79ae4d5a588a8f",
+        "phase": "post",
+        "gap_seconds": 1.127969,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "07abcd6ec1a74c4eac79ae4d5a588a8f",
+        "phase": "post_commit",
+        "gap_seconds": 1.131632,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "07abcd6ec1a74c4eac79ae4d5a588a8f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003663,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "432ab58877e841b6866686c311df5bd6",
+        "phase": "pre",
+        "gap_seconds": 0.509563,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "432ab58877e841b6866686c311df5bd6",
+        "phase": "delivery",
+        "gap_seconds": 35.799628,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "432ab58877e841b6866686c311df5bd6",
+        "phase": "post",
+        "gap_seconds": 1.159592,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "432ab58877e841b6866686c311df5bd6",
+        "phase": "post_commit",
+        "gap_seconds": 1.162712,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "432ab58877e841b6866686c311df5bd6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.00312,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b9756ddf4667472e89e17cc103a7b309",
+        "phase": "pre",
+        "gap_seconds": 0.491554,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b9756ddf4667472e89e17cc103a7b309",
+        "phase": "delivery",
+        "gap_seconds": 4.355734,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b9756ddf4667472e89e17cc103a7b309",
+        "phase": "post",
+        "gap_seconds": 1.139221,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b9756ddf4667472e89e17cc103a7b309",
+        "phase": "post_commit",
+        "gap_seconds": 1.143848,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b9756ddf4667472e89e17cc103a7b309",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004627,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7c658331d1de4a2c8656bcc35237d51d",
+        "phase": "pre",
+        "gap_seconds": 0.512498,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "7c658331d1de4a2c8656bcc35237d51d",
+        "phase": "delivery",
+        "gap_seconds": 10.719195,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7c658331d1de4a2c8656bcc35237d51d",
+        "phase": "post",
+        "gap_seconds": 1.219369,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7c658331d1de4a2c8656bcc35237d51d",
+        "phase": "post_commit",
+        "gap_seconds": 1.223444,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7c658331d1de4a2c8656bcc35237d51d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004075,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ed5adefd297e4378b0e94936396e8eb7",
+        "phase": "pre",
+        "gap_seconds": 0.506441,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ed5adefd297e4378b0e94936396e8eb7",
+        "phase": "delivery",
+        "gap_seconds": 9.592148,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ed5adefd297e4378b0e94936396e8eb7",
+        "phase": "post",
+        "gap_seconds": 1.152754,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ed5adefd297e4378b0e94936396e8eb7",
+        "phase": "post_commit",
+        "gap_seconds": 1.155929,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ed5adefd297e4378b0e94936396e8eb7",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003175,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "834caa2194a44076b5dd8b381b897713",
+        "phase": "pre",
+        "gap_seconds": 0.592105,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "834caa2194a44076b5dd8b381b897713",
+        "phase": "delivery",
+        "gap_seconds": 6.865862,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "834caa2194a44076b5dd8b381b897713",
+        "phase": "post",
+        "gap_seconds": 1.117321,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "834caa2194a44076b5dd8b381b897713",
+        "phase": "post_commit",
+        "gap_seconds": 1.121492,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "834caa2194a44076b5dd8b381b897713",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004171,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ecdc1e808a7c480d87da547e3a98311e",
+        "phase": "pre",
+        "gap_seconds": 0.53873,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ecdc1e808a7c480d87da547e3a98311e",
+        "phase": "delivery",
+        "gap_seconds": 13.654143,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ecdc1e808a7c480d87da547e3a98311e",
+        "phase": "post",
+        "gap_seconds": 1.20986,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ecdc1e808a7c480d87da547e3a98311e",
+        "phase": "post_commit",
+        "gap_seconds": 1.215538,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ecdc1e808a7c480d87da547e3a98311e",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005678,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "dfd74b0b5a8a4fa6827a97682a0bb498",
+        "phase": "pre",
+        "gap_seconds": 0.710228,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "dfd74b0b5a8a4fa6827a97682a0bb498",
+        "phase": "delivery",
+        "gap_seconds": 8.779224,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "dfd74b0b5a8a4fa6827a97682a0bb498",
+        "phase": "post",
+        "gap_seconds": 1.266638,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "dfd74b0b5a8a4fa6827a97682a0bb498",
+        "phase": "post_commit",
+        "gap_seconds": 1.271663,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "dfd74b0b5a8a4fa6827a97682a0bb498",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005025,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "556ddf5f3063420294dcaa773337e8e0",
+        "phase": "pre",
+        "gap_seconds": 0.544494,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "556ddf5f3063420294dcaa773337e8e0",
+        "phase": "delivery",
+        "gap_seconds": 4.432228,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "556ddf5f3063420294dcaa773337e8e0",
+        "phase": "post",
+        "gap_seconds": 1.106466,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "556ddf5f3063420294dcaa773337e8e0",
+        "phase": "post_commit",
+        "gap_seconds": 1.110473,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "556ddf5f3063420294dcaa773337e8e0",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004007,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1fb7855072664e2db0a1382ec1c06cf2",
+        "phase": "pre",
+        "gap_seconds": 0.560269,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1fb7855072664e2db0a1382ec1c06cf2",
+        "phase": "delivery",
+        "gap_seconds": 8.569585,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1fb7855072664e2db0a1382ec1c06cf2",
+        "phase": "post",
+        "gap_seconds": 1.09756,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1fb7855072664e2db0a1382ec1c06cf2",
+        "phase": "post_commit",
+        "gap_seconds": 1.102618,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1fb7855072664e2db0a1382ec1c06cf2",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005058,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3948d43747b14a6cabfb60b25c2a22f6",
+        "phase": "pre",
+        "gap_seconds": 0.562784,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "3948d43747b14a6cabfb60b25c2a22f6",
+        "phase": "delivery",
+        "gap_seconds": 10.476429,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3948d43747b14a6cabfb60b25c2a22f6",
+        "phase": "post",
+        "gap_seconds": 1.112051,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3948d43747b14a6cabfb60b25c2a22f6",
+        "phase": "post_commit",
+        "gap_seconds": 1.116304,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3948d43747b14a6cabfb60b25c2a22f6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004253,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "14fff8a73e99405a85c8415ac26f99d6",
+        "phase": "pre",
+        "gap_seconds": 0.593033,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "14fff8a73e99405a85c8415ac26f99d6",
+        "phase": "delivery",
+        "gap_seconds": 5.84148,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "14fff8a73e99405a85c8415ac26f99d6",
+        "phase": "post",
+        "gap_seconds": 1.124218,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "14fff8a73e99405a85c8415ac26f99d6",
+        "phase": "post_commit",
+        "gap_seconds": 1.128897,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "14fff8a73e99405a85c8415ac26f99d6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004679,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "81b3971c28784f019b15d7725f5c8e6f",
+        "phase": "pre",
+        "gap_seconds": 0.579513,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "81b3971c28784f019b15d7725f5c8e6f",
+        "phase": "delivery",
+        "gap_seconds": 3.773936,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "81b3971c28784f019b15d7725f5c8e6f",
+        "phase": "post",
+        "gap_seconds": 1.144254,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "81b3971c28784f019b15d7725f5c8e6f",
+        "phase": "post_commit",
+        "gap_seconds": 1.147257,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "81b3971c28784f019b15d7725f5c8e6f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003003,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "cfc2b7b8ae354981ab505959e5e0fbaf",
+        "phase": "pre",
+        "gap_seconds": 0.592654,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "cfc2b7b8ae354981ab505959e5e0fbaf",
+        "phase": "delivery",
+        "gap_seconds": 9.894039,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "cfc2b7b8ae354981ab505959e5e0fbaf",
+        "phase": "post",
+        "gap_seconds": 1.215834,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "cfc2b7b8ae354981ab505959e5e0fbaf",
+        "phase": "post_commit",
+        "gap_seconds": 1.219834,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "cfc2b7b8ae354981ab505959e5e0fbaf",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b884c26a08f54b1f8da722d65ef28dfd",
+        "phase": "pre",
+        "gap_seconds": 0.61681,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b884c26a08f54b1f8da722d65ef28dfd",
+        "phase": "delivery",
+        "gap_seconds": 15.395849,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b884c26a08f54b1f8da722d65ef28dfd",
+        "phase": "post",
+        "gap_seconds": 1.100378,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b884c26a08f54b1f8da722d65ef28dfd",
+        "phase": "post_commit",
+        "gap_seconds": 1.104377,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b884c26a08f54b1f8da722d65ef28dfd",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003999,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2f6fc426d6964b30900b3da9e09958c4",
+        "phase": "pre",
+        "gap_seconds": 0.612824,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "2f6fc426d6964b30900b3da9e09958c4",
+        "phase": "delivery",
+        "gap_seconds": 2.850258,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2f6fc426d6964b30900b3da9e09958c4",
+        "phase": "post",
+        "gap_seconds": 1.13356,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2f6fc426d6964b30900b3da9e09958c4",
+        "phase": "post_commit",
+        "gap_seconds": 1.137642,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2f6fc426d6964b30900b3da9e09958c4",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004082,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c4ceb21a1731409086f81d2be2b42369",
+        "phase": "pre",
+        "gap_seconds": 0.634891,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "c4ceb21a1731409086f81d2be2b42369",
+        "phase": "delivery",
+        "gap_seconds": 35.510196,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c4ceb21a1731409086f81d2be2b42369",
+        "phase": "post",
+        "gap_seconds": 1.125999,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c4ceb21a1731409086f81d2be2b42369",
+        "phase": "post_commit",
+        "gap_seconds": 1.130507,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c4ceb21a1731409086f81d2be2b42369",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004508,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9f9c99b2bb294c028c87c7f830ed0a42",
+        "phase": "pre",
+        "gap_seconds": 0.630665,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "9f9c99b2bb294c028c87c7f830ed0a42",
+        "phase": "delivery",
+        "gap_seconds": 5.093093,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9f9c99b2bb294c028c87c7f830ed0a42",
+        "phase": "post",
+        "gap_seconds": 1.103942,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9f9c99b2bb294c028c87c7f830ed0a42",
+        "phase": "post_commit",
+        "gap_seconds": 1.107942,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9f9c99b2bb294c028c87c7f830ed0a42",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "74157488b3134878a4266d7e15a8efda",
+        "phase": "pre",
+        "gap_seconds": 0.694945,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "74157488b3134878a4266d7e15a8efda",
+        "phase": "delivery",
+        "gap_seconds": 5.490084,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "74157488b3134878a4266d7e15a8efda",
+        "phase": "post",
+        "gap_seconds": 1.134382,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "74157488b3134878a4266d7e15a8efda",
+        "phase": "post_commit",
+        "gap_seconds": 1.140113,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "74157488b3134878a4266d7e15a8efda",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005731,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d23657c686424b30a24ea7873c5bb184",
+        "phase": "pre",
+        "gap_seconds": 0.672534,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "d23657c686424b30a24ea7873c5bb184",
+        "phase": "delivery",
+        "gap_seconds": 4.666011,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d23657c686424b30a24ea7873c5bb184",
+        "phase": "post",
+        "gap_seconds": 1.219186,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d23657c686424b30a24ea7873c5bb184",
+        "phase": "post_commit",
+        "gap_seconds": 1.224187,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d23657c686424b30a24ea7873c5bb184",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3f3e9ac9ab5c42fa996cb52b141c9502",
+        "phase": "pre",
+        "gap_seconds": 0.688711,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "3f3e9ac9ab5c42fa996cb52b141c9502",
+        "phase": "delivery",
+        "gap_seconds": 2.592808,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3f3e9ac9ab5c42fa996cb52b141c9502",
+        "phase": "post",
+        "gap_seconds": 1.111263,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3f3e9ac9ab5c42fa996cb52b141c9502",
+        "phase": "post_commit",
+        "gap_seconds": 1.11527,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3f3e9ac9ab5c42fa996cb52b141c9502",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004007,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "81eb43ac6ede40adb7e05158c22548c9",
+        "phase": "pre",
+        "gap_seconds": 0.695131,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "81eb43ac6ede40adb7e05158c22548c9",
+        "phase": "delivery",
+        "gap_seconds": 5.497225,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "81eb43ac6ede40adb7e05158c22548c9",
+        "phase": "post",
+        "gap_seconds": 1.137858,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "81eb43ac6ede40adb7e05158c22548c9",
+        "phase": "post_commit",
+        "gap_seconds": 1.141861,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "81eb43ac6ede40adb7e05158c22548c9",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004003,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "878f3dbae67e4304866ce756ad776624",
+        "phase": "pre",
+        "gap_seconds": 0.724541,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "878f3dbae67e4304866ce756ad776624",
+        "phase": "delivery",
+        "gap_seconds": 10.555048,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "878f3dbae67e4304866ce756ad776624",
+        "phase": "post",
+        "gap_seconds": 1.213155,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "878f3dbae67e4304866ce756ad776624",
+        "phase": "post_commit",
+        "gap_seconds": 1.2172,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "878f3dbae67e4304866ce756ad776624",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004045,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8034db93bc2f456394a5d9c9559596c8",
+        "phase": "pre",
+        "gap_seconds": 0.787595,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "8034db93bc2f456394a5d9c9559596c8",
+        "phase": "delivery",
+        "gap_seconds": 3.828588,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8034db93bc2f456394a5d9c9559596c8",
+        "phase": "post",
+        "gap_seconds": 1.241485,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8034db93bc2f456394a5d9c9559596c8",
+        "phase": "post_commit",
+        "gap_seconds": 1.244971,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8034db93bc2f456394a5d9c9559596c8",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003486,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ecc45b7bb8f84cd6835b2852cb049253",
+        "phase": "pre",
+        "gap_seconds": 0.819755,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ecc45b7bb8f84cd6835b2852cb049253",
+        "phase": "delivery",
+        "gap_seconds": 12.764783,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ecc45b7bb8f84cd6835b2852cb049253",
+        "phase": "post",
+        "gap_seconds": 1.162494,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ecc45b7bb8f84cd6835b2852cb049253",
+        "phase": "post_commit",
+        "gap_seconds": 1.174727,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ecc45b7bb8f84cd6835b2852cb049253",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.012233,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "75b4650f33c040b69eb1e38dbed07241",
+        "phase": "pre",
+        "gap_seconds": 0.730769,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "75b4650f33c040b69eb1e38dbed07241",
+        "phase": "delivery",
+        "gap_seconds": 5.733338,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "75b4650f33c040b69eb1e38dbed07241",
+        "phase": "post",
+        "gap_seconds": 1.104608,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "75b4650f33c040b69eb1e38dbed07241",
+        "phase": "post_commit",
+        "gap_seconds": 1.108767,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "75b4650f33c040b69eb1e38dbed07241",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004159,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9ae6749c52af43e3835c4964f2a6462b",
+        "phase": "pre",
+        "gap_seconds": 0.721153,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "9ae6749c52af43e3835c4964f2a6462b",
+        "phase": "delivery",
+        "gap_seconds": 7.101104,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9ae6749c52af43e3835c4964f2a6462b",
+        "phase": "post",
+        "gap_seconds": 1.135386,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9ae6749c52af43e3835c4964f2a6462b",
+        "phase": "post_commit",
+        "gap_seconds": 1.139386,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9ae6749c52af43e3835c4964f2a6462b",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ffe1eed831964b39883a30a77d6be628",
+        "phase": "pre",
+        "gap_seconds": 0.725219,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ffe1eed831964b39883a30a77d6be628",
+        "phase": "delivery",
+        "gap_seconds": 6.656238,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ffe1eed831964b39883a30a77d6be628",
+        "phase": "post",
+        "gap_seconds": 1.096349,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ffe1eed831964b39883a30a77d6be628",
+        "phase": "post_commit",
+        "gap_seconds": 1.100886,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ffe1eed831964b39883a30a77d6be628",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004537,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a9085d8d8cc346efa9d812b95c82a3b0",
+        "phase": "pre",
+        "gap_seconds": 0.933711,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a9085d8d8cc346efa9d812b95c82a3b0",
+        "phase": "delivery",
+        "gap_seconds": 8.764476,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a9085d8d8cc346efa9d812b95c82a3b0",
+        "phase": "post",
+        "gap_seconds": 1.287518,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a9085d8d8cc346efa9d812b95c82a3b0",
+        "phase": "post_commit",
+        "gap_seconds": 1.29393,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a9085d8d8cc346efa9d812b95c82a3b0",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.006412,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "77580242e4e1472e846c7db9a380a52d",
+        "phase": "pre",
+        "gap_seconds": 0.776765,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "77580242e4e1472e846c7db9a380a52d",
+        "phase": "delivery",
+        "gap_seconds": 7.565773,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "77580242e4e1472e846c7db9a380a52d",
+        "phase": "post",
+        "gap_seconds": 1.21053,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "77580242e4e1472e846c7db9a380a52d",
+        "phase": "post_commit",
+        "gap_seconds": 1.216802,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "77580242e4e1472e846c7db9a380a52d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.006272,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "0cafa68e917d42f08b2e4a3856058b2c",
+        "phase": "pre",
+        "gap_seconds": 0.778666,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "0cafa68e917d42f08b2e4a3856058b2c",
+        "phase": "delivery",
+        "gap_seconds": 11.832258,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "0cafa68e917d42f08b2e4a3856058b2c",
+        "phase": "post",
+        "gap_seconds": 1.209979,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "0cafa68e917d42f08b2e4a3856058b2c",
+        "phase": "post_commit",
+        "gap_seconds": 1.213979,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "0cafa68e917d42f08b2e4a3856058b2c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "422cae0b169b410ebd276753f112a34b",
+        "phase": "pre",
+        "gap_seconds": 0.784267,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "422cae0b169b410ebd276753f112a34b",
+        "phase": "delivery",
+        "gap_seconds": 13.374497,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "422cae0b169b410ebd276753f112a34b",
+        "phase": "post",
+        "gap_seconds": 1.103932,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "422cae0b169b410ebd276753f112a34b",
+        "phase": "post_commit",
+        "gap_seconds": 1.11101,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "422cae0b169b410ebd276753f112a34b",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.007078,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a4f88444b9ea441c96f1760e809ac89f",
+        "phase": "pre",
+        "gap_seconds": 0.817435,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a4f88444b9ea441c96f1760e809ac89f",
+        "phase": "delivery",
+        "gap_seconds": 7.672801,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a4f88444b9ea441c96f1760e809ac89f",
+        "phase": "post",
+        "gap_seconds": 1.121573,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a4f88444b9ea441c96f1760e809ac89f",
+        "phase": "post_commit",
+        "gap_seconds": 1.125572,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a4f88444b9ea441c96f1760e809ac89f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003999,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a56cabb0868d4a98b0858a322001ed13",
+        "phase": "pre",
+        "gap_seconds": 0.837743,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a56cabb0868d4a98b0858a322001ed13",
+        "phase": "delivery",
+        "gap_seconds": 9.443261,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a56cabb0868d4a98b0858a322001ed13",
+        "phase": "post",
+        "gap_seconds": 1.113395,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a56cabb0868d4a98b0858a322001ed13",
+        "phase": "post_commit",
+        "gap_seconds": 1.117634,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a56cabb0868d4a98b0858a322001ed13",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004239,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "fc48d391f74e47e2857fd3a399b6d760",
+        "phase": "pre",
+        "gap_seconds": 0.844126,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "fc48d391f74e47e2857fd3a399b6d760",
+        "phase": "delivery",
+        "gap_seconds": 8.174639,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "fc48d391f74e47e2857fd3a399b6d760",
+        "phase": "post",
+        "gap_seconds": 1.154812,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "fc48d391f74e47e2857fd3a399b6d760",
+        "phase": "post_commit",
+        "gap_seconds": 1.160486,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "fc48d391f74e47e2857fd3a399b6d760",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005674,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d0bd74a7ed6b44089bdc90111672713e",
+        "phase": "pre",
+        "gap_seconds": 0.846284,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "d0bd74a7ed6b44089bdc90111672713e",
+        "phase": "delivery",
+        "gap_seconds": 19.365068,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d0bd74a7ed6b44089bdc90111672713e",
+        "phase": "post",
+        "gap_seconds": 1.127469,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d0bd74a7ed6b44089bdc90111672713e",
+        "phase": "post_commit",
+        "gap_seconds": 1.132469,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d0bd74a7ed6b44089bdc90111672713e",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "05bbd3de5f6041a18f151ba68e95ac8b",
+        "phase": "pre",
+        "gap_seconds": 0.808631,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "05bbd3de5f6041a18f151ba68e95ac8b",
+        "phase": "delivery",
+        "gap_seconds": 10.182519,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "05bbd3de5f6041a18f151ba68e95ac8b",
+        "phase": "post",
+        "gap_seconds": 1.144546,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "05bbd3de5f6041a18f151ba68e95ac8b",
+        "phase": "post_commit",
+        "gap_seconds": 1.149545,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "05bbd3de5f6041a18f151ba68e95ac8b",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004999,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a39c74dabcf34bd5a29c65af423ed1a6",
+        "phase": "pre",
+        "gap_seconds": 0.839725,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a39c74dabcf34bd5a29c65af423ed1a6",
+        "phase": "delivery",
+        "gap_seconds": 9.756765,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a39c74dabcf34bd5a29c65af423ed1a6",
+        "phase": "post",
+        "gap_seconds": 1.094423,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a39c74dabcf34bd5a29c65af423ed1a6",
+        "phase": "post_commit",
+        "gap_seconds": 1.098423,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a39c74dabcf34bd5a29c65af423ed1a6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1f082590d56947d58825729eaa030082",
+        "phase": "pre",
+        "gap_seconds": 1.052607,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1f082590d56947d58825729eaa030082",
+        "phase": "delivery",
+        "gap_seconds": 8.096973,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1f082590d56947d58825729eaa030082",
+        "phase": "post",
+        "gap_seconds": 1.116847,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1f082590d56947d58825729eaa030082",
+        "phase": "post_commit",
+        "gap_seconds": 1.122489,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1f082590d56947d58825729eaa030082",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005642,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "dcfb8a51f5f742a08e6a337959ccf9ac",
+        "phase": "pre",
+        "gap_seconds": 0.992154,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "dcfb8a51f5f742a08e6a337959ccf9ac",
+        "phase": "delivery",
+        "gap_seconds": 7.012357,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "dcfb8a51f5f742a08e6a337959ccf9ac",
+        "phase": "post",
+        "gap_seconds": 1.113134,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "dcfb8a51f5f742a08e6a337959ccf9ac",
+        "phase": "post_commit",
+        "gap_seconds": 1.117277,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "dcfb8a51f5f742a08e6a337959ccf9ac",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004143,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "85cca0f453e24be08d07f225436eb43d",
+        "phase": "pre",
+        "gap_seconds": 0.904318,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "85cca0f453e24be08d07f225436eb43d",
+        "phase": "delivery",
+        "gap_seconds": 6.553751,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "85cca0f453e24be08d07f225436eb43d",
+        "phase": "post",
+        "gap_seconds": 1.226324,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "85cca0f453e24be08d07f225436eb43d",
+        "phase": "post_commit",
+        "gap_seconds": 1.230917,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "85cca0f453e24be08d07f225436eb43d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004593,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "aa6ee8ae8381464ea2075bbd2c1ef76c",
+        "phase": "pre",
+        "gap_seconds": 0.910096,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "aa6ee8ae8381464ea2075bbd2c1ef76c",
+        "phase": "delivery",
+        "gap_seconds": 6.613419,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "aa6ee8ae8381464ea2075bbd2c1ef76c",
+        "phase": "post",
+        "gap_seconds": 1.114714,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "aa6ee8ae8381464ea2075bbd2c1ef76c",
+        "phase": "post_commit",
+        "gap_seconds": 1.119028,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "aa6ee8ae8381464ea2075bbd2c1ef76c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004314,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a964c925316d48b1ba6d4b25f95fd3e2",
+        "phase": "pre",
+        "gap_seconds": 0.920983,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a964c925316d48b1ba6d4b25f95fd3e2",
+        "phase": "delivery",
+        "gap_seconds": 7.450794,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a964c925316d48b1ba6d4b25f95fd3e2",
+        "phase": "post",
+        "gap_seconds": 1.23479,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a964c925316d48b1ba6d4b25f95fd3e2",
+        "phase": "post_commit",
+        "gap_seconds": 1.240926,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a964c925316d48b1ba6d4b25f95fd3e2",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.006136,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2f980aaeabaa435f810ea59621c54bb6",
+        "phase": "pre",
+        "gap_seconds": 0.950376,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "2f980aaeabaa435f810ea59621c54bb6",
+        "phase": "delivery",
+        "gap_seconds": 8.578698,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2f980aaeabaa435f810ea59621c54bb6",
+        "phase": "post",
+        "gap_seconds": 1.104615,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2f980aaeabaa435f810ea59621c54bb6",
+        "phase": "post_commit",
+        "gap_seconds": 1.109709,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2f980aaeabaa435f810ea59621c54bb6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005094,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6a600739e882432499650d71faea2258",
+        "phase": "pre",
+        "gap_seconds": 0.968471,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "6a600739e882432499650d71faea2258",
+        "phase": "delivery",
+        "gap_seconds": 4.179921,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6a600739e882432499650d71faea2258",
+        "phase": "post",
+        "gap_seconds": 1.228196,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6a600739e882432499650d71faea2258",
+        "phase": "post_commit",
+        "gap_seconds": 1.232197,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6a600739e882432499650d71faea2258",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "95bed30f673d4303b06782468115408c",
+        "phase": "pre",
+        "gap_seconds": 0.9341,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "95bed30f673d4303b06782468115408c",
+        "phase": "delivery",
+        "gap_seconds": 8.172788,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "95bed30f673d4303b06782468115408c",
+        "phase": "post",
+        "gap_seconds": 1.140689,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "95bed30f673d4303b06782468115408c",
+        "phase": "post_commit",
+        "gap_seconds": 1.145406,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "95bed30f673d4303b06782468115408c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004717,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "24e587a241be4fe28014a5ee21a67f82",
+        "phase": "pre",
+        "gap_seconds": 0.918061,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "24e587a241be4fe28014a5ee21a67f82",
+        "phase": "delivery",
+        "gap_seconds": 3.046023,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "24e587a241be4fe28014a5ee21a67f82",
+        "phase": "post",
+        "gap_seconds": 1.121993,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "24e587a241be4fe28014a5ee21a67f82",
+        "phase": "post_commit",
+        "gap_seconds": 1.125521,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "24e587a241be4fe28014a5ee21a67f82",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003528,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a615abebfbc1423ab17af8fa95305f42",
+        "phase": "pre",
+        "gap_seconds": 0.949128,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a615abebfbc1423ab17af8fa95305f42",
+        "phase": "delivery",
+        "gap_seconds": 5.553786,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a615abebfbc1423ab17af8fa95305f42",
+        "phase": "post",
+        "gap_seconds": 1.106713,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a615abebfbc1423ab17af8fa95305f42",
+        "phase": "post_commit",
+        "gap_seconds": 1.110773,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a615abebfbc1423ab17af8fa95305f42",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.00406,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1793dab7626d4f958f6815c3a776d49c",
+        "phase": "pre",
+        "gap_seconds": 0.947304,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1793dab7626d4f958f6815c3a776d49c",
+        "phase": "delivery",
+        "gap_seconds": 4.257624,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1793dab7626d4f958f6815c3a776d49c",
+        "phase": "post",
+        "gap_seconds": 1.087312,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1793dab7626d4f958f6815c3a776d49c",
+        "phase": "post_commit",
+        "gap_seconds": 1.091836,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1793dab7626d4f958f6815c3a776d49c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004524,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "4847da95a36342c78495c25bd6d2e8b6",
+        "phase": "pre",
+        "gap_seconds": 0.963181,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "4847da95a36342c78495c25bd6d2e8b6",
+        "phase": "delivery",
+        "gap_seconds": 6.883689,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "4847da95a36342c78495c25bd6d2e8b6",
+        "phase": "post",
+        "gap_seconds": 1.110922,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "4847da95a36342c78495c25bd6d2e8b6",
+        "phase": "post_commit",
+        "gap_seconds": 1.115021,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "4847da95a36342c78495c25bd6d2e8b6",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004099,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d4214d2c3ac6437cbf463d363038d8d9",
+        "phase": "pre",
+        "gap_seconds": 0.974658,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "d4214d2c3ac6437cbf463d363038d8d9",
+        "phase": "delivery",
+        "gap_seconds": 7.162683,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d4214d2c3ac6437cbf463d363038d8d9",
+        "phase": "post",
+        "gap_seconds": 1.093313,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d4214d2c3ac6437cbf463d363038d8d9",
+        "phase": "post_commit",
+        "gap_seconds": 1.096313,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d4214d2c3ac6437cbf463d363038d8d9",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1985558bfa3e42ca9d5b7e3b549d31fe",
+        "phase": "pre",
+        "gap_seconds": 0.975007,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1985558bfa3e42ca9d5b7e3b549d31fe",
+        "phase": "delivery",
+        "gap_seconds": 4.176408,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1985558bfa3e42ca9d5b7e3b549d31fe",
+        "phase": "post",
+        "gap_seconds": 1.128412,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1985558bfa3e42ca9d5b7e3b549d31fe",
+        "phase": "post_commit",
+        "gap_seconds": 1.132291,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1985558bfa3e42ca9d5b7e3b549d31fe",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003879,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "33914929fc084cd991df82102ad2396f",
+        "phase": "pre",
+        "gap_seconds": 1.001858,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "33914929fc084cd991df82102ad2396f",
+        "phase": "delivery",
+        "gap_seconds": 2.799962,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "33914929fc084cd991df82102ad2396f",
+        "phase": "post",
+        "gap_seconds": 1.203036,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "33914929fc084cd991df82102ad2396f",
+        "phase": "post_commit",
+        "gap_seconds": 1.207122,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "33914929fc084cd991df82102ad2396f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004086,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a959a149ec7c4d2ab315375dba73e804",
+        "phase": "pre",
+        "gap_seconds": 1.001842,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a959a149ec7c4d2ab315375dba73e804",
+        "phase": "delivery",
+        "gap_seconds": 7.46343,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a959a149ec7c4d2ab315375dba73e804",
+        "phase": "post",
+        "gap_seconds": 1.089691,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a959a149ec7c4d2ab315375dba73e804",
+        "phase": "post_commit",
+        "gap_seconds": 1.093692,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a959a149ec7c4d2ab315375dba73e804",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "e5996247fc334451972f95f12fef1d23",
+        "phase": "pre",
+        "gap_seconds": 0.997292,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "e5996247fc334451972f95f12fef1d23",
+        "phase": "delivery",
+        "gap_seconds": 7.531099,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "e5996247fc334451972f95f12fef1d23",
+        "phase": "post",
+        "gap_seconds": 1.132069,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "e5996247fc334451972f95f12fef1d23",
+        "phase": "post_commit",
+        "gap_seconds": 1.135051,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "e5996247fc334451972f95f12fef1d23",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.002982,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "837100fffc9545b28aa607dbfbca20ee",
+        "phase": "pre",
+        "gap_seconds": 1.00658,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "837100fffc9545b28aa607dbfbca20ee",
+        "phase": "delivery",
+        "gap_seconds": 8.706867,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "837100fffc9545b28aa607dbfbca20ee",
+        "phase": "post",
+        "gap_seconds": 1.104822,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "837100fffc9545b28aa607dbfbca20ee",
+        "phase": "post_commit",
+        "gap_seconds": 1.109803,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "837100fffc9545b28aa607dbfbca20ee",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004981,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9d5fb8f1222a442d96612672c30555e5",
+        "phase": "pre",
+        "gap_seconds": 1.015968,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "9d5fb8f1222a442d96612672c30555e5",
+        "phase": "delivery",
+        "gap_seconds": 12.387338,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "9d5fb8f1222a442d96612672c30555e5",
+        "phase": "post",
+        "gap_seconds": 1.150597,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9d5fb8f1222a442d96612672c30555e5",
+        "phase": "post_commit",
+        "gap_seconds": 1.153705,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "9d5fb8f1222a442d96612672c30555e5",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003108,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "10ba0df5fddc4397836b5076e7900cd7",
+        "phase": "pre",
+        "gap_seconds": 1.025918,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "10ba0df5fddc4397836b5076e7900cd7",
+        "phase": "delivery",
+        "gap_seconds": 13.715418,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "10ba0df5fddc4397836b5076e7900cd7",
+        "phase": "post",
+        "gap_seconds": 1.111732,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "10ba0df5fddc4397836b5076e7900cd7",
+        "phase": "post_commit",
+        "gap_seconds": 1.114759,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "10ba0df5fddc4397836b5076e7900cd7",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003027,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "12d8045d12e240f384ca360cf35da8bd",
+        "phase": "pre",
+        "gap_seconds": 1.024253,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "12d8045d12e240f384ca360cf35da8bd",
+        "phase": "delivery",
+        "gap_seconds": 9.764723,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "12d8045d12e240f384ca360cf35da8bd",
+        "phase": "post",
+        "gap_seconds": 1.093484,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "12d8045d12e240f384ca360cf35da8bd",
+        "phase": "post_commit",
+        "gap_seconds": 1.096625,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "12d8045d12e240f384ca360cf35da8bd",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003141,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f8089c1741eb4a099de26f873e26ae8d",
+        "phase": "pre",
+        "gap_seconds": 1.029076,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f8089c1741eb4a099de26f873e26ae8d",
+        "phase": "delivery",
+        "gap_seconds": 3.35502,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f8089c1741eb4a099de26f873e26ae8d",
+        "phase": "post",
+        "gap_seconds": 1.200524,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f8089c1741eb4a099de26f873e26ae8d",
+        "phase": "post_commit",
+        "gap_seconds": 1.205087,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f8089c1741eb4a099de26f873e26ae8d",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004563,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "12707d06107448e588481c3e99ecf8aa",
+        "phase": "pre",
+        "gap_seconds": 1.058437,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "12707d06107448e588481c3e99ecf8aa",
+        "phase": "delivery",
+        "gap_seconds": 7.103623,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "12707d06107448e588481c3e99ecf8aa",
+        "phase": "post",
+        "gap_seconds": 1.141593,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "12707d06107448e588481c3e99ecf8aa",
+        "phase": "post_commit",
+        "gap_seconds": 1.145594,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "12707d06107448e588481c3e99ecf8aa",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "43d39e9d64304eb4b2ac24eff0ead8cf",
+        "phase": "pre",
+        "gap_seconds": 1.059107,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "43d39e9d64304eb4b2ac24eff0ead8cf",
+        "phase": "delivery",
+        "gap_seconds": 5.318082,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "43d39e9d64304eb4b2ac24eff0ead8cf",
+        "phase": "post",
+        "gap_seconds": 1.18299,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "43d39e9d64304eb4b2ac24eff0ead8cf",
+        "phase": "post_commit",
+        "gap_seconds": 1.186989,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "43d39e9d64304eb4b2ac24eff0ead8cf",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003999,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "52119b5ed4684a60af4d1a9b99ca918a",
+        "phase": "pre",
+        "gap_seconds": 1.103711,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "52119b5ed4684a60af4d1a9b99ca918a",
+        "phase": "delivery",
+        "gap_seconds": 4.784881,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "52119b5ed4684a60af4d1a9b99ca918a",
+        "phase": "post",
+        "gap_seconds": 1.206666,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "52119b5ed4684a60af4d1a9b99ca918a",
+        "phase": "post_commit",
+        "gap_seconds": 1.211792,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "52119b5ed4684a60af4d1a9b99ca918a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005126,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1bf0645ae5ed4144a127174562775944",
+        "phase": "pre",
+        "gap_seconds": 1.08196,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1bf0645ae5ed4144a127174562775944",
+        "phase": "delivery",
+        "gap_seconds": 3.757311,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1bf0645ae5ed4144a127174562775944",
+        "phase": "post",
+        "gap_seconds": 1.112136,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1bf0645ae5ed4144a127174562775944",
+        "phase": "post_commit",
+        "gap_seconds": 1.115693,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1bf0645ae5ed4144a127174562775944",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003557,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d2dab8d37fef42ef873f077aa84c3e60",
+        "phase": "pre",
+        "gap_seconds": 1.140916,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "d2dab8d37fef42ef873f077aa84c3e60",
+        "phase": "delivery",
+        "gap_seconds": 3.197447,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "d2dab8d37fef42ef873f077aa84c3e60",
+        "phase": "post",
+        "gap_seconds": 1.096466,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d2dab8d37fef42ef873f077aa84c3e60",
+        "phase": "post_commit",
+        "gap_seconds": 1.100641,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "d2dab8d37fef42ef873f077aa84c3e60",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004175,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "86dcc81945ee4f7098e80131e07cb00b",
+        "phase": "pre",
+        "gap_seconds": 1.089266,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "86dcc81945ee4f7098e80131e07cb00b",
+        "phase": "delivery",
+        "gap_seconds": 5.561981,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "86dcc81945ee4f7098e80131e07cb00b",
+        "phase": "post",
+        "gap_seconds": 1.102836,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "86dcc81945ee4f7098e80131e07cb00b",
+        "phase": "post_commit",
+        "gap_seconds": 1.106842,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "86dcc81945ee4f7098e80131e07cb00b",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004006,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1cc915196bd949f69590a20a42e6b77c",
+        "phase": "pre",
+        "gap_seconds": 1.117382,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1cc915196bd949f69590a20a42e6b77c",
+        "phase": "delivery",
+        "gap_seconds": 7.873997,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1cc915196bd949f69590a20a42e6b77c",
+        "phase": "post",
+        "gap_seconds": 1.112691,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1cc915196bd949f69590a20a42e6b77c",
+        "phase": "post_commit",
+        "gap_seconds": 1.116203,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1cc915196bd949f69590a20a42e6b77c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003512,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ac94d1e9261644edaa7b13b21bd3b9c5",
+        "phase": "pre",
+        "gap_seconds": 1.131917,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ac94d1e9261644edaa7b13b21bd3b9c5",
+        "phase": "delivery",
+        "gap_seconds": 9.311368,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ac94d1e9261644edaa7b13b21bd3b9c5",
+        "phase": "post",
+        "gap_seconds": 1.186222,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ac94d1e9261644edaa7b13b21bd3b9c5",
+        "phase": "post_commit",
+        "gap_seconds": 1.190222,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ac94d1e9261644edaa7b13b21bd3b9c5",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b64e0db473c344a1b088afbc922b8393",
+        "phase": "pre",
+        "gap_seconds": 1.137106,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b64e0db473c344a1b088afbc922b8393",
+        "phase": "delivery",
+        "gap_seconds": 9.834196,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b64e0db473c344a1b088afbc922b8393",
+        "phase": "post",
+        "gap_seconds": 1.214758,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b64e0db473c344a1b088afbc922b8393",
+        "phase": "post_commit",
+        "gap_seconds": 1.218758,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b64e0db473c344a1b088afbc922b8393",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c14cd0d1c7984d6d83f3110dfcaa1496",
+        "phase": "pre",
+        "gap_seconds": 1.172484,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "c14cd0d1c7984d6d83f3110dfcaa1496",
+        "phase": "delivery",
+        "gap_seconds": 4.594123,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c14cd0d1c7984d6d83f3110dfcaa1496",
+        "phase": "post",
+        "gap_seconds": 1.131976,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c14cd0d1c7984d6d83f3110dfcaa1496",
+        "phase": "post_commit",
+        "gap_seconds": 1.135974,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c14cd0d1c7984d6d83f3110dfcaa1496",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003998,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "cd79214ca5d543ebaea334e96e67b9bd",
+        "phase": "pre",
+        "gap_seconds": 1.185187,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "cd79214ca5d543ebaea334e96e67b9bd",
+        "phase": "delivery",
+        "gap_seconds": 4.362846,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "cd79214ca5d543ebaea334e96e67b9bd",
+        "phase": "post",
+        "gap_seconds": 1.147629,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "cd79214ca5d543ebaea334e96e67b9bd",
+        "phase": "post_commit",
+        "gap_seconds": 1.151757,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "cd79214ca5d543ebaea334e96e67b9bd",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004128,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3cbc1d5e74404286a4ba0244433d7c19",
+        "phase": "pre",
+        "gap_seconds": 1.166091,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "3cbc1d5e74404286a4ba0244433d7c19",
+        "phase": "delivery",
+        "gap_seconds": 5.482491,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3cbc1d5e74404286a4ba0244433d7c19",
+        "phase": "post",
+        "gap_seconds": 1.201714,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3cbc1d5e74404286a4ba0244433d7c19",
+        "phase": "post_commit",
+        "gap_seconds": 1.205715,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3cbc1d5e74404286a4ba0244433d7c19",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7d539aeeb6ad470abd06a4be7ae98280",
+        "phase": "pre",
+        "gap_seconds": 1.178389,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "7d539aeeb6ad470abd06a4be7ae98280",
+        "phase": "delivery",
+        "gap_seconds": 8.768064,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7d539aeeb6ad470abd06a4be7ae98280",
+        "phase": "post",
+        "gap_seconds": 1.115743,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7d539aeeb6ad470abd06a4be7ae98280",
+        "phase": "post_commit",
+        "gap_seconds": 1.122318,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7d539aeeb6ad470abd06a4be7ae98280",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.006575,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3ea8b3893fa145eab34779c335d2ab8e",
+        "phase": "pre",
+        "gap_seconds": 1.200604,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "3ea8b3893fa145eab34779c335d2ab8e",
+        "phase": "delivery",
+        "gap_seconds": 3.977701,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3ea8b3893fa145eab34779c335d2ab8e",
+        "phase": "post",
+        "gap_seconds": 1.116993,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3ea8b3893fa145eab34779c335d2ab8e",
+        "phase": "post_commit",
+        "gap_seconds": 1.121016,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3ea8b3893fa145eab34779c335d2ab8e",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004023,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "fb944d1db5a741c386483979dbe3a7c8",
+        "phase": "pre",
+        "gap_seconds": 1.20346,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "fb944d1db5a741c386483979dbe3a7c8",
+        "phase": "delivery",
+        "gap_seconds": 5.888468,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "fb944d1db5a741c386483979dbe3a7c8",
+        "phase": "post",
+        "gap_seconds": 1.14131,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "fb944d1db5a741c386483979dbe3a7c8",
+        "phase": "post_commit",
+        "gap_seconds": 1.145329,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "fb944d1db5a741c386483979dbe3a7c8",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004019,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6b4343313bce4721b591a9aae61a8a4f",
+        "phase": "pre",
+        "gap_seconds": 1.226947,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "6b4343313bce4721b591a9aae61a8a4f",
+        "phase": "delivery",
+        "gap_seconds": 4.309186,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6b4343313bce4721b591a9aae61a8a4f",
+        "phase": "post",
+        "gap_seconds": 1.130361,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6b4343313bce4721b591a9aae61a8a4f",
+        "phase": "post_commit",
+        "gap_seconds": 1.134361,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6b4343313bce4721b591a9aae61a8a4f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "661079d2f2ad4cabb572e1ac8109178c",
+        "phase": "pre",
+        "gap_seconds": 1.245566,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "661079d2f2ad4cabb572e1ac8109178c",
+        "phase": "delivery",
+        "gap_seconds": 3.172714,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "661079d2f2ad4cabb572e1ac8109178c",
+        "phase": "post",
+        "gap_seconds": 1.121193,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "661079d2f2ad4cabb572e1ac8109178c",
+        "phase": "post_commit",
+        "gap_seconds": 1.124765,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "661079d2f2ad4cabb572e1ac8109178c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003572,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "e17e59aeb6404381aa4aa01ebe01cac2",
+        "phase": "pre",
+        "gap_seconds": 1.240154,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "e17e59aeb6404381aa4aa01ebe01cac2",
+        "phase": "delivery",
+        "gap_seconds": 12.744428,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "e17e59aeb6404381aa4aa01ebe01cac2",
+        "phase": "post",
+        "gap_seconds": 1.10704,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "e17e59aeb6404381aa4aa01ebe01cac2",
+        "phase": "post_commit",
+        "gap_seconds": 1.111605,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "e17e59aeb6404381aa4aa01ebe01cac2",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004565,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7867fb25af8a44088b9c3574c089526c",
+        "phase": "pre",
+        "gap_seconds": 1.244086,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "7867fb25af8a44088b9c3574c089526c",
+        "phase": "delivery",
+        "gap_seconds": 8.403627,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "7867fb25af8a44088b9c3574c089526c",
+        "phase": "post",
+        "gap_seconds": 1.23027,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7867fb25af8a44088b9c3574c089526c",
+        "phase": "post_commit",
+        "gap_seconds": 1.233819,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "7867fb25af8a44088b9c3574c089526c",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003549,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c1dcd8b7b1eb420684eaef592827e216",
+        "phase": "pre",
+        "gap_seconds": 1.264488,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "c1dcd8b7b1eb420684eaef592827e216",
+        "phase": "delivery",
+        "gap_seconds": 11.02353,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c1dcd8b7b1eb420684eaef592827e216",
+        "phase": "post",
+        "gap_seconds": 1.215663,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c1dcd8b7b1eb420684eaef592827e216",
+        "phase": "post_commit",
+        "gap_seconds": 1.219075,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c1dcd8b7b1eb420684eaef592827e216",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003412,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b8e845ba904d4e54bdf82b0ac56364c3",
+        "phase": "pre",
+        "gap_seconds": 1.227509,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b8e845ba904d4e54bdf82b0ac56364c3",
+        "phase": "delivery",
+        "gap_seconds": 7.481878,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b8e845ba904d4e54bdf82b0ac56364c3",
+        "phase": "post",
+        "gap_seconds": 1.129693,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b8e845ba904d4e54bdf82b0ac56364c3",
+        "phase": "post_commit",
+        "gap_seconds": 1.133818,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b8e845ba904d4e54bdf82b0ac56364c3",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004125,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "77640c26c7c64e74988a705222f0d1fd",
+        "phase": "pre",
+        "gap_seconds": 1.263695,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "77640c26c7c64e74988a705222f0d1fd",
+        "phase": "delivery",
+        "gap_seconds": 6.363738,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "77640c26c7c64e74988a705222f0d1fd",
+        "phase": "post",
+        "gap_seconds": 1.084835,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "77640c26c7c64e74988a705222f0d1fd",
+        "phase": "post_commit",
+        "gap_seconds": 1.088382,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "77640c26c7c64e74988a705222f0d1fd",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003547,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "de3e611e0b184a8a91df70bf944edd0a",
+        "phase": "pre",
+        "gap_seconds": 1.263918,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "de3e611e0b184a8a91df70bf944edd0a",
+        "phase": "delivery",
+        "gap_seconds": 6.420561,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "de3e611e0b184a8a91df70bf944edd0a",
+        "phase": "post",
+        "gap_seconds": 1.184085,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "de3e611e0b184a8a91df70bf944edd0a",
+        "phase": "post_commit",
+        "gap_seconds": 1.187755,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "de3e611e0b184a8a91df70bf944edd0a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.00367,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "521867722a3744a3b7ed99525c2addd9",
+        "phase": "pre",
+        "gap_seconds": 1.259097,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "521867722a3744a3b7ed99525c2addd9",
+        "phase": "delivery",
+        "gap_seconds": 8.866439,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "521867722a3744a3b7ed99525c2addd9",
+        "phase": "post",
+        "gap_seconds": 1.100288,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "521867722a3744a3b7ed99525c2addd9",
+        "phase": "post_commit",
+        "gap_seconds": 1.104288,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "521867722a3744a3b7ed99525c2addd9",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "57334f0bbf4a458f8a767e10933d7876",
+        "phase": "pre",
+        "gap_seconds": 1.282985,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "57334f0bbf4a458f8a767e10933d7876",
+        "phase": "delivery",
+        "gap_seconds": 7.203243,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "57334f0bbf4a458f8a767e10933d7876",
+        "phase": "post",
+        "gap_seconds": 1.202922,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "57334f0bbf4a458f8a767e10933d7876",
+        "phase": "post_commit",
+        "gap_seconds": 1.205923,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "57334f0bbf4a458f8a767e10933d7876",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b678af969cbc468eb4af22b0e5a2c77f",
+        "phase": "pre",
+        "gap_seconds": 1.289752,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "b678af969cbc468eb4af22b0e5a2c77f",
+        "phase": "delivery",
+        "gap_seconds": 3.12042,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "b678af969cbc468eb4af22b0e5a2c77f",
+        "phase": "post",
+        "gap_seconds": 1.113256,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b678af969cbc468eb4af22b0e5a2c77f",
+        "phase": "post_commit",
+        "gap_seconds": 1.11712,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "b678af969cbc468eb4af22b0e5a2c77f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003864,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8913f832e1424ed38e1a1035f8c08daa",
+        "phase": "pre",
+        "gap_seconds": 1.305845,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "8913f832e1424ed38e1a1035f8c08daa",
+        "phase": "delivery",
+        "gap_seconds": 6.766045,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8913f832e1424ed38e1a1035f8c08daa",
+        "phase": "post",
+        "gap_seconds": 1.110041,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8913f832e1424ed38e1a1035f8c08daa",
+        "phase": "post_commit",
+        "gap_seconds": 1.114436,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8913f832e1424ed38e1a1035f8c08daa",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004395,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "0dc1055b68584e8c81956a3bd1c0b953",
+        "phase": "pre",
+        "gap_seconds": 1.29596,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "0dc1055b68584e8c81956a3bd1c0b953",
+        "phase": "delivery",
+        "gap_seconds": 8.477984,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "0dc1055b68584e8c81956a3bd1c0b953",
+        "phase": "post",
+        "gap_seconds": 1.208517,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "0dc1055b68584e8c81956a3bd1c0b953",
+        "phase": "post_commit",
+        "gap_seconds": 1.211517,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "0dc1055b68584e8c81956a3bd1c0b953",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ac65829f8ca24fa8b05d6fae6b62bd71",
+        "phase": "pre",
+        "gap_seconds": 1.304261,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "ac65829f8ca24fa8b05d6fae6b62bd71",
+        "phase": "delivery",
+        "gap_seconds": 3.163721,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "ac65829f8ca24fa8b05d6fae6b62bd71",
+        "phase": "post",
+        "gap_seconds": 1.153845,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ac65829f8ca24fa8b05d6fae6b62bd71",
+        "phase": "post_commit",
+        "gap_seconds": 1.157666,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "ac65829f8ca24fa8b05d6fae6b62bd71",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003821,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8e735c2f6b75456ba1748936745ec3e4",
+        "phase": "pre",
+        "gap_seconds": 1.345899,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "8e735c2f6b75456ba1748936745ec3e4",
+        "phase": "delivery",
+        "gap_seconds": 3.715641,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8e735c2f6b75456ba1748936745ec3e4",
+        "phase": "post",
+        "gap_seconds": 1.136248,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8e735c2f6b75456ba1748936745ec3e4",
+        "phase": "post_commit",
+        "gap_seconds": 1.140333,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8e735c2f6b75456ba1748936745ec3e4",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004085,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "426390bc48224cc9aa575cc89aaa145e",
+        "phase": "pre",
+        "gap_seconds": 1.331012,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "426390bc48224cc9aa575cc89aaa145e",
+        "phase": "delivery",
+        "gap_seconds": 5.588195,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "426390bc48224cc9aa575cc89aaa145e",
+        "phase": "post",
+        "gap_seconds": 1.189003,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "426390bc48224cc9aa575cc89aaa145e",
+        "phase": "post_commit",
+        "gap_seconds": 1.194125,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "426390bc48224cc9aa575cc89aaa145e",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.005122,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3769ebac44bb42d8930c6df1ddcc1012",
+        "phase": "pre",
+        "gap_seconds": 1.346857,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "3769ebac44bb42d8930c6df1ddcc1012",
+        "phase": "delivery",
+        "gap_seconds": 6.054715,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "3769ebac44bb42d8930c6df1ddcc1012",
+        "phase": "post",
+        "gap_seconds": 1.109314,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3769ebac44bb42d8930c6df1ddcc1012",
+        "phase": "post_commit",
+        "gap_seconds": 1.112902,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "3769ebac44bb42d8930c6df1ddcc1012",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003588,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8a1e4f32c86a411bbccf8fc8c3d56e83",
+        "phase": "pre",
+        "gap_seconds": 1.350671,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "8a1e4f32c86a411bbccf8fc8c3d56e83",
+        "phase": "delivery",
+        "gap_seconds": 8.294731,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "8a1e4f32c86a411bbccf8fc8c3d56e83",
+        "phase": "post",
+        "gap_seconds": 1.11085,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8a1e4f32c86a411bbccf8fc8c3d56e83",
+        "phase": "post_commit",
+        "gap_seconds": 1.114357,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "8a1e4f32c86a411bbccf8fc8c3d56e83",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003507,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "10047799aafd4ee8abb12f124f925213",
+        "phase": "pre",
+        "gap_seconds": 1.344696,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "10047799aafd4ee8abb12f124f925213",
+        "phase": "delivery",
+        "gap_seconds": 2.647655,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "10047799aafd4ee8abb12f124f925213",
+        "phase": "post",
+        "gap_seconds": 1.087208,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "10047799aafd4ee8abb12f124f925213",
+        "phase": "post_commit",
+        "gap_seconds": 1.091584,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "10047799aafd4ee8abb12f124f925213",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004376,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1d7c02538d7b42e284a55cc6d6072bb8",
+        "phase": "pre",
+        "gap_seconds": 1.36646,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "1d7c02538d7b42e284a55cc6d6072bb8",
+        "phase": "delivery",
+        "gap_seconds": 5.461005,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "1d7c02538d7b42e284a55cc6d6072bb8",
+        "phase": "post",
+        "gap_seconds": 1.098655,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1d7c02538d7b42e284a55cc6d6072bb8",
+        "phase": "post_commit",
+        "gap_seconds": 1.101774,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "1d7c02538d7b42e284a55cc6d6072bb8",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003119,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f035b1a7863a4d63a6589d4d3b86f11a",
+        "phase": "pre",
+        "gap_seconds": 1.401662,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f035b1a7863a4d63a6589d4d3b86f11a",
+        "phase": "delivery",
+        "gap_seconds": 3.463899,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f035b1a7863a4d63a6589d4d3b86f11a",
+        "phase": "post",
+        "gap_seconds": 1.12412,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f035b1a7863a4d63a6589d4d3b86f11a",
+        "phase": "post_commit",
+        "gap_seconds": 1.127144,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f035b1a7863a4d63a6589d4d3b86f11a",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003024,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "aacb66e8397f4a82a332ee41d637e18f",
+        "phase": "pre",
+        "gap_seconds": 1.390377,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "aacb66e8397f4a82a332ee41d637e18f",
+        "phase": "delivery",
+        "gap_seconds": 2.700264,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "aacb66e8397f4a82a332ee41d637e18f",
+        "phase": "post",
+        "gap_seconds": 1.203486,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "aacb66e8397f4a82a332ee41d637e18f",
+        "phase": "post_commit",
+        "gap_seconds": 1.208205,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "aacb66e8397f4a82a332ee41d637e18f",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004719,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "212f0dedcf9c44028ffcd597bdee11d5",
+        "phase": "pre",
+        "gap_seconds": 1.42805,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "212f0dedcf9c44028ffcd597bdee11d5",
+        "phase": "delivery",
+        "gap_seconds": 8.76533,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "212f0dedcf9c44028ffcd597bdee11d5",
+        "phase": "post",
+        "gap_seconds": 1.113256,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "212f0dedcf9c44028ffcd597bdee11d5",
+        "phase": "post_commit",
+        "gap_seconds": 1.118043,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "212f0dedcf9c44028ffcd597bdee11d5",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004787,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "de1b58a0afa8412ab7ca02d358e9ae5b",
+        "phase": "pre",
+        "gap_seconds": 1.480136,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "de1b58a0afa8412ab7ca02d358e9ae5b",
+        "phase": "delivery",
+        "gap_seconds": 5.551422,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "de1b58a0afa8412ab7ca02d358e9ae5b",
+        "phase": "post",
+        "gap_seconds": 1.119257,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "de1b58a0afa8412ab7ca02d358e9ae5b",
+        "phase": "post_commit",
+        "gap_seconds": 1.123258,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "de1b58a0afa8412ab7ca02d358e9ae5b",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004001,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "939d1a0090f8409c98ce06bfe3436cf4",
+        "phase": "pre",
+        "gap_seconds": 1.431694,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "939d1a0090f8409c98ce06bfe3436cf4",
+        "phase": "delivery",
+        "gap_seconds": 3.45715,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "939d1a0090f8409c98ce06bfe3436cf4",
+        "phase": "post",
+        "gap_seconds": 1.084211,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "939d1a0090f8409c98ce06bfe3436cf4",
+        "phase": "post_commit",
+        "gap_seconds": 1.088281,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "939d1a0090f8409c98ce06bfe3436cf4",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.00407,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "920fe82f8507482fa1b1cf207b6fad56",
+        "phase": "pre",
+        "gap_seconds": 1.448187,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "920fe82f8507482fa1b1cf207b6fad56",
+        "phase": "delivery",
+        "gap_seconds": 3.845286,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "920fe82f8507482fa1b1cf207b6fad56",
+        "phase": "post",
+        "gap_seconds": 1.098474,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "920fe82f8507482fa1b1cf207b6fad56",
+        "phase": "post_commit",
+        "gap_seconds": 1.102456,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "920fe82f8507482fa1b1cf207b6fad56",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003982,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c8273e41559c44e8bd313ab9cae25ae3",
+        "phase": "pre",
+        "gap_seconds": 1.501964,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "c8273e41559c44e8bd313ab9cae25ae3",
+        "phase": "delivery",
+        "gap_seconds": 8.379459,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "c8273e41559c44e8bd313ab9cae25ae3",
+        "phase": "post",
+        "gap_seconds": 1.103521,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c8273e41559c44e8bd313ab9cae25ae3",
+        "phase": "post_commit",
+        "gap_seconds": 1.10754,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "c8273e41559c44e8bd313ab9cae25ae3",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004019,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a9cc4b6f440a4bbaac4869bd42aeaf79",
+        "phase": "pre",
+        "gap_seconds": 1.490953,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "a9cc4b6f440a4bbaac4869bd42aeaf79",
+        "phase": "delivery",
+        "gap_seconds": 8.902468,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "a9cc4b6f440a4bbaac4869bd42aeaf79",
+        "phase": "post",
+        "gap_seconds": 1.106917,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a9cc4b6f440a4bbaac4869bd42aeaf79",
+        "phase": "post_commit",
+        "gap_seconds": 1.111134,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "a9cc4b6f440a4bbaac4869bd42aeaf79",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004217,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2a54574b01a74253938ba07f1403a635",
+        "phase": "pre",
+        "gap_seconds": 1.454351,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "2a54574b01a74253938ba07f1403a635",
+        "phase": "delivery",
+        "gap_seconds": 7.497969,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "2a54574b01a74253938ba07f1403a635",
+        "phase": "post",
+        "gap_seconds": 1.117415,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2a54574b01a74253938ba07f1403a635",
+        "phase": "post_commit",
+        "gap_seconds": 1.120489,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "2a54574b01a74253938ba07f1403a635",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003074,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f34fd34e98eb4767b97c370a86fb83a8",
+        "phase": "pre",
+        "gap_seconds": 1.475759,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "f34fd34e98eb4767b97c370a86fb83a8",
+        "phase": "delivery",
+        "gap_seconds": 3.296541,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "f34fd34e98eb4767b97c370a86fb83a8",
+        "phase": "post",
+        "gap_seconds": 1.200295,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f34fd34e98eb4767b97c370a86fb83a8",
+        "phase": "post_commit",
+        "gap_seconds": 1.203331,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "f34fd34e98eb4767b97c370a86fb83a8",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003036,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6e13116f2c994cef996956c647566666",
+        "phase": "pre",
+        "gap_seconds": 1.472365,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "6e13116f2c994cef996956c647566666",
+        "phase": "delivery",
+        "gap_seconds": 3.731828,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6e13116f2c994cef996956c647566666",
+        "phase": "post",
+        "gap_seconds": 1.192379,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6e13116f2c994cef996956c647566666",
+        "phase": "post_commit",
+        "gap_seconds": 1.196975,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6e13116f2c994cef996956c647566666",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.004596,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6590e33f1f904963b35d8502fdddeccd",
+        "phase": "pre",
+        "gap_seconds": 1.493688,
+        "limit_seconds": 30.0
+      },
+      {
+        "attempt_id": "6590e33f1f904963b35d8502fdddeccd",
+        "phase": "delivery",
+        "gap_seconds": 5.822173,
+        "limit_seconds": null
+      },
+      {
+        "attempt_id": "6590e33f1f904963b35d8502fdddeccd",
+        "phase": "post",
+        "gap_seconds": 1.118455,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6590e33f1f904963b35d8502fdddeccd",
+        "phase": "post_commit",
+        "gap_seconds": 1.121455,
+        "limit_seconds": 120.0
+      },
+      {
+        "attempt_id": "6590e33f1f904963b35d8502fdddeccd",
+        "phase": "post_confirmation",
+        "gap_seconds": 0.003,
+        "limit_seconds": null
+      }
+    ],
+    "timing_violations": []
+  }
+}

@@ -105,8 +105,10 @@ It changes one Hard outcome (Task 86).
 
 - IBM's runtime, decoding parameters, token cap and extraction rule.
 - Run-to-run variance; no repeat campaigns were made.
-- Protected results; both Protected runs stopped on `unsupported` wire-codec
-  judgments (Normal Task 101, a Hard task after 50 judgments) and are unscored.
+- Protected results in these runs; both Protected runs stopped on `unsupported`
+  wire-codec judgments (Normal Task 101, a Hard task after 50 judgments) and are
+  unscored. A later complete run on the Extended 151 track, including Protected,
+  is in [mistral-extended-151-2026-12-17.md](mistral-extended-151-2026-12-17.md).
 
 ## Artifacts
 

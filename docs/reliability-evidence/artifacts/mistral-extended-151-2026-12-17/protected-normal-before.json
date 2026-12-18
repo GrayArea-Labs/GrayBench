@@ -1,0 +1,11 @@
+{
+  "run_id": "3ee676b599c749ef8029be0867743728",
+  "phase": "before",
+  "state": "passed",
+  "plan_digest": "74082ded7d362b8a19ae2c0354551e965953e033add218ddc8836f06e364def7",
+  "report_digest": "ede39d1852dddd53f4ebadc866205f67185ad6903ca2cb5e758b4aadecd63aa2",
+  "outcomes": {
+    "requested-width": "pass",
+    "zero-width": "fail"
+  }
+}

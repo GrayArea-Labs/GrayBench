@@ -1,0 +1,12 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 76, in <module>
+  File "<stdin>", line 56, in check
+  File "<stdin>", line 34, in zeno_elitzur_vaidman_bomb_tester
+  File "/usr/local/lib/python3.12/site-packages/qiskit/quantum_info/states/statevector.py", line 846, in from_instruction
+    return Statevector._evolve_instruction(vec, instruction)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit/quantum_info/states/statevector.py", line 1035, in _evolve_instruction
+    raise QiskitError(
+qiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'
