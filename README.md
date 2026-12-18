@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/graybench-hero.jpg" alt="GrayBench — Reproducible & Tamper-Resistant Quantum Code Evaluation by Gray Area Labs" width="100%" />
+  <img src="assets/graybench-hero.png" alt="GrayBench — Reproducible & Tamper-Resistant Quantum Code Evaluation by Gray Area Labs" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://www.python.org/downloads/release/python-3120/"><img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" /></a>
-  <a href="https://github.com/Qiskit/qiskit"><img src="https://img.shields.io/badge/Qiskit-2.4.2%20Pinned-6929C4?style=flat-square&logo=qiskit&logoColor=white" alt="Qiskit 2.4.2 Pinned" /></a>
-  <a href="engine/runtime/README.md"><img src="https://img.shields.io/badge/Sandbox-Docker%20Immutable-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Immutable Docker Sandbox" /></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="License: MIT" /></a>
+  <a href="https://www.python.org/downloads/release/python-3120/"><img src="https://img.shields.io/badge/Python-3.12-181818?style=flat-square&labelColor=0a0a0a" alt="Python 3.12" /></a>
+  <a href="https://github.com/Qiskit/qiskit"><img src="https://img.shields.io/badge/Qiskit-2.4.2%20Pinned-181818?style=flat-square&labelColor=0a0a0a" alt="Qiskit 2.4.2 Pinned" /></a>
+  <a href="engine/runtime/README.md"><img src="https://img.shields.io/badge/Sandbox-Docker%20Immutable-181818?style=flat-square&labelColor=0a0a0a" alt="Immutable Docker Sandbox" /></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/License-MIT-181818?style=flat-square&labelColor=0a0a0a" alt="License: MIT" /></a>
 </p>
 
 <p align="center">
