@@ -77,9 +77,9 @@ dev = [
 graybench = "graybench.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/greene80501/GrayBench"
-Documentation = "https://github.com/greene80501/GrayBench#readme"
-Repository = "https://github.com/greene80501/GrayBench"
+Homepage = "https://github.com/GrayArea-Labs/GrayBench"
+Documentation = "https://github.com/GrayArea-Labs/GrayBench#readme"
+Repository = "https://github.com/GrayArea-Labs/GrayBench"
 
 [tool.setuptools.packages.find]
 where = ["."]
