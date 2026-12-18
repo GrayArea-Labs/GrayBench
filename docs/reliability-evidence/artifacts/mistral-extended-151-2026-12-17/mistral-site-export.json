@@ -1,0 +1,5506 @@
+{
+ "native-normal": {
+  "summary": {
+   "name": "Mistral-Small-3.2-24B-Qiskit",
+   "id": "graybench-mistral-small-32-24b-qiskit-q4km-x151",
+   "pass": 69,
+   "fail": 35,
+   "candidate_error": 47,
+   "timeout": 0,
+   "standard": null,
+   "tokens": 720054,
+   "output": 39436,
+   "reasoning": null,
+   "empty": 0
+  },
+  "results": {
+   "normal/qiskitHumanEval/0": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4567,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/1": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4884,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/10": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5007,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/100": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4713,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/101": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4736,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/102": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4937,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/103": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4664,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/104": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4938,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/105": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4624,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/106": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4879,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/107": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4596,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/108": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4662,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/109": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4675,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/11": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4783,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/110": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4835,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/111": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4720,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/112": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5013,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/113": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4800,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/114": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4830,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/115": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4940,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/116": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4887,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/117": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4762,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/118": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4650,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/119": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4759,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/12": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4625,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/120": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4642,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/121": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4760,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/122": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5492,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/123": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4629,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/124": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4628,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/125": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4621,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/126": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4810,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/127": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4596,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/128": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4884,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/129": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4872,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/13": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4673,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/130": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4744,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/131": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4843,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/132": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4994,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/133": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4817,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/134": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4870,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/135": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4934,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/136": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4657,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/137": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4671,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/138": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4697,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/139": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4636,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/14": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4860,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/140": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4670,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/141": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4714,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/142": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4745,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/143": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4613,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/144": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4691,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/145": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4600,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/146": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5055,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/147": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4696,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/148": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4802,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/149": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4655,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/15": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4832,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/150": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5037,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/16": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4720,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/17": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4766,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/18": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4778,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/19": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4805,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/2": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4684,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/20": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4810,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/21": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4794,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/22": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4814,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/23": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4695,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/24": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4938,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/25": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4718,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/26": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4735,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/27": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4846,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/28": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4880,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/29": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4791,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/3": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4708,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/30": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4681,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/31": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4886,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/32": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "compilation",
+    "finish": "stop",
+    "tokens": 4834,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/33": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4826,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/34": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5127,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/35": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5074,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/36": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4680,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/37": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4995,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/38": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4756,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/39": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4634,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/4": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4766,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/40": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4941,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/41": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4678,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/42": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4623,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/43": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4958,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/44": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4805,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/45": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4573,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/46": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4715,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/47": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5002,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/48": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4855,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/49": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4732,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/5": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4555,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/50": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4618,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/51": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4968,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/52": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5157,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/53": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5158,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/54": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4903,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/55": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4967,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/56": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4856,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/57": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4603,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/58": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4683,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/59": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4613,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/6": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4597,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/60": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4631,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/61": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4667,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/62": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4740,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/63": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4820,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/64": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4812,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/65": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4671,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/66": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4809,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/67": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4840,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/68": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5046,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/69": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4644,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/7": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4551,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/70": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4705,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/71": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4663,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/72": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4721,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/73": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4633,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/74": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4708,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/75": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4768,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/76": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4785,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/77": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4807,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/78": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4631,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/79": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4592,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/8": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4642,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/80": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4564,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/81": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4690,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/82": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4618,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/83": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4717,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/84": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4734,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/85": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4615,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/86": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4808,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/87": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4629,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/88": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4929,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/89": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4711,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/9": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4546,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/90": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4813,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/91": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4716,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/92": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4684,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/93": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4633,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/94": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4604,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/95": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4641,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/96": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4996,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/97": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4649,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/98": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4836,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/99": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4808,
+    "final": "nonempty_final_answer",
+    "cost": null
+   }
+  }
+ },
+ "native-hard": {
+  "summary": {
+   "name": "Mistral-Small-3.2-24B-Qiskit",
+   "id": "graybench-mistral-small-32-24b-qiskit-q4km-x151",
+   "pass": 41,
+   "fail": 30,
+   "candidate_error": 80,
+   "timeout": 0,
+   "standard": null,
+   "tokens": 715582,
+   "output": 38527,
+   "reasoning": null,
+   "empty": 0
+  },
+  "results": {
+   "hard/qiskitHumanEval/0": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4601,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/1": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4768,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/10": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4904,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/100": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4690,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/101": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4784,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/102": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4770,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/103": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4580,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/104": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5104,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/105": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4738,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/106": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6561,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/107": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4603,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/108": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4732,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/109": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4640,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/11": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4554,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/110": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4837,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/111": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4606,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/112": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4888,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/113": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4734,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/114": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4702,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/115": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4856,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/116": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4709,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/117": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4596,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/118": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4563,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/119": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4817,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/12": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4613,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/120": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4611,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/121": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4675,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/122": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5118,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/123": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4579,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/124": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4567,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/125": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4522,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/126": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4746,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/127": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4526,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/128": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4687,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/129": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4968,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/13": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4606,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/130": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4567,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/131": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4620,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/132": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 5047,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/133": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4784,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/134": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4866,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/135": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4886,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/136": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4817,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/137": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5456,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/138": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4947,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/139": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4697,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/14": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4738,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/140": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4792,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/141": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4773,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/142": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4643,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/143": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4733,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/144": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4816,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/145": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4585,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/146": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4882,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/147": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4598,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/148": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4754,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/149": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4658,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/15": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4725,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/150": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5113,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/16": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 5176,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/17": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4761,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/18": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4806,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/19": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4828,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/2": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4581,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/20": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4716,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/21": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4696,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/22": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4815,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/23": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4747,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/24": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4942,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/25": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4729,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/26": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4760,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/27": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4739,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/28": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4892,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/29": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4736,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/3": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4730,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/30": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4796,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/31": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4634,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/32": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4829,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/33": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4769,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/34": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5096,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/35": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4980,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/36": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4657,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/37": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4735,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/38": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4611,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/39": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4583,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/4": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4721,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/40": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4804,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/41": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4599,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/42": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4630,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/43": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4859,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/44": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4690,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/45": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4504,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/46": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4651,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/47": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4876,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/48": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4826,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/49": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4846,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/5": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4524,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/50": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4660,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/51": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4836,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/52": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4947,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/53": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4797,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/54": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4797,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/55": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4809,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/56": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4716,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/57": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4559,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/58": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4623,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/59": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4630,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/6": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4571,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/60": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4645,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/61": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4635,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/62": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4774,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/63": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4947,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/64": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4573,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/65": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4591,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/66": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4614,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/67": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4731,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/68": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 5236,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/69": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4686,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/7": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4519,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/70": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4610,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/71": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4563,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/72": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4664,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/73": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4606,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/74": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4679,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/75": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4573,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/76": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4744,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/77": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4702,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/78": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4610,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/79": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4476,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/8": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4558,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/80": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4528,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/81": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4656,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/82": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4672,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/83": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4616,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/84": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4669,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/85": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4517,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/86": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4729,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/87": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4549,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/88": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "compilation",
+    "finish": "stop",
+    "tokens": 4811,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/89": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4704,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/9": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4508,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/90": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4787,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/91": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4627,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/92": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4672,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/93": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4682,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/94": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4637,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/95": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4653,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/96": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_during_test",
+    "finish": "stop",
+    "tokens": 4752,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/97": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "import",
+    "finish": "stop",
+    "tokens": 4672,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/98": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4818,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/99": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4716,
+    "final": "nonempty_final_answer",
+    "cost": null
+   }
+  }
+ },
+ "protected-normal": {
+  "summary": {
+   "name": "Mistral-Small-3.2-24B-Qiskit",
+   "id": "graybench-mistral-small-32-24b-qiskit-q4km-x151",
+   "pass": 51,
+   "fail": 32,
+   "candidate_error": 68,
+   "timeout": 0,
+   "standard": null,
+   "tokens": 774277,
+   "output": 65831,
+   "reasoning": null,
+   "empty": 0
+  },
+  "results": {
+   "normal/qiskitHumanEval/0": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4567,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/1": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5428,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/10": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4880,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/100": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5531,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/101": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5206,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/102": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5609,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/103": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5075,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/104": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6957,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/105": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4888,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/106": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5040,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/107": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4726,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/108": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5194,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/109": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4961,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/11": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5166,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/110": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5397,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/111": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4893,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/112": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5209,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/113": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4977,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/114": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4779,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/115": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5167,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/116": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5015,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/117": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5111,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/118": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5142,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/119": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5622,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/12": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5101,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/120": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4863,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/121": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5177,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/122": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5490,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/123": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5721,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/124": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4991,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/125": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4827,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/126": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5083,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/127": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5057,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/128": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5250,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/129": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4861,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/13": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4857,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/130": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4965,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/131": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6691,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/132": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5255,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/133": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4817,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/134": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4870,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/135": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5113,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/136": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5033,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/137": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5231,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/138": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5138,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/139": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6718,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/14": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4986,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/140": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5174,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/141": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5102,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/142": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4962,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/143": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5333,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/144": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5148,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/145": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4880,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/146": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5138,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/147": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5265,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/148": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5060,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/149": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4686,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/15": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5321,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/150": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5607,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/16": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4882,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/17": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6760,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/18": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4983,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/19": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5021,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/2": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4805,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/20": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4670,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/21": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4991,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/22": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5389,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/23": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4885,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/24": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5361,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/25": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4981,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/26": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5048,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/27": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5018,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/28": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5239,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/29": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5232,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/3": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5494,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/30": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5540,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/31": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5181,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/32": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5252,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/33": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5250,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/34": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5980,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/35": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5577,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/36": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5241,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/37": {
+    "outcome": "fail",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5215,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/38": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5054,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/39": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4902,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/4": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5003,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/40": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5212,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/41": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5154,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/42": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4779,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/43": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5059,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/44": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4826,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/45": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4958,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/46": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4915,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/47": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5125,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/48": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5155,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/49": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4825,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/5": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4791,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/50": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4990,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/51": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5250,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/52": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5244,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/53": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5384,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/54": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5466,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/55": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5235,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/56": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4784,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/57": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4994,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/58": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4895,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/59": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4851,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/6": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4970,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/60": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4785,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/61": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4966,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/62": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5018,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/63": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5102,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/64": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5358,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/65": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4936,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/66": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5084,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/67": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5044,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/68": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5252,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/69": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4894,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/7": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4940,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/70": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4913,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/71": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4844,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/72": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5486,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/73": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5190,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/74": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5378,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/75": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5114,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/76": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5048,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/77": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5048,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/78": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5251,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/79": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5074,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/8": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4842,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/80": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5093,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/81": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5303,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/82": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4618,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/83": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4788,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/84": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4996,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/85": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5080,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/86": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5179,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/87": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4819,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/88": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5021,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/89": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4834,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/9": {
+    "outcome": "fail",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 4845,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/90": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5163,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/91": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4988,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/92": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4792,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/93": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4877,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/94": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5350,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/95": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5266,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/96": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5195,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/97": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4635,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/98": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4690,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "normal/qiskitHumanEval/99": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5051,
+    "final": "nonempty_final_answer",
+    "cost": null
+   }
+  }
+ },
+ "protected-hard": {
+  "summary": {
+   "name": "Mistral-Small-3.2-24B-Qiskit",
+   "id": "graybench-mistral-small-32-24b-qiskit-q4km-x151",
+   "pass": 38,
+   "fail": 25,
+   "candidate_error": 88,
+   "timeout": 0,
+   "standard": null,
+   "tokens": 758373,
+   "output": 51636,
+   "reasoning": null,
+   "empty": 0
+  },
+  "results": {
+   "hard/qiskitHumanEval/0": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4597,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/1": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5312,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/10": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4910,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/100": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5361,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/101": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5180,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/102": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5174,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/103": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5031,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/104": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6958,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/105": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4803,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/106": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4841,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/107": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4703,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/108": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4941,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/109": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4852,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/11": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5128,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/110": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5089,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/111": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4817,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/112": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5257,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/113": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4826,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/114": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4859,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/115": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5167,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/116": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5168,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/117": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4981,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/118": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4902,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/119": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5457,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/12": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4973,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/120": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4866,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/121": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4862,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/122": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5118,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/123": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5581,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/124": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4951,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/125": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4734,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/126": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4957,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/127": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4734,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/128": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4985,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/129": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5004,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/13": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4827,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/130": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4945,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/131": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5136,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/132": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5297,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/133": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4741,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/134": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4866,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/135": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4978,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/136": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5176,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/137": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5072,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/138": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5033,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/139": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4941,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/14": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5068,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/140": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4804,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/141": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4748,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/142": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5290,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/143": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4949,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/144": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4983,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/145": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4701,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/146": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4930,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/147": {
+    "outcome": "pass",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 4852,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/148": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5010,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/149": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4808,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/15": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5476,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/150": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5263,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/16": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4876,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/17": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5261,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/18": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4992,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/19": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5095,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/2": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4745,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/20": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4679,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/21": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5196,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/22": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5048,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/23": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4872,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/24": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5108,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/25": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4982,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/26": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4909,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/27": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4910,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/28": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5383,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/29": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5327,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/3": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5149,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/30": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5335,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/31": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5263,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/32": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5041,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/33": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5253,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/34": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5550,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/35": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5650,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/36": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5024,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/37": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5133,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/38": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4823,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/39": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4730,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/4": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4864,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/40": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5322,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/41": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4854,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/42": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4737,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/43": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4939,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/44": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4799,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/45": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4869,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/46": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4967,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/47": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5188,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/48": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5034,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/49": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4905,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/5": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4793,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/50": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4842,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/51": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5181,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/52": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5090,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/53": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5020,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/54": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5104,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/55": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5181,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/56": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4779,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/57": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4840,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/58": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4827,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/59": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4723,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/6": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4985,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/60": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4969,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/61": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4875,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/62": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4976,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/63": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5033,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/64": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5191,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/65": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4865,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/66": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5040,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/67": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5099,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/68": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 5302,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/69": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4854,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/7": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4755,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/70": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4935,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/71": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4837,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/72": {
+    "outcome": "candidate_error",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 5316,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/73": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4997,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/74": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4920,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/75": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5000,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/76": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5009,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/77": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5020,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/78": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5032,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/79": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4878,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/8": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4886,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/80": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4936,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/81": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 5038,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/82": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4672,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/83": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4746,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/84": {
+    "outcome": "fail",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 4922,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/85": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4868,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/86": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5141,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/87": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 4824,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/88": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5477,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/89": {
+    "outcome": "fail",
+    "original": "fail",
+    "stage": "correctness_check",
+    "finish": "stop",
+    "tokens": 4818,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/9": {
+    "outcome": "fail",
+    "original": "unsupported",
+    "stage": "contract_review",
+    "finish": "stop",
+    "tokens": 4896,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/90": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "length",
+    "tokens": 6699,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/91": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4971,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/92": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4839,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/93": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 4862,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/94": {
+    "outcome": "pass",
+    "original": "pass",
+    "stage": "test",
+    "finish": "stop",
+    "tokens": 5076,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/95": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5057,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/96": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_execution",
+    "finish": "stop",
+    "tokens": 5264,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/97": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "extraction",
+    "finish": "stop",
+    "tokens": 4637,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/98": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 4622,
+    "final": "nonempty_final_answer",
+    "cost": null
+   },
+   "hard/qiskitHumanEval/99": {
+    "outcome": "candidate_error",
+    "original": "candidate_error",
+    "stage": "candidate_call",
+    "finish": "stop",
+    "tokens": 5069,
+    "final": "nonempty_final_answer",
+    "cost": null
+   }
+  }
+ }
+}

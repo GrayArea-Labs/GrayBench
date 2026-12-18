@@ -1,0 +1,16 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 93, in <module>
+  File "<stdin>", line 79, in check
+  File "<stdin>", line 47, in create_ripple_carry_adder_circuit
+  File "/usr/local/lib/python3.12/site-packages/qiskit/circuit/quantumcircuit.py", line 6238, in cx
+    return self._append_standard_gate(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit/circuit/quantumcircuit.py", line 2813, in _append_standard_gate
+    expanded_qargs = [self._qbit_argument_conversion(qarg) for qarg in qargs or []]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/qiskit/circuit/quantumcircuit.py", line 2785, in _qbit_argument_conversion
+    return self._data._qbit_argument_conversion(qubit_representation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qiskit.circuit.exceptions.CircuitError: 'Index 8 out of range for size 8.'

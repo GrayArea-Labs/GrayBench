@@ -1,0 +1,21 @@
+     »
+q_0: »
+     »
+q_1: »
+     »
+q_2: »
+     »
+«     ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+«q_0: ┤0                                                                                                                             ├
+«     │                                                                                                                              │
+«q_1: ┤1 EfficientSU2(theta[0],theta[1],theta[2],theta[3],theta[4],theta[5],theta[6],theta[7],theta[8],theta[9],theta[10],theta[11]) ├
+«     │                                                                                                                              │
+«q_2: ┤2                                                                                                                             ├
+«     └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+---stderr---
+<stdin>:6: DeprecationWarning: The class ``qiskit.circuit.library.n_local.efficient_su2.EfficientSU2`` is deprecated as of Qiskit 2.1. It will be removed in Qiskit 3.0. Use the function qiskit.circuit.library.efficient_su2 instead.
+Traceback (most recent call last):
+  File "<stdin>", line 33, in <module>
+  File "<stdin>", line 29, in check
+AssertionError: Circuit should contain barriers when insert_barriers=True. Expected length > 0, got 0

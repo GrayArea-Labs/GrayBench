@@ -196,11 +196,14 @@ Claude Opus 4.6 and 90/127 for Gemini 3 Flash Preview, compared with
 | Model | QHE normal (%) | QHE hard (%) |
 |---|---:|---:|
 | mistral-small-3.2-24b-qiskit | 47.02 | 32.45 |
+| mistral-small-3.2-24b-qiskit-GGUF (Q4_K) | 37.75 | 30.46 |
 | Qwen2.5-Coder-14B-Qiskit | 49.01 | 25.17 |
 | granite-3.3-8b-qiskit | 27.15 | 14.57 |
 | granite-3.2-8b-qiskit | 24.50 | 9.93 |
 
 [IBM's official table](https://qiskit.qotlabs.org/docs/guides/qiskit-code-assistant#available-models) states these models used their respective system prompts. Matching model weights alone is insufficient: dataset revision, prompt template, runtime, decoding, token cap and task coverage must also match. IBM's table labels Qiskit versions used for **training**; do not misrepresent those as complete evaluation-environment specifications.
+
+The GGUF row comes from the [GGUF model card](https://huggingface.co/Qiskit/mistral-small-3.2-24b-qiskit-GGUF). Both Mistral rows were posted in February 2026, before the upstream dataset fixes that began on 2026-02-16, so they were measured on older task revisions than GrayBench pins (Normal `52ab52b36794`, Hard `f163138db431`). The [Mistral comparison](reliability-evidence/ibm-mistral-qiskit-comparison-2026-12-17.md) replays the GGUF model on both revisions.
 
 ## Original paper: a different dataset size
 

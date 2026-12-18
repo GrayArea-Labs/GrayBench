@@ -1,0 +1,25 @@
+{
+  "events": 1063,
+  "chain_head": "ba9f748008614bae67ab48c51831185fac92bf72b623d26a76a8da6c622eaedb",
+  "integrity": "verified",
+  "external_anchor": "not_checked",
+  "row_bindings": {
+    "status": "verified",
+    "tables": [
+      "runs",
+      "run_contexts",
+      "model_observations",
+      "attempts",
+      "attempt_dispatch_aborts",
+      "attempt_observations",
+      "deliveries",
+      "post_observation_claims",
+      "post_observation_checks",
+      "generations",
+      "judgments",
+      "judgment_claims",
+      "run_sentinel_events"
+    ],
+    "version": 1
+  }
+}

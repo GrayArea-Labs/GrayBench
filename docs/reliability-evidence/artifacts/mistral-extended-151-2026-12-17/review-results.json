@@ -1,0 +1,84 @@
+{
+ "protected-normal|normal/qiskitHumanEval/101": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit.exceptions.QiskitError: 'The number of qubits (got 127) must match the size of the provided coupling map (got 115).'"
+  ]
+ },
+ "protected-normal|normal/qiskitHumanEval/119": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit.circuit.exceptions.CircuitError: 'Index 8 out of range for size 8.'"
+  ]
+ },
+ "protected-normal|normal/qiskitHumanEval/24": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit.circuit.exceptions.CircuitError: 'Index 0 out of range for size 0.'"
+  ]
+ },
+ "protected-normal|normal/qiskitHumanEval/37": {
+  "verdict": "fail",
+  "method": "single_fence",
+  "last": [
+   "AssertionError: Expected list, got CircuitInstruction"
+  ]
+ },
+ "protected-normal|normal/qiskitHumanEval/68": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit.exceptions.QiskitError: 'Cannot apply instruction with classical bits: measure'"
+  ]
+ },
+ "protected-normal|normal/qiskitHumanEval/72": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit.circuit.exceptions.CircuitError: 'The gate must be a numeric unitary Gate.'"
+  ]
+ },
+ "protected-normal|normal/qiskitHumanEval/9": {
+  "verdict": "fail",
+  "method": "single_fence",
+  "last": [
+   "AssertionError: Circuit should contain barriers when insert_barriers=True. Expected length > 0, got 0"
+  ]
+ },
+ "protected-hard|hard/qiskitHumanEval/147": {
+  "verdict": "pass",
+  "method": "single_fence",
+  "last": []
+ },
+ "protected-hard|hard/qiskitHumanEval/24": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit_aer.aererror.AerError: 'unknown instruction: circuit-41'"
+  ]
+ },
+ "protected-hard|hard/qiskitHumanEval/72": {
+  "verdict": "error",
+  "method": "single_fence",
+  "last": [
+   "qiskit.circuit.exceptions.CircuitError: 'gate must be a UnitaryGate instance'"
+  ]
+ },
+ "protected-hard|hard/qiskitHumanEval/84": {
+  "verdict": "fail",
+  "method": "single_fence",
+  "last": [
+   "AssertionError: None of the expected conditions met"
+  ]
+ },
+ "protected-hard|hard/qiskitHumanEval/9": {
+  "verdict": "fail",
+  "method": "single_fence",
+  "last": [
+   "AssertionError: Circuit should contain barriers when insert_barriers=True. Expected length > 0, got 0"
+  ]
+ }
+}

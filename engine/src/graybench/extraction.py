@@ -12,7 +12,9 @@ from graybench.contracts import ExtractionPolicy, PublicTask
 EXTRACTION_POLICIES = get_args(ExtractionPolicy)
 PYTHON_BACKTICK_POLICY = "unique_entrypoint_fence_v6"
 SINGLE_FENCE_GUARD_POLICY = "unique_entrypoint_fence_v7"
-PYTHON_BACKTICK_POLICIES = frozenset({PYTHON_BACKTICK_POLICY, SINGLE_FENCE_GUARD_POLICY})
+TRAILING_EMPTY_FENCE_POLICY = "unique_entrypoint_fence_v8"
+SINGLE_FENCE_GUARD_POLICIES = frozenset({SINGLE_FENCE_GUARD_POLICY, TRAILING_EMPTY_FENCE_POLICY})
+PYTHON_BACKTICK_POLICIES = frozenset({PYTHON_BACKTICK_POLICY}) | SINGLE_FENCE_GUARD_POLICIES
 ENTRYPOINT_VALIDATION_POLICIES = PYTHON_BACKTICK_POLICIES | {"unique_entrypoint_fence_v5"}
 BODY_NEWLINE_POLICIES = ENTRYPOINT_VALIDATION_POLICIES | {"unique_entrypoint_fence_v4"}
 INDENTED_FENCE_POLICIES = BODY_NEWLINE_POLICIES | {"unique_entrypoint_fence_v3"}
@@ -139,7 +141,7 @@ def _select_fenced_candidate(
     assignment = re.compile(
         rf"(?m)^[ \t]*{re.escape(task.entry_point)}\b[ \t]*(?:[+\-*/%@&|^=]|<<|>>|:)"
     )
-    if len(fences) > 1 or policy == SINGLE_FENCE_GUARD_POLICY:
+    if len(fences) > 1 or policy in SINGLE_FENCE_GUARD_POLICIES:
         outside = "".join(
             text[end:start]
             for end, start in zip(
@@ -289,6 +291,13 @@ def _extract_candidate(text: str, task: PublicTask, policy: ExtractionPolicy) ->
                 and fence.info.strip().lower() in PYTHON_FENCE_INFO
                 and _compiles(_assemble_candidate(fence.code, "single_fence", task, policy).code)
             )
+        if (
+            policy == TRAILING_EMPTY_FENCE_POLICY
+            and fences
+            and marker_count == 2 * len(fences) + 1
+            and re.fullmatch(r"\s*```\s*", text[fences[-1].end :])
+        ):
+            marker_count -= 1
         if marker_count != 2 * len(fences):
             return Extracted("", "rejected", "Ambiguous fence delimiters")
         if not fences or (len(fences) > 1 and policy not in UNIQUE_FENCE_POLICIES):

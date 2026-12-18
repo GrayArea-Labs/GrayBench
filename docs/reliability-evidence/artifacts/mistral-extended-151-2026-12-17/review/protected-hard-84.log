@@ -1,0 +1,6 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+  File "<stdin>", line 28, in check
+AssertionError: None of the expected conditions met

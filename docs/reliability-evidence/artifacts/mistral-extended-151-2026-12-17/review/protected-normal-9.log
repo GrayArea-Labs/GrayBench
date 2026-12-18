@@ -1,0 +1,7 @@
+
+---stderr---
+<stdin>:8: DeprecationWarning: The class ``qiskit.circuit.library.n_local.efficient_su2.EfficientSU2`` is deprecated as of Qiskit 2.1. It will be removed in Qiskit 3.0. Use the function qiskit.circuit.library.efficient_su2 instead.
+Traceback (most recent call last):
+  File "<stdin>", line 24, in <module>
+  File "<stdin>", line 19, in check
+AssertionError: Circuit should contain barriers when insert_barriers=True. Expected length > 0, got 0

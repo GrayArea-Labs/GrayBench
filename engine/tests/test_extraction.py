@@ -438,3 +438,22 @@ def test_v7_preserves_unambiguous_raw_and_fenced_answers(task, suite):
         assert extract(response, public, "unique_entrypoint_fence_v7") == extract(
             response, public, "unique_entrypoint_fence_v6"
         )
+
+
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+def test_v8_accepts_stray_trailing_empty_fence_at_eof(task, suite):
+    public = normal() if suite == "normal" else task
+    code = "def answer(x):\n    return x\n"
+    response = f"```python\n{code}```\n```"
+    assert extract(response, public, "unique_entrypoint_fence_v7").error == "Ambiguous fence delimiters"
+    res = extract(response, public, "unique_entrypoint_fence_v8")
+    assert res.error is None
+    assert res.code == code
+    assert res.method == "single_fence"
+
+
+def test_v8_still_rejects_unclosed_or_nonempty_trailing_fence(task):
+    unclosed = "```python\ndef answer(x):\n    return x\n"
+    assert extract(unclosed, task, "unique_entrypoint_fence_v8").error == "Ambiguous fence delimiters"
+    nonempty = "```python\ndef answer(x):\n    return x\n```\n```\nprint(1)\n"
+    assert extract(nonempty, task, "unique_entrypoint_fence_v8").error == "Ambiguous fence delimiters"

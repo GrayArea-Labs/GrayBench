@@ -1,0 +1,7 @@
+
+---stderr---
+Traceback (most recent call last):
+  File "<stdin>", line 72, in <module>
+  File "<stdin>", line 56, in check
+  File "<stdin>", line 25, in gate_if_clbits
+qiskit.circuit.exceptions.CircuitError: 'gate must be a UnitaryGate instance'
