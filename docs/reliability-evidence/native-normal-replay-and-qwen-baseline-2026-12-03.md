@@ -176,8 +176,8 @@ The public February snapshot lists two Qiskit Qwen 2.5 runs at 39/151
 all 16 runs in that snapshot. Filtering the two Qwen runs to the current
 143 offline task IDs gave the same 38 passes in both runs (26.57%).
 One pass per run came from the eight excluded IDs.
-[Historical run snapshot](https://grayarealabs.com/static/data/benchmark-snapshot.json) ·
-[Historical task results](https://grayarealabs.com/static/data/benchmark-tasks.json)
+[Historical run snapshot](artifacts/2026-02/benchmark-snapshot.json) ·
+[Historical task results](artifacts/2026-02/benchmark-tasks.json)
 
 The current Native Hard run passed 35/143 (24.48%), 2.10 percentage points
 below either historical run on those IDs. It shared 25 passes with the

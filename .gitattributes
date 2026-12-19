@@ -1,4 +1,5 @@
 engine/** text eol=lf
+docs/reliability-evidence/artifacts/2026-02/*.json -text
 docs/reliability-evidence/rejudge_v2_pilot.py text eol=lf
 docs/reliability-evidence/audit-backend-snapshots.py text eol=lf
 docs/reliability-evidence/artifacts/native-backend-snapshot-calibration-2026-12-03.json text eol=lf
