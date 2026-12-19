@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="#results-and-citation">Results and citation</a> ·
   <a href="#quickstart-prepare-a-plan">Quickstart</a> ·
   <a href="#evaluation-tracks-native-vs-protected">Tracks</a> ·
   <a href="#run-and-verify-lifecycle">Run &amp; Verify</a> ·
@@ -24,6 +25,27 @@
 </p>
 
 ---
+
+## Results and citation
+
+[Explore the results](https://grayarealabs.com/benchmarks) or [download the dataset on Hugging Face](https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results).
+
+The December 17, 2026 release covers six models, 151 tasks and four conditions for a total of 3,624 attempts. Each condition includes 143 offline tasks and eight revised service tasks. Compare models within the same track and difficulty. Native and Protected use different prompts and graders.
+
+The [CSV](https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results/blob/main/results.csv) has one row per attempt. Use `outcome` for the published verdict and `original` for the verdict before review. The dataset includes prompts in JSON and excludes model answers.
+
+If you use these results, cite the [December snapshot](https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results/tree/9910ba83815a03448b532277ce9ae47947008916) and credit [Qiskit HumanEval](https://github.com/qiskit-community/qiskit-human-eval) for the underlying tasks. The results are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). For a new run, also report the GrayBench commit, track, difficulty and model settings.
+
+```bibtex
+@misc{grayarealabs2026graybench,
+  author = {{Gray Area Labs}},
+  title = {{GrayBench} results},
+  year = {2026},
+  howpublished = {Hugging Face Datasets},
+  note = {December 17 release, revision 9910ba8},
+  url = {https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results/tree/9910ba83815a03448b532277ce9ae47947008916}
+}
+```
 
 ## What Is GrayBench?
 
