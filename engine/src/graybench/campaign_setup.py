@@ -304,9 +304,10 @@ def build_setup(
         expected = full_task_keys(extended_suite)
         if tuple(map(task_key, tasks)) != expected or set(task_conditions) != set(expected):
             raise StateError("Mixed extended scope requires the exact 151 tasks in pinned order")
-        if identity({task_key(task): task.digest for task in tasks}) != FULL_SOURCE_DIGESTS[
-            extended_suite
-        ]:
+        if (
+            identity({task_key(task): task.digest for task in tasks})
+            != FULL_SOURCE_DIGESTS[extended_suite]
+        ):
             raise StateError("Mixed extended sources differ from the pinned suite")
     options = dict(image=image, parser_image=parser_image, extraction=extraction)
     if task_conditions is None:

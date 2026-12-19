@@ -12,11 +12,7 @@ def singleton_factories():
 
     # C4X is a fixed public singleton but is absent from Qiskit's name map.
     factories = {**get_standard_gate_name_mapping(), "c4x": C4XGate()}
-    return {
-        name: value
-        for name, value in sorted(factories.items())
-        if not value.mutable
-    }
+    return {name: value for name, value in sorted(factories.items()) if not value.mutable}
 
 
 @cache

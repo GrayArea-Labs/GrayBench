@@ -28,6 +28,8 @@
 
 ## Results and citation
 
+**Engine preview** · [GrayBench 3.0.0a1](https://github.com/GrayArea-Labs/GrayBench/releases/tag/v3.0.0a1) is the first packaged preview of the Python 3.12 engine in [`engine/`](engine/). It is under development and is not certified for model rankings. The root package contains the historical V2 implementation.
+
 [Explore the results](https://grayarealabs.com/benchmarks) or [download the dataset on Hugging Face](https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results).
 
 The December 17, 2026 release covers six models, 151 tasks and four conditions for a total of 3,624 attempts. Each condition includes 143 offline tasks and eight revised service tasks. Compare models within the same track and difficulty. Native and Protected use different prompts and graders.
@@ -56,7 +58,7 @@ If you use these results, cite the [December snapshot](https://huggingface.co/da
 | Pillar | What It Guarantees |
 | :--- | :--- |
 | **Tamper-Resistant Protected Judging** | Keeps trusted unit tests **outside** the candidate container and isolates QPY parsing in its own immutable parser image—closing verdict-forgery and runtime test-inspection exploits. |
-| **Sentinel Gate (Before & After)** | Runs authored passing and failing control solutions for every offline task in local Docker *before* dispatch opens and *after* judging closes, proving the evaluator itself is sound. |
+| **Sentinel Gate (Before & After)** | Runs authored passing and failing controls for each offline task in local Docker before dispatch and after judging. These checks can detect changes that affect the controls. |
 | **Verifiable Event Ledger** | Records every request, response, extraction decision, and judgment in a hash-checked ledger (`verify-ledger`, `ledger-bundle`, `ledger-bundle-verify`). |
 | **Paired Comparison Parity** | Audits that head-to-head models receive byte-identical prepared prompts, task scope, and judgment policies ([Paired request audit](docs/reliability-evidence/paired-comparisons.md#auditing-the-prepared-requests)). |
 | **Multi-Provider Native Support** | Supports **OpenAI**, **Google Gemini**, **Anthropic**, local **Ollama**, compatible Chat Completions endpoints, and custom external adapters ([Provider configuration](engine/README.md#campaigns-and-provenance)). |

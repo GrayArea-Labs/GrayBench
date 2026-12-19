@@ -41,7 +41,9 @@ def _reported_reasoning_tokens(provider, usage):
         count = usage.get("thoughtsTokenCount")
     elif provider in {"openai-chat", "openai-responses"}:
         field = (
-            "output_tokens_details" if provider == "openai-responses" else "completion_tokens_details"
+            "output_tokens_details"
+            if provider == "openai-responses"
+            else "completion_tokens_details"
         )
         details = usage.get(field)
         count = details.get("reasoning_tokens") if isinstance(details, dict) else None

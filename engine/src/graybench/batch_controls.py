@@ -285,9 +285,7 @@ def _score_snapshot(journal, run_id):
     if protocol.ibm_snapshot_digest is not None:
         report["ibm_snapshot_digest"] = protocol.ibm_snapshot_digest
     if protocol.extended_suite is not None:
-        report["extended_qhe"] = extended_score(
-            protocol.extended_suite, protocol.repeats, None
-        )
+        report["extended_qhe"] = extended_score(protocol.extended_suite, protocol.repeats, None)
     if registration.control_context is None:
         return {**report, "score_blockers": ["control_plan_missing"]}
     progress = read_batch_controls(journal, registration)

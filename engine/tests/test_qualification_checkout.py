@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "docs/reliability-evidence/make_qualification_checkout.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[2] / "docs/reliability-evidence/make_qualification_checkout.py"
+)
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="Requires Git")
 
 
@@ -55,7 +57,9 @@ def test_qualification_checkout_verifies_complete_commit_bytes(repository, tmp_p
     assert receipt["engine_tree"] == git(repository, "rev-parse", "HEAD:engine")
     assert receipt["verified_repository_files"] == 2
     assert receipt["verified_engine_files"] == 1
-    assert receipt["archive_sha256"] == hashlib.sha256((output / "repo.tar").read_bytes()).hexdigest()
+    assert (
+        receipt["archive_sha256"] == hashlib.sha256((output / "repo.tar").read_bytes()).hexdigest()
+    )
     before = (output / "source.json").read_bytes()
     assert prepare(repository, output).returncode != 0
     assert (output / "source.json").read_bytes() == before

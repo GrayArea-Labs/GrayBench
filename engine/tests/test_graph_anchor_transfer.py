@@ -95,9 +95,9 @@ from qiskit.quantum_info import Operator
 out = b.commit(b.prepare(wire, sequence=1))
 circuit, gate = out['circuit'], out['gate']
 assert circuit.data[1].operation is gate
-expected_state = {gate_kwargs.get('ctrl_state', 15)!r}
+expected_state = {gate_kwargs.get("ctrl_state", 15)!r}
 assert gate.ctrl_state == expected_state
-assert gate.label == {gate_kwargs.get('label')!r}
+assert gate.label == {gate_kwargs.get("label")!r}
 if not {gate_kwargs!r}:
     assert gate is C4XGate()
 else:

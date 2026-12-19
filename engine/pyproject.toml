@@ -5,6 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "graybench-engine"
 version = "3.0.0a1"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Auditable LLM experiments with independent generation and judgment"
 requires-python = ">=3.12,<3.13"
 dependencies = [

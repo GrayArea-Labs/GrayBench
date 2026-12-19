@@ -141,9 +141,8 @@ def validate_native_binding(protocol: Protocol, cohort: NativeCohort) -> None:
         or protocol.native_cohort_digest != cohort.digest
         or protocol.native_suite != cohort.suite
         or protocol.native_population != cohort.population
-        or protocol.ibm_snapshot_digest != (
-            cohort.ibm_snapshot.digest if cohort.ibm_snapshot is not None else None
-        )
+        or protocol.ibm_snapshot_digest
+        != (cohort.ibm_snapshot.digest if cohort.ibm_snapshot is not None else None)
         or protocol.task_keys != cohort.task_keys
         or protocol.extraction != cohort.extraction
         or (protocol.native_exception_policy or "conservative_unattributed_v1")

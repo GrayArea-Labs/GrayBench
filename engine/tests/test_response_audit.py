@@ -106,10 +106,16 @@ def test_batch_partial_results_keep_every_frozen_slot_without_provider_io(ledger
 def test_audit_reports_token_only_reasoning_without_guessing_missing_counts(
     ledger, protocol, task, provider, usage_field, body
 ):
-    model = ModelSpec(adapter=provider.name, model="test-model", base_url="https://api.openai.com/v1")
+    model = ModelSpec(
+        adapter=provider.name, model="test-model", base_url="https://api.openai.com/v1"
+    )
     request = provider.prepare(model, task, None)
     protocol = protocol.model_copy(
-        update={"model": model, "request_digests": {protocol.task_keys[0]: request.digest}, "repeats": 4}
+        update={
+            "model": model,
+            "request_digests": {protocol.task_keys[0]: request.digest},
+            "repeats": 4,
+        }
     )
     run = ledger.create_run(protocol)
     usage = [

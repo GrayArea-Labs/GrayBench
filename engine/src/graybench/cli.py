@@ -1485,9 +1485,7 @@ def main():
     native_plan.add_argument("--name", required=True)
     native_plan.add_argument("--label", required=True)
     native_plan.add_argument("--suite", choices=("normal", "hard"), required=True)
-    native_plan.add_argument(
-        "--population", choices=get_args(Population), default="offline_143"
-    )
+    native_plan.add_argument("--population", choices=get_args(Population), default="offline_143")
     native_plan.add_argument("--ibm-snapshot", type=Path)
     native_plan.add_argument("--image", required=True)
     native_plan.add_argument(
