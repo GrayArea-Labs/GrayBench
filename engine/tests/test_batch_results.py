@@ -290,3 +290,43 @@ def test_openai_results_fetch_only_terminal_files_and_replay_after_retry(ledger,
         ]
         == "verified"
     )
+
+
+def test_a_lone_surrogate_in_one_answer_does_not_block_the_batch(ledger, tmp_path):
+    """Issue 38 follow-up: batch answers keep lone surrogates like direct answers do."""
+    from graybench.contracts import lossless_identity
+    from graybench.identity import identity
+    from graybench.response_audit import report_responses
+
+    journal, roster, protocol, _ = planned(ledger, ROUTES[1], repeats=2)
+    (shard,) = roster.shards
+    first, second = shard.items
+    odd = gemini_row(first.key)
+    odd["response"]["candidates"][0]["content"]["parts"][0]["text"] = "return '\ud800'"
+    create = journal.claim_creation(RUN_ID, 0)
+    journal.record_acceptance(
+        RUN_ID, 0, method="POST", path=create.path, http_status=200, body=gemini_ack(shard)
+    )
+    terminal = json.loads(gemini_status(shard, state="BATCH_STATE_SUCCEEDED"))
+    terminal["response"]["inlinedResponses"] = {"inlinedResponses": [odd, gemini_row(second.key)]}
+    # Providers send the surrogate as a JSON escape, so the body itself is ASCII.
+    body = json.dumps(terminal, sort_keys=True, separators=(",", ":")).encode("ascii")
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _req: httpx.Response(200, content=body))
+    ) as client:
+        status = journal.poll(RUN_ID, 0, Transport(protocol.evaluation.model, client=client))
+    assert status["terminal"] is True
+    report = journal.results(RUN_ID, 0)
+    assert report.complete
+    assert [slot.generation.text for slot in report.items] == ["return '\ud800'", "return 12"]
+    imported = journal.import_results(RUN_ID)
+    assert ledger.db.execute("SELECT content FROM batch_result_imports").fetchone()[0] == (
+        imported.digest
+    )
+    ledger.verify()
+    audit = report_responses(ledger, RUN_ID)
+    assert [slot["response_state"] for slot in audit["slots"]] == ["returned", "returned"]
+    sealed = export_ledger_bundle(ledger.path, tmp_path / "bundle")
+    verify_ledger_bundle(tmp_path / "bundle", expected_manifest_digest=sealed["manifest_sha256"])
+    # Valid text keeps its historical digest.
+    assert lossless_identity({"text": "return 12"}) == identity({"text": "return 12"})

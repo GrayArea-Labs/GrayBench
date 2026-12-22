@@ -667,7 +667,8 @@ class BatchJournal:
                 if prior["content"] != imported.digest:
                     raise StateError("Batch import differs from the existing frozen generation set")
                 return imported
-            content = self.ledger._blob(imported.model_dump(mode="json"))
+            # Imported answers may keep lone surrogates, like direct generations.
+            content = self.ledger._blob(imported.model_dump(mode="json"), lossless=True)
             self.ledger.db.execute(
                 "INSERT INTO batch_result_imports VALUES (?,?,?)", (run_id, content, now())
             )

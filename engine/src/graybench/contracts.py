@@ -1,5 +1,6 @@
 """Versioned experiment contracts, independent of SDKs and private task oracles."""
 
+import hashlib
 import json
 import os
 import re
@@ -30,7 +31,9 @@ class Contract(BaseModel):
 
     @property
     def digest(self) -> str:
-        return identity(self.model_dump(mode="json"))
+        # Equal to identity() for every value it accepts; also covers answer text
+        # with lone surrogates. See lossless_canonical.
+        return lossless_identity(self.model_dump(mode="json"))
 
 
 class PublicTask(Contract):
@@ -822,16 +825,31 @@ def lossless_canonical(value: Any) -> bytes:
     ).encode("utf-8", "surrogatepass")
 
 
-def load_generation(value: Any) -> Generation:
-    """Validate a stored generation, including text with lone surrogates.
+def lossless_identity(value: Any) -> str:
+    """identity() over lossless_canonical bytes; equal to identity() wherever it succeeds."""
+    return hashlib.sha256(lossless_canonical(value)).hexdigest()
 
-    Pydantic's JSON parser rejects lone surrogates, so only such values skip the JSON path.
+
+def load_lossless(kind: type["Contract"], value: Any) -> Any:
+    """Validate a stored contract whose answer text may hold lone surrogates.
+
+    Pydantic's JSON parser rejects lone surrogates, so only such values skip the strict
+    JSON path. They must then dump back to the exact stored bytes, so lax validation
+    cannot coerce any field.
     """
     try:
         raw = canonical(value)
     except UnicodeEncodeError:
-        return Generation.model_validate(value)
-    return Generation.model_validate_json(raw)
+        result = kind.model_validate(value, strict=False)
+        if lossless_canonical(result.model_dump(mode="json")) != lossless_canonical(value):
+            raise ValueError(f"Stored {kind.__name__} does not round-trip") from None
+        return result
+    return kind.model_validate_json(raw)
+
+
+def load_generation(value: Any) -> Generation:
+    """Validate a stored generation, including text with lone surrogates."""
+    return load_lossless(Generation, value)
 
 
 class Observation(Contract):
