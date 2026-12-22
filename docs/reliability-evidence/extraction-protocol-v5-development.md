@@ -87,3 +87,25 @@ uv run --locked --extra dataset python ../docs/reliability-evidence/audit_extrac
   REPLICATION_ARCHIVE ../docs/reliability-evidence/artifacts/extraction-protocol-v7-2026-12-01.json \
   --policy unique_entrypoint_fence_v7 --check
 ```
+
+## Wildcard imports before the definition
+
+Versions 5 through 8 count `from module import *` anywhere in the answer
+as a binding of the entry point. An answer that starts with
+`from math import *` and then defines the requested function is rejected
+with "Expected one unambiguous entry point" and scored as
+`candidate_error`. The later definition replaces any name the wildcard
+import bound, so the rejection is wrong (GitHub issue 46).
+
+Select `--extraction unique_entrypoint_fence_v9` to fix this. Version 9
+keeps every version 8 rule, including the trailing empty fence marker.
+It stops counting a wildcard import that sits in a module-level
+statement before the last module-level `def` or `async def` of the entry
+point. It still rejects a wildcard import after that definition, a
+wildcard import with no module-level definition, a second definition, a
+trailing assignment such as `answer = answer`, and a wildcard import in a
+competing fence. Versions 5 through 8 keep their recorded verdicts, so
+earlier plans replay unchanged. The regression tests in
+`engine/tests/test_extraction.py` cover the issue's counterexample under
+all five versions and check that version 9 matches version 8 on answers
+without wildcard imports.

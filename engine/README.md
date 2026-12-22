@@ -781,8 +781,12 @@ before generation. [Chat boundary evidence](../docs/reliability-evidence/extract
 bindings of the requested entry point. `unique_entrypoint_fence_v6` also
 preserves triple backticks that are part of compilable raw Python or the
 contents of a recognized Python fence. The policy is frozen with the plan.
-A Normal body can still use the published function prefix. See the
-[entry-point policy evidence](../docs/reliability-evidence/extraction-protocol-v5-development.md).
+A Normal body can still use the published function prefix.
+`unique_entrypoint_fence_v7` also rejects competing bindings outside one
+fence. `unique_entrypoint_fence_v8` accepts one empty trailing fence marker.
+`unique_entrypoint_fence_v9` keeps the v8 rules and accepts a wildcard import
+that comes before the last module-level definition of the entry point. See the
+[entry-point policy evidence](../docs/reliability-evidence/extraction-protocol-v5-development.md#wildcard-imports-before-the-definition).
 Mixed campaigns use the same selected policy for graph and value conditions.
 Standalone `protected-plan` and `protected-oracle-review` also accept
 `--extraction`. [Protected value extraction evidence](../docs/reliability-evidence/protected-value-extraction.md).
