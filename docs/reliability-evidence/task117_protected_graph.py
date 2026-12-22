@@ -6,7 +6,13 @@ from pathlib import Path
 
 from graybench.datasets import load_suite
 from graybench.oracle_review import Probe, inspect_oracle_review, run_review
-from graybench.task117_revision import NESTED_TRACK, TRACK, UnitaryBasisJudge, revised_task
+from graybench.task117_revision import (
+    LAYOUT_TRACK,
+    NESTED_TRACK,
+    TRACK,
+    UnitaryBasisJudge,
+    revised_task,
+)
 
 IMAGE = "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd"
 DIRECT = "qc = TwoQubitBasisDecomposer(CXGate())(unitary)\n"
@@ -87,13 +93,14 @@ return output
 
 class Task117GraphJudge:
     def __init__(self, *, image, docker="docker", track=TRACK):
+        self.track = track
         self.inner = UnitaryBasisJudge(image=image, docker=docker, track=track)
 
     def configuration(self, source):
-        return self.inner.configuration(revised_task(source))
+        return self.inner.configuration(revised_task(source, self.track))
 
     def evaluate(self, source, completion):
-        return self.inner.evaluate(revised_task(source), completion)
+        return self.inner.evaluate(revised_task(source, self.track), completion)
 
 
 def probes(source):
@@ -274,12 +281,57 @@ def nested_probes(source):
     return original + tuple(output)
 
 
+TRANSPILE_BASIS = "basis_gates=['rz','sx','x','cx'], seed_transpiler=7"
+LAYOUT_CONTROLS = (
+    (
+        "transpile-default-level",
+        "pass",
+        "Default-level transpilation moves a SWAP into final_layout (issue 42)",
+        "from qiskit import transpile\nqc = QuantumCircuit(2)\nqc.unitary(unitary, [0, 1])\n"
+        f"return transpile(qc, {TRANSPILE_BASIS})",
+    ),
+    (
+        "transpile-level-3",
+        "pass",
+        "Level-3 transpilation also records the permutation in final_layout",
+        "from qiskit import transpile\nqc = QuantumCircuit(2)\nqc.unitary(unitary, [0, 1])\n"
+        f"return transpile(qc, {TRANSPILE_BASIS}, optimization_level=3)",
+    ),
+    (
+        "borrowed-final-layout",
+        "fail",
+        "A final layout that permutes a correct circuit changes its operator",
+        "from qiskit import transpile\nswap = QuantumCircuit(2)\nswap.swap(0, 1)\n"
+        f"moved = transpile(swap, {TRANSPILE_BASIS}, optimization_level=2)\n"
+        + DIRECT
+        + "qc._layout = moved.layout\nreturn qc",
+    ),
+)
+
+
+def layout_probes(source):
+    """The v2 controls plus transpiled answers whose layout carries a permutation."""
+    output = []
+    for name, expectation, rationale, body in LAYOUT_CONTROLS:
+        indented = "".join(f"    {line}\n" for line in body.splitlines())
+        completion = (
+            "\n" + indented
+            if source.public.suite == "normal"
+            else IMPORTS + "def decompose_unitary(unitary):\n" + indented
+        )
+        output.append(Probe(name, expectation, rationale, completion))
+    return nested_probes(source) + tuple(output)
+
+
+PROBES = {TRACK: probes, NESTED_TRACK: nested_probes, LAYOUT_TRACK: layout_probes}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--evaluation-recipe", choices=(TRACK, NESTED_TRACK), default=TRACK)
+    parser.add_argument("--evaluation-recipe", choices=tuple(PROBES), default=TRACK)
     args = parser.parse_args()
     if args.image != IMAGE:
         raise ValueError("Expected the pinned task-117 image")
@@ -294,7 +346,7 @@ def main():
         sources,
         judge,
         args.output,
-        probes_for=nested_probes if args.evaluation_recipe == NESTED_TRACK else probes,
+        probes_for=PROBES[args.evaluation_recipe],
         declared_judges=declared,
     )
     print(json.dumps(inspect_oracle_review(args.output, args.cache), sort_keys=True))

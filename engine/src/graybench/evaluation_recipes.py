@@ -231,6 +231,7 @@ EvaluationRecipe = Literal[
     "qhe111-bloch-sphere-coverage-values-v1",
     "qhe117-unitary-basis-graph-v1",
     "qhe117-unitary-basis-graph-v2",
+    "qhe117-unitary-basis-graph-v3",
     "qhe116-evolution-graph-v2",
     "qhe120-diagonal-graph-v2",
     "qhe125-gate-action-graph-v1",
@@ -276,6 +277,7 @@ def recipe_output_limit(recipe):
             *CHOI_RECIPES,
             "qhe117-unitary-basis-graph-v1",
             "qhe117-unitary-basis-graph-v2",
+            "qhe117-unitary-basis-graph-v3",
             "qhe116-evolution-graph-v2",
             "qhe120-diagonal-graph-v2",
             "qhe125-gate-action-graph-v1",
@@ -339,6 +341,7 @@ class RevisionJudge:
             *CHOI_RECIPES,
             "qhe117-unitary-basis-graph-v1",
             "qhe117-unitary-basis-graph-v2",
+            "qhe117-unitary-basis-graph-v3",
             "qhe116-evolution-graph-v2",
             "qhe120-diagonal-graph-v2",
             "qhe125-gate-action-graph-v1",
@@ -474,7 +477,11 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
         inner = WMeasurementJudge(**kwargs)
     elif recipe in CHOI_RECIPES:
         inner = ChoiValuesJudge(track=recipe, **kwargs)
-    elif recipe in ("qhe117-unitary-basis-graph-v1", "qhe117-unitary-basis-graph-v2"):
+    elif recipe in (
+        "qhe117-unitary-basis-graph-v1",
+        "qhe117-unitary-basis-graph-v2",
+        "qhe117-unitary-basis-graph-v3",
+    ):
         inner = UnitaryBasisJudge(track=recipe, **kwargs)
     elif recipe in FILE_RECIPES:
         inner = QpyFileJudge(

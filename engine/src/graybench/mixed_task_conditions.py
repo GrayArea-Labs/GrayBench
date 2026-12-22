@@ -65,6 +65,7 @@ EXPLICIT_RETURN_RECIPES = frozenset(
         "qhe110-clifford-list-graph-v2",
         "qhe112-ordered-pauli-evolution-graph-v1",
         "qhe117-unitary-basis-graph-v2",
+        "qhe117-unitary-basis-graph-v3",
         "qhe120-diagonal-graph-v2",
         "qhe121-conditional-correction-graph-v1",
         "qhe125-gate-action-graph-v1",

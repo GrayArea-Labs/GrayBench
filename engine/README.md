@@ -604,6 +604,12 @@ declared circuit nesting. V1 retains its historical depth ceiling of 32.
 Select `qhe117-unitary-basis-graph-v2` explicitly; resource conditions have
 different judge identities and cannot be combined in one score.
 
+The [task-117 v3 layout condition](../docs/reliability-evidence/task117-layout-condition.md)
+applies a returned transpiler layout as `Operator.from_circuit` does and
+states that rule in the public contract. V1 and v2 score the raw wire order,
+so default-level `transpile` answers fail there. The checked-in condition map
+selects `qhe117-unitary-basis-graph-v3`.
+
 The [source-bound matrix conditions](../docs/reliability-evidence/matrix-semantics-development.md)
 cover Pauli evolution, diagonal action and circuit-to-Gate action under explicit
 contracts. Select `qhe116-evolution-graph-v2`, `qhe120-diagonal-graph-v2` or
