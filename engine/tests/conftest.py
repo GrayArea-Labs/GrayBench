@@ -1,4 +1,10 @@
+import os
+
 import pytest
+
+# Host-side figure tests must not pick an interactive backend. Some Python builds,
+# including the standalone CPython used here, ship without Tk files.
+os.environ.setdefault("MPLBACKEND", "Agg")
 
 from graybench.contracts import ModelSpec, Protocol, PublicTask, RetryPolicy
 from graybench.ledger import Ledger

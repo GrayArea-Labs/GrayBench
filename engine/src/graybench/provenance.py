@@ -12,13 +12,27 @@ from pathlib import Path
 from graybench.checkout_provenance import capture_checkout
 from graybench.identity import identity
 
+# path -> ((size, mtime_ns, inode), sha256). A plan build calls source_manifest()
+# hundreds of times; any edit to a file changes its key, so the result stays exact.
+_FILE_DIGESTS: dict[str, tuple[tuple[int, int, int], str]] = {}
+
+
+def _file_digest(path: Path) -> str:
+    info = path.stat()
+    key = (info.st_size, info.st_mtime_ns, info.st_ino)
+    name = str(path)
+    cached = _FILE_DIGESTS.get(name)
+    if cached is not None and cached[0] == key:
+        return cached[1]
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    _FILE_DIGESTS[name] = (key, digest)
+    return digest
+
 
 def source_manifest() -> dict:
     root = Path(__file__).parent
-    files = {
-        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted(root.rglob("*.py"))
-    }
+    prefix = len(root.as_posix()) + 1
+    files = {p.as_posix()[prefix:]: _file_digest(p) for p in sorted(root.rglob("*.py"))}
     return {"files": files, "digest": identity(files)}
 
 
