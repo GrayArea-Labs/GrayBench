@@ -43,30 +43,36 @@ See [evaluation methodology](docs/METHODOLOGY.md) and [published comparison refe
 
 ## Setup (Python 3.12)
 
+V2 is **archive-only source**: it is intentionally **not installable as a package and does not install a `graybench` console script**. Both the Python package name `graybench` and the `graybench` command belong to the active V3 engine in [`engine/`](engine/); installing V2 alongside the engine previously overwrote them. Instead, run V2 directly from this repository checkout (which keeps its `graybench/` source directory).
+
 ```sh
 git clone https://github.com/greene80501/GrayBench.git
 cd GrayBench
 uv sync --locked --extra dev
 ```
 
+`uv sync` installs only V2's locked dependencies into `.venv`, not the `graybench` package itself.
+
 The project pins Python 3.12 and the Qiskit runtime stack. `uv.lock` locks transitive dependencies. `requirements.lock` is a hash-checked export used by the evaluator container. Run `uv lock` and regenerate that export deliberately when updating dependencies; revalidate references afterward.
 
-Create a local `.env` using `.env.example`. Keep it out of source control. `graybench models check` checks presence, not remote authentication. Model lists are examples; exact API snapshot IDs are accepted.
+**Running V2 from source:** from the repository root, invoke the CLI with `uv run python -m graybench.cli ...` (Python puts the current directory on `sys.path`, and `graybench/cli.py` calls its Typer app under `__main__`). For Python imports (`from graybench...`) in scripts run from another directory, add the repository root to `PYTHONPATH` (for example `PYTHONPATH=/path/to/GrayBench`, or `$env:PYTHONPATH = "C:\path\to\GrayBench"` in PowerShell). `pytest` already adds the repository root via `pythonpath` in `pyproject.toml`.
+
+Create a local `.env` using `.env.example`. Keep it out of source control. `uv run python -m graybench.cli models check` checks presence, not remote authentication. Model lists are examples; exact API snapshot IDs are accepted.
 
 ## Validate before spending
 
 ```sh
 # Read-only dataset inspection and planning
-uv run graybench dataset -s normal
-uv run graybench run -p openai -m gpt-4o-mini-2024-07-18 -s normal --dry-run
+uv run python -m graybench.cli dataset -s normal
+uv run python -m graybench.cli run -p openai -m gpt-4o-mini-2024-07-18 -s normal --dry-run
 
 # Local reference audit only (never executes model output)
-uv run graybench validate canonical -s normal --backend local -o data/local-normal.json
+uv run python -m graybench.cli validate canonical -s normal --backend local -o data/local-normal.json
 
 # Build a disposable Linux evaluator with Graphviz and the locked dependencies
 docker build -t graybench-evaluator:2.0 .
-uv run graybench validate canonical -s normal --backend docker -o data/preflight-normal.json
-uv run graybench validate canonical -s hard --backend docker -o data/preflight-hard.json
+uv run python -m graybench.cli validate canonical -s normal --backend docker -o data/preflight-normal.json
+uv run python -m graybench.cli validate canonical -s hard --backend docker -o data/preflight-hard.json
 ```
 
 Reference validation writes a complete report even when some references fail and exits nonzero in that case. Inspect the report. Its eligible task IDs are frozen before generation; unavailable tasks remain listed with reasons. Live runs accept only Docker preflights, and use their immutable image IDs. Changing dependencies, dataset identity or task selection changes comparability.
@@ -76,8 +82,8 @@ The offline profile excludes external IBM-service tasks. It does not substitute 
 ## Run a benchmark
 
 ```sh
-uv run graybench run -p openai -m gpt-4o-mini-2024-07-18 -s normal --preflight data/preflight-normal.json --max-tokens 16384 --budget 5 -o results/openai-normal
-uv run graybench run -p google -m gemini-3.6-flash -s hard --preflight data/preflight-hard.json --max-tokens 16384 --budget 10 -o results/google-hard
+uv run python -m graybench.cli run -p openai -m gpt-4o-mini-2024-07-18 -s normal --preflight data/preflight-normal.json --max-tokens 16384 --budget 5 -o results/openai-normal
+uv run python -m graybench.cli run -p google -m gemini-3.6-flash -s hard --preflight data/preflight-hard.json --max-tokens 16384 --budget 10 -o results/google-hard
 ```
 
 `--budget` is a per-run estimated USD ceiling, checked conservatively before requests. It is not a provider billing limit. Verify rates and account billing before large runs. Unknown pricing blocks automatic live runs. For a smoke test, add `--limit 3`; never compare that score with a full run.
@@ -91,11 +97,11 @@ The evaluator has no network, credentials, user-profile mount or host repository
 ## Results
 
 ```sh
-uv run graybench results list
-uv run graybench results show RUN_ID --verbose
-uv run graybench results leaderboard -s hard
-uv run graybench results export --run RUN_ID --output results/export
-uv run graybench results rescore RUN_ID --preflight data/preflight-normal.json --output results/rescored.json
+uv run python -m graybench.cli results list
+uv run python -m graybench.cli results show RUN_ID --verbose
+uv run python -m graybench.cli results leaderboard -s hard
+uv run python -m graybench.cli results export --run RUN_ID --output results/export
+uv run python -m graybench.cli results rescore RUN_ID --preflight data/preflight-normal.json --output results/rescored.json
 uv run pytest
 ```
 

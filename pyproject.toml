@@ -3,10 +3,10 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "graybench"
+name = "graybench-v2"
 version = "2.0.0"
-description = "Gray Area Labs Benchmark Suite for Qiskit HumanEval"
-readme = "README.md"
+description = "Archived GrayBench V2 source (not installable; run from source checkout with python -m graybench.cli)"
+readme = "README-v2.md"
 license = {text = "MIT"}
 requires-python = ">=3.12,<3.13"
 authors = [
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["benchmark", "qiskit", "quantum computing", "llm", "evaluation"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
@@ -73,17 +73,19 @@ dev = [
     "mypy>=1.5.0",
 ]
 
-[project.scripts]
-graybench = "graybench.cli:app"
-
 [project.urls]
 Homepage = "https://github.com/GrayArea-Labs/GrayBench"
 Documentation = "https://github.com/GrayArea-Labs/GrayBench#readme"
 Repository = "https://github.com/GrayArea-Labs/GrayBench"
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["graybench*"]
+# Archive-only source tree: never install a `graybench` package or console script,
+# which would overwrite the V3 engine package in engine/ (graybench-engine).
+[tool.uv]
+package = false
+
+# Also emit no modules if someone builds or installs the root directory with pip.
+[tool.setuptools]
+py-modules = []
 
 [tool.black]
 line-length = 100
@@ -103,3 +105,4 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+pythonpath = ["."]
