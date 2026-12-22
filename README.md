@@ -160,6 +160,8 @@ uv run --locked --extra dataset --extra qiskit python -m graybench.cli campaign-
 
 ## Run and Verify Lifecycle
 
+`graybench run EXPERIMENT.toml` performs these steps from one experiment file, for live API dispatch or a provider batch ([Run an experiment](engine/README.md#run-an-experiment)). The steps below are the low-level commands it runs.
+
 1. **Freeze Controls & Create Ledger:** Freeze a [checkpointed reference plan](docs/reliability-evidence/campaign-sentinels.md#resume-a-large-reference-check) with a passing and failing authored control per task. Create the ledger with `native-create --sentinel-plan` (Native) or `campaign-create --sentinel-plan` (Protected) and keep the returned run ID.
 2. **Pre-Dispatch Sentinel Check:** Run `sentinel-check --phase before` against the frozen controls in local Docker. A clean pass opens the dispatch gate.
 3. **Observe & Dispatch:** Record provider metadata with `campaign-observe`, then execute `campaign-run` *(dispatch may incur API charges)*. Reuse the same ledger and run ID to resume after step limits or `predispatch_metadata_unavailable`; uncertain generation deliveries require explicit closeout ([Dispatch and recovery](engine/README.md#campaigns-and-provenance)).
