@@ -574,8 +574,13 @@ explain the projected chart, Bell observable and calibration checks.
 uv run --locked --extra dataset --extra qiskit graybench campaign-plan MODEL.json CACHE SETUP.json \
   --name qhe-protected-development --image sha256:IMAGE_ID --parser-image sha256:PARSER_IMAGE_ID \
   --task-conditions examples/qhe-protected-development-conditions.json \
-  --offline-suite normal --extraction unique_entrypoint_fence_v4
+  --offline-suite normal --extraction unique_entrypoint_fence_v9
 ```
+
+New Protected plans use `unique_entrypoint_fence_v9`. Published Protected
+results record their own extractor. The December 17 Mistral Extended 151 runs
+used `unique_entrypoint_fence_v7`. See the
+[Protected extractor history](../README.md#protected-extractor-history).
 
 The [task-50 circuit editing condition](../docs/reliability-evidence/task50-position-removal-development.md)
 freezes the revised public requirement before generation, permits both copied
@@ -756,7 +761,7 @@ for suite in normal hard; do
   uv run --locked --extra dataset --extra qiskit graybench campaign-plan MODEL.json CACHE "$suite-setup.json" \
     --name "$suite-offline" --image sha256:IMAGE_ID --parser-image sha256:PARSER_IMAGE_ID \
     --task-conditions examples/qhe-protected-development-conditions.json \
-    --offline-suite "$suite" --extraction unique_entrypoint_fence_v4
+    --offline-suite "$suite" --extraction unique_entrypoint_fence_v9
   uv run --locked --extra dataset --extra qiskit graybench campaign-create "$suite-setup.json" CACHE "$suite.sqlite"
   uv run --locked graybench verify-ledger "$suite.sqlite"
 done
@@ -793,6 +798,7 @@ fence. `unique_entrypoint_fence_v8` accepts one empty trailing fence marker.
 `unique_entrypoint_fence_v9` keeps the v8 rules and accepts a wildcard import
 that comes before the last module-level definition of the entry point. See the
 [entry-point policy evidence](../docs/reliability-evidence/extraction-protocol-v5-development.md#wildcard-imports-before-the-definition).
+New Protected plans use v9. Native plans keep their v7 default.
 Mixed campaigns use the same selected policy for graph and value conditions.
 Standalone `protected-plan` and `protected-oracle-review` also accept
 `--extraction`. [Protected value extraction evidence](../docs/reliability-evidence/protected-value-extraction.md).

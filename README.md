@@ -85,7 +85,7 @@ flowchart LR
 | Track | Scope & Isolation | Public Prompt & Reporting Rules |
 | :--- | :--- | :--- |
 | **Native** | Uses the pinned Qiskit HumanEval prompt and original tests. Candidate code and tests share a sandboxed Python process (candidate code can inspect tests at runtime). Supports `--namespace-policy separate_globals_v1` to isolate checker globals. | Sends original task text. Uses `unique_entrypoint_fence_v7` (or literal `exact_prompt_suffix_v1`) and `test_exception_is_failure_v1`. Always report extraction & exception policies with the score. |
-| **Protected** | Keeps trusted tests **outside** the candidate container, with a dedicated immutable parser image for QPY verification. Each condition freezes its public task contract and judgment rules. | Public prompt differs from Native for **141 of 143** offline tasks per suite in the checked-in plans; uses `unique_entrypoint_fence_v6`. **Never mix Native and Protected scores.** |
+| **Protected** | Keeps trusted tests **outside** the candidate container, with a dedicated immutable parser image for QPY verification. Each condition freezes its public task contract and judgment rules. | Public prompt differs from Native for **141 of 143** offline tasks per suite in the checked-in plans. New plans use `unique_entrypoint_fence_v9`. Published results record their own extractor ([Protected extractor history](#protected-extractor-history)). **Never mix Native and Protected scores.** |
 
 > **Offline Suite Coverage:** Each standard offline run evaluates **143 of 151 tasks** per suite. The 8 tasks per suite requiring external IBM Quantum services stay explicitly listed in the exclusion report. For the four 151-task development views, see the [Extended 151 runbook](docs/reliability-evidence/qhe-151.md). For a fast first run, start with the [one-task Ollama walkthrough](engine/README.md#one-task-ollama-run).
 
@@ -143,18 +143,31 @@ uv run --locked --extra dataset --extra qiskit python -m graybench.cli campaign-
   --name protected-normal --image IMAGE_ID --parser-image PARSER_IMAGE_ID \
   --task-conditions examples/qhe-protected-development-conditions.json \
   --offline-suite normal --protocol-version 3.3 \
-  --extraction unique_entrypoint_fence_v6
+  --extraction unique_entrypoint_fence_v9
 
 uv run --locked --extra dataset --extra qiskit python -m graybench.cli campaign-plan \
   examples/ollama-qwen3-8b.json ../data/datasets protected-hard.json \
   --name protected-hard --image IMAGE_ID --parser-image PARSER_IMAGE_ID \
   --task-conditions examples/qhe-protected-development-conditions.json \
   --offline-suite hard --protocol-version 3.3 \
-  --extraction unique_entrypoint_fence_v6
+  --extraction unique_entrypoint_fence_v9
 ```
 
-* **Extractor (`v6`):** Preserves literal backticks in valid Python and rejects competing fenced definitions ([Version 6 verification](docs/reliability-evidence/current-admission-review-packet.md#checks-for-parser-v6)).
-* **Cross-platform parity:** Linux and Windows reproduced all 4 plans (572 prepared requests matched, including the 3 MiB output limit for Task 62) with zero model requests ([Installed planning verification](docs/reliability-evidence/artifacts/installed-readme-plan-verification-fff1c33-2026-12-08.json)).
+* **Extractor (`v9`):** Preserves literal backticks in valid Python ([Version 6 verification](docs/reliability-evidence/current-admission-review-packet.md#checks-for-parser-v6)), rejects competing bindings outside one fence, accepts one empty trailing fence marker, and accepts a wildcard import placed before the definition ([entry-point policy evidence](docs/reliability-evidence/extraction-protocol-v5-development.md#wildcard-imports-before-the-definition)).
+* **Cross-platform parity:** Linux and Windows reproduced all 4 plans (572 prepared requests matched, including the 3 MiB output limit for Task 62) with zero model requests. That December 8 check used `unique_entrypoint_fence_v6` ([Installed planning verification](docs/reliability-evidence/artifacts/installed-readme-plan-verification-fff1c33-2026-12-08.json)).
+
+#### Protected extractor history
+
+New Protected plans use `unique_entrypoint_fence_v9`. A plan freezes its extractor, so replay a saved plan with the extractor it records. The published and archived Protected evidence used these extractors:
+
+| Evidence | Extractor | Record |
+| :--- | :--- | :--- |
+| December 17 Mistral Extended 151, Protected Normal and Hard | `unique_entrypoint_fence_v7` | [Protected Normal setup](docs/reliability-evidence/artifacts/mistral-extended-151-2026-12-17/protected-normal-setup.json), [Protected Hard setup](docs/reliability-evidence/artifacts/mistral-extended-151-2026-12-17/protected-hard-setup.json) |
+| December 7 frontier Protected Normal saved replay | `unique_entrypoint_fence_v7` | [Saved replay](docs/reliability-evidence/artifacts/frontier-protected-astra-normal-saved-replay-2026-12-07.json) |
+| December 7 Qwen3 8B Protected Hard saved replay | `unique_entrypoint_fence_v6` | [Saved replay](docs/reliability-evidence/artifacts/qwen-protected-hard-saved-replay-2026-12-07.json). The [extraction audit](docs/reliability-evidence/artifacts/qwen-protected-hard-complete-extraction-2026-12-07.json) also compares v7. |
+| December 2 Protected preflight and December 8 README plan check | `unique_entrypoint_fence_v6` | [Preflight](docs/reliability-evidence/artifacts/protected-current-preflight-1328ce-2026-12-02.json), [plan check](docs/reliability-evidence/artifacts/installed-readme-plan-verification-fff1c33-2026-12-08.json) |
+
+The December 17 release also covers five other models. This repository does not hold their setup files, so this table does not list their extractor.
 
 ---
 
