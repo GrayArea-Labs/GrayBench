@@ -17,6 +17,7 @@ from graybench.evaluation_recipes import EvaluationRecipe
 from graybench.identity import identity
 from graybench.oracle_review import inspect_oracle_review
 from graybench.provenance import source_manifest
+from graybench.qhe_population import QHE_SUITES, QheSuite
 
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 SOURCE_KEY = re.compile(r"(normal|hard)/qiskitHumanEval/(\d+)\Z")
@@ -77,7 +78,7 @@ class ReviewAttestation(Contract):
 
 class TaskCard(Contract):
     track: Literal["graybench-protected-semantic-v1"] = TRACK
-    source_suite: Literal["normal", "hard"]
+    source_suite: QheSuite
     source_key: str
     source_task_digest: str
     public_contract_digest: str | None = None
@@ -156,13 +157,11 @@ class AdmissionInventory(Contract):
     @model_validator(mode="after")
     def complete_pinned_population(self) -> "AdmissionInventory":
         expected = tuple(
-            f"{suite}/qiskitHumanEval/{number}"
-            for suite in ("normal", "hard")
-            for number in range(151)
+            f"{suite}/qiskitHumanEval/{number}" for suite in QHE_SUITES for number in range(151)
         )
         if tuple(card.source_key for card in self.cards) != expected:
             raise ValueError("Admission inventory must list all 302 pinned records in order")
-        if set(self.source_pins) != {"normal", "hard"} or any(
+        if set(self.source_pins) != set(QHE_SUITES) or any(
             set(pin) != {"repo", "revision", "sha256"} or not all(pin.values())
             for pin in self.source_pins.values()
         ):
@@ -264,7 +263,7 @@ def validate_inventory(inventory: AdmissionInventory, cache: Path) -> None:
     # cannot rewrite saved evidence. Current use is a separate gate.
     if inventory.schema_version == "1" and inventory.source_digest != source_manifest()["digest"]:
         raise ValueError("Admission inventory engine source changed")
-    pinned = tuple(task for suite in ("normal", "hard") for task in load_suite(suite, cache))
+    pinned = tuple(task for suite in QHE_SUITES for task in load_suite(suite, cache))
     for card, task in zip(inventory.cards, pinned, strict=True):
         number = int(task.public.task_id.rsplit("/", 1)[1])
         if (
@@ -279,7 +278,7 @@ def validate_inventory(inventory: AdmissionInventory, cache: Path) -> None:
 
 
 def build_pending_inventory(cache: Path) -> AdmissionInventory:
-    tasks = tuple(task for suite in ("normal", "hard") for task in load_suite(suite, cache))
+    tasks = tuple(task for suite in QHE_SUITES for task in load_suite(suite, cache))
     cards = []
     for task in tasks:
         number = int(task.public.task_id.rsplit("/", 1)[1])

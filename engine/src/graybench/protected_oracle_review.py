@@ -27,6 +27,7 @@ from graybench.protected_task_registry import VALUE_TASKS, revised_value_task
 from graybench.protected_two_qubit_controls import two_qubit_probes
 from graybench.protected_value_contract import SHARED_CASE_WORKER, CaseExecution
 from graybench.protected_value_runner import ValueRunner
+from graybench.qhe_population import QHE_SUITES
 from graybench.two_qubit_values import TWO_QUBIT_TASK_KEYS
 
 
@@ -486,8 +487,8 @@ def run_protected_review(
     extraction: ExtractionPolicy | None = None,
 ) -> dict:
     """Freeze judges and probes first, then record each control in an append-only log."""
-    suites = ("normal", "hard") if suite == "both" else (suite,)
-    if not suites or any(name not in {"normal", "hard"} for name in suites):
+    suites = QHE_SUITES if suite == "both" else (suite,)
+    if not suites or any(name not in set(QHE_SUITES) for name in suites):
         raise ValueError("Unknown protected-control suite")
     if (
         not task_ids

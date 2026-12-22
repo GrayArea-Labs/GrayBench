@@ -44,7 +44,7 @@ from graybench.native_cohort import (
 )
 from graybench.provenance import source_manifest
 from graybench.providers import adapter
-from graybench.qhe_population import describe_offline_population, extended_score
+from graybench.qhe_population import QHE_SUITES, describe_offline_population, extended_score
 from graybench.request_evidence import request_evidence_binding
 
 
@@ -1495,7 +1495,7 @@ class Ledger:
         holdout_summary = {}
         if holdout is not None:
             suites = {}
-            for suite in ("normal", "hard"):
+            for suite in QHE_SUITES:
                 group = [item for item in per_task if item["task_key"].startswith(f"{suite}/")]
                 planned = len(group) * protocol.repeats
                 passes = sum(item["passes"] for item in group)

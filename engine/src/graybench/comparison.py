@@ -15,6 +15,7 @@ from graybench.ledger import StateError
 from graybench.mixed_task_conditions import RoutedTask
 from graybench.protected_semantic_judge import ProtectedSemanticTask
 from graybench.provenance import source_manifest
+from graybench.qhe_population import QHE_SUITES
 
 FIXED_TASK_GENERATION = "fixed-task-independent-hoeffding-v1"
 HOLDOUT_METHOD = "paired-holdout-family-v1"
@@ -263,7 +264,7 @@ def compare_runs(plan, left_ledger, left_run, right_ledger, right_run, *, tasks)
     }
     complete = all(report["complete"] for report in reports)
     if plan.holdout_runs is not None:
-        result["holdout_by_suite"] = dict.fromkeys(("normal", "hard"))
+        result["holdout_by_suite"] = dict.fromkeys(QHE_SUITES)
     if plan.fixed_task_generation_method is not None and (not complete or left_run == right_run):
         result["fixed_task_generation"] = {
             "method": plan.fixed_task_generation_method,
@@ -278,7 +279,7 @@ def compare_runs(plan, left_ledger, left_run, right_ledger, right_run, *, tasks)
             tasks, repeats=plan.left.repeats, confidence=plan.confidence
         )
     if plan.holdout_runs is not None:
-        for suite in ("normal", "hard"):
+        for suite in QHE_SUITES:
             selected = {
                 key: family for key, family in plan.families.items() if key.startswith(f"{suite}/")
             }

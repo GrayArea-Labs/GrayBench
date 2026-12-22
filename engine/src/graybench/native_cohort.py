@@ -13,22 +13,21 @@ from graybench.contracts import (
     NativeNamespacePolicy,
     Protocol,
 )
-from graybench.datasets import PINS, JudgeTask, load_suite
+from graybench.datasets import JudgeTask, dataset_pin, load_suite
 from graybench.extended_qhe import revised_extended_task
 from graybench.extraction import EXTRACTION_POLICIES
 from graybench.ibm_snapshot import IbmSnapshot
 from graybench.identity import canonical, identity
 from graybench.provenance import source_manifest
 from graybench.qhe_population import (
-    OFFLINE_SOURCE_DIGESTS,
     external_task_keys,
-    full_task_keys,
     offline_exclusions,
     offline_task_keys,
 )
+from graybench.suites import PopulationName, SuiteName, get_suite, require_suite_population
 
-Suite = Literal["normal", "hard"]
-Population = Literal["offline_143", "extended_151", "custom_development"]
+Suite = SuiteName
+Population = PopulationName
 IMAGE_DIGEST = re.compile(r"sha256:[0-9a-f]{64}\Z")
 HEX_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 NATIVE_EXCEPTION_POLICIES = (
@@ -42,7 +41,11 @@ def task_key(task: JudgeTask) -> str:
 
 
 def suite_keys(suite: Suite) -> set[str]:
-    return set(full_task_keys(suite))
+    return set(get_suite(suite).task_keys())
+
+
+def population_source_digest(suite: Suite, population: str) -> str | None:
+    return get_suite(suite).population(population).source_digest
 
 
 def revise_native_tasks(
@@ -93,6 +96,9 @@ class NativeCohort(Contract):
     def valid_frozen_scope(self) -> "NativeCohort":
         if not IMAGE_DIGEST.fullmatch(self.image):
             raise ValueError("Native image must be an immutable SHA-256 digest")
+        if "native" not in get_suite(self.suite).tracks:
+            raise ValueError(f"Suite {self.suite!r} does not support the native track")
+        require_suite_population(self.suite, self.population)
         if self.extraction not in EXTRACTION_POLICIES:
             raise ValueError("Unknown extraction policy")
         if self.extraction == "exact_prompt_suffix_v1" and self.suite != "normal":
@@ -123,10 +129,12 @@ class NativeCohort(Contract):
         ):
             raise ValueError("Native IBM snapshot requires a scheduled service-dependent task")
         if self.population == "extended_151":
-            if self.ibm_snapshot is None or self.task_keys != full_task_keys(self.suite):
+            if self.ibm_snapshot is None or self.task_keys != tuple(
+                get_suite(self.suite).task_keys()
+            ):
                 raise ValueError("Extended Native cohort needs an IBM snapshot and all 151 tasks")
             retained = {key: self.task_digests[key] for key in offline_task_keys(self.suite)}
-            if identity(retained) != OFFLINE_SOURCE_DIGESTS[self.suite]:
+            if identity(retained) != population_source_digest(self.suite, "offline_143"):
                 raise ValueError("Extended Native cohort changed the original offline tasks")
         if set(self.dataset_pin) != {"repo", "revision", "sha256"} or any(
             not value for value in self.dataset_pin.values()
@@ -162,10 +170,10 @@ def native_offline_schedule_matches(protocol: Protocol) -> bool:
 
 
 def validate_native_creation_pin(cohort: NativeCohort) -> None:
-    if cohort.dataset_pin != PINS[cohort.suite]:
+    if cohort.dataset_pin != dataset_pin(cohort.suite):
         raise ValueError("Native dataset pin differs from the active pinned release")
     if cohort.population == "offline_143" and (
-        identity(cohort.task_digests) != OFFLINE_SOURCE_DIGESTS[cohort.suite]
+        identity(cohort.task_digests) != population_source_digest(cohort.suite, "offline_143")
     ):
         raise ValueError("Native offline source tasks differ from the active pinned release")
 
@@ -192,7 +200,7 @@ def validate_native_cohort(
     """Re-read pinned bytes so caller-supplied task objects cannot claim provenance."""
     # Pydantic's frozen models do not recursively freeze their dict fields.
     NativeCohort.model_validate_json(cohort.model_dump_json())
-    if cohort.dataset_pin != PINS[cohort.suite]:
+    if cohort.dataset_pin != dataset_pin(cohort.suite):
         raise ValueError("Pinned dataset revision changed")
     if cohort.source_digest != source_manifest()["digest"]:
         raise ValueError("Native engine source changed")
@@ -230,7 +238,7 @@ def freeze_native_cohort(
         task_keys=tuple(task_key(task) for task in tasks),
         task_digests={task_key(task): task.digest for task in tasks},
         excluded=dict(excluded),
-        dataset_pin=dict(PINS[suite]),
+        dataset_pin=dataset_pin(suite),
         ibm_snapshot=ibm_snapshot,
         image=image,
         extraction=extraction,

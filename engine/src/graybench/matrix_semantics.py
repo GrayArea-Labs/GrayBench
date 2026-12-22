@@ -16,6 +16,7 @@ from graybench.identity import identity
 from graybench.judge import Judgment
 from graybench.matrix_task_sources import SOURCE_RECORDS
 from graybench.provenance import source_manifest
+from graybench.qhe_population import QHE_SUITES
 from graybench.task110_revision import CHECK as CLIFFORD_LIST_CHECK
 from graybench.task110_revision import REQUIREMENT as CLIFFORD_LIST_REQUIREMENT
 from graybench.task110_revision import TRACK as CLIFFORD_LIST_RECIPE
@@ -216,7 +217,7 @@ def revised_task(task, track):
     number, entry, arguments, requirement, check = REVISIONS[track]
     suite = task.public.suite
     if (
-        suite not in ("normal", "hard")
+        suite not in QHE_SUITES
         or task.public.task_id != f"qiskitHumanEval/{number}"
         or task.public.family_id != f"qhe/{number}"
         or task.public.entry_point != entry
