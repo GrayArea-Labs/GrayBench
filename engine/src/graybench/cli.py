@@ -2692,6 +2692,13 @@ def main():
         )
         result = inventory(tasks)
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    if (
+        args.command in {"saved-answer-verify", "external-answer-verify"}
+        and result["evidence_complete"] is not True
+    ):
+        # The report stays visible, but a truncated verdict file must not pass a script.
+        print("error: Judgment evidence is incomplete", file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

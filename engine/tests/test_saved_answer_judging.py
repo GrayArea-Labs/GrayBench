@@ -118,9 +118,14 @@ def saved_run(model, tmp_path, monkeypatch, capsys, fixture_docker_endpoint):
         setup_file.write_bytes(canonical(setup.model_dump(mode="json")))
         return setup
 
-    def invoke(command, *args):
+    def invoke(command, *args, exit_code=None):
         monkeypatch.setattr(sys, "argv", ["graybench", command, *map(str, args)])
-        cli.main()
+        if exit_code is None:
+            cli.main()
+        else:
+            with pytest.raises(SystemExit) as stopped:
+                cli.main()
+            assert stopped.value.code == exit_code
         return json.loads(capsys.readouterr().out)
 
     return seed, target, invoke, calls, (database, cache, setup_file, plan_file, evidence_file)
@@ -149,7 +154,7 @@ def test_resume_continues_verified_archive_without_rejudging_committed_slots(
 
     prior = evidence.read_bytes()
     archive_sha = hashlib.sha256(db.read_bytes()).hexdigest()
-    partial = invoke("saved-answer-verify", db, plan_path, setup_path, cache, evidence)
+    partial = invoke("saved-answer-verify", db, plan_path, setup_path, cache, evidence, exit_code=1)
     assert partial["judged_samples"] == 1 and partial["pending_sample"] is not None
     output = evidence.with_name("recovered.jsonl")
     resumed = invoke(
@@ -361,7 +366,8 @@ def test_archive_rejudgment_preserves_slots_and_original_bytes(
     original_evidence = evidence.read_bytes()
     partial = b"".join(original_evidence.splitlines(keepends=True)[:2])
     evidence.write_bytes(partial)
-    stopped = invoke("saved-answer-verify", db, plan_path, setup_path, cache, evidence)
+    # A file cut after a whole event still prints its report but exits nonzero.
+    stopped = invoke("saved-answer-verify", db, plan_path, setup_path, cache, evidence, exit_code=1)
     assert not stopped["evidence_complete"]
     assert stopped["pending_sample"] and stopped["judged_samples"] == 0
     assert stopped["saved_answer_pass_fraction"] is None
@@ -606,6 +612,11 @@ def test_external_export_replay_without_provider_ledger(saved_run, monkeypatch, 
     assert report["provider_requests"] == 0
     assert report["publication_eligible"] is False
     assert export_path.read_bytes() == original
+
+    complete = evidence.read_bytes()
+    evidence.write_bytes(b"".join(complete.splitlines(keepends=True)[:-1]))
+    assert not invoke("external-answer-verify", *args, exit_code=1)["evidence_complete"]
+    evidence.write_bytes(complete)
 
     export_path.write_bytes(original + b" ")
     with pytest.raises(StateError, match="Export or destination"):
