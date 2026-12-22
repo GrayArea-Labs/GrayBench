@@ -1056,6 +1056,9 @@ class Ledger:
             ).total_seconds()
             if committed_age < 0 or committed_age > timing.max_pre_age_seconds:
                 with self.transaction():
+                    # An operator may have abandoned the run after the attempt committed.
+                    # Execution evidence after abandonment would break verification.
+                    self.require_run_open(sample["run_id"])
                     self.db.execute(
                         "INSERT INTO attempt_dispatch_aborts VALUES (?,?,?)",
                         (attempt_id, checked_at, committed_age),
