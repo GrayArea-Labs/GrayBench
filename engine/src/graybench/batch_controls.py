@@ -22,7 +22,7 @@ from graybench.campaign_sentinel import (
     verified_checkpoint_receipt,
 )
 from graybench.campaign_setup import validate_host
-from graybench.contracts import reject_model_credential
+from graybench.contracts import load_lossless, reject_model_credential
 from graybench.identity import canonical
 from graybench.ledger import StateError, now
 from graybench.native_cohort import verified_native_cohort
@@ -128,7 +128,7 @@ def _completed_judgments(journal, registration):
     ).fetchone()
     if imported_row is None:
         return None
-    imported = BatchImportedResults.model_validate_json(canonical(ledger.blob(imported_row[0])))
+    imported = load_lossless(BatchImportedResults, ledger.blob(imported_row[0], lossless=True))
     expected = {slot.item.key for shard in imported.shards for slot in shard.items}
     judgments = dict(
         ledger.db.execute(

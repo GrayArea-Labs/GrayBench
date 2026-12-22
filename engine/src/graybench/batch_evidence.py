@@ -20,6 +20,8 @@ from graybench.contracts import (
     BatchProtocol,
     Contract,
     PreparedRequest,
+    lossless_canonical,
+    lossless_identity,
     reject_model_credential,
 )
 from graybench.identity import canonical, identity
@@ -379,7 +381,7 @@ def inspect_batch_recovery(registration, index, claim, job_id, captured):
         rows = list(batch_jsonl_rows(raw))
         try:
             for row in rows:
-                canonical(row)
+                lossless_canonical(row)
         except (ValueError, RecursionError):
             return None
         keys = [row.get("custom_id") for row in rows if type(row) is dict]
@@ -668,7 +670,7 @@ def _observe_batch_status(
         counts_disagree = False
         if state == "BATCH_STATE_SUCCEEDED":
             rows = gemini_inline_rows(document)
-            result_digest = identity(sorted(identity(row) for row in rows))
+            result_digest = identity(sorted(lossless_identity(row) for row in rows))
             if registration.protocol.generation.gemini_terminal_count_policy is not None:
                 counts_disagree = gemini_counts_disagree(
                     document, rows, len(registration.shard(index).items)

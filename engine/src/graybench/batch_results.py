@@ -17,8 +17,7 @@ from graybench.batch_evidence import (
     result_file_paths,
 )
 from graybench.batch_plan import BatchItem
-from graybench.contracts import ANTHROPIC_BATCH_ROUTE, Contract, Generation
-from graybench.identity import identity
+from graybench.contracts import ANTHROPIC_BATCH_ROUTE, Contract, Generation, lossless_identity
 from graybench.providers import adapter
 from graybench.transport import parse_provider_json
 
@@ -232,7 +231,7 @@ def reconcile_batch_document(
             malformed += 1
             continue
         try:
-            digest = identity(row)
+            digest = lossless_identity(row)
         except (ValueError, RecursionError):
             malformed += 1
             continue

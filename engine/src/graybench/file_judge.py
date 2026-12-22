@@ -1,7 +1,6 @@
 """Development task-82 semantic track with separate candidate, parser and oracle containers."""
 
 import base64
-import hashlib
 import re
 import tempfile
 from pathlib import Path
@@ -10,7 +9,7 @@ from graybench.artifacts import MAX_ARTIFACT_BYTES, ArtifactUnsupported
 from graybench.candidate_exit import EXIT_CAPTURE, EXIT_CAPTURE_FIELD
 from graybench.contracts import ExtractionPolicy
 from graybench.docker_runtime import bind_local_docker
-from graybench.extraction import EXTRACTION_POLICIES, extract
+from graybench.extraction import EXTRACTION_POLICIES, Extracted, extract
 from graybench.file_evidence import (
     FILE_EVIDENCE,
     FILE_EVIDENCE_FIELD,
@@ -22,6 +21,7 @@ from graybench.file_evidence import (
 )
 from graybench.identity import identity
 from graybench.judge import Judgment, ProtectedJudge
+from graybench.judgment_evidence import completion_binding
 from graybench.provenance import source_manifest
 from graybench.qpy_decoder import decode_qpy
 from graybench.sandbox import (
@@ -100,14 +100,18 @@ class QpyFileJudge:
     def evaluate(self, task, completion):
         _, manifest = self.configuration(task)
         digest = identity(manifest)
-        extracted = extract(completion, task.public, self.extraction)
-        evidence = {"manifest": manifest, "extraction_method": extracted.method}
         try:
-            evidence["completion_sha256"] = hashlib.sha256(completion.encode()).hexdigest()
+            completion.encode("utf-8")
         except UnicodeEncodeError:
-            if not extracted.error:
-                raise
-            evidence["completion_encoding"] = "unencodable_utf8"
+            # A lone surrogate cannot reach the candidate process.
+            extracted = Extracted("", "rejected", "Response is not UTF-8 encodable")
+        else:
+            extracted = extract(completion, task.public, self.extraction)
+        evidence = {
+            "manifest": manifest,
+            "extraction_method": extracted.method,
+            **completion_binding(completion),
+        }
 
         phase = "extraction"
 

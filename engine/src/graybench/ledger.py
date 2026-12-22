@@ -1326,6 +1326,12 @@ class Ledger:
 
     def _verify(self) -> dict:
         generations = {row[0] for row in self.db.execute("SELECT content FROM generations")}
+        if self.db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='batch_result_imports'"
+        ).fetchone():
+            generations |= {
+                row[0] for row in self.db.execute("SELECT content FROM batch_result_imports")
+            }
         for row in self.db.execute("SELECT digest FROM blobs"):
             self.blob(row[0], lossless=row[0] in generations)
         previous, count = "0" * 64, 0

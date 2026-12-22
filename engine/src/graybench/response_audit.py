@@ -7,7 +7,7 @@ from graybench.batch_journal import BatchJournal
 from graybench.batch_results import BatchImportedResults
 from graybench.budget_ladder import classify_finish
 from graybench.condition_evidence import replay_returned_answer
-from graybench.identity import canonical
+from graybench.contracts import load_lossless
 from graybench.ledger import StateError
 from graybench.provenance import source_manifest
 from graybench.providers import adapter
@@ -223,7 +223,7 @@ def _batch_slots(ledger, run_id, journal, registration, include_usage=False):
         "SELECT content FROM batch_result_imports WHERE run_id=?", (run_id,)
     ).fetchone()
     imported = (
-        BatchImportedResults.model_validate_json(canonical(ledger.blob(imported_row[0])))
+        load_lossless(BatchImportedResults, ledger.blob(imported_row[0], lossless=True))
         if imported_row is not None
         else None
     )
