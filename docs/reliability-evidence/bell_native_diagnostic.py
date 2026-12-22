@@ -162,7 +162,12 @@ def make_plan(cache, python):
         ),
         "worker_sha256": digest(worker_path().read_bytes()),
         "root_lock_sha256": digest(
-            (Path(__file__).resolve().parents[2] / "requirements.lock").read_bytes()
+            (
+                Path(__file__).resolve().parents[2]
+                / "engine"
+                / "runtime"
+                / "evaluator-requirements.lock"
+            ).read_bytes()
         ),
         "runtime": inspect_runtime(python),
         "timeout_seconds": 120,

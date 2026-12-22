@@ -13,7 +13,7 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends graphviz=2.42.4-3 libgomp1=14.2.0-19; \
     rm -rf /var/lib/apt/lists/*
 
-COPY requirements.lock /tmp/requirements.lock
+COPY engine/runtime/evaluator-requirements.lock /tmp/requirements.lock
 COPY engine/runtime/build-requirements.lock /tmp/build-requirements.lock
 # pylatexenc has only a source distribution. Keep its build backend out of the runtime.
 RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: \

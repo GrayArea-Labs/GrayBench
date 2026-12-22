@@ -2,14 +2,15 @@
 
 The original evaluator image is pinned as
 `sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd`.
-The root `Dockerfile` pins its Python base image and hashes its Python distributions,
+The archived V2 `Dockerfile` (now `archive/v2/Dockerfile`) pins its Python base image and hashes its Python distributions,
 but `apt-get update` uses live Debian mirrors. A local no-cache rebuild on
 2026-09-28 produced a different image and upgraded three `libheif` packages
 from `1.19.8-1+deb13u1` to `1.23.4-1~deb13u1`. That drift is enough to make
-the root Dockerfile an unsuitable recipe for reproducing the original runtime.
+that Dockerfile an unsuitable recipe for reproducing the original runtime.
 
 `Dockerfile.pinned` uses the same digest-pinned Python base and hash-locked
-Python requirements with Debian snapshot archives at `20260913T080000Z` and
+Python requirements (`evaluator-requirements.lock`, a byte-identical copy of the
+V2 export, so V2 edits cannot change this image) with Debian snapshot archives at `20260913T080000Z` and
 explicit `graphviz` and `libgomp1` pins. Build both Linux/amd64 targets from the
 repository root with BuildKit. The QPY parser target extends the evaluator stage and installs
 the hash-pinned Qiskit 2.5.2 wheel. Use the same builder and leave its cache

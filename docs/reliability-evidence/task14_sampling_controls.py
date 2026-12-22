@@ -112,7 +112,7 @@ def make_plan(cache, python):
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "runtime_python_sha256": hashlib.sha256(python.read_bytes()).hexdigest(),
         "root_requirements_lock_sha256": hashlib.sha256(
-            (ROOT / "requirements.lock").read_bytes()
+            (ROOT / "engine" / "runtime" / "evaluator-requirements.lock").read_bytes()
         ).hexdigest(),
         "tasks": tasks,
         "cases": cases,
