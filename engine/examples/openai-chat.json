@@ -1,0 +1,7 @@
+{
+  "adapter": "openai-chat",
+  "model": "gpt-5-mini",
+  "base_url": "https://api.openai.com/v1",
+  "credential_env": "OPENAI_API_KEY",
+  "credential_scope_id": "openai/default-project"
+}

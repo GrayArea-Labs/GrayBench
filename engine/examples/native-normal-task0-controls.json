@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "requested-width",
+    "task_key": "normal/qiskitHumanEval/0",
+    "expected": "pass",
+    "completion": "from qiskit import QuantumCircuit\ndef create_quantum_circuit(n_qubits):\n    return QuantumCircuit(n_qubits)\n"
+  },
+  {
+    "case_id": "zero-width",
+    "task_key": "normal/qiskitHumanEval/0",
+    "expected": "fail",
+    "completion": "from qiskit import QuantumCircuit\ndef create_quantum_circuit(n_qubits):\n    return QuantumCircuit(0)\n"
+  }
+]

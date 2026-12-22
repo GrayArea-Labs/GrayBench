@@ -1,0 +1,25 @@
+# One Native Normal task on local Ollama. Paths resolve relative to this file.
+# Run from engine/: graybench run examples/ollama-native-task0.toml --confirm-spend
+name = "ollama-native-task0"
+label = "One Native normal task"
+track = "native"            # campaign, native or protected
+model = "ollama-qwen3-8b.json"
+cache = "../../data/datasets"
+run_dir = "../../data/runs/ollama-native-task0"
+dispatch = "live"           # Ollama has no batch route
+
+[images]
+evaluator = "evaluator"     # a name in the image lock, or a full sha256: ID
+
+[sentinel]
+controls = "native-normal-task0-controls.json"
+method = "checkpointed"
+
+# Each key becomes a native-plan flag: task = [...] becomes --task ... per item.
+[plan]
+suite = "normal"
+population = "custom_development"
+task = ["normal/qiskitHumanEval/0"]
+repeats = 1
+extraction = "unique_entrypoint_fence_v7"
+exception_policy = "test_exception_is_failure_v1"

@@ -1,0 +1,31 @@
+# One Native Normal task on OpenAI Chat Completions. The model spec names the
+# OPENAI_API_KEY environment variable; the key itself never enters a file.
+# Live:  graybench run examples/openai-native-task0.toml --confirm-spend
+# Batch: graybench run examples/openai-native-task0.toml --dispatch batch --confirm-spend
+# A run_dir holds one run. Choose the mode before the first run, or change run_dir.
+name = "openai-native-task0"
+label = "One Native normal task"
+track = "native"
+model = "openai-chat.json"
+cache = "../../data/datasets"
+run_dir = "../../data/runs/openai-native-task0"
+dispatch = "live"
+
+[images]
+evaluator = "evaluator"
+
+[sentinel]
+controls = "native-normal-task0-controls.json"
+method = "checkpointed"     # batch dispatch requires checkpointed controls
+
+[plan]
+suite = "normal"
+population = "custom_development"
+task = ["normal/qiskitHumanEval/0"]
+repeats = 2
+extraction = "unique_entrypoint_fence_v7"
+exception_policy = "test_exception_is_failure_v1"
+
+# Optional limits passed to batch create.
+[batch]
+max_items_per_job = 250

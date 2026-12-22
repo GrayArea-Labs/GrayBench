@@ -12,3 +12,7 @@ private-recipe-oracles.json
 results/
 build/
 dist/
+
+# Local image IDs written by graybench images
+images.lock.json
+images.lock.json.tmp
