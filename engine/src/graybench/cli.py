@@ -80,6 +80,7 @@ from graybench.contracts import (
     reject_model_credential,
 )
 from graybench.datasets import EXTERNAL_IDS, inventory, load_suite
+from graybench.driver_cli import DRIVER_COMMANDS, add_driver_commands, run_driver_command
 from graybench.evaluation_recipes import RECIPES
 from graybench.extraction import EXTRACTION_POLICIES, SINGLE_FENCE_GUARD_POLICY
 from graybench.holdout import screen_holdout
@@ -879,10 +880,11 @@ def _holdout_comparison(args):
     }
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="GrayBench 3 replacement engine (development)")
     commands = parser.add_subparsers(dest="command", required=True)
     _batch_arguments(commands)
+    add_driver_commands(commands)
     commands.add_parser("doctor", help="Record relevant runtime and source provenance")
     holdout = commands.add_parser("holdout-screen", help="Audit private holdout overlap offline")
     holdout.add_argument("holdout", type=Path)
@@ -1557,9 +1559,11 @@ def main():
     protected_step.add_argument("run_id")
     protected_step.add_argument("cache", type=Path)
     protected_step.add_argument("--docker", default="docker")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == "doctor":
         result = environment()
+    elif args.command in DRIVER_COMMANDS:
+        result = run_driver_command(args)
     elif args.command == "batch":
         result = _run_batch_command(args)
     elif args.command in ("abandonment-plan", "abandon-run"):
