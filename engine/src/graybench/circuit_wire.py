@@ -189,11 +189,20 @@ def encode_circuit(circuit, *, depth=0, operation_budget=None):
                 "label": op.label,
             }
         )
+    for registers in (circuit.qregs, circuit.cregs):
+        for register in registers:
+            owning = all(bit._register == register for bit in register)
+            if not owning and owns_bits(register.name, len(register), bit_origins(register)):
+                # The decoder rebuilds this record as the owning register.
+                raise WireError("An alias register that matches its owner needs an explicit codec")
     layout = None
     if circuit.layout is not None:
         layout = {
             "initial": circuit.layout.initial_index_layout(filter_ancillas=False),
-            "routing": circuit.layout.routing_permutation(),
+            # None keeps an absent final layout distinct from an identity routing.
+            "routing": None
+            if circuit.layout.final_layout is None
+            else circuit.layout.routing_permutation(),
             "input_count": len(circuit.layout.final_index_layout()),
             "virtual_bits": bit_origins(
                 sorted(
@@ -215,6 +224,13 @@ def encode_circuit(circuit, *, depth=0, operation_budget=None):
         "operations": operations,
         "layout": layout,
     }
+
+
+def owns_bits(name, size, origins):
+    """True when a register record lists exactly the bits of its own backing register."""
+    return len(origins) == size and all(
+        origin == [name, size, index] for index, origin in enumerate(origins)
+    )
 
 
 def bit_origins(bits):
@@ -246,8 +262,8 @@ def validate_origins(origins, count):
         raise WireLimitError("Backing-register allocation exceeds limit")
 
 
-def build_bits(origins, bit_type, register_type):
-    registers = {}
+def build_bits(origins, bit_type, register_type, registers=None):
+    registers = {} if registers is None else registers
     bits = []
     for origin in origins:
         if origin is None:
@@ -414,6 +430,8 @@ def decode_circuit(value, *, depth=0, operation_budget=None):
         fields(layout, {"initial", "routing", "input_count", "virtual_bits"})
         validate_origins(layout["virtual_bits"], nq)
         for key in ("initial", "routing"):
+            if key == "routing" and layout[key] is None:
+                continue
             if len(indices(layout[key], nq)) != nq:
                 raise WireError("Layout must be a complete permutation")
         if type(layout["input_count"]) is not int or not 0 <= layout["input_count"] <= nq:
@@ -423,13 +441,20 @@ def decode_circuit(value, *, depth=0, operation_budget=None):
     from qiskit.circuit import Barrier, ClassicalRegister, Clbit, QuantumRegister, Qubit
     from qiskit.transpiler import Layout, TranspileLayout
 
-    qubits = build_bits(value["qubit_origins"], Qubit, QuantumRegister)
-    clbits = build_bits(value["clbit_origins"], Clbit, ClassicalRegister)
+    owners = {}, {}
+    qubits = build_bits(value["qubit_origins"], Qubit, QuantumRegister, owners[0])
+    clbits = build_bits(value["clbit_origins"], Clbit, ClassicalRegister, owners[1])
     circuit = QuantumCircuit(qubits, clbits)
-    for name, bits in value["qregs"]:
-        circuit.add_register(QuantumRegister(name=name, bits=[qubits[i] for i in bits]))
-    for name, bits in value["cregs"]:
-        circuit.add_register(ClassicalRegister(name=name, bits=[clbits[i] for i in bits]))
+    for key, origins, members, register_type, owned in (
+        ("qregs", value["qubit_origins"], qubits, QuantumRegister, owners[0]),
+        ("cregs", value["clbit_origins"], clbits, ClassicalRegister, owners[1]),
+    ):
+        for name, bits in value[key]:
+            if owns_bits(name, len(bits), [origins[i] for i in bits]):
+                # Restore the owning register itself, not an alias over its bits.
+                circuit.add_register(owned[name, len(bits)])
+            else:
+                circuit.add_register(register_type(name=name, bits=[members[i] for i in bits]))
     circuit.name = value["name"]
     circuit.metadata = metadata
     circuit.global_phase = phase
@@ -458,7 +483,9 @@ def decode_circuit(value, *, depth=0, operation_budget=None):
         circuit._layout = TranspileLayout(
             Layout({virtual[i]: p for i, p in enumerate(layout["initial"])}),
             {bit: i for i, bit in enumerate(virtual)},
-            Layout({qubits[i]: p for i, p in enumerate(layout["routing"])}),
+            None
+            if layout["routing"] is None
+            else Layout({qubits[i]: p for i, p in enumerate(layout["routing"])}),
             _input_qubit_count=layout["input_count"],
             _output_qubit_list=qubits,
         )

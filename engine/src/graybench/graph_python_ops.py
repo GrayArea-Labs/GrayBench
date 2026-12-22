@@ -160,6 +160,12 @@ def validate_python(op, qubits, clbits, index, *, depth=0, budget=None):
         for position in op[key]:
             if integer(position, 511) >= count:
                 raise WireError("Retained instruction references missing bit")
+        # Qiskit's append rejects repeated bits and operand counts that differ
+        # from the operation width. CircuitData.append does not.
+        if len(set(op[key])) != len(op[key]):
+            raise WireError("Retained instruction repeats an operand")
+        if len(op[key]) != op["num_" + key]:
+            raise WireError("Retained instruction operand count mismatch")
     if type(op["params"]) is not list or len(op["params"]) > 4096:
         raise WireError("Invalid retained instruction parameter cache")
     for parameter in op["params"]:
