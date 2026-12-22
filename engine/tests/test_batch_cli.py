@@ -680,7 +680,7 @@ def test_batch_cli_socket_to_sandbox_with_offline_replay(
 
         with httpx.Client(transport=httpx.MockTransport(forward)) as client:
             monkeypatch.setattr(
-                cli, "Transport", lambda spec, **kw: Transport(spec, client=client, **kw)
+                cli.batch, "Transport", lambda spec, **kw: Transport(spec, client=client, **kw)
             )
             with pytest.raises(StateError, match="before control"):
                 run_cli(
