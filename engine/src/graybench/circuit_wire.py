@@ -69,6 +69,25 @@ class WireLimitError(WireError):
     """A representation exceeds this codec; no correctness conclusion follows."""
 
 
+class InvalidCircuitOperands(WireError):
+    """An instruction has operands that QuantumCircuit.append rejects.
+
+    A candidate can build such a circuit with CircuitData.append. The circuit is
+    a wrong answer, so the candidate worker reports it as a failed return.
+    """
+
+
+INVALID_OPERAND_DETAILS = frozenset(
+    {
+        "Retained instruction repeats an operand",
+        "Retained instruction operand count mismatch",
+        "Packed directive operand count mismatch",
+        "Packed directive repeats an operand",
+        "Packed gate repeats an operand",
+    }
+)
+
+
 def integer(value, maximum=512):
     if type(value) is not int or value < 0:
         raise WireError("Invalid bounded integer")

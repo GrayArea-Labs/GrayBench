@@ -1,6 +1,6 @@
 """Retained operations and the separate native instruction caches they accompany."""
 
-from graybench.circuit_wire import WireError, fields, integer
+from graybench.circuit_wire import InvalidCircuitOperands, WireError, fields, integer
 from graybench.graph_expressions import encode, replay, validate, vector_tokens
 from graybench.graph_numeric import numeric_extent_bytes
 from graybench.graph_scientific import node
@@ -163,9 +163,9 @@ def validate_python(op, qubits, clbits, index, *, depth=0, budget=None):
         # Qiskit's append rejects repeated bits and operand counts that differ
         # from the operation width. CircuitData.append does not.
         if len(set(op[key])) != len(op[key]):
-            raise WireError("Retained instruction repeats an operand")
+            raise InvalidCircuitOperands("Retained instruction repeats an operand")
         if len(op[key]) != op["num_" + key]:
-            raise WireError("Retained instruction operand count mismatch")
+            raise InvalidCircuitOperands("Retained instruction operand count mismatch")
     if type(op["params"]) is not list or len(op["params"]) > 4096:
         raise WireError("Invalid retained instruction parameter cache")
     for parameter in op["params"]:

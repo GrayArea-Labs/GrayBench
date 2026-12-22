@@ -8,6 +8,7 @@ from test_bloch_coverage_revisions import IMAGE
 from test_bloch_coverage_revisions import pinned as pinned
 
 from graybench.campaign_setup import CampaignSetup, build_setup
+from graybench.circuit_wire import InvalidCircuitOperands
 from graybench.evaluation_recipes import recipe_judge
 from graybench.extraction import extract
 from graybench.identity import canonical
@@ -275,5 +276,8 @@ def test_transform_semantic_mutants(pinned, number, body, reason):
     task = judge.revise(records[number])
     entry = task.public.entry_point
     answer = compile_candidate(candidate_source(entry, number, body), entry)
-    with pytest.raises(AssertionError, match=reason):
+    # The candidate encoder refuses a circuit that QuantumCircuit.append rejects,
+    # and the sandbox scores that report as a failed return.
+    expected = InvalidCircuitOperands if reason == "instruction arity" else AssertionError
+    with pytest.raises(expected, match=None if expected is InvalidCircuitOperands else reason):
         run_graph_control(task, judge, answer)

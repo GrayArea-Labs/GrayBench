@@ -1,6 +1,9 @@
 """Graph and circuit_v5 decoders agree with Qiskit on operands, registers and layouts."""
 
 import copy
+import io
+import time
+from types import SimpleNamespace
 
 import pytest
 from qiskit import QuantumCircuit, transpile
@@ -9,9 +12,15 @@ from qiskit.circuit.library import CXGate
 from qiskit.converters import circuit_to_dag, dag_to_circuit
 from qiskit.transpiler import CouplingMap
 
-from graybench.circuit_wire import WireError, decode_circuit, encode_circuit
+from graybench.circuit_wire import (
+    InvalidCircuitOperands,
+    WireError,
+    decode_circuit,
+    encode_circuit,
+)
 from graybench.graph_anchors import PublicAnchorRegistry
 from graybench.graph_wire import GraphArena, GraphLimits
+from graybench.sandbox import Candidate, CandidateError, CandidateReturnError
 
 
 def arena(side, anchored):
@@ -52,8 +61,48 @@ def test_graph_encoder_rejects_circuit_data_with_repeated_operands(anchored):
     # CircuitData.append skips the duplicate check that QuantumCircuit.append applies.
     circuit = QuantumCircuit(2)
     circuit._data.append(CircuitInstruction(CXGate(), [circuit.qubits[1], circuit.qubits[1]]))
-    with pytest.raises(WireError):
+    with pytest.raises(InvalidCircuitOperands):
         arena("candidate", anchored).snapshot({"value": circuit}, sequence=1)
+
+
+def scripted_candidate(response):
+    """A sandbox Candidate whose worker returns one fixed graph response."""
+    candidate = Candidate.__new__(Candidate)
+    candidate.process = SimpleNamespace(stdin=io.BytesIO())
+    candidate.readers, candidate.deadline = [], time.monotonic() + 30
+    candidate.protocol, candidate.sequence = 4, 1
+    candidate.candidate_authorized = True
+    candidate.graph_call_return_policy = None
+    candidate._receive = lambda: response
+    return candidate
+
+
+def worker_error(phase, error, detail):
+    return {"protocol": 4, "sequence": 1, "error": error, "phase": phase, "detail": detail}
+
+
+def test_an_invalid_circuit_report_scores_a_failed_return():
+    candidate = scripted_candidate(
+        worker_error(
+            "invalid_circuit", "InvalidCircuitOperands", "Retained instruction repeats an operand"
+        )
+    )
+    with pytest.raises(CandidateReturnError, match="repeats an operand"):
+        candidate._exchange(b"{}")
+
+
+@pytest.mark.parametrize(
+    ("error", "detail"),
+    [
+        ("InvalidCircuitOperands", "invented detail"),
+        ("WireError", "Packed gate repeats an operand"),
+    ],
+)
+def test_an_unknown_invalid_circuit_report_is_not_a_failed_return(error, detail):
+    candidate = scripted_candidate(worker_error("invalid_circuit", error, detail))
+    with pytest.raises(CandidateError) as raised:
+        candidate._exchange(b"{}")
+    assert not isinstance(raised.value, CandidateReturnError)
 
 
 @pytest.mark.parametrize(

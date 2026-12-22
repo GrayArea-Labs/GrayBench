@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from graybench.circuit_wire import WireError, fields
+from graybench.circuit_wire import InvalidCircuitOperands, WireError, fields
 from graybench.graph_anchors import PublicAnchorRegistry
 from graybench.graph_delta import DeltaGraphArena
 from graybench.graph_limits import validate_transport
@@ -173,6 +173,9 @@ def main():
                 )
             response = {"protocol": 4, "sequence": sequence, "graph": outgoing, "exception": raised}
         except BaseException as exc:
+            if phase == "encoding" and isinstance(exc, InvalidCircuitOperands):
+                # The candidate returned or left a circuit that append rejects.
+                phase = "invalid_circuit"
             response = {
                 "protocol": 4,
                 "sequence": request.get("sequence"),
