@@ -90,6 +90,63 @@ def _escaped_json_contains_credential(raw, secret):
         return False
 
 
+class _Members(list):
+    """JSON object members in source order, including duplicate keys."""
+
+
+def _json_record(candidate: str):
+    candidate = candidate.strip()
+    if candidate.startswith("data:"):
+        candidate = candidate[5:].strip()
+    if candidate[:1] not in {"{", "[", '"'}:
+        return None
+    try:
+        return [json.loads(candidate, object_pairs_hook=_Members)]
+    except (ValueError, RecursionError):
+        return None
+
+
+def _json_records(text: str) -> list:
+    """Decode the body as one JSON value, or else each line as an NDJSON or SSE record."""
+    whole = _json_record(text)
+    if whole is not None:
+        return whole
+    return [record for line in text.splitlines() for record in _json_record(line) or ()]
+
+
+def _string_groups(records) -> dict:
+    """Group decoded strings by field path and by field name, in document order."""
+    groups = {}
+    pending = [(record, ()) for record in reversed(records)]
+    while pending:
+        value, path = pending.pop()
+        if isinstance(value, _Members):
+            for key, _ in value:
+                groups.setdefault(("key",), []).append(key)
+            pending.extend((item, (*path, key)) for key, item in reversed(value))
+        elif isinstance(value, list):
+            pending.extend((item, path) for item in reversed(value))
+        elif isinstance(value, str):
+            groups.setdefault(("path", *path), []).append(value)
+            groups.setdefault(("field", path[-1] if path else ""), []).append(value)
+    return groups
+
+
+def hidden_credential_echo(text: str, secret: str) -> bool:
+    """Find a credential in the text in any form that literal redaction cannot remove.
+
+    JSON escapes such as "sk\\u002d..." hide it from a substring check, and a stream
+    can split it across events. Each JSON record is decoded, and the strings of each
+    field path and of each field name are joined in order before the check.
+    """
+    if not secret or not text:
+        return False
+    if secret in text:
+        return True
+    groups = _string_groups(_json_records(text))
+    return any(secret in "".join(parts) for parts in groups.values())
+
+
 def _bounded_zlib(raw: bytes, limit: int, wbits: int) -> bytes:
     decoder = zlib.decompressobj(wbits)
     decoded = decoder.decompress(raw, limit + 1)
@@ -368,7 +425,12 @@ class Transport:
                 evidence["decoded_body_sha256"] = hashlib.sha256(decoded_received).hexdigest()
                 decoded = decoded_received.decode("utf-8", errors="strict")
                 evidence["response_body"] = self._redact(decoded)
-                if self.secret and self.secret in decoded and 200 <= status < 300:
+                if hidden_credential_echo(evidence["response_body"], self.secret):
+                    # Redaction cannot remove an escaped or split credential, at any status.
+                    evidence["response_body"] = None
+                    evidence["error_type"] = "CredentialEcho"
+                    evidence["error"] = "Provider response contained an escaped or split credential"
+                elif self.secret and self.secret in decoded and 200 <= status < 300:
                     # Parsing the redacted text would change the model's answer. Persist
                     # redacted evidence, but leave delivery and discovery unresolved.
                     evidence["error_type"] = "CredentialEcho"
@@ -383,7 +445,11 @@ class Transport:
             evidence["partial_wire_bytes"] = len(received) if wire_available else None
             encoding = evidence["response_headers"].get("content-encoding", "").strip().lower()
             if streaming and received and encoding in {"", "identity"}:
-                evidence["partial_stream_text"] = self._redact(received.decode("utf-8", "replace"))
+                partial = self._redact(received.decode("utf-8", "replace"))
+                if hidden_credential_echo(partial, self.secret):
+                    evidence["partial_stream_withheld"] = "CredentialEcho"
+                else:
+                    evidence["partial_stream_text"] = partial
         if clock is not None:
             clock["total_ns"] = time.perf_counter_ns() - send_tick
         evidence["latency_seconds"] = time.perf_counter() - started

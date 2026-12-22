@@ -112,7 +112,7 @@ from graybench.holdout_review import (
     verify_holdout_reviews,
 )
 from graybench.ibm_snapshot import IbmSnapshot
-from graybench.identity import canonical, identity
+from graybench.identity import canonical, identity, reject_credential_value
 from graybench.ledger import Ledger, StateError
 from graybench.ledger_bundle import (
     export_ledger_bundle,
@@ -2683,6 +2683,7 @@ def main():
                     o.model_dump(mode="json") for o in transport.discover(adapter(spec.adapter))
                 ],
             }
+            reject_credential_value(result, transport.secret, "discovery output")
         finally:
             transport.close()
     else:
