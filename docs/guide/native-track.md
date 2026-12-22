@@ -47,6 +47,16 @@ adequacy and stability before either condition can support publication. The
 [policy record](../reliability-evidence/native-exception-policy.md)
 defines both outcomes and their limits.
 
+A candidate that exhausts the memory limit (2 GiB by default) or crashes the interpreter
+scores `candidate_error` when Docker confirms the exit. Before it removes the
+container, the judge reads the exit state with `docker inspect`. The reason is
+`native_memory_kill` for an out-of-memory kill and `native_candidate_exit` for
+a crash signal or an exit code from candidate code. Docker failures, the
+worker's own exit code 2 and any state Docker cannot confirm stay
+`infrastructure_error`. The judge manifest records
+`exit_policy: docker-confirmed-candidate-exit-v1`; see
+[candidate process exits](../reliability-evidence/native-exception-policy.md#candidate-process-exits).
+
 The Native judge allows 15 seconds for Docker to start the worker and
 deliver the payload. It releases the answer after the worker reports
 readiness. The grading deadline starts when the host observes the
