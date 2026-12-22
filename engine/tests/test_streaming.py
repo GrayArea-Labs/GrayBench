@@ -248,3 +248,69 @@ def test_credential_split_across_stream_events_is_withheld(task, monkeypatch):
     assert result.evidence["error_type"] == "CredentialEcho"
     assert result.evidence["response_body"] is None
     assert secret not in json.dumps(result.evidence)
+
+
+def reasoning_chat_events(**delta_fields):
+    chunk = {"id": "chat-1", "model": "local-model"}
+    events = [
+        {**chunk, "choices": [{"index": 0, "delta": {name: value}}]}
+        for name, values in delta_fields.items()
+        for value in values
+    ]
+    events.append({**chunk, "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]})
+    return [*sse(*events), "data: [DONE]\r\n\r\n"]
+
+
+def test_compatible_chat_reasoning_field_is_projected_and_labeled():
+    from graybench.response_audit import _answer_channel
+
+    provider = adapter("openai-compatible-chat")
+    evidence = capture(reasoning_chat_events(reasoning=["Think ", "first."], content=[""]))
+    generation, raw = parse_generation_response(provider, evidence)
+    assert generation.text == ""
+    assert raw["choices"][0]["message"]["reasoning"] == "Think first."
+    # The stored generation keeps its earlier shape, so older ledgers still replay.
+    assert "reasoning" not in generation.metadata
+    assert _answer_channel(provider.name, generation, raw, None) == "reasoning_only"
+    plain = {
+        "id": "chat-2",
+        "model": "local-model",
+        "choices": [
+            {
+                "index": 0,
+                "message": {"role": "assistant", "content": "", "reasoning": "Think."},
+                "finish_reason": "stop",
+            }
+        ],
+    }
+    assert _answer_channel(provider.name, provider.parse(plain), plain, None) == "reasoning_only"
+
+
+def test_stream_honors_the_frozen_response_limit(task):
+    import httpx
+
+    from graybench.contracts import ModelSpec, Setting
+    from graybench.transport import Transport
+
+    spec = ModelSpec(
+        adapter="ollama",
+        model="test-model",
+        base_url="http://localhost:11434",
+        settings=(Setting(name="stream", value=True, support="documented", evidence="docs"),),
+    )
+    provider = adapter("ollama")
+    request = provider.prepare(spec, task, None)
+    line = {"model": "test-model", "message": {"role": "assistant", "content": "x" * 100}}
+    body = "".join(json.dumps({**line, "done": False}) + "\n" for _ in range(40))
+    body += json.dumps({**line, "done": True}) + "\n"
+    assert 2048 < len(body) < 16 * 1024 * 1024
+
+    def respond(_):
+        headers = {"content-type": "application/x-ndjson"}
+        return httpx.Response(200, headers=headers, content=body.encode())
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        delivery = Transport(spec, client, max_response_bytes=2048).generate(request, provider)
+    assert delivery.kind == "ambiguous"
+    assert "exceeded frozen" in delivery.evidence["error"]
+    assert delivery.evidence["stream_capture"]["encoded_byte_limit"] == 2048

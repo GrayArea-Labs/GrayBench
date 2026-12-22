@@ -610,7 +610,10 @@ inside the label. Keep the key only in
 scope and a digest and length of the exact JSON bytes passed to HTTPX, while
 recording only the names of authentication headers. New campaign plans freeze
 one dispatch per sample; ambiguous 5xx responses stop the run without an
-automatic replay. Historical manifests remain readable with their earlier
+automatic replay. The default `RetryPolicy` still lists 500 to 504 so that
+frozen protocols keep their digests. Transport records every 5xx response as
+ambiguous, so under that default only a 429 rejection can be retried.
+Historical manifests remain readable with their earlier
 retry policy and without a scope label. New native and protected runs also
 reject hand-edited retry policies at ledger creation. Older development tracks
 retain their frozen retry conditions and cannot be reported as either new track.
@@ -1138,7 +1141,10 @@ The ledger retains the HTTP entity, delivery outcome, provider token counts,
 finish reason, and client monotonic timestamps for the received chunks. Replay
 reconstructs the final provider response before the usual answer extraction and
 grading. Interrupted streams remain incomplete deliveries. Request
-authorization headers stay out of the ledger.
+authorization headers stay out of the ledger. The frozen `response_limit`
+caps the encoded stream as it caps a plain response: 16 MiB by default and
+64 MiB at most. Event framing adds bytes to every text delta, so freeze a
+larger limit for long streamed answers.
 
 First and last text timings measure arrival of visible text at the HTTP
 client. They include network delivery and buffering. Provider token counts

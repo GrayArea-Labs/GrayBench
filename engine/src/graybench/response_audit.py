@@ -74,6 +74,14 @@ def _answer_channel(provider, generation, raw, reported_tokens):
         and any(item.get("type") == "reasoning" for item in raw.get("output", ()))
     ):
         return "reasoning_only"
+    if provider in {"openai-chat", "openai-compatible-chat"} and raw is not None:
+        # Some compatible servers send "reasoning" instead of "reasoning_content". The
+        # stored generation keeps its original metadata, so read the replayed response.
+        choices = raw.get("choices")
+        message = choices[0].get("message") if type(choices) is list and choices else None
+        value = message.get("reasoning") if type(message) is dict else None
+        if isinstance(value, str) and value.strip():
+            return "reasoning_only"
     return "empty_final_answer"
 
 

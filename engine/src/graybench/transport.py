@@ -351,9 +351,9 @@ class Transport:
             and (body or {}).get("stream") is True
             and provider.name in STREAM_TYPES
         )
-        byte_limit = (
-            max(self.max_response_bytes, 64 * 1024 * 1024) if streaming else self.max_response_bytes
-        )
+        # Streams honor the frozen limit too. Event framing makes them larger than a
+        # plain answer, so a setup that streams long answers freezes a larger limit.
+        byte_limit = self.max_response_bytes
         clock = None
         if streaming:
             clock = {

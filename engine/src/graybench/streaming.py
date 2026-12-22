@@ -52,7 +52,7 @@ def _sse_events(raw: bytes, parse_json: Callable) -> Iterator[tuple[dict, int]]:
 def _compatible_chat(raw, parse_json, include_usage):
     kinds = Counter()
     identity = None
-    fragments, reasoning, refusals = [], [], []
+    fragments, reasoning, alternate_reasoning, refusals = [], [], [], []
     first = last = terminal = finish = None
     usage = timings = fingerprint = None
     for body, end in _sse_frames(raw):
@@ -96,10 +96,12 @@ def _compatible_chat(raw, parse_json, include_usage):
             or delta.get("function_call")
         ):
             raise ValueError("Chat stream returned unsupported assistant content")
+        # Some compatible servers name the reasoning delta "reasoning".
         for key, target in (
             ("content", fragments),
             ("refusal", refusals),
             ("reasoning_content", reasoning),
+            ("reasoning", alternate_reasoning),
         ):
             fragment = delta.get(key)
             if fragment is None:
@@ -125,6 +127,8 @@ def _compatible_chat(raw, parse_json, include_usage):
         message["refusal"] = "".join(refusals)
     if reasoning:
         message["reasoning_content"] = "".join(reasoning)
+    if alternate_reasoning:
+        message["reasoning"] = "".join(alternate_reasoning)
     response = {
         "id": identity[0],
         "model": identity[1],

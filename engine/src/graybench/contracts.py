@@ -325,6 +325,15 @@ def reject_model_credential(model: ModelSpec, value: Any, context: str) -> None:
 
 
 class RetryPolicy(Contract):
+    """Retry only an HTTP rejection whose status is listed.
+
+    Transport records every 5xx response as ambiguous, because the server may already
+    have generated an answer. An ambiguous delivery stops the run, so the 500 to 504
+    entries in the default never cause a retry; only 429 can. The default stays as it
+    is because frozen protocols and plans include it. New campaign builders freeze
+    statuses=() and one attempt.
+    """
+
     max_attempts: int = Field(default=3, ge=1, le=10)
     statuses: tuple[int, ...] = (429, 500, 502, 503, 504)
     delays_seconds: tuple[float, ...] = (2.0, 10.0)
