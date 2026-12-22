@@ -6,7 +6,7 @@
   <a href="https://www.python.org/downloads/release/python-3120/"><img src="https://img.shields.io/badge/Python-3.12-181818?style=flat-square&labelColor=0a0a0a" alt="Python 3.12" /></a>
   <a href="https://github.com/Qiskit/qiskit"><img src="https://img.shields.io/badge/Qiskit-2.4.2%20Pinned-181818?style=flat-square&labelColor=0a0a0a" alt="Qiskit 2.4.2 Pinned" /></a>
   <a href="engine/runtime/README.md"><img src="https://img.shields.io/badge/Sandbox-Docker%20Immutable-181818?style=flat-square&labelColor=0a0a0a" alt="Immutable Docker Sandbox" /></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/License-MIT-181818?style=flat-square&labelColor=0a0a0a" alt="License: MIT" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-181818?style=flat-square&labelColor=0a0a0a" alt="License: MIT" /></a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 ## Results and citation
 
-**Engine preview** · [GrayBench 3.0.0a1](https://github.com/GrayArea-Labs/GrayBench/releases/tag/v3.0.0a1) is the first packaged preview of the Python 3.12 engine in [`engine/`](engine/). It is under development and is not certified for model rankings. The root package contains the historical V2 implementation.
+**Engine preview** · [GrayBench 3.0.0a1](https://github.com/GrayArea-Labs/GrayBench/releases/tag/v3.0.0a1) is the first packaged preview of the Python 3.12 engine in [`engine/`](engine/). It is under development and is not certified for model rankings. The historical V2 implementation is archived in [`archive/v2/`](archive/v2/README.md).
 
 [Explore the results](https://grayarealabs.com/benchmarks) or [download the dataset on Hugging Face](https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results).
 
@@ -187,12 +187,11 @@ uv run --locked --extra dataset --extra qiskit python -m graybench.cli campaign-
 | :--- | :--- |
 | [`engine/`](engine/README.md) | Active Python 3.12 evaluation engine, CLI, Docker runtime/parser recipes, and example model/condition specs. |
 | [`docs/`](docs/) | Methodology, benchmark specification, oracle review findings, reliability plan, and signed verification artifacts. |
-| [`environments/`](environments/reference-env.md) | Reference environment definitions pinning Qiskit `2.4.2`. |
-| [`graybench/`](README-v2.md) | Archived V2 implementation retained for historical pilot reproduction *(see [README-v2.md](README-v2.md))*. |
+| [`archive/v2/`](archive/v2/README.md) | Archived V2 implementation, its tests, lock files and reference environment, kept to reproduce the historical pilot. |
 
 ### Local checks while CI is disabled
 
-> **CI status:** Both GitHub Actions workflows (`Replacement engine foundation` and `Evaluation regression checks`) are currently `disabled_manually` following the September 27, 2026 organization billing/payment failure. Re-enabling them first requires resolving billing or spending limits in the `GrayArea-Labs` organization settings and then explicitly enabling the workflows.
+> **CI status:** Both GitHub Actions workflows (`Replacement engine foundation` and `Archived V2 regression checks`) are currently `disabled_manually` following the September 27, 2026 organization billing/payment failure. Re-enabling them first requires resolving billing or spending limits in the `GrayArea-Labs` organization settings and then explicitly enabling the workflows.
 
 Until CI is re-enabled, run these checks locally before merging:
 
@@ -206,7 +205,8 @@ uv run --no-sync python -m pytest -rs
 ```
 
 ```sh
-# Archived V2 package (from repository root)
+# Archived V2 package (from archive/v2)
+cd archive/v2
 uv sync --locked --extra dev
 uv run --no-sync pytest -rs
 uv run --no-sync black --check graybench tests

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "graybench-v2"
 version = "2.0.0"
 description = "Archived GrayBench V2 source (not installable; run from source checkout with python -m graybench.cli)"
-readme = "README-v2.md"
+readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.12,<3.13"
 authors = [

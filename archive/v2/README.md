@@ -1,63 +1,63 @@
 # GrayBench 2
 
-**Replacement in progress:** the fresh Python 3.12 engine is in [engine/](engine/README.md).
+**Replacement in progress:** the fresh Python 3.12 engine is in [engine/](../../engine/README.md).
 The V2 implementation below is retained for historical pilot reproduction. Its judge has a
 reproduced verdict-forgery vulnerability and its upstream oracles have known false acceptances;
-V2 scores are not certified. See the [reliability plan and evidence](docs/RELIABILITY_PLAN.md).
-The [complete normal/hard pair audit](docs/reliability-evidence/artifacts/qhe-pair-audit-2026-10-07/README.md)
+V2 scores are not certified. See the [reliability plan and evidence](../../docs/RELIABILITY_PLAN.md).
+The [complete normal/hard pair audit](../../docs/reliability-evidence/artifacts/qhe-pair-audit-2026-10-07/README.md)
 records a contradictory task-41 prompt and undisclosed judge requirements; task admission remains unfinished.
-The [full contract review queue](docs/reliability-evidence/qhe-full-contract-review-queue-2026-10-07.md)
+The [full contract review queue](../../docs/reliability-evidence/qhe-full-contract-review-queue-2026-10-07.md)
 tracks public obligations, unresolved choices and proposed controls for all 151 families.
-The [Task 11 state-action condition](docs/reliability-evidence/task11-statevector-action-development.md)
+The [Task 11 state-action condition](../../docs/reliability-evidence/task11-statevector-action-development.md)
 rejects a fixed-example shortcut under a separate source-bound development contract.
 
-The separate [Task 12 complete-operator condition](docs/reliability-evidence/task12-explicit-operator.md)
+The separate [Task 12 complete-operator condition](../../docs/reliability-evidence/task12-explicit-operator.md)
 resolves an ambiguous Bell-preparation prompt with an explicit full-matrix contract.
 It uses logical numeric values without hidden array-ownership requirements and
 publicly specifies phase alignment. Host controls pass; isolated qualification
 and independent admission remain pending, so it is release-ineligible.
 
-The separate [Task 41 subsystem condition](docs/reliability-evidence/task41-explicit-subsystems.md)
+The separate [Task 41 subsystem condition](../../docs/reliability-evidence/task41-explicit-subsystems.md)
 resolves conflicting Pauli labels and a previously undisclosed qubit placement.
 It checks the complete operator and dimensions under a public value contract;
 its host evidence passes, while isolated qualification and independent admission
 remain pending.
 
-The separate [Task 66 symmetric-state condition](docs/reliability-evidence/task66-symmetric-w.md)
+The separate [Task 66 symmetric-state condition](../../docs/reliability-evidence/task66-symmetric-w.md)
 checks the complete W-state density and terminal measurement map under a public
 contract. All 84 authored controls now transfer and agree with direct judgments,
 including both correct initialization constructions. The [initialization transport
-evidence](docs/reliability-evidence/initialize-transport.md) preserves the earlier
+evidence](../../docs/reliability-evidence/initialize-transport.md) preserves the earlier
 unsupported observations; isolated qualification and independent admission remain pending.
 
-The [Bell-shot diagnostic](docs/reliability-evidence/bell-shot-diagnostics.md)
+The [Bell-shot diagnostic](../../docs/reliability-evidence/bell-shot-diagnostics.md)
 quantifies shot-count sensitivity and checks missing output obligations in Tasks
 1, 14, 15 and 31. It preserves original tasks and distinguishes conditional
 arithmetic and trusted-data findings from actual sampler execution.
-The [host reference experiment](docs/reliability-evidence/artifacts/bell-native-reference-2026-11-28/README.md)
+The [host reference experiment](../../docs/reliability-evidence/artifacts/bell-native-reference-2026-11-28/README.md)
 checks the runtime behavior of those same pinned references.
 
 Reproducible evaluation of Qiskit code generation on the official **Qiskit HumanEval normal and hard** suites. These are not Humanity's Last Exam or the generic Python HumanEval benchmark.
 
-See [evaluation methodology](docs/METHODOLOGY.md) and [published comparison references](docs/COMPARISONS.md). Scores describe success on a particular dataset and environment; no benchmark can promise 100% correctness or eliminate unknown training contamination.
+See [evaluation methodology](../../docs/METHODOLOGY.md) and [published comparison references](../../docs/COMPARISONS.md). Scores describe success on a particular dataset and environment; no benchmark can promise 100% correctness or eliminate unknown training contamination.
 
 ## Setup (Python 3.12)
 
-V2 is **archive-only source**: it is intentionally **not installable as a package and does not install a `graybench` console script**. Both the Python package name `graybench` and the `graybench` command belong to the active V3 engine in [`engine/`](engine/); installing V2 alongside the engine previously overwrote them. Instead, run V2 directly from this repository checkout (which keeps its `graybench/` source directory).
+V2 is **archive-only source**: it is intentionally **not installable as a package and does not install a `graybench` console script**. Both the Python package name `graybench` and the `graybench` command belong to the active V3 engine in [`engine/`](../../engine/); installing V2 alongside the engine previously overwrote them. Instead, run V2 from source in `archive/v2/`, which holds its `graybench/` package, tests and lock files.
 
 ```sh
-git clone https://github.com/greene80501/GrayBench.git
-cd GrayBench
+git clone https://github.com/GrayArea-Labs/GrayBench.git
+cd GrayBench/archive/v2
 uv sync --locked --extra dev
 ```
 
 `uv sync` installs only V2's locked dependencies into `.venv`, not the `graybench` package itself.
 
-The project pins Python 3.12 and the Qiskit runtime stack. `uv.lock` locks transitive dependencies. `requirements.lock` is a hash-checked export used by the evaluator container. Run `uv lock` and regenerate that export deliberately when updating dependencies; revalidate references afterward.
+The project pins Python 3.12 and the Qiskit runtime stack. `uv.lock` locks transitive dependencies. `requirements.lock` is the hash-checked export used by the V2 evaluator container. The V3 evaluator keeps a byte-identical copy at `engine/runtime/evaluator-requirements.lock`, so later V2 edits cannot change the V3 image. Run `uv lock` and regenerate that export deliberately when updating dependencies; revalidate references afterward.
 
-**Running V2 from source:** from the repository root, invoke the CLI with `uv run python -m graybench.cli ...` (Python puts the current directory on `sys.path`, and `graybench/cli.py` calls its Typer app under `__main__`). For Python imports (`from graybench...`) in scripts run from another directory, add the repository root to `PYTHONPATH` (for example `PYTHONPATH=/path/to/GrayBench`, or `$env:PYTHONPATH = "C:\path\to\GrayBench"` in PowerShell). `pytest` already adds the repository root via `pythonpath` in `pyproject.toml`.
+**Running V2 from source:** from `archive/v2/`, invoke the CLI with `uv run python -m graybench.cli ...` (Python puts the current directory on `sys.path`, and `graybench/cli.py` calls its Typer app under `__main__`). For Python imports (`from graybench...`) in scripts run from another directory, add `archive/v2` to `PYTHONPATH` (for example `PYTHONPATH=/path/to/GrayBench/archive/v2`, or `$env:PYTHONPATH = "C:\path\to\GrayBench\archive\v2"` in PowerShell). `pytest` already adds `archive/v2` through `pythonpath` in `pyproject.toml`.
 
-Create a local `.env` using `.env.example`. Keep it out of source control. `uv run python -m graybench.cli models check` checks presence, not remote authentication. Model lists are examples; exact API snapshot IDs are accepted.
+Create a local `.env` in `archive/v2/` from the repository's `.env.example`. Keep it out of source control. `uv run python -m graybench.cli models check` checks presence, not remote authentication. Model lists are examples; exact API snapshot IDs are accepted.
 
 ## Validate before spending
 
@@ -119,4 +119,4 @@ uv run black --check graybench tests
 
 Normal-suite prefixes and hard-suite argument contracts are part of the official task. Never strip required interfaces in pursuit of a harder test, patch generated imports, modify tests to fit model outputs, or select favorable repeated runs.
 
-MIT licensed application; the upstream dataset is Apache-2.0. See upstream dataset terms and attribution in [methodology](docs/METHODOLOGY.md).
+MIT licensed application; the upstream dataset is Apache-2.0. See upstream dataset terms and attribution in [methodology](../../docs/METHODOLOGY.md).

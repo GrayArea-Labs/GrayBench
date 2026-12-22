@@ -1,4 +1,4 @@
 **
-!requirements.lock
+!engine/runtime/evaluator-requirements.lock
 !engine/parser/requirements.lock
 !engine/runtime/build-requirements.lock

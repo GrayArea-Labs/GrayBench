@@ -2,7 +2,7 @@
 
 A Python 3.12 implementation of the [reliability plan](../docs/RELIABILITY_PLAN.md).
 This engine is under development and is **not certified for model ranking**.
-The root-level V2 package and its pilot results remain historical evidence.
+The archived V2 package in `archive/v2/` and its pilot results remain historical evidence.
 Engine version 3 and graph protocol 4 are different version identifiers.
 
 The [Task 6 basis preparation condition](../docs/reliability-evidence/task6-basis-preparation.md)
