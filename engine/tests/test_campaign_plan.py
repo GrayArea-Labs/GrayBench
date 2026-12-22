@@ -186,7 +186,7 @@ def test_indented_fence_policy_has_a_distinct_frozen_judge(model, task):
 def test_cli_plan_freezes_explicit_extraction(tmp_path, model, task, monkeypatch, extraction):
     private = private_task(task)
     monkeypatch.setattr(
-        "graybench.cli.load_suite", lambda suite, _: (private,) if suite == "hard" else ()
+        "graybench.cli.campaign.load_suite", lambda suite, _: (private,) if suite == "hard" else ()
     )
     spec = tmp_path / "model.json"
     spec.write_text(model.model_dump_json())
@@ -221,7 +221,7 @@ def test_cli_plan_freezes_explicit_extraction(tmp_path, model, task, monkeypatch
 def test_cli_plan_freezes_model_observation_timing(tmp_path, model, task, monkeypatch):
     private = private_task(task)
     monkeypatch.setattr(
-        "graybench.cli.load_suite", lambda suite, _: (private,) if suite == "hard" else ()
+        "graybench.cli.campaign.load_suite", lambda suite, _: (private,) if suite == "hard" else ()
     )
     spec = tmp_path / "model.json"
     spec.write_text(model.model_dump_json())
@@ -260,10 +260,10 @@ def test_cli_plan_is_offline_explicit_and_does_not_overwrite(
 ):
     private = private_task(task)
     monkeypatch.setattr(
-        "graybench.cli.load_suite", lambda suite, _: (private,) if suite == "hard" else ()
+        "graybench.cli.campaign.load_suite", lambda suite, _: (private,) if suite == "hard" else ()
     )
     monkeypatch.setattr(
-        "graybench.cli.Transport",
+        "graybench.cli.campaign.Transport",
         lambda *_args, **_kwargs: pytest.fail("planning must not contact provider"),
     )
     spec = tmp_path / "model.json"

@@ -76,7 +76,8 @@ def saved_run(model, tmp_path, monkeypatch, capsys, fixture_docker_endpoint):
         pytest.fail("Archive workflow must not create a provider transport")
 
     monkeypatch.setattr(UpstreamJudge, "evaluate", evaluate)
-    monkeypatch.setattr(cli, "Transport", forbidden)
+    for module in (cli.batch, cli.campaign):
+        monkeypatch.setattr(module, "Transport", forbidden)
 
     def seed(suite, number, returned):
         task = load_suite(suite, cache)[number]

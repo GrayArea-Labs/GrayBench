@@ -177,7 +177,7 @@ def test_single_step_blocks_provider_when_docker_engine_is_down(
     def unreachable(*_args, **_kwargs):
         pytest.fail("Runtime preflight must precede provider transport")
 
-    monkeypatch.setattr("graybench.cli.Transport", unreachable)
+    monkeypatch.setattr("graybench.cli.campaign.Transport", unreachable)
     monkeypatch.setattr("graybench.campaign_runner.Transport", unreachable)
     monkeypatch.setattr("graybench.campaign_runner.local_image_ready", lambda *_: False)
     monkeypatch.setattr("graybench.campaign_runner.local_engine_available", lambda _: False)

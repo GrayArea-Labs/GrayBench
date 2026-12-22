@@ -379,7 +379,7 @@ def test_probe_cli_writes_exclusive_artifact(monkeypatch, tmp_path, capsys):
     spec_path = tmp_path / "model.json"
     spec_path.write_text(spec().model_dump_json(), encoding="utf-8")
     output = tmp_path / "probe.json"
-    monkeypatch.setattr("graybench.cli.capture_probe", lambda _spec, _adapter: record)
+    monkeypatch.setattr("graybench.cli.campaign.capture_probe", lambda _spec, _adapter: record)
     monkeypatch.setattr(sys, "argv", ["graybench", "capability-probe", str(spec_path), str(output)])
     main()
     assert CapabilityProbe.model_validate_json(output.read_bytes()) == record
@@ -408,7 +408,7 @@ def test_probe_cli_reports_returned_model_mismatch_as_unqualified(monkeypatch, t
     spec_path = tmp_path / "model.json"
     spec_path.write_text(spec().model_dump_json(), encoding="utf-8")
     output = tmp_path / "probe.json"
-    monkeypatch.setattr("graybench.cli.capture_probe", lambda _spec, _adapter: wrong_model)
+    monkeypatch.setattr("graybench.cli.campaign.capture_probe", lambda _spec, _adapter: wrong_model)
     monkeypatch.setattr(sys, "argv", ["graybench", "capability-probe", str(spec_path), str(output)])
     main()
     assert CapabilityProbe.model_validate_json(output.read_bytes()) == wrong_model

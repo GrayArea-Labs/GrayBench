@@ -488,7 +488,7 @@ def test_cli_freezes_plan_and_writes_comparison_without_overwriting(
         return tasks if suite == "hard" else ()
 
     monkeypatch.setattr("graybench.campaign_setup.load_suite", selected)
-    monkeypatch.setattr("graybench.cli.load_suite", selected)
+    monkeypatch.setattr("graybench.cli.analysis.load_suite", selected)
     image = "sha256:" + "a" * 64
     a = build_setup("left", protocol.model, tasks, image)
     b = build_setup("right", protocol.model.model_copy(update={"model": "other"}), tasks, image)

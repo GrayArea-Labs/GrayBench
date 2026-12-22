@@ -582,7 +582,10 @@ class FakeOpenAIBatch:
 def test_batch_submits_returns_waiting_and_resumes_to_completion(tmp_path, capsys, monkeypatch):
     provider = FakeOpenAIBatch(polls_before_done=3)
     client = httpx.Client(transport=httpx.MockTransport(provider))
-    monkeypatch.setattr(cli, "Transport", lambda spec, **kw: Transport(spec, client=client, **kw))
+    for module in (cli.batch, cli.campaign):
+        monkeypatch.setattr(
+            module, "Transport", lambda spec, **kw: Transport(spec, client=client, **kw)
+        )
     monkeypatch.setenv(BATCH_ENV, BATCH_SECRET)
     experiment = write_experiment(
         tmp_path, model=openai_model(), repeats=2, batch={"max_items_per_job": 1}

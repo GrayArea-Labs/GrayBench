@@ -424,7 +424,7 @@ def test_mixed_cli_sends_only_public_prompts_and_replays_both_child_verdicts(
     def preflight(*_args):
         return None if available else runtime_stopped
 
-    monkeypatch.setattr(cli, "unavailable_runtime", preflight)
+    monkeypatch.setattr(cli.campaign, "unavailable_runtime", preflight)
     monkeypatch.setattr(campaign_runner, "unavailable_runtime", preflight)
 
     def invoke(command, *args):
@@ -508,7 +508,7 @@ def test_mixed_cli_sends_only_public_prompts_and_replays_both_child_verdicts(
         with pytest.raises(StateError, match="Duplicate JSON keys"):
             invoke("campaign-create", duplicate_setup, cache, db_path)
         with pytest.raises(StateError, match="Duplicate JSON keys"):
-            cli._comparison_setup(duplicate)
+            cli._common._comparison_setup(duplicate)
         assert not db_path.exists()
         value, graph = setup.tasks(cache)
         allowlisted_graph_code.update(

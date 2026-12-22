@@ -91,7 +91,7 @@ def test_batch_cli_replays_an_unguarded_archive_without_provider_access(
     def forbidden(*_args, **_kwargs):
         pytest.fail("Offline batch reporting tried to construct a provider transport")
 
-    monkeypatch.setattr(cli, "Transport", forbidden)
+    monkeypatch.setattr(cli.batch, "Transport", forbidden)
     state = run_cli("batch", "status", ledger.path, RUN_ID)
     assert state["shards"][0]["terminal"]
     expected = run_cli("batch", "report", ledger.path, RUN_ID)
@@ -141,7 +141,7 @@ def test_batch_cli_recovers_retained_gemini_body_after_frozen_capture_limit(
     def forbidden(*_args, **_kwargs):
         pytest.fail("Retained Gemini recovery attempted to construct a provider transport")
 
-    monkeypatch.setattr(cli, "Transport", forbidden)
+    monkeypatch.setattr(cli.batch, "Transport", forbidden)
     body = tmp_path / "retained.json"
     body.write_bytes(raw)
     output = tmp_path / "export.json"
@@ -218,7 +218,7 @@ def test_batch_cli_retrieves_only_the_accepted_oversized_gemini_result(
 
     monkeypatch.setenv(ENV, SECRET)
     monkeypatch.setattr(
-        cli,
+        cli.batch,
         "Transport",
         lambda spec, **kwargs: Transport(
             spec, client=httpx.Client(transport=httpx.MockTransport(send)), **kwargs
@@ -420,7 +420,7 @@ def test_batch_cli_create_keeps_a_legacy_gemini_registration(tmp_path, run_cli):
     with closing(Ledger(path)) as ledger:
         journal = BatchJournal(ledger)
         journal.register(
-            protocol, roster, requests, control_context=cli._creation_context(setup, plan)
+            protocol, roster, requests, control_context=cli._common._creation_context(setup, plan)
         )
         original_digest = journal._registration(RUN_ID).digest
         original = ledger.verify()
@@ -680,7 +680,7 @@ def test_batch_cli_socket_to_sandbox_with_offline_replay(
 
         with httpx.Client(transport=httpx.MockTransport(forward)) as client:
             monkeypatch.setattr(
-                cli, "Transport", lambda spec, **kw: Transport(spec, client=client, **kw)
+                cli.batch, "Transport", lambda spec, **kw: Transport(spec, client=client, **kw)
             )
             with pytest.raises(StateError, match="before control"):
                 run_cli(

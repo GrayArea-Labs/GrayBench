@@ -71,7 +71,9 @@ def qualified_controls(preflight, tmp_path, monkeypatch, capsys):
     common = (split, tmp_path, report, target, controls, plan)
     with monkeypatch.context() as patch:
         patch.setattr("graybench.upstream.UpstreamJudge.evaluate", fixture_evaluate)
-        patch.setattr("graybench.cli.bind_campaign_runtime", lambda docker, resources: docker)
+        patch.setattr(
+            "graybench.cli.holdout.bind_campaign_runtime", lambda docker, resources: docker
+        )
         assert invoke("holdout-preflight", *common, evidence)["state"] == "passed"
     return invoke, (*common, evidence, admission), evidence, admission
 

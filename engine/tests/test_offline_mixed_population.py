@@ -114,7 +114,7 @@ def test_cli_binds_whole_offline_scope_and_rejects_cross_scope_comparison(
         assert name == suite
         return load_suite(name, location)
 
-    monkeypatch.setattr(cli, "load_suite", only_selected)
+    monkeypatch.setattr(cli.campaign, "load_suite", only_selected)
     monkeypatch.setattr(campaign_setup, "load_suite", only_selected)
     model_path, map_path, audit_path, setup_path, db_path = (
         tmp_path / name
