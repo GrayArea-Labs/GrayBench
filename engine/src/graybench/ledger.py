@@ -7,6 +7,7 @@ Exported chain heads must be anchored outside the execution worker for release p
 import contextlib
 import hashlib
 import json
+import re
 import secrets
 import sqlite3
 import uuid
@@ -269,6 +270,11 @@ CREATE TABLE IF NOT EXISTS batch_control_claims (
  PRIMARY KEY(run_id, phase, case_index)
 );
 """
+SCHEMA_TABLES = frozenset(re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", SCHEMA))
+# A new ledger binds this policy in its first event. Verification of such a ledger
+# requires every blob to be referenced by a ledger row and refuses tables outside
+# SCHEMA. Older ledgers lack the field and keep their original verification rules.
+LEDGER_POLICY = "reachable-blobs-v1"
 
 
 def now() -> str:
@@ -462,10 +468,46 @@ class Ledger:
         row = self.db.execute("SELECT seq,digest FROM events ORDER BY seq DESC LIMIT 1").fetchone()
         seq, previous = (row[0] + 1, row[1]) if row else (1, "0" * 64)
         event = {"kind": kind, "at": now(), **data}
+        if seq == 1 and not self._unreferenced_blobs():
+            event["ledger_policy"] = LEDGER_POLICY
         event["records"] = event_records(self.db, event)
         payload = self._blob(event)
         digest = identity({"seq": seq, "previous": previous, "payload": payload})
         self.db.execute("INSERT INTO events VALUES (?,?,?,?)", (seq, previous, digest, payload))
+
+    def _unreferenced_blobs(self) -> set[str]:
+        """Return blob digests that no column of a SCHEMA table references."""
+        referenced = set()
+        for (table,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'"):
+            if table not in SCHEMA_TABLES:
+                continue
+            for reference in self.db.execute(f"PRAGMA foreign_key_list({table})").fetchall():
+                if reference["table"] == "blobs":
+                    column = reference["from"]
+                    referenced.update(
+                        value
+                        for (value,) in self.db.execute(
+                            f"SELECT {column} FROM {table} WHERE {column} IS NOT NULL"
+                        )
+                    )
+        return {digest for (digest,) in self.db.execute("SELECT digest FROM blobs")} - referenced
+
+    def _verify_ledger_policy(self, events: list[dict]) -> None:
+        if any("ledger_policy" in event for event in events[1:]):
+            raise StateError("Ledger policy may appear only in the first event")
+        if not events or "ledger_policy" not in events[0]:
+            return
+        if events[0]["ledger_policy"] != LEDGER_POLICY:
+            raise StateError("Unknown ledger policy")
+        unknown = sorted(
+            name
+            for (name,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")
+            if name not in SCHEMA_TABLES and not name.startswith("sqlite_")
+        )
+        if unknown:
+            raise StateError("Ledger has a table outside its schema: " + unknown[0])
+        if self._unreferenced_blobs():
+            raise StateError("Ledger has a blob that no ledger row references")
 
     def create_run(self, protocol: Protocol, context: dict | None = None) -> str:
         if (
@@ -1300,6 +1342,7 @@ class Ledger:
             bindings = verify_records(self.db, events)
         except (ValueError, KeyError, TypeError) as exc:
             raise StateError(str(exc)) from exc
+        self._verify_ledger_policy(events)
         return {
             "events": count,
             "chain_head": previous,
