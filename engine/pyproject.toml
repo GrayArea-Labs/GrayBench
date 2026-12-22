@@ -23,6 +23,7 @@ qiskit = ["qiskit==2.4.2", "numpy==2.2.4"]
 [dependency-groups]
 dev = [
     "pytest>=8",
+    "pytest-timeout>=2.3",
     "pytest-xdist>=3.6",
     "ruff>=0.12",
 ]
@@ -52,6 +53,9 @@ packages = ["src/graybench"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# A Docker call that never returns fails its test with a stack dump instead of
+# stalling the run. The slowest test takes about 12 minutes on a loaded machine.
+timeout = 1800
 
 [tool.ruff]
 target-version = "py312"

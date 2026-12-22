@@ -20,6 +20,8 @@ IMAGE_NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 LOCK_SCHEMA = "graybench-images-lock-v1"
 LOCK_ENV = "GRAYBENCH_IMAGES_LOCK"
 DEFAULT_LOCK = "images.lock.json"
+# verify_runtime.py starts both images and runs their probes; it takes minutes, not hours.
+VERIFY_TIMEOUT = 1800
 EVALUATOR = "evaluator"
 PARSER = "qpy-parser"
 DEFAULT_TAGS = {EVALUATOR: "graybench-evaluator:local", PARSER: "graybench-qpy-parser:local"}
@@ -152,9 +154,17 @@ def verify_runtime(
         command += ["--parser-image", parser]
     command += ["--docker", docker]
     print("$ " + " ".join(command), file=sys.stderr, flush=True)
-    result = subprocess.run(
-        command, cwd=root / "engine", capture_output=True, text=True, check=False
-    )
+    try:
+        result = subprocess.run(
+            command,
+            cwd=root / "engine",
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=VERIFY_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ImageError(f"verify_runtime.py did not finish in {VERIFY_TIMEOUT} s") from exc
     try:
         report = json.loads(result.stdout)
     except json.JSONDecodeError:

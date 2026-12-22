@@ -35,7 +35,7 @@ A plain `pytest` skips every test that needs the pinned dataset or the evaluator
 uv run --no-sync python scripts/run_full_regression.py
 ```
 
-Pass `--workers auto` to run in parallel. Pass a test path after `--` to limit the run. Docker timing tests can time out when other containers load the machine. Rerun a timeout on its own before treating it as a defect.
+Pass `--workers auto` to run in parallel. Pass a test path after `--` to limit the run. pytest-timeout stops any test after 30 minutes and prints every thread's stack, so a Docker call that never returns fails that test without stalling the run. Docker timing tests can time out when other containers load the machine. Rerun a timeout on its own before treating it as a defect.
 
 When `archive/v2/` changes, also run the V2 checks from that folder:
 
