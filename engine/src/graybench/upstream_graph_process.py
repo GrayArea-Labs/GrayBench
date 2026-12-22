@@ -129,12 +129,10 @@ def main():
         remote_exceptions.append(exc)
         raise exc
 
-    def proxy(*args, **kwargs):
+    def guarded(args, kwargs, *, batch=False):
         nonlocal bridge_failure
-        if bridge_failure is not None:
-            raise bridge_failure
         try:
-            return exchange(args, kwargs)
+            return exchange(args, kwargs, batch=batch)
         except BridgeFailure as exc:
             bridge_failure = exc
             raise
@@ -153,6 +151,11 @@ def main():
                 pass
             raise bridge_failure from exc
 
+    def proxy(*args, **kwargs):
+        if bridge_failure is not None:
+            raise bridge_failure
+        return guarded(args, kwargs)
+
     if batch_mode == "positional-batch-v1":
 
         def batch(cases):
@@ -168,11 +171,9 @@ def main():
                     "infrastructure_error", "Invalid trusted positional batch"
                 )
                 raise bridge_failure
-            try:
-                return exchange((cases,), {}, batch=True)
-            except BridgeFailure as exc:
-                bridge_failure = exc
-                raise
+            # Batch calls share the single-call failure policy: any unexpected
+            # bridge exception becomes a sticky infrastructure_error.
+            return guarded((cases,), {}, batch=True)
 
         proxy.batch = batch
 

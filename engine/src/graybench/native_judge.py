@@ -20,6 +20,7 @@ from pathlib import Path
 from graybench.contracts import NATIVE_TIMING_POLICY
 from graybench.datasets import JudgeTask
 from graybench.docker_runtime import (
+    THREAD_POLICY,
     DockerRuntimeError,
     bind_local_docker,
     docker_runtime_manifest,
@@ -139,6 +140,8 @@ def native_command(
         "HOME=/tmp",
         "--env",
         "OMP_NUM_THREADS=1",
+        "--env",
+        "RAYON_NUM_THREADS=1",
         image,
         "python",
         "-u",
@@ -226,6 +229,7 @@ class NativeJudge:
             "cpus": self.cpus,
             "pids_limit": self.pids_limit,
             "tmpfs_bytes": self.tmpfs_bytes,
+            "thread_policy": THREAD_POLICY,
             "result_channel": "isolated-ephemeral-host-bind-v1",
             "exit_policy": NATIVE_EXIT_POLICY,
             "release_eligible": False,

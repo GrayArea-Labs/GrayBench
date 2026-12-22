@@ -8,8 +8,13 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from graybench.fs_paths import executable_on_absolute_path
+
 CONTEXT_HOST = "{{json .Endpoints.docker.Host}}"
 PROXY_VARIABLES = {"HTTP_PROXY", "HTTPS_PROXY", "FTP_PROXY", "ALL_PROXY", "NO_PROXY"}
+# Containers receive OMP_NUM_THREADS=1 and RAYON_NUM_THREADS=1. Without the Rayon
+# setting, Qiskit sizes its Rust pool to the host CPUs, which can exceed --pids-limit.
+THREAD_POLICY = "omp-1-rayon-1-v1"
 
 
 class DockerRuntimeError(OSError):
@@ -68,9 +73,23 @@ class DockerRuntime:
         return {**env, "DOCKER_HOST": self.endpoint, "DOCKER_CONFIG": str(self.config)}
 
 
+def resolve_docker_executable(docker: str) -> str:
+    """Resolve a bare name on absolute PATH entries, never the working directory.
+
+    Windows CreateProcess searches the Python and current directories before PATH.
+    """
+    if os.path.dirname(docker):
+        return docker
+    executable = executable_on_absolute_path(docker)
+    if executable is None:
+        raise DockerRuntimeError("Docker executable is not on an absolute PATH entry")
+    return executable
+
+
 def bind_local_docker(docker, directory: Path, *, timeout=15):
     if isinstance(docker, DockerRuntime):
         return docker
+    docker = resolve_docker_executable(docker)
     endpoint = local_docker_endpoint(docker, timeout=timeout)
     if endpoint is None:
         raise DockerRuntimeError("A local Docker socket or named pipe is required")

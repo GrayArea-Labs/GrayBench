@@ -97,6 +97,14 @@ def _cmd_native_plan(args, parser):
         }
     if args.population == "extended_151":
         selected = valid
+    external = {
+        task_key(task)
+        for task in all_tasks
+        if int(task.public.task_id.rsplit("/", 1)[1]) in EXTERNAL_IDS
+    }
+    if selected & external and args.ibm_snapshot is None:
+        # The sandbox has no network, so the original IBM-dependent test cannot pass.
+        parser.error("Service-dependent native tasks require --ibm-snapshot")
     ibm_snapshot = _read_ibm_snapshot(args.ibm_snapshot)
     tasks = revise_native_tasks(
         tuple(task for task in all_tasks if task_key(task) in selected),
@@ -104,7 +112,7 @@ def _cmd_native_plan(args, parser):
     )
     excluded = {
         task_key(task): (
-            "external_service" if args.population == "offline_143" else "out_of_scope_development"
+            "external_service" if task_key(task) in external else "out_of_scope_development"
         )
         for task in all_tasks
         if task_key(task) not in selected
@@ -137,7 +145,7 @@ def _cmd_native_plan(args, parser):
             CapabilityProbe.model_validate_json(path.read_bytes()) for path in args.capability_probe
         ),
     )
-    with args.output.open("x", encoding="utf-8") as output:
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
         output.write(setup.model_dump_json(indent=2) + "\n")
     result = {
         "setup_digest": setup.digest,

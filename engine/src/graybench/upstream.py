@@ -17,6 +17,7 @@ from graybench.candidate_exit import EXIT_CAPTURE, EXIT_CAPTURE_FIELD
 from graybench.contracts import ExtractionPolicy
 from graybench.datasets import JudgeTask
 from graybench.docker_runtime import (
+    THREAD_POLICY,
     DockerRuntimeError,
     bind_local_docker,
     docker_runtime_manifest,
@@ -232,6 +233,10 @@ class UpstreamJudge:
             "candidate_startup": "runtime-ready-host-start-candidate-ready-v1",
             "candidate_workspace": "isolated-local-tmpfs-volume-v1-256MiB",
             "output_limit": self.limit,
+            # Both the judge and candidate containers use these limits.
+            "memory_bytes": 4 * 1024**3,
+            "memory_swap_bytes": 4 * 1024**3,
+            "thread_policy": THREAD_POLICY,
             "extraction_policy": self.extraction,
             "trusted_judgment_capture": CAPTURE,
             EXIT_CAPTURE_FIELD: EXIT_CAPTURE,
@@ -430,6 +435,8 @@ class UpstreamJudge:
                 "128",
                 "--memory",
                 "4g",
+                "--memory-swap",
+                "4g",
                 "--cpus",
                 "1",
                 "--user",
@@ -448,6 +455,8 @@ class UpstreamJudge:
                 "MPLBACKEND=Agg",
                 "--env",
                 "OMP_NUM_THREADS=1",
+                "--env",
+                "RAYON_NUM_THREADS=1",
                 self.image,
                 "python",
                 "-u",

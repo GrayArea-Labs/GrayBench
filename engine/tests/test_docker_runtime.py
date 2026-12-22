@@ -70,6 +70,7 @@ def test_bound_endpoint_uses_a_clean_config_and_survives_context_drift(monkeypat
         return SimpleNamespace(stdout=json.dumps(host).encode())
 
     monkeypatch.setattr("graybench.docker_runtime.subprocess.run", inspect)
+    monkeypatch.setattr("graybench.docker_runtime.resolve_docker_executable", lambda name: name)
     bound = bind_local_docker("docker", tmp_path)
     monkeypatch.setenv("DOCKER_CONTEXT", "another")
     monkeypatch.setenv("DOCKER_HOST", "tcp://example.invalid:2375")
@@ -117,3 +118,58 @@ def test_worker_launchers_fail_closed_on_remote_endpoint(monkeypatch, task):
     )
     values = ValueRunner(image=image).execute(contract(), code, (ValueCall(args=(1,)),))
     assert values.outcome == "infrastructure_error"
+
+
+def fake_executable(folder, name="docker"):
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / (f"{name}.exe" if os.name == "nt" else name)
+    path.write_bytes(b"")
+    path.chmod(0o755)
+    return path
+
+
+def test_bare_docker_name_skips_working_directory_and_relative_path_entries(monkeypatch, tmp_path):
+    from graybench.docker_runtime import resolve_docker_executable
+
+    planted = fake_executable(tmp_path / "work")
+    trusted = fake_executable(tmp_path / "bin")
+    monkeypatch.chdir(planted.parent)
+    monkeypatch.setenv("PATH", os.pathsep.join((".", "work", str(trusted.parent))))
+    assert os.path.samefile(resolve_docker_executable("docker"), trusted)
+
+
+def test_missing_docker_fails_closed_before_any_process(monkeypatch, tmp_path):
+    from graybench.docker_runtime import DockerRuntimeError, bind_local_docker
+
+    fake_executable(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PATH", ".")
+    monkeypatch.setattr(
+        "graybench.docker_runtime.subprocess.run",
+        lambda *_a, **_k: pytest.fail("A bare name must not reach CreateProcess"),
+    )
+    with pytest.raises(DockerRuntimeError, match="absolute PATH"):
+        bind_local_docker("docker", tmp_path)
+
+
+def test_bound_runtime_launches_the_resolved_absolute_executable(monkeypatch, tmp_path):
+    from graybench.docker_runtime import bind_local_docker
+
+    trusted = fake_executable(tmp_path / "bin")
+    monkeypatch.setenv("PATH", str(trusted.parent))
+    monkeypatch.delenv("DOCKER_CONTEXT", raising=False)
+    monkeypatch.delenv("DOCKER_HOST", raising=False)
+    launched = []
+
+    def inspect(command, **_):
+        launched.append(command[0])
+        return SimpleNamespace(stdout=json.dumps("unix:///run/graybench.sock").encode())
+
+    monkeypatch.setattr("graybench.docker_runtime.subprocess.run", inspect)
+    runtime = bind_local_docker("docker", tmp_path)
+    assert os.path.isabs(runtime.executable)
+    assert os.path.samefile(runtime.executable, trusted)
+    assert launched == [runtime.executable]
+    explicit = str(trusted)
+    (tmp_path / "explicit").mkdir()
+    assert bind_local_docker(explicit, tmp_path / "explicit").executable == explicit

@@ -80,7 +80,7 @@ def register(commands):
 
 def _cmd_admission_inventory(args, parser):
     admission_inventory = build_pending_inventory(args.cache)
-    with args.output.open("x", encoding="utf-8") as output:
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
         output.write(admission_inventory.model_dump_json(indent=2) + "\n")
     result = {
         "inventory_digest": admission_inventory.digest,
@@ -96,7 +96,7 @@ def _cmd_admission_inventory(args, parser):
 def _cmd_admission_refresh_findings(args, parser):
     historical = AdmissionInventory.model_validate_json(args.inventory.read_bytes())
     refreshed = refresh_finding_registry(historical, args.cache)
-    with args.output.open("x", encoding="utf-8") as output:
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
         output.write(refreshed.model_dump_json(indent=2) + "\n")
     result = {
         "source_inventory_digest": historical.digest,

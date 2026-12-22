@@ -2,7 +2,13 @@
 
 from functools import cache
 
-from graybench.circuit_wire import WireError, WireLimitError, fields, integer
+from graybench.circuit_wire import (
+    InvalidCircuitOperands,
+    WireError,
+    WireLimitError,
+    fields,
+    integer,
+)
 from graybench.graph_expressions import encode, replay, validate, vector_tokens
 from graybench.graph_python_ops import (
     encode_python,
@@ -138,6 +144,10 @@ def validate_operations(operations, qubits, clbits, index, *, depth=0, budget=No
             for position in op["qubits"]:
                 if integer(position, 511) >= qubits:
                     raise WireError("Packed barrier references missing bit")
+            if len(op["qubits"]) != op["num_qubits"]:
+                raise InvalidCircuitOperands("Packed directive operand count mismatch")
+            if len(set(op["qubits"])) != len(op["qubits"]):
+                raise InvalidCircuitOperands("Packed directive repeats an operand")
             if op["label"] is not None and (
                 type(op["label"]) is not str or len(op["label"]) > 4096
             ):
@@ -156,6 +166,8 @@ def validate_operations(operations, qubits, clbits, index, *, depth=0, budget=No
         for position in op["qubits"]:
             if integer(position, 511) >= qubits:
                 raise WireError("Packed gate references missing intrinsic qubit")
+        if len(set(op["qubits"])) != len(op["qubits"]):
+            raise InvalidCircuitOperands("Packed gate repeats an operand")
         if type(op["params"]) is not list or len(op["params"]) != count:
             raise WireError("Packed gate parameter count mismatch")
         if op["label"] is not None and (type(op["label"]) is not str or len(op["label"]) > 4096):

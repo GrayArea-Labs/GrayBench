@@ -20,7 +20,7 @@ from pathlib import Path
 
 from graybench.artifacts import MAX_ARTIFACT_BYTES
 from graybench.candidate_exit import CLOSED_CHANNEL, MEMORY_KILL, capture_exit
-from graybench.circuit_wire import WireLimitError
+from graybench.circuit_wire import INVALID_OPERAND_DETAILS, InvalidCircuitOperands, WireLimitError
 from graybench.container_control import ContainerControl
 from graybench.docker_runtime import (
     DockerRuntimeError,
@@ -274,6 +274,8 @@ class Candidate:
             "128",
             "--memory",
             "4g",
+            "--memory-swap",
+            "4g",
             "--cpus",
             "1",
             "--user",
@@ -292,6 +294,8 @@ class Candidate:
             "MPLBACKEND=Agg",
             "--env",
             "OMP_NUM_THREADS=1",
+            "--env",
+            "RAYON_NUM_THREADS=1",
             image,
             "python",
             "-u",
@@ -672,6 +676,13 @@ class Candidate:
                 and known_return_contract_error(self.graph_call_return_policy, response["detail"])
             ):
                 raise CandidateReturnError("Graph return contract: " + response["detail"])
+            if (
+                response["phase"] == "invalid_circuit"
+                and response["error"] == InvalidCircuitOperands.__name__
+                and response["detail"] in INVALID_OPERAND_DETAILS
+            ):
+                # A spoofed report can only turn the answer into a fail.
+                raise CandidateReturnError("Graph return circuit: " + response["detail"])
             if response["phase"] != "execution":
                 raise CandidateError("Invalid candidate error phase")
             raise CandidateError(str(response["error"]) + ": " + str(response["detail"]))

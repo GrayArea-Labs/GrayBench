@@ -129,11 +129,14 @@ def load_qhe_suite(suite: str, cache: Path, *, download: bool = False) -> tuple[
                 local_dir=cache / suite / pin["revision"][:12],
             )
         )
-    if hashlib.sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != pin["sha256"]:
         raise ValueError("Pinned dataset file digest mismatch")
+    import pyarrow
     import pyarrow.parquet as parquet
 
-    rows = parquet.read_table(path).to_pylist()
+    # Parse the hashed bytes. Reopening the path could read a replaced file.
+    rows = parquet.read_table(pyarrow.BufferReader(data)).to_pylist()
     return parse_rows(suite, rows)
 
 
