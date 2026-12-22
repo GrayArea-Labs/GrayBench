@@ -468,3 +468,123 @@ def test_native_deadline_stops_a_nonterminating_candidate():
     result = judge.evaluate(task, answer)
     assert result.outcome == "timeout"
     assert result.evidence["reason"] == "native_timeout"
+
+
+def exited(code, *, oom=False, **changes):
+    return {
+        "Status": "exited",
+        "Running": False,
+        "Paused": False,
+        "ExitCode": code,
+        "OOMKilled": oom,
+        "reported_error": False,
+        **changes,
+    }
+
+
+@pytest.mark.parametrize(
+    ("code", "state", "reason"),
+    [
+        (137, exited(137, oom=True), "native_memory_kill"),
+        (139, exited(139), "native_candidate_exit"),
+        (134, exited(134), "native_candidate_exit"),
+        (1, exited(1), "native_candidate_exit"),
+        (2, exited(2), None),
+        (137, exited(137), None),
+        (125, exited(125), None),
+        (1, None, None),
+        (1, exited(1, Status="running", Running=True), None),
+        (1, exited(3), None),
+        (1, exited(1, reported_error=True), None),
+    ],
+)
+def test_only_docker_confirmed_candidate_exits_are_candidate_errors(code, state, reason):
+    assert native_judge.candidate_exit_reason(code, state) == reason
+
+
+@pytest.mark.parametrize(
+    ("stdout", "outcome", "reason"),
+    [
+        (
+            b'{"Status":"exited","Running":false,"Paused":false,"ExitCode":3,'
+            b'"OOMKilled":false,"Error":""}',
+            "candidate_error",
+            "native_candidate_exit",
+        ),
+        (b"", "infrastructure_error", "native_process_nonzero"),
+    ],
+)
+def test_native_nonzero_exit_uses_inspected_container_state(
+    tmp_path, monkeypatch, stdout, outcome, reason
+):
+    task = synthetic_task()
+    commands = []
+    runtime = SimpleNamespace(executable="fixture-docker", environment=lambda: os.environ.copy())
+    monkeypatch.setattr(native_judge, "bind_local_docker", lambda *_: runtime)
+    script = (
+        "import sys, os;"
+        "sys.stdout.buffer.write(b'graybench-native-worker-ready-v1\\n');sys.stdout.flush();"
+        "sys.stdin.buffer.read();"
+        "sys.stdout.buffer.write(b'graybench-native-execution-start-v1\\n');sys.stdout.flush();"
+        "os._exit(3)"
+    )
+
+    def spawn(_command, **kwargs):
+        return subprocess.Popen([sys.executable, "-c", script], **kwargs)
+
+    def run(command, **_kwargs):
+        commands.append(command[1])
+        return SimpleNamespace(returncode=0, stdout=stdout)
+
+    monkeypatch.setattr(
+        native_judge,
+        "subprocess",
+        SimpleNamespace(
+            Popen=spawn,
+            PIPE=subprocess.PIPE,
+            DEVNULL=subprocess.DEVNULL,
+            TimeoutExpired=subprocess.TimeoutExpired,
+            run=run,
+        ),
+    )
+    judge = NativeJudge(synthetic_cohort(task), (task,), cache=tmp_path, startup_timeout=10)
+    result = judge._execute(b"synthetic payload", "a" * 64, {})
+    assert result.outcome == outcome, result.evidence
+    assert result.evidence["reason"] == reason
+    assert commands == ["inspect", "rm"]
+
+
+@pytest.mark.skipif(not IMAGE or not CACHE, reason="Pinned native Docker image/cache not supplied")
+@pytest.mark.parametrize(
+    ("body", "reason"),
+    [
+        ("    blocks = [bytearray(64 * 1024 * 1024) for _ in range(16)]\n", "native_memory_kill"),
+        ("    import ctypes\n    ctypes.string_at(0)\n", "native_candidate_exit"),
+        ("    import os\n    os._exit(1)\n", "native_candidate_exit"),
+    ],
+)
+def test_native_memory_kill_and_crash_are_candidate_errors(body, reason):
+    cache = Path(CACHE)
+    task = load_suite("hard", cache)[4]
+    excluded = {
+        f"hard/qiskitHumanEval/{number}": "out_of_scope_development"
+        for number in range(151)
+        if number != 4
+    }
+    cohort = freeze_native_cohort(
+        (task,),
+        cache=cache,
+        suite="hard",
+        population="custom_development",
+        image=IMAGE,
+        extraction="raw_or_single_python_fence_v1",
+        label="exit-fixture",
+        excluded=excluded,
+    )
+    judge = NativeJudge(
+        cohort, (task,), cache=cache, docker=DOCKER, timeout=60, memory_bytes=512 * 1024**2
+    )
+    result = judge.evaluate(task, "def create_unitary_from_matrix():\n" + body)
+    assert result.outcome == "candidate_error", result.evidence
+    assert result.evidence["reason"] == reason
+    assert result.evidence["manifest"]["exit_policy"] == "docker-confirmed-candidate-exit-v1"

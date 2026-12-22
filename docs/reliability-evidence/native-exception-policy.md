@@ -34,6 +34,25 @@ Reference passes and simple wrong-answer controls alone cannot admit a task.
 Both policies remain development-only; publication still requires reviewed
 task contracts, controls, stability checks, and independent reproduction.
 
+## Candidate process exits
+
+Before December 2026 the Native judge scored every nonzero container exit as
+`infrastructure_error` with reason `native_process_nonzero`. That outcome
+blocks a score, so one answer that exceeded the 2 GiB memory limit, crashed
+the interpreter or called `os._exit(1)` stopped publication of the run.
+
+The judge now reads the container state with `docker inspect` before it
+removes the container. It scores `candidate_error` when the worker had started
+execution and Docker reports the container as exited with no daemon error and
+an exit code equal to the client's. The reason is `native_memory_kill` when
+Docker sets `OOMKilled`. The reason is `native_candidate_exit` for codes 1 to
+124 other than 2, and for codes 132, 134, 135, 136 and 139 (SIGILL, SIGABRT,
+SIGBUS, SIGFPE and SIGSEGV). The worker uses code 2 for its own payload and
+result-file failures, so code 2 stays `infrastructure_error`. So do codes 125
+to 127, a SIGKILL without `OOMKilled`, a failed inspection and any state that
+disagrees with the client. The judge manifest records
+`exit_policy: docker-confirmed-candidate-exit-v1`.
+
 ## Pinned calibration and control
 
 The following complete chains used engine source digest

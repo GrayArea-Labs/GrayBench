@@ -35,6 +35,57 @@ from graybench.native_worker import EXECUTION_START, WORKER_READY
 WORKER = Path(__file__).with_name("native_worker.py")
 MAX_PAYLOAD_BYTES = 8 * 1024 * 1024
 MAX_RESULT_BYTES = 16 * 1024
+NATIVE_EXIT_POLICY = "docker-confirmed-candidate-exit-v1"
+# native_worker.py returns 2 for its own payload and result-file failures.
+WORKER_FAILURE_EXIT = 2
+# SIGILL, SIGABRT, SIGBUS, SIGFPE and SIGSEGV come from the process itself.
+CRASH_SIGNALS = frozenset({4, 6, 7, 8, 11})
+
+
+def container_state(executable: str, name: str, env: dict) -> dict | None:
+    """Read the exit state Docker recorded for a stopped native container."""
+    try:
+        inspected = subprocess.run(
+            [executable, "inspect", "--format", "{{json .State}}", name],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=15,
+            check=False,
+            env=env,
+        )
+        if inspected.returncode != 0:
+            return None
+        state = json.loads(inspected.stdout)
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.TimeoutExpired):
+        return None
+    if not isinstance(state, dict):
+        return None
+    return {
+        **{key: state.get(key) for key in ("Status", "Running", "Paused", "ExitCode", "OOMKilled")},
+        "reported_error": state.get("Error") != "",
+    }
+
+
+def candidate_exit_reason(code, state) -> str | None:
+    """Name a Docker-confirmed exit caused by code in the container, else None."""
+    if (
+        state is None
+        or type(code) is not int
+        or code <= 0
+        or state["Status"] != "exited"
+        or state["Running"] is not False
+        or state["Paused"] is not False
+        or state["reported_error"]
+        or type(state["ExitCode"]) is not int
+        or state["ExitCode"] != code
+        or type(state["OOMKilled"]) is not bool
+    ):
+        return None
+    if state["OOMKilled"]:
+        return "native_memory_kill"
+    if (0 < code < 125 and code != WORKER_FAILURE_EXIT) or code - 128 in CRASH_SIGNALS:
+        return "native_candidate_exit"
+    return None
 
 
 def native_command(
@@ -176,6 +227,7 @@ class NativeJudge:
             "pids_limit": self.pids_limit,
             "tmpfs_bytes": self.tmpfs_bytes,
             "result_channel": "isolated-ephemeral-host-bind-v1",
+            "exit_policy": NATIVE_EXIT_POLICY,
             "release_eligible": False,
             "integrity_limit": "same_process_candidate_can_inspect_or_tamper_with_test",
         }
@@ -244,6 +296,7 @@ class NativeJudge:
         startup_timed_out = False
         launch_error = None
         cleanup_verified = False
+        exit_state = None
         with tempfile.TemporaryDirectory(prefix="graybench-native-") as directory:
             root = Path(directory)
             try:
@@ -380,6 +433,15 @@ class NativeJudge:
                 finally:
                     if process is not None:
                         client_exited = type(process.poll()) is int
+                        if (
+                            client_exited
+                            and process.returncode != 0
+                            and started
+                            and not timed_out
+                            and not exceeded.is_set()
+                        ):
+                            # Inspect before removal; Docker forgets the exit state after rm.
+                            exit_state = container_state(runtime.executable, name, docker_env)
                         try:
                             removed = subprocess.run(
                                 [runtime.executable, "rm", "--force", name],
@@ -443,6 +505,10 @@ class NativeJudge:
                     "candidate_error", digest, {**evidence, "reason": "native_output_limit"}
                 )
             if process.returncode != 0:
+                evidence["container_state"] = exit_state
+                reason = candidate_exit_reason(process.returncode, exit_state)
+                if reason is not None:
+                    return Judgment("candidate_error", digest, {**evidence, "reason": reason})
                 return Judgment(
                     "infrastructure_error", digest, {**evidence, "reason": "native_process_nonzero"}
                 )
