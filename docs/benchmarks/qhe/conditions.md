@@ -49,7 +49,10 @@ checks all three returned matrices across 19 input pairs, with independently
 computed channel adjoints and compositions. Its public numerical rules and
 resource bounds are frozen before requests. It retains full graph history,
 uses delta transport, and remains development-only pending isolated controls
-and independent admission. Select `qhe108-choi-values-graph-v1` explicitly.
+and independent admission. The condition map selects `qhe108-choi-values-graph-v4`,
+which requires a return value, checks the subsystem dimensions of each map and
+scores a wrong return type as a fail. Versions 1 to 3 stay selectable for replay; see
+[wrong return types](../../reliability-evidence/task108-protected-graph-design.md#wrong-return-types).
 
 The [task-117 unitary condition](../../reliability-evidence/task117-unitary-basis-development.md)
 checks the supplied operator and expanded CX basis across 15 inputs, permits
