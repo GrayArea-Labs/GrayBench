@@ -16,6 +16,7 @@ ALGORITHM_RECIPES = {
     ),
     "qhe36-bv-oracle-action-graph-v1": (36, "bv_function", "s: str", "s"),
     "qhe65-forward-qft-basis-graph-v1": (65, "QFT", "n: int", "n"),
+    "qhe65-forward-qft-basis-graph-v2": (65, "QFT", "n: int", "n"),
     "qhe78-swapless-inverse-qft-graph-v1": (78, "qft_no_swaps", "num_qubits: int", "num_qubits"),
 }
 SOURCE_RECORDS = {
@@ -127,9 +128,24 @@ NORMAL_IMPORTS = {
 }
 
 
-def requirements(number):
+# V2 of Task 65 states that QFTGate cannot cross the graph (issue 52). The checker
+# is unchanged. A returned QFTGate fails graph encoding and scores unsupported.
+QFT_GATE_RECIPES = frozenset({"qhe65-forward-qft-basis-graph-v2"})
+ARITY_RULE = "every unitary primitive must act on at most two qubits."
+QFT_GATE_RULE = (
+    ARITY_RULE + " QFTGate has no graph codec, so a returned circuit that contains a "
+    "QFTGate scores unsupported. Return a synthesized circuit instead, for example "
+    "synth_qft_full(n) or a decomposed QFTGate."
+)
+assert REQUIREMENTS[65].count(ARITY_RULE) == 1
+
+
+def requirements(number, recipe=None):
     extra = "" if number == 24 else CIRCUIT_RULE
-    return REQUIREMENTS[number] + extra + GRAPH_RULE
+    requirement = REQUIREMENTS[number]
+    if recipe in QFT_GATE_RECIPES:
+        requirement = requirement.replace(ARITY_RULE, QFT_GATE_RULE)
+    return requirement + extra + GRAPH_RULE
 
 
 CHECK = """def check(candidate):
@@ -291,7 +307,7 @@ def revised_task(task, recipe):
     number, entry, signature, call = ALGORITHM_RECIPES[recipe]
     suite = task.public.suite
     pinned, context_digest = SOURCE_RECORDS[number, suite]
-    contract = requirements(number)
+    contract = requirements(number, recipe)
     if suite == "normal":
         imports = "from qiskit import QuantumCircuit\n" + NORMAL_IMPORTS.get(number, "")
         prompt = (
@@ -357,7 +373,7 @@ class OracleFourierJudge:
             "source_task_digest": SOURCE_RECORDS[number, task.public.suite][0],
             "task_digest": task.digest,
             "public_contract_digest": task.public.digest,
-            "public_contract": requirements(number),
+            "public_contract": requirements(number, self.recipe),
             "inner": inner,
             "release_eligible": False,
         }

@@ -1,5 +1,7 @@
 # Protected affine circuit value checks
 
+For Task 111, `qhe111-bloch-sphere-coverage-values-v2` supersedes this condition for new plans. [Contract corrections for issue 52](contract-corrections-issue-52.md) explains the change. The older identifier stays selectable for replay.
+
 Tasks 109 and 111 can use two explicit value conditions in the pinned normal
 and hard suites.
 

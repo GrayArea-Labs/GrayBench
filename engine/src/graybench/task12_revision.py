@@ -6,6 +6,8 @@ from graybench.provenance import source_manifest
 from graybench.upstream import UpstreamJudge
 
 TRACK = "qhe12-explicit-bell-operator-values-v1"
+# V2 changes only the dtype wording (issue 52); the checker is unchanged.
+TRACK_V2 = "qhe12-explicit-bell-operator-values-v2"
 SOURCE_DIGESTS = {
     "normal": "7a42452895eaa8f638e9e73236893e6c869d28892546158d7f4db0113472b5b5",
     "hard": "5700f4524e774918b4c85ca328e5352c05d5e644a5375dfd7652e81823d3bd08",
@@ -41,6 +43,21 @@ REQUIREMENT = (
     "do not affect correctness. Construction methods and native object provenance "
     "are not attested."
 )
+DTYPE_SENTENCE = (
+    "Use signed or unsigned 8/16/32/64-bit integers, 16/32/64-bit real floats, or "
+    "64/128-bit complex floats. "
+)
+assert DTYPE_SENTENCE in REQUIREMENT
+REQUIREMENT_V2 = REQUIREMENT.replace(
+    DTYPE_SENTENCE,
+    "The judge reads signed or unsigned 8/16/32/64-bit integers, 16/32/64-bit real floats "
+    "and 64/128-bit complex floats, but the tolerance decides which can pass. Integer, "
+    "16-bit and 32-bit real arrays cannot hold 1/sqrt(2) within 1e-10. A 64-bit complex "
+    "array passes only if the global phase makes every entry exact in that precision, "
+    "for example a phase of exp(i*pi/4). Use 64-bit real or 128-bit complex floats "
+    "otherwise. ",
+)
+REQUIREMENTS = {TRACK: REQUIREMENT, TRACK_V2: REQUIREMENT_V2}
 CHECK = """def check(candidate):
     import numpy as np
 
@@ -71,7 +88,8 @@ CHECK = """def check(candidate):
 """
 
 
-def revised_task(task):
+def revised_task(task, track=TRACK):
+    requirement = REQUIREMENTS[track]
     suite = task.public.suite
     if suite not in SOURCE_DIGESTS:
         raise ValueError("Expected the exact pinned Task 12 source")
@@ -92,9 +110,9 @@ def revised_task(task):
         raise ValueError("Expected the exact pinned Task 12 source")
     prompt = (
         "from qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Operator\n"
-        "import numpy as np\ndef get_unitary() -> np.ndarray:\n" + '    """' + REQUIREMENT + '"""\n'
+        "import numpy as np\ndef get_unitary() -> np.ndarray:\n" + '    """' + requirement + '"""\n'
         if suite == "normal"
-        else REQUIREMENT + " Implement get_unitary() with no arguments in Python."
+        else requirement + " Implement get_unitary() with no arguments in Python."
     )
     revised = source.model_copy(
         update={
@@ -108,7 +126,10 @@ def revised_task(task):
 
 
 class BellOperatorJudge:
-    def __init__(self, **kwargs):
+    def __init__(self, track=TRACK, **kwargs):
+        if track not in REQUIREMENTS:
+            raise ValueError("Unknown Task 12 condition")
+        self.track = track
         if kwargs.pop("protocol", 3) != 3:
             raise ValueError("Task 12 requires protected value protocol 3")
         for name, default in (
@@ -123,20 +144,20 @@ class BellOperatorJudge:
         self.inner = UpstreamJudge(protocol=3, **kwargs)
 
     def revise(self, task):
-        return revised_task(task)
+        return revised_task(task, self.track)
 
     def configuration(self, task):
-        if task.digest != revised_task(task).digest:
+        if task.digest != revised_task(task, self.track).digest:
             raise ValueError("Revise Task 12 before generation and judgment")
         payload, inner = self.inner.configuration(task)
         return payload, {
-            "track": TRACK,
+            "track": self.track,
             "source": source_manifest(),
             "source_task_digest": SOURCE_DIGESTS[task.public.suite],
             "task_digest": task.digest,
             "public_task_digest": task.public.digest,
             "public_contract_digest": task.public.digest,
-            "public_contract": REQUIREMENT,
+            "public_contract": REQUIREMENTS[self.track],
             "calls": 1,
             "expected_operator": "literal H tensor and indexed CX; complete four-column action",
             "runtime_qualification": "unqualified; isolated valid/invalid controls must pass",

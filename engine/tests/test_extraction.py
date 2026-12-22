@@ -464,3 +464,79 @@ def test_v8_still_rejects_unclosed_or_nonempty_trailing_fence(task):
     assert (
         extract(nonempty, task, "unique_entrypoint_fence_v8").error == "Ambiguous fence delimiters"
     )
+
+
+WILDCARD_BEFORE = "from math import *\n\ndef answer(x): return x+1\n"
+OLD_ENTRYPOINT_POLICIES = tuple(f"unique_entrypoint_fence_v{n}" for n in range(5, 9))
+
+
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+@pytest.mark.parametrize("frame", ("{}", "```python\n{}```\n", "Answer:\n```python\n{}```\n```"))
+def test_v9_accepts_wildcard_import_before_the_definition(task, suite, frame):
+    public = normal() if suite == "normal" else task
+    response = frame.format(WILDCARD_BEFORE)
+    result = extract(response, public, "unique_entrypoint_fence_v9")
+    assert result.error is None
+    assert result.code == WILDCARD_BEFORE
+    namespace = {}
+    exec(compile(result.public_prefix + result.code, "candidate", "exec"), namespace)
+    assert namespace["answer"](1) == 2
+
+
+@pytest.mark.parametrize("policy", OLD_ENTRYPOINT_POLICIES)
+def test_v5_through_v8_keep_their_wildcard_rejection(task, policy):
+    # Issue 46 counterexample: frozen policies keep their recorded verdict.
+    result = extract(f"```python\n{WILDCARD_BEFORE}```\n", task, policy)
+    assert result.error == "Expected one unambiguous entry point"
+
+
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+@pytest.mark.parametrize(
+    "response",
+    (
+        "def answer(x): return x+1\nfrom math import *\n",
+        "```python\ndef answer(x): return x+1\nfrom os.path import *\n```\n",
+        "```python\nfrom math import *\ndef answer(x): return x+1\nfrom cmath import *\n```\n",
+        "```python\nfrom math import *\n\ndef answer(x): return x+1\nanswer = answer\n```\n",
+        "```python\nfrom math import *\ndef answer(x): return x+1\ndef answer(x): return x\n```\n",
+        "```python\nif True:\n    def answer(x): return x+1\nfrom math import *\n```\n",
+    ),
+    ids=("raw-after", "fence-after", "after-last", "trailing-rebind", "two-defs", "conditional"),
+)
+def test_v9_rejects_wildcard_after_the_definition_and_other_rebindings(task, suite, response):
+    public = normal() if suite == "normal" else task
+    result = extract(response, public, "unique_entrypoint_fence_v9")
+    assert result.method == "rejected"
+    assert result.error is not None
+
+
+def test_v9_rejects_wildcard_without_a_module_level_definition(task):
+    response = "```python\nfrom math import *\nclass answer:\n    pass\n```\n"
+    assert extract(response, task, "unique_entrypoint_fence_v9").error is not None
+
+
+def test_v9_keeps_wildcard_rejection_in_a_mislabeled_competing_fence(task):
+    response = (
+        "```python\nfrom math import *\ndef answer(x): return x+1\n```\n"
+        "```text\nfrom os.path import *\n```\n"
+    )
+    result = extract(response, task, "unique_entrypoint_fence_v9")
+    assert result.error == "Expected one unambiguous entry-point Python code block"
+
+
+@pytest.mark.parametrize("suite", ("normal", "hard"))
+def test_v9_matches_v8_without_wildcard_imports(task, suite):
+    public = normal() if suite == "normal" else task
+    code = 'def answer(x):\n    return "```"\n'
+    for response in (
+        code,
+        f"The result is computed below.\n```python\n{code}```\n",
+        f"```python\n{code}```\n```",
+        "    return sqrt(x)\n",
+        "def answer(x): return x\nanswer = lambda x: 0\n",
+        "```python\ndef answer(x): return 1\n```\n```python\ndef answer(x): return 2\n```",
+        "def answer(x): return 0\n```python\ndef answer(x): return x\n```\n",
+    ):
+        assert extract(response, public, "unique_entrypoint_fence_v9") == extract(
+            response, public, "unique_entrypoint_fence_v8"
+        )

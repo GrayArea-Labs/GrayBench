@@ -1,5 +1,7 @@
 # Protected oracle and Fourier-transform conditions
 
+For Task 65, `qhe65-forward-qft-basis-graph-v2` supersedes this condition for new plans. [Contract corrections for issue 52](contract-corrections-issue-52.md) explains the change. The older identifier stays selectable for replay.
+
 The recipes bind revised public contracts to the exact pinned normal and
 hard source records. Normal prefixes retain their source imports. Native
 reproduction keeps the original prompts and tests.

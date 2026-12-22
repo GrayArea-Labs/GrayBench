@@ -8,7 +8,7 @@ from pathlib import Path
 
 from graybench.datasets import load_suite
 from graybench.oracle_review import Probe, inspect_oracle_review, run_review
-from graybench.task12_revision import BellOperatorJudge, revised_task
+from graybench.task12_revision import TRACK, TRACK_V2, BellOperatorJudge, revised_task
 
 IMPORTS = (
     "import numpy as np\nfrom qiskit import QuantumCircuit\n"
@@ -32,8 +32,26 @@ return matrix
 """
 
 
-def probes(source):
-    revised_task(source)
+# Issue 52: v2 states which dtypes can meet the tolerance. These controls
+# record that plain lower-precision answers fail under both versions.
+DTYPE_CONTROLS = (
+    (
+        "complex64-plain",
+        "fail",
+        "64-bit complex storage of the unphased operator misses 1e-10",
+        MATRIX + "return matrix.astype(np.complex64)",
+    ),
+    (
+        "float32-real",
+        "fail",
+        "32-bit real storage cannot hold 1/sqrt(2) within 1e-10",
+        MATRIX + "return matrix.real.astype(np.float32)",
+    ),
+)
+
+
+def probes(source, track=TRACK):
+    revised_task(source, track)
     result = [
         Probe(
             "canonical",
@@ -186,6 +204,8 @@ def probes(source):
             SDK + "circuit.z(0)\nreturn Operator(circuit).data",
         ),
     )
+    if track == TRACK_V2:
+        rows += DTYPE_CONTROLS
     for name, expectation, rationale, body in rows:
         indented = textwrap.indent(IMPORTS + body + "\n", "    ")
         completion = (
@@ -198,8 +218,8 @@ def probes(source):
 
 
 class ControlsJudge:
-    def __init__(self, **kwargs):
-        self.inner = BellOperatorJudge(**kwargs)
+    def __init__(self, track=TRACK, **kwargs):
+        self.inner = BellOperatorJudge(track=track, **kwargs)
 
     def configuration(self, source):
         return self.inner.configuration(self.inner.revise(source))
@@ -213,11 +233,12 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--evaluation-recipe", choices=(TRACK, TRACK_V2), default=TRACK)
     args = parser.parse_args()
     if re.fullmatch(r"sha256:[0-9a-f]{64}", args.image) is None:
         raise ValueError("Select an immutable Task 12 control image digest")
     sources = tuple(load_suite(suite, args.cache)[12] for suite in ("normal", "hard"))
-    judge = ControlsJudge(image=args.image)
+    judge = ControlsJudge(track=args.evaluation_recipe, image=args.image)
     declared = {f"{s.public.suite}/{s.public.task_id}": judge.configuration(s)[1] for s in sources}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     run_review(
@@ -225,7 +246,7 @@ def main():
         judge,
         args.output,
         probes_for=lambda source: tuple(
-            p for p in probes(source) if p.expectation != "unsupported"
+            p for p in probes(source, args.evaluation_recipe) if p.expectation != "unsupported"
         ),
         declared_judges=declared,
     )

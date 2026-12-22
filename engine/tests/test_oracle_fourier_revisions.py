@@ -18,9 +18,10 @@ RECIPES = {
     23: "qhe23-constant-oracle-graph-v1",
     24: "qhe24-oracle-classification-graph-v1",
     36: "qhe36-bv-oracle-action-graph-v1",
-    65: "qhe65-forward-qft-basis-graph-v1",
+    65: "qhe65-forward-qft-basis-graph-v2",
     78: "qhe78-swapless-inverse-qft-graph-v1",
 }
+QFT_V1 = "qhe65-forward-qft-basis-graph-v1"
 ARGUMENTS = {23: "", 24: "oracle", 36: "s", 65: "n", 78: "num_qubits"}
 IMPORTS = """import numpy as np
 from qiskit import QuantumCircuit
@@ -229,3 +230,42 @@ def compile_answer(answer, entry):
     namespace = {}
     exec(compile(answer, "<authored-quantum-algorithm>", "exec"), namespace)
     return namespace[entry]
+
+
+QFT_GATE = """from qiskit.circuit.library import QFTGate
+qc = QuantumCircuit(n)
+if n:
+    qc.append(QFTGate(n), range(n))
+return qc"""
+
+
+# Issue 52 counterexample. QFTGate has no graph codec, so both versions report
+# an interface failure (scored unsupported in Docker). V2 states this and the
+# decomposed gate passes under both versions.
+def test_qft_gate_cannot_cross_the_graph_and_its_decomposition_passes(pinned):
+    from graybench.circuit_wire import WireError
+
+    _, tasks = pinned
+    direct = compile_answer(authored_completion(65, QFT_GATE, "make"), "make")
+    body = QFT_GATE.replace("return qc", "return qc.decompose()")
+    decomposed = compile_answer(authored_completion(65, body, "make"), "make")
+    for recipe in (QFT_V1, RECIPES[65]):
+        judge = recipe_judge(recipe, image=IMAGE)
+        task = judge.revise(tasks[65])
+        with pytest.raises(WireError, match="component codec"):
+            run_graph_control(task, judge, direct)
+        calls = run_graph_control(task, judge, decomposed)
+        assert {args[0] for args, _ in calls} == set(range(9))
+
+
+def test_qft_v2_changes_only_the_public_contract(pinned):
+    _, tasks = pinned
+    old = recipe_judge(QFT_V1, image=IMAGE)
+    new = recipe_judge(RECIPES[65], image=IMAGE)
+    before, after = old.revise(tasks[65]), new.revise(tasks[65])
+    assert before.upstream_test == after.upstream_test
+    assert before.digest != after.digest
+    assert "QFTGate" not in before.public.prompt
+    assert "QFTGate has no graph codec" in after.public.prompt
+    assert "QFTGate has no graph codec" in new.configuration(after)[1]["public_contract"]
+    assert new.revise(after) == after

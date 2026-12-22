@@ -9,6 +9,8 @@ from graybench.upstream import UpstreamJudge
 
 TRACK = "qhe117-unitary-basis-graph-v1"
 NESTED_TRACK = "qhe117-unitary-basis-graph-v2"
+LAYOUT_TRACK = "qhe117-unitary-basis-graph-v3"
+TRACKS = (TRACK, NESTED_TRACK, LAYOUT_TRACK)
 SOURCE_DIGESTS = {
     "normal": "371457d27064cad6b3ae9890a2dec222b21ed1504b71cffea37338d46582a635",
     "hard": "5592fbd731478c12c3e870d4daef0ecf88f4d873e2f17c72d196b5f2afb66a07",
@@ -130,6 +132,34 @@ CHECK = """def check(candidate):
             'Returned circuit does not represent the supplied unitary'
         )
 """
+# V3 reads a returned transpiler layout the way Operator.from_circuit does.
+# Level 2 and 3 transpilation moves a SWAP into final_layout (issue 42).
+LAYOUT_SENTENCE = (
+    "If the returned circuit carries a transpiler layout, the judge applies it "
+    "as Operator.from_circuit does: the initial layout maps each input qubit to "
+    "a circuit wire and the final layout permutes the output wires. "
+)
+REQUIREMENT_V3 = REQUIREMENT.replace(
+    "Unused classical bits, circuit metadata,",
+    LAYOUT_SENTENCE + "Unused classical bits, circuit metadata,",
+)
+LAYOUT_CHECK = """        assert np.allclose(matrix.conj().T @ matrix, eye,
+                           atol=1e-8, rtol=1e-10), 'Nonunitary circuit operator'
+        if actual.layout is not None:
+            from qiskit.circuit.library import UnitaryGate
+            # Keep the trusted expanded matrix; Qiskit only applies the layout.
+            proxy = actual.copy_empty_like()
+            proxy.global_phase = 0
+            proxy.append(UnitaryGate(matrix, check_input=False), proxy.qubits)
+            matrix = np.asarray(Operator.from_circuit(proxy).data, dtype=complex)
+            assert matrix.shape == (4,4), 'Layout changed the circuit width'
+"""
+CHECK_V3 = CHECK.replace(
+    """        assert np.allclose(matrix.conj().T @ matrix, eye,
+                           atol=1e-8, rtol=1e-10), 'Nonunitary circuit operator'
+""",
+    LAYOUT_CHECK,
+)
 PINNED_DESCRIPTION = (
     "Decompose a 4x4 unitary using the TwoQubitBasisDecomposer with CXGate as the basis gate.\n"
 )
@@ -165,7 +195,12 @@ PINNED_CHECK = (
 )
 
 
-def revised_task(task: JudgeTask) -> JudgeTask:
+def revised_task(task: JudgeTask, track: str = TRACK) -> JudgeTask:
+    if track not in TRACKS:
+        raise ValueError("Unknown task 117 resource condition")
+    requirement, check = (
+        (REQUIREMENT_V3, CHECK_V3) if track == LAYOUT_TRACK else (REQUIREMENT, CHECK)
+    )
     suite = task.public.suite
     if suite not in SOURCE_DIGESTS:
         raise ValueError("Expected the exact pinned QHE task-117 source")
@@ -183,15 +218,15 @@ def revised_task(task: JudgeTask) -> JudgeTask:
         IMPORTS
         + "def decompose_unitary(unitary: Operator) -> QuantumCircuit:\n"
         + '    """'
-        + REQUIREMENT
+        + requirement
         + '"""\n'
         if suite == "normal"
-        else REQUIREMENT + " Implement decompose_unitary(unitary) in Python."
+        else requirement + " Implement decompose_unitary(unitary) in Python."
     )
     revised = source.model_copy(
         update={
             "public": source.public.model_copy(update={"prompt": prompt}),
-            "upstream_test": CHECK,
+            "upstream_test": check,
         }
     )
     if task.digest not in (source.digest, revised.digest):
@@ -201,7 +236,7 @@ def revised_task(task: JudgeTask) -> JudgeTask:
 
 class UnitaryBasisJudge:
     def __init__(self, *, track=TRACK, **kwargs):
-        if track not in (TRACK, NESTED_TRACK):
+        if track not in TRACKS:
             raise ValueError("Unknown task 117 resource condition")
         self.track = track
         if kwargs.pop("protocol", 4) != 4:
@@ -211,10 +246,10 @@ class UnitaryBasisJudge:
         if kwargs.pop("graph_batch", "none") != "none":
             raise ValueError("Task 117 revision requires individual calls")
         kwargs.setdefault("output_limit", 16 * 1024 * 1024)
-        if track == NESTED_TRACK:
+        if track in (NESTED_TRACK, LAYOUT_TRACK):
             limits = GraphLimits(message_bytes=kwargs["output_limit"], depth=128)
             if kwargs.pop("graph_limits", limits) != limits:
-                raise ValueError("Task 117 v2 requires its frozen graph resource bounds")
+                raise ValueError("Task 117 v2 and v3 require their frozen graph resource bounds")
             kwargs["graph_limits"] = limits
         elif (
             isinstance(kwargs.get("graph_limits"), GraphLimits)
@@ -224,10 +259,10 @@ class UnitaryBasisJudge:
         self.inner = UpstreamJudge(protocol=4, graph_transport="delta-v1", **kwargs)
 
     def revise(self, task):
-        return revised_task(task)
+        return revised_task(task, self.track)
 
     def configuration(self, task):
-        if task.digest != revised_task(task).digest:
+        if task.digest != revised_task(task, self.track).digest:
             raise ValueError("Revise task 117 before generation and judgment")
         payload, inner = self.inner.configuration(task)
         return payload, {
@@ -239,7 +274,7 @@ class UnitaryBasisJudge:
             "task_digest": task.digest,
             "public_task_digest": task.public.digest,
             "public_contract_digest": task.public.digest,
-            "public_contract": REQUIREMENT,
+            "public_contract": REQUIREMENT_V3 if self.track == LAYOUT_TRACK else REQUIREMENT,
             "input_mutation": "permitted; expected operator frozen before dispatch",
             "inner": inner,
             "limitations": [

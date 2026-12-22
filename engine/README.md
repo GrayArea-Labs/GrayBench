@@ -574,8 +574,13 @@ explain the projected chart, Bell observable and calibration checks.
 uv run --locked --extra dataset --extra qiskit graybench campaign-plan MODEL.json CACHE SETUP.json \
   --name qhe-protected-development --image sha256:IMAGE_ID --parser-image sha256:PARSER_IMAGE_ID \
   --task-conditions examples/qhe-protected-development-conditions.json \
-  --offline-suite normal --extraction unique_entrypoint_fence_v4
+  --offline-suite normal --extraction unique_entrypoint_fence_v9
 ```
+
+New Protected plans use `unique_entrypoint_fence_v9`. Published Protected
+results record their own extractor. The December 17 Mistral Extended 151 runs
+used `unique_entrypoint_fence_v7`. See the
+[Protected extractor history](../README.md#protected-extractor-history).
 
 The [task-50 circuit editing condition](../docs/reliability-evidence/task50-position-removal-development.md)
 freezes the revised public requirement before generation, permits both copied
@@ -603,6 +608,12 @@ keeps the same task and checker while freezing graph depth 128 to carry the
 declared circuit nesting. V1 retains its historical depth ceiling of 32.
 Select `qhe117-unitary-basis-graph-v2` explicitly; resource conditions have
 different judge identities and cannot be combined in one score.
+
+The [task-117 v3 layout condition](../docs/reliability-evidence/task117-layout-condition.md)
+applies a returned transpiler layout as `Operator.from_circuit` does and
+states that rule in the public contract. V1 and v2 score the raw wire order,
+so default-level `transpile` answers fail there. The checked-in condition map
+selects `qhe117-unitary-basis-graph-v3`.
 
 The [source-bound matrix conditions](../docs/reliability-evidence/matrix-semantics-development.md)
 cover Pauli evolution, diagonal action and circuit-to-Gate action under explicit
@@ -750,7 +761,7 @@ for suite in normal hard; do
   uv run --locked --extra dataset --extra qiskit graybench campaign-plan MODEL.json CACHE "$suite-setup.json" \
     --name "$suite-offline" --image sha256:IMAGE_ID --parser-image sha256:PARSER_IMAGE_ID \
     --task-conditions examples/qhe-protected-development-conditions.json \
-    --offline-suite "$suite" --extraction unique_entrypoint_fence_v4
+    --offline-suite "$suite" --extraction unique_entrypoint_fence_v9
   uv run --locked --extra dataset --extra qiskit graybench campaign-create "$suite-setup.json" CACHE "$suite.sqlite"
   uv run --locked graybench verify-ledger "$suite.sqlite"
 done
@@ -781,8 +792,13 @@ before generation. [Chat boundary evidence](../docs/reliability-evidence/extract
 bindings of the requested entry point. `unique_entrypoint_fence_v6` also
 preserves triple backticks that are part of compilable raw Python or the
 contents of a recognized Python fence. The policy is frozen with the plan.
-A Normal body can still use the published function prefix. See the
-[entry-point policy evidence](../docs/reliability-evidence/extraction-protocol-v5-development.md).
+A Normal body can still use the published function prefix.
+`unique_entrypoint_fence_v7` also rejects competing bindings outside one
+fence. `unique_entrypoint_fence_v8` accepts one empty trailing fence marker.
+`unique_entrypoint_fence_v9` keeps the v8 rules and accepts a wildcard import
+that comes before the last module-level definition of the entry point. See the
+[entry-point policy evidence](../docs/reliability-evidence/extraction-protocol-v5-development.md#wildcard-imports-before-the-definition).
+New Protected plans use v9. Native plans keep their v7 default.
 Mixed campaigns use the same selected policy for graph and value conditions.
 Standalone `protected-plan` and `protected-oracle-review` also accept
 `--extraction`. [Protected value extraction evidence](../docs/reliability-evidence/protected-value-extraction.md).
@@ -987,6 +1003,18 @@ All 302 pinned source cards remain pending independent admission review; see
 the [task-2](../docs/reliability-evidence/protected-task2-value-development.md)
 and [task-20](../docs/reliability-evidence/protected-task20-value-development.md)
 development evidence.
+
+`protected-plan` freezes one output limit for all cases of an answer. Without
+`--output-limit` it uses the value the checked-in condition map gives the
+selected oracles: 3 MiB (3,145,728 bytes) when Task 62 is selected and 1 MiB
+otherwise. A correct Task 62 answer can return 1,062,189 bytes across its 1,364
+cases. Plans made before this option recorded 1 MiB and replay with it. To
+match the condition map for Task 62, also select fresh case containers:
+
+```sh
+uv run graybench protected-plan MODEL_SPEC.json CACHE SETUP.json --name task62 --label 'BB84 sender values' --suite normal --task normal/qiskitHumanEval/62 --image sha256:IMAGE_ID --case-execution fresh_container_per_case_v3
+```
+
 Use each command's `--help` for required arguments. See
 [model discovery](../docs/reliability-evidence/model-discovery.md) and
 [evaluation recipes](../docs/reliability-evidence/evaluation-recipes.md).

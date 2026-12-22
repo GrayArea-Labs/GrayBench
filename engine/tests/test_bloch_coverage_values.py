@@ -9,12 +9,16 @@ from test_bloch_coverage_revisions import IMAGE, circuit_fixture
 from test_bloch_coverage_revisions import pinned as pinned
 
 from graybench import value_wire
-from graybench.bloch_coverage_revisions import EQUATOR_VALUE_RECIPE, SPHERE_VALUE_RECIPE
+from graybench.bloch_coverage_revisions import (
+    EQUATOR_VALUE_RECIPE,
+    SPHERE_VALUE_RECIPE,
+    SPHERE_VALUE_RECIPE_V2,
+)
 from graybench.campaign_setup import CampaignSetup, build_setup
 from graybench.circuit_wire import WireError, encode_circuit, pack_circuit
 from graybench.evaluation_recipes import recipe_judge
 from graybench.identity import canonical
-from graybench.mixed_task_conditions import RecipeCondition, task_key
+from graybench.mixed_task_conditions import TASK_CONDITIONS, RecipeCondition, task_key
 from graybench.providers import adapter
 from graybench.upstream import FILES, UpstreamJudge
 from graybench.value_wire import decode_circuit_result, encode
@@ -152,3 +156,57 @@ def test_staged_value_judge_receives_original_symbolic_record(pinned, gates, out
     assert events[1]["kind"] == "judgment"
     assert events[1]["outcome"] == outcome
     assert events[1]["evidence"]["calls"] == 1
+
+
+def sphere_check(judge, task, gates, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(value_wire.__file__).parent))
+    checker = {}
+    exec(compile(judge.revise(task).upstream_test, "<trusted-affine-check>", "exec"), checker)
+    value = encode(circuit_fixture(gates)())
+    checker["check"](lambda: decode_circuit_result(value))
+
+
+# Issue 52 counterexample. H then R(a, b) covers the sphere, but the checker's
+# fixed-axis rule leaves three parameter-dependent rotations. V2 states the rule.
+@pytest.mark.parametrize(
+    ("gates", "failure"),
+    [
+        ("qc.h(0); qc.r(a, b, 0)", "rotation sequence"),
+        ("qc.ry(a, 0); qc.rz(b, 0)", None),
+        ("qc.r(a, b, 0)", None),
+        ("qc.u(a, b, 0, 0)", None),
+    ],
+)
+def test_sphere_contract_v2_states_the_rule_with_the_same_verdicts(
+    pinned, gates, failure, monkeypatch
+):
+    _, tasks = pinned
+    for recipe in (SPHERE_VALUE_RECIPE, SPHERE_VALUE_RECIPE_V2):
+        judge = recipe_judge(recipe, image=IMAGE)
+        if failure is None:
+            sphere_check(judge, tasks[111], gates, monkeypatch)
+        else:
+            with pytest.raises(AssertionError, match=failure):
+                sphere_check(judge, tasks[111], gates, monkeypatch)
+
+
+def test_sphere_contract_v2_changes_only_the_public_rule(pinned):
+    _, tasks = pinned
+    old = recipe_judge(SPHERE_VALUE_RECIPE, image=IMAGE)
+    new = recipe_judge(SPHERE_VALUE_RECIPE_V2, image=IMAGE)
+    before, after = old.revise(tasks[111]), new.revise(tasks[111])
+    assert before.upstream_test == after.upstream_test
+    assert before.digest != after.digest
+    assert "independent fixed-axis rotation representation" in before.public.prompt
+    for text in ("RZ(-phi) then RX(theta) then RZ(phi)", "H followed by R(a, b)"):
+        assert text in after.public.prompt
+        assert text not in before.public.prompt
+        assert text in new.configuration(after)[1]["public_contract"]
+    assert new.revise(after) == after
+
+
+def test_condition_map_selects_the_stated_sphere_rule():
+    path = Path(__file__).parents[1] / "examples/qhe-protected-development-conditions.json"
+    conditions = TASK_CONDITIONS.validate_json(path.read_bytes())
+    for suite in ("normal", "hard"):
+        assert conditions[f"{suite}/qiskitHumanEval/111"].recipe == SPHERE_VALUE_RECIPE_V2

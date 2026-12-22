@@ -1,0 +1,22 @@
+{
+ "normal|standard-3.3|reference": "pass",
+ "normal|standard-3.3|to_numpy_array": "pass",
+ "normal|standard-3.3|to_numpy_matrix": "infrastructure_error",
+ "normal|standard-3.3|todense_row_index": "pass",
+ "normal|standard-3.3|todense_pair_index": "pass",
+ "normal|extended-2.8.5|reference": "pass",
+ "normal|extended-2.8.5|to_numpy_array": "pass",
+ "normal|extended-2.8.5|to_numpy_matrix": "pass",
+ "normal|extended-2.8.5|todense_row_index": "candidate_error",
+ "normal|extended-2.8.5|todense_pair_index": "pass",
+ "hard|standard-3.3|reference": "pass",
+ "hard|standard-3.3|to_numpy_array": "pass",
+ "hard|standard-3.3|to_numpy_matrix": "unsupported",
+ "hard|standard-3.3|todense_row_index": "pass",
+ "hard|standard-3.3|todense_pair_index": "pass",
+ "hard|extended-2.8.5|reference": "pass",
+ "hard|extended-2.8.5|to_numpy_array": "pass",
+ "hard|extended-2.8.5|to_numpy_matrix": "pass",
+ "hard|extended-2.8.5|todense_row_index": "candidate_error",
+ "hard|extended-2.8.5|todense_pair_index": "pass"
+}

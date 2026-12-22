@@ -39,6 +39,7 @@ from graybench.gate_semantics import GateSemanticsJudge
 from graybench.graph_limits import DENSE_GRAPH_OUTPUT_BYTES
 from graybench.matrix_semantics import (
     CLIFFORD_LIST_RECIPE,
+    CLIFFORD_LIST_RECIPE_V3,
     DENSE_GRAPH_RECIPES,
     DENSE_QFT_RECIPE,
     MCY_RECIPE,
@@ -73,6 +74,7 @@ from graybench.task108_revision import CHOI_RECIPES, ChoiValuesJudge
 from graybench.task117_revision import UnitaryBasisJudge
 from graybench.task149_revision import MostCommonBitstringJudge
 from graybench.task150_revision import TRACK as TASK150_TRACK
+from graybench.task150_revision import TRACK_V2 as TASK150_TRACK_V2
 from graybench.task150_revision import ConditionalLoopJudge
 from graybench.transform_revisions import TRANSFORM_RECIPES, TransformJudge
 from graybench.transpilation_revisions import (
@@ -125,6 +127,7 @@ EvaluationRecipe = Literal[
     "qhe24-oracle-classification-graph-v1",
     "qhe36-bv-oracle-action-graph-v1",
     "qhe65-forward-qft-basis-graph-v1",
+    "qhe65-forward-qft-basis-graph-v2",
     "qhe78-swapless-inverse-qft-graph-v1",
     "qhe52-superdense-protocol-graph-v1",
     "qhe64-simon-period-distribution-graph-v1",
@@ -164,6 +167,7 @@ EvaluationRecipe = Literal[
     "qhe77-distribution-state-graph-v1",
     "qhe86-linear-block-action-graph-v1",
     "qhe112-ordered-pauli-evolution-graph-v1",
+    "qhe112-ordered-pauli-evolution-graph-v2",
     "qhe119-ripple-carry-action-graph-v1",
     "qhe126-phase-fidelity-graph-v1",
     "qhe103-fake-operation-catalog-graph-v1",
@@ -192,6 +196,7 @@ EvaluationRecipe = Literal[
     "qhe35-seeded-auckland-estimation-graph-v1",
     "qhe49-interferometer-operator-graph-v1",
     "qhe68-repeated-observation-probability-graph-v1",
+    "qhe68-repeated-observation-probability-graph-v2",
     "qhe76-hxh-wire-rewrite-graph-v1",
     "qhe100-clifford-t-approximation-graph-v1",
     "qhe101-kyoto-stabilizer-state-graph-v1",
@@ -212,6 +217,7 @@ EvaluationRecipe = Literal[
     "qhe63-explicit-bases-v2",
     "qhe149-most-common-bitstring-v1",
     "qhe150-conditional-loop-graph-v1",
+    "qhe150-conditional-loop-graph-v2",
     "qhe50-remove-position-graph-v1",
     "qhe53-reversible-xor-graph-v1",
     "qhe54-reversible-and-graph-v1",
@@ -227,10 +233,13 @@ EvaluationRecipe = Literal[
     "qhe109-equator-coverage-graph-v1",
     "qhe109-equator-coverage-values-v1",
     "qhe110-clifford-list-graph-v2",
+    "qhe110-clifford-list-graph-v3",
     "qhe111-bloch-sphere-coverage-graph-v1",
     "qhe111-bloch-sphere-coverage-values-v1",
+    "qhe111-bloch-sphere-coverage-values-v2",
     "qhe117-unitary-basis-graph-v1",
     "qhe117-unitary-basis-graph-v2",
+    "qhe117-unitary-basis-graph-v3",
     "qhe116-evolution-graph-v2",
     "qhe120-diagonal-graph-v2",
     "qhe125-gate-action-graph-v1",
@@ -241,6 +250,7 @@ EvaluationRecipe = Literal[
     "qhe11-statevector-action-graph-v1",
     "qhe11-statevector-action-graph-v2",
     "qhe12-explicit-bell-operator-values-v1",
+    "qhe12-explicit-bell-operator-values-v2",
     "qhe14-bell-sampling-request-graph-v1",
     "qhe14-bell-sampling-request-graph-v2",
     "qhe41-explicit-pauli-subsystems-values-v1",
@@ -273,9 +283,11 @@ def recipe_output_limit(recipe):
             TASK6_TRACK,
             BASIS_RECIPE,
             TASK150_TRACK,
+            TASK150_TRACK_V2,
             *CHOI_RECIPES,
             "qhe117-unitary-basis-graph-v1",
             "qhe117-unitary-basis-graph-v2",
+            "qhe117-unitary-basis-graph-v3",
             "qhe116-evolution-graph-v2",
             "qhe120-diagonal-graph-v2",
             "qhe125-gate-action-graph-v1",
@@ -334,11 +346,14 @@ class RevisionJudge:
             TASK6_TRACK,
             "qhe149-most-common-bitstring-v1",
             TASK150_TRACK,
+            TASK150_TRACK_V2,
             CLIFFORD_LIST_RECIPE,
+            CLIFFORD_LIST_RECIPE_V3,
             "qhe50-remove-position-graph-v1",
             *CHOI_RECIPES,
             "qhe117-unitary-basis-graph-v1",
             "qhe117-unitary-basis-graph-v2",
+            "qhe117-unitary-basis-graph-v3",
             "qhe116-evolution-graph-v2",
             "qhe120-diagonal-graph-v2",
             "qhe125-gate-action-graph-v1",
@@ -349,6 +364,7 @@ class RevisionJudge:
             "qhe11-statevector-action-graph-v1",
             "qhe11-statevector-action-graph-v2",
             "qhe12-explicit-bell-operator-values-v1",
+            "qhe12-explicit-bell-operator-values-v2",
             "qhe14-bell-sampling-request-graph-v1",
             "qhe14-bell-sampling-request-graph-v2",
             "qhe41-explicit-pauli-subsystems-values-v1",
@@ -400,6 +416,7 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
         "qhe120-diagonal-graph-v2",
         "qhe125-gate-action-graph-v1",
         CLIFFORD_LIST_RECIPE,
+        CLIFFORD_LIST_RECIPE_V3,
         "qhe145-inverse-qft-graph-v1",
         DENSE_QFT_RECIPE,
         MCY_RECIPE,
@@ -412,8 +429,8 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
         inner = BB84BatchJudge(**kwargs)
     elif recipe == "qhe149-most-common-bitstring-v1":
         inner = MostCommonBitstringJudge(**kwargs)
-    elif recipe == TASK150_TRACK:
-        inner = ConditionalLoopJudge(**kwargs)
+    elif recipe in (TASK150_TRACK, TASK150_TRACK_V2):
+        inner = ConditionalLoopJudge(track=recipe, **kwargs)
     elif recipe in BRANCH_RECIPES:
         inner = BranchPreparationJudge(recipe, **kwargs)
     elif recipe in BLOCH_RECIPES:
@@ -464,8 +481,11 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
         inner = RemoveInstructionJudge(**kwargs)
     elif recipe in ("qhe11-statevector-action-graph-v1", "qhe11-statevector-action-graph-v2"):
         inner = StatevectorActionJudge(track=recipe, **kwargs)
-    elif recipe == "qhe12-explicit-bell-operator-values-v1":
-        inner = BellOperatorJudge(**kwargs)
+    elif recipe in (
+        "qhe12-explicit-bell-operator-values-v1",
+        "qhe12-explicit-bell-operator-values-v2",
+    ):
+        inner = BellOperatorJudge(track=recipe, **kwargs)
     elif recipe in ("qhe14-bell-sampling-request-graph-v1", "qhe14-bell-sampling-request-graph-v2"):
         inner = BellSamplingRequestJudge(track=recipe, **kwargs)
     elif recipe == "qhe41-explicit-pauli-subsystems-values-v1":
@@ -474,7 +494,11 @@ def recipe_judge(recipe, *, parser_timeout=30, parser_image=None, **kwargs):
         inner = WMeasurementJudge(**kwargs)
     elif recipe in CHOI_RECIPES:
         inner = ChoiValuesJudge(track=recipe, **kwargs)
-    elif recipe in ("qhe117-unitary-basis-graph-v1", "qhe117-unitary-basis-graph-v2"):
+    elif recipe in (
+        "qhe117-unitary-basis-graph-v1",
+        "qhe117-unitary-basis-graph-v2",
+        "qhe117-unitary-basis-graph-v3",
+    ):
         inner = UnitaryBasisJudge(track=recipe, **kwargs)
     elif recipe in FILE_RECIPES:
         inner = QpyFileJudge(

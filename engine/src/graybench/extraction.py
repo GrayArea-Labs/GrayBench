@@ -13,7 +13,9 @@ EXTRACTION_POLICIES = get_args(ExtractionPolicy)
 PYTHON_BACKTICK_POLICY = "unique_entrypoint_fence_v6"
 SINGLE_FENCE_GUARD_POLICY = "unique_entrypoint_fence_v7"
 TRAILING_EMPTY_FENCE_POLICY = "unique_entrypoint_fence_v8"
-SINGLE_FENCE_GUARD_POLICIES = frozenset({SINGLE_FENCE_GUARD_POLICY, TRAILING_EMPTY_FENCE_POLICY})
+WILDCARD_ORDER_POLICY = "unique_entrypoint_fence_v9"
+TRAILING_EMPTY_FENCE_POLICIES = frozenset({TRAILING_EMPTY_FENCE_POLICY, WILDCARD_ORDER_POLICY})
+SINGLE_FENCE_GUARD_POLICIES = frozenset({SINGLE_FENCE_GUARD_POLICY}) | TRAILING_EMPTY_FENCE_POLICIES
 PYTHON_BACKTICK_POLICIES = frozenset({PYTHON_BACKTICK_POLICY}) | SINGLE_FENCE_GUARD_POLICIES
 ENTRYPOINT_VALIDATION_POLICIES = PYTHON_BACKTICK_POLICIES | {"unique_entrypoint_fence_v5"}
 BODY_NEWLINE_POLICIES = ENTRYPOINT_VALIDATION_POLICIES | {"unique_entrypoint_fence_v4"}
@@ -74,14 +76,16 @@ def _class_declares_global(body: list[ast.stmt], name: str) -> bool:
     return any(declares(statement) for statement in body)
 
 
-def _entrypoint_bindings(node: ast.AST, name: str, *, active: bool = True) -> int:
+def _entrypoint_bindings(
+    node: ast.AST, name: str, *, active: bool = True, wildcards: bool = True
+) -> int:
     """Count bindings in the module scope, including executed class-body globals."""
     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
         # The body has its own scope. Decorators, defaults, and annotations are
         # evaluated in the containing scope when the definition is constructed.
         evaluated = [*node.decorator_list, node.args, node.returns, *node.type_params]
         return int(active and node.name == name) + sum(
-            _entrypoint_bindings(child, name, active=active)
+            _entrypoint_bindings(child, name, active=active, wildcards=wildcards)
             for child in evaluated
             if child is not None
         )
@@ -90,18 +94,27 @@ def _entrypoint_bindings(node: ast.AST, name: str, *, active: bool = True) -> in
         body_active = _class_declares_global(node.body, name)
         return (
             int(active and node.name == name)
-            + sum(_entrypoint_bindings(child, name, active=active) for child in evaluated)
-            + sum(_entrypoint_bindings(child, name, active=body_active) for child in node.body)
+            + sum(
+                _entrypoint_bindings(child, name, active=active, wildcards=wildcards)
+                for child in evaluated
+            )
+            + sum(
+                _entrypoint_bindings(child, name, active=body_active, wildcards=wildcards)
+                for child in node.body
+            )
         )
     if isinstance(node, ast.Lambda):
-        return _entrypoint_bindings(node.args, name, active=active)
+        return _entrypoint_bindings(node.args, name, active=active, wildcards=wildcards)
     if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
         # Comprehension loop targets live in a local scope. Assignment
         # expressions in their element/filter expressions bind outside it.
         expressions = [node.key, node.value] if isinstance(node, ast.DictComp) else [node.elt]
         for generator in node.generators:
             expressions.extend([generator.iter, *generator.ifs])
-        return sum(_entrypoint_bindings(child, name, active=active) for child in expressions)
+        return sum(
+            _entrypoint_bindings(child, name, active=active, wildcards=wildcards)
+            for child in expressions
+        )
     if isinstance(node, ast.Import):
         return int(active) * sum(
             (alias.asname or alias.name.split(".", 1)[0]) == name for alias in node.names
@@ -110,7 +123,8 @@ def _entrypoint_bindings(node: ast.AST, name: str, *, active: bool = True) -> in
         # A wildcard import may bind any public entry point; do not inspect or
         # execute the module to decide whether it happens to contain this one.
         return int(active) * sum(
-            alias.name == "*" or (alias.asname or alias.name) == name for alias in node.names
+            (wildcards and alias.name == "*") or (alias.asname or alias.name) == name
+            for alias in node.names
         )
     if isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
         binding = int(active and node.name == name)
@@ -127,9 +141,36 @@ def _entrypoint_bindings(node: ast.AST, name: str, *, active: bool = True) -> in
             and node.id == name
         )
         + sum(
-            _entrypoint_bindings(child, name, active=active) for child in ast.iter_child_nodes(node)
+            _entrypoint_bindings(child, name, active=active, wildcards=wildcards)
+            for child in ast.iter_child_nodes(node)
         )
     )
+
+
+def _policy_bindings(tree: ast.AST, name: str, policy: ExtractionPolicy) -> int:
+    """Count entry-point bindings that can replace the selected definition at run time."""
+    bindings = _entrypoint_bindings(tree, name)
+    if policy != WILDCARD_ORDER_POLICY or not isinstance(tree, ast.Module):
+        return bindings
+    # A later module-level definition replaces anything an earlier wildcard
+    # import bound, so only wildcard imports after the last one stay ambiguous.
+    last = max(
+        (
+            index
+            for index, statement in enumerate(tree.body)
+            if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and statement.name == name
+        ),
+        default=None,
+    )
+    if last is None:
+        return bindings
+    replaced = sum(
+        _entrypoint_bindings(statement, name)
+        - _entrypoint_bindings(statement, name, wildcards=False)
+        for statement in tree.body[:last]
+    )
+    return bindings - replaced
 
 
 def _select_fenced_candidate(
@@ -167,7 +208,7 @@ def _select_fenced_candidate(
                 except (SyntaxError, ValueError, UnicodeError, RecursionError):
                     ambiguous = bool(definition.search(fence.code) or assignment.search(fence.code))
                 else:
-                    ambiguous = bool(_entrypoint_bindings(mislabeled_tree, task.entry_point))
+                    ambiguous = bool(_policy_bindings(mislabeled_tree, task.entry_point, policy))
                 if ambiguous:
                     return Extracted(
                         "", "rejected", "Expected one unambiguous entry-point Python code block"
@@ -187,7 +228,7 @@ def _select_fenced_candidate(
             and node.name == task.entry_point
             for node in tree.body
         )
-        bindings = _entrypoint_bindings(tree, task.entry_point)
+        bindings = _policy_bindings(tree, task.entry_point, policy)
         if bindings and (definitions != 1 or bindings != 1):
             return Extracted(
                 "", "rejected", "Expected one unambiguous entry-point Python code block"
@@ -233,7 +274,7 @@ def extract(
     # binding after the public function body. Syntax failures remain observable
     # at compilation in the worker, as with the earlier chat policies.
     try:
-        bindings = _entrypoint_bindings(ast.parse(result.code), task.entry_point)
+        bindings = _policy_bindings(ast.parse(result.code), task.entry_point, policy)
     except SyntaxError:
         return result
     except (ValueError, UnicodeError, RecursionError):
@@ -292,7 +333,7 @@ def _extract_candidate(text: str, task: PublicTask, policy: ExtractionPolicy) ->
                 and _compiles(_assemble_candidate(fence.code, "single_fence", task, policy).code)
             )
         if (
-            policy == TRAILING_EMPTY_FENCE_POLICY
+            policy in TRAILING_EMPTY_FENCE_POLICIES
             and fences
             and marker_count == 2 * len(fences) + 1
             and re.fullmatch(r"\s*```\s*", text[fences[-1].end :])

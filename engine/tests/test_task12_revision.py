@@ -9,7 +9,7 @@ from provider_fixtures import fixture_settings
 
 from graybench.datasets import load_suite
 from graybench.evaluation_recipes import recipe_judge
-from graybench.task12_revision import CHECK, REQUIREMENT, TRACK
+from graybench.task12_revision import CHECK, REQUIREMENT, REQUIREMENT_V2, TRACK, TRACK_V2
 
 CACHE = os.environ.get("GRAYBENCH_TEST_CACHE")
 IMAGE = "sha256:" + "a" * 64
@@ -291,3 +291,45 @@ def test_complete_isolated_semantic_roster_matches_declared_outcomes():
                 continue  # Outside-domain codec screen, not an oracle verdict.
             result = judge.evaluate(source, probe.completion)
             assert result.outcome == probe.expectation, (suite, probe.name, result.evidence)
+
+
+@pytest.mark.skipif(not CACHE, reason="Needs pinned QHE source")
+@pytest.mark.parametrize("suite", ["normal", "hard"])
+def test_v2_states_the_usable_dtypes_and_keeps_the_v1_checker(suite, model):
+    from graybench.campaign_setup import build_setup
+
+    source = load_suite(suite, Path(CACHE))[12]
+    v1 = recipe_judge(TRACK, image=IMAGE).revise(source)
+    v2 = recipe_judge(TRACK_V2, image=IMAGE).revise(source)
+    assert REQUIREMENT in v1.public.prompt and REQUIREMENT_V2 in v2.public.prompt
+    assert "cannot hold 1/sqrt(2) within 1e-10" in v2.public.prompt
+    assert "exp(i*pi/4)" in v2.public.prompt
+    assert v1.upstream_test == v2.upstream_test == CHECK
+    assert v1.digest != v2.digest
+    with pytest.raises(ValueError, match="exact pinned"):
+        recipe_judge(TRACK, image=IMAGE).revise(v2)
+    old = build_setup("bell v1", model, (source,), IMAGE, evaluation_recipe=TRACK)
+    new = build_setup("bell v2", model, (source,), IMAGE, evaluation_recipe=TRACK_V2)
+    assert old.protocol.judge_digest != new.protocol.judge_digest
+    assert old.protocol.request_digests != new.protocol.request_digests
+    _, manifest = recipe_judge(TRACK_V2, image=IMAGE).configuration(v2)
+    assert manifest["track"] == TRACK_V2 and manifest["public_contract"] == REQUIREMENT_V2
+
+
+@pytest.mark.skipif(not CACHE, reason="Needs pinned QHE source")
+@pytest.mark.parametrize("suite", ["normal", "hard"])
+def test_v2_dtype_controls_match_the_stated_rule(suite):
+    source = load_suite(suite, Path(CACHE))[12]
+    task = recipe_judge(TRACK_V2, image=IMAGE).revise(source)
+    v1 = controls_module().probes(source)
+    v2 = controls_module().probes(source, TRACK_V2)
+    assert v2[: len(v1)] == v1 and len(v2) == len(v1) + 2
+    for probe in v2:
+        if probe.name not in ("complex64-plain", "float32-real", "complex64-phase", "canonical"):
+            continue
+        value = authored(task, probe.completion)
+        if probe.expectation == "pass":
+            checker()(value)
+        else:
+            with pytest.raises(AssertionError, match="Incorrect full operator"):
+                checker()(value)
