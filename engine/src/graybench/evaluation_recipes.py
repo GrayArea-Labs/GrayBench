@@ -230,6 +230,7 @@ EvaluationRecipe = Literal[
     "qhe108-choi-values-graph-v1",
     "qhe108-choi-values-graph-v2",
     "qhe108-choi-values-graph-v3",
+    "qhe108-choi-values-graph-v4",
     "qhe109-equator-coverage-graph-v1",
     "qhe109-equator-coverage-values-v1",
     "qhe110-clifford-list-graph-v2",

@@ -85,6 +85,19 @@ uv run --locked --extra dataset --extra qiskit python ../docs/reliability-eviden
 uv run --locked --extra dataset --extra qiskit python ../docs/reliability-evidence/audit_choi_subsystem_controls.py verify CACHE NORMAL_SETUP.json HARD_SETUP.json PACKET/coverage.json OUT --plan-sha256 PLAN_SHA
 ```
 
+## Wrong return types
+
+Versions 1 to 3 run `tuple(candidate(...))` before any assertion. A wrong
+answer that returns `None`, one `Choi` or a number raises `TypeError` in the
+trusted checker, and the graph judge scores that as `infrastructure_error`,
+which blocks the run. `qhe108-choi-values-graph-v4` keeps the version 3
+prompt and checker but turns any error from that conversion into the assertion
+"Expected exactly three Choi values". It also asserts a numeric dtype before
+the finite-value check. The default Protected Normal and Hard plans select
+version 4. Versions 1 to 3 keep their checkers for replay. The public prompt
+and request digests match version 3, so saved version 3 answers can be judged
+again under version 4 without new model requests.
+
 From `engine/`, a development plan can be frozen with:
 
 ```sh
