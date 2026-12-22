@@ -56,6 +56,14 @@ def parse_args() -> tuple[argparse.Namespace, list[str]]:
     )
     parser.add_argument("--docker", default=os.environ.get("GRAYBENCH_DOCKER", "docker"))
     parser.add_argument(
+        "--workers",
+        default="1",
+        help=(
+            "pytest-xdist workers, a number or 'auto' (default: 1). Parallel Docker tests "
+            "can hit the 30 s container startup timeout on a loaded machine"
+        ),
+    )
+    parser.add_argument(
         "pytest_args",
         nargs=argparse.REMAINDER,
         help="Optional pytest arguments after -- (default: full suite with -rs --durations=20)",
@@ -206,6 +214,8 @@ def main() -> None:
     env["GRAYBENCH_TEST_PARSER_IMAGE"] = parser_image
 
     test_args = extra if extra else ["-rs", "--durations=20"]
+    if args.workers != "1":
+        test_args = ["-n", args.workers, *test_args]
     command = [sys.executable, "-u", "-m", "pytest", *test_args]
     print("Running: " + " ".join(command), flush=True)
     print(

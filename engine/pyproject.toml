@@ -21,7 +21,11 @@ dataset = ["pyarrow>=19", "huggingface-hub>=0.30"]
 qiskit = ["qiskit==2.4.2", "numpy==2.2.4"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.12"]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3.6",
+    "ruff>=0.12",
+]
 qualification = [
     "ibm-cloud-sdk-core==3.26.1",
     "ibm-platform-services==0.77.1",

@@ -24,8 +24,10 @@ GitHub Actions is disabled until the organization billing problem is fixed, so r
 cd engine
 uv run --no-sync python -m ruff check src tests
 uv run --no-sync python -m ruff format --check src tests
-uv run --no-sync python -m pytest -rs
+uv run --no-sync python -m pytest -rs -n auto
 ```
+
+`-n auto` runs tests in parallel with pytest-xdist. Without the pinned dataset and images, about 2,350 tests run and 2,430 skip, in about 4 minutes on 16 logical CPUs against 13 minutes sequentially.
 
 A plain `pytest` skips every test that needs the pinned dataset or the evaluator images. Before merging a change to judging, extraction, the sandbox or the wire protocol, run the full regression. It downloads the two pinned datasets, builds and verifies both images and runs pytest with them:
 
@@ -33,7 +35,7 @@ A plain `pytest` skips every test that needs the pinned dataset or the evaluator
 uv run --no-sync python scripts/run_full_regression.py
 ```
 
-Pass a test path after `--` to limit the run. Docker timing tests can time out when other containers load the machine. Rerun a timeout on its own before treating it as a defect.
+Pass `--workers auto` to run in parallel. Pass a test path after `--` to limit the run. Docker timing tests can time out when other containers load the machine. Rerun a timeout on its own before treating it as a defect.
 
 When `archive/v2/` changes, also run the V2 checks from that folder:
 
