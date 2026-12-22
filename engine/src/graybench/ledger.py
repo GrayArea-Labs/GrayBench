@@ -28,10 +28,11 @@ from graybench.contracts import (
     PreparedRequest,
     Protocol,
     load_generation,
+    lossless_canonical,
     reject_model_credential,
     require_credential_scope_for_new_run,
 )
-from graybench.identity import canonical, identity, lossless_canonical
+from graybench.identity import canonical, identity
 from graybench.judgment_evidence import campaign_judgment_binding
 from graybench.ledger_evidence import event_records, verify_records
 from graybench.model_discovery import PREDISPATCH_METADATA_UNAVAILABLE, is_metadata_gateway_failure

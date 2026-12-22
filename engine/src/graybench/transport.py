@@ -15,12 +15,17 @@ import httpx
 
 from graybench.adapter_provenance import adapter_code_digest
 from graybench.batch_plan import OpenAIUpload
-from graybench.contracts import Generation, ModelSpec, Observation, PreparedRequest
+from graybench.contracts import (
+    Generation,
+    ModelSpec,
+    Observation,
+    PreparedRequest,
+    lossless_canonical,
+)
 from graybench.identity import (
     canonical,
     contains_credential_value,
     identity,
-    lossless_canonical,
     reject_credential_value,
 )
 from graybench.providers import Adapter, prepared_discovery

@@ -1,5 +1,6 @@
 """Versioned experiment contracts, independent of SDKs and private task oracles."""
 
+import json
 import os
 import re
 from datetime import date
@@ -795,6 +796,18 @@ class Generation(Contract):
     usage: dict[str, JsonValue]
     effective_settings: dict[str, JsonValue] = Field(default_factory=dict)
     metadata: dict[str, JsonValue] = Field(default_factory=dict)
+
+
+def lossless_canonical(value: Any) -> bytes:
+    """Canonical bytes that keep lone surrogates; equal to canonical() wherever it succeeds.
+
+    A model answer can hold a lone surrogate escape such as "\\ud800". Strict UTF-8 cannot
+    encode it, so returned generations are stored as UTF-8 with the surrogatepass handler.
+    This lives here, not in identity.py, because judge manifests hash identity.py.
+    """
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode("utf-8", "surrogatepass")
 
 
 def load_generation(value: Any) -> Generation:

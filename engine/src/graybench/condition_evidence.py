@@ -3,8 +3,8 @@
 import hashlib
 
 from graybench.campaign_setup import host_contract
-from graybench.contracts import Observation, PreparedRequest
-from graybench.identity import canonical, identity, lossless_canonical
+from graybench.contracts import Observation, PreparedRequest, lossless_canonical
+from graybench.identity import canonical, identity
 from graybench.ledger import StateError
 from graybench.model_discovery import discovery_identity
 from graybench.providers import prepared_discovery

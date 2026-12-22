@@ -5,23 +5,10 @@ import json
 from typing import Any
 
 
-def _canonical_text(value: Any) -> str:
+def canonical(value: Any) -> bytes:
     return json.dumps(
         value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
-    )
-
-
-def canonical(value: Any) -> bytes:
-    return _canonical_text(value).encode("utf-8")
-
-
-def lossless_canonical(value: Any) -> bytes:
-    """Canonical bytes that keep lone surrogates; equal to canonical() wherever it succeeds.
-
-    A model answer can hold a lone surrogate escape such as "\\ud800". Strict UTF-8 cannot
-    encode it, so returned generations are stored as UTF-8 with the surrogatepass handler.
-    """
-    return _canonical_text(value).encode("utf-8", "surrogatepass")
+    ).encode("utf-8")
 
 
 def identity(value: Any) -> str:
