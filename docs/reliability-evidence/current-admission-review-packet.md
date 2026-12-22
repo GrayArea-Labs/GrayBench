@@ -1,7 +1,7 @@
 # Admission review packet for the offline plans
 
 Build the packet from the separate Protected Normal and Hard setups in the
-[walkthrough](../../README.md#prepare-a-plan). The builder checks that each
+[walkthrough](../../README.md#quickstart-prepare-a-plan). The builder checks that each
 setup uses the current engine, the exact pinned suite, and the corresponding
 slice of the condition map. The checked-in map is the default. From `engine/`, choose a fresh output
 directory under an existing parent.
