@@ -1,0 +1,65 @@
+# Contributing to GrayBench
+
+## Repository layout
+
+| Path | Contents |
+| :--- | :--- |
+| `engine/` | The active Python 3.12 engine: the `graybench` package, its tests, Docker runtime recipes and example specs. |
+| `docs/` | Methodology, the reliability plan, published comparisons and the [reliability evidence](docs/reliability-evidence/README.md). |
+| `archive/v2/` | The archived V2 implementation, kept to reproduce the historical pilot. Change it only to keep that reproduction working. |
+
+## Set up
+
+Install [uv](https://docs.astral.sh/uv/), then run from `engine/`:
+
+```sh
+uv sync --locked --extra qiskit --extra dataset --group qualification
+```
+
+## Checks before merging
+
+GitHub Actions is disabled until the organization billing problem is fixed, so run these checks locally.
+
+```sh
+cd engine
+uv run --no-sync python -m ruff check src tests
+uv run --no-sync python -m ruff format --check src tests
+uv run --no-sync python -m pytest -rs
+```
+
+A plain `pytest` skips every test that needs the pinned dataset or the evaluator images. Before merging a change to judging, extraction, the sandbox or the wire protocol, run the full regression. It downloads the two pinned datasets, builds and verifies both images and runs pytest with them:
+
+```sh
+uv run --no-sync python scripts/run_full_regression.py
+```
+
+Pass a test path after `--` to limit the run. Docker timing tests can time out when other containers load the machine. Rerun a timeout on its own before treating it as a defect.
+
+When `archive/v2/` changes, also run the V2 checks from that folder:
+
+```sh
+cd archive/v2
+uv sync --locked --extra dev
+uv run --no-sync pytest
+uv run --no-sync black --check graybench tests
+```
+
+## Frozen identifiers
+
+Plans freeze recipe, oracle, extractor, protocol, policy and image identifiers so old runs and published results reproduce. Follow these rules:
+
+- Never change the verdict that an existing identifier gives. Put new behavior under a new identifier, such as `unique_entrypoint_fence_v9` or a recipe ending in `-v2`, and make new plans select it.
+- Keep old identifiers selectable for replay.
+- A fix that only changes an infrastructure crash path, with no effect on any verdict, may change in place. Say so in the pull request.
+- Add each bug's counterexample as a control or regression test.
+
+## Evidence
+
+Read the conventions in the [reliability evidence index](docs/reliability-evidence/README.md). Committed evidence stays at its path, and new artifacts must not contain local home paths.
+
+## Commits and pull requests
+
+- Write commit subjects as imperative sentences in plain English, for example "Score incorrect return types in Protected Task 114".
+- Reference the issue a pull request fixes with `Closes #N`.
+- In docs and messages, use short active sentences, give numbers, and avoid dashes as punctuation.
+- Never commit API keys. Copy `.env.example` to `.env`, which Git ignores.
