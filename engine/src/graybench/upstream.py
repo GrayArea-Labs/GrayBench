@@ -246,6 +246,7 @@ class UpstreamJudge:
                 {
                     "graph_roots": "args-kwargs-result-exception_args-v1",
                     "graph_bootstrap": "qiskit-public-anchors-before-user-code-v1",
+                    "graph_singleton_semantics": "unchanged-per-call-v1",
                     "graph_session_policy": "random-per-attempt-v1",
                     "graph_exceptions": "basic-builtin-type-and-args-v1",
                     **(
