@@ -66,7 +66,7 @@ condition. The alternatives include explicit Fourier circuits and
 independent truth-table and phase-kickback classifiers.
 
 Use the two frozen setups and the `coverage.json` from the corresponding
-[review packet](current-admission-review-packet.md#protected-review-targets-on-the-current-source).
+[review packet](current-admission-review-packet.md#protected-controls-and-review-targets-on-the-provider-limit-revision).
 Set `AUDITOR` to the linked script and create an empty directory at `OUT`.
 Run from the exact archived engine source. Windows can use an LF archive
 to reproduce the hashes of the audit scripts.
