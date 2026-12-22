@@ -38,7 +38,7 @@ Comparison groups require matching dataset, task selection, environment and eval
 
 ## Execution boundary
 
-Live evaluation requires a validated Docker image, pinned by its content ID. Each task runs without network access, as UID 65534, with a read-only root filesystem and read-only task-file mount. Writable storage is a 256 MiB temporary filesystem. Limits are one CPU, 4 GiB memory, 128 processes, 120 seconds and 1 MiB per captured output stream. The host repository, user profile, provider keys and Docker socket are not mounted. Containers are removed after each task, including timeout cleanup.
+Live evaluation requires a validated Docker image, pinned by its content ID. Each task runs without network access, as UID 65534, with a read-only root filesystem and read-only task-file mount. Writable storage is a 256 MiB temporary filesystem. Limits are one CPU, 4 GiB memory, 128 processes, 120 seconds and 1 MiB per captured output stream. Swap is capped at the memory limit, so the 4 GiB limit does not depend on host swap. Containers set OMP_NUM_THREADS=1 and RAYON_NUM_THREADS=1, so Qiskit's thread pools do not grow with the host CPU count. The host repository, user profile, provider keys and Docker socket are not mounted. Containers are removed after each task, including timeout cleanup.
 
 The local subprocess backend is only for reviewed references and synthetic tests; it is not a security sandbox. Docker reduces host exposure but does not prove immunity to runtime vulnerabilities or deliberate in-process test introspection. The harness checks a structured completion report and a successful exit, but is not a tamper-proof judge against an adversarial program. A public benchmark cannot rule out training-data contamination.
 
