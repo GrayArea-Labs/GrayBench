@@ -11,6 +11,8 @@ from graybench.seeded_count_revisions import LIMIT, LIMITS
 from graybench.upstream import UpstreamJudge
 
 RETURN_REQUIRED_RECIPE = "qhe22-auckland-alap-schedule-graph-v2"
+# V2 changes only the public classical-width wording for the dud case (issue 52).
+REPEATED_OBSERVATION_V2 = "qhe68-repeated-observation-probability-graph-v2"
 BACKEND_RANKING_RETURN_POLICIES = {
     "qhe102-verified-backend-instruction-ranking-graph-v1": BACKEND_RANKING_NAME,
     "qhe104-verified-backend-qft-cost-graph-v1": BACKEND_RANKING_COST,
@@ -24,6 +26,11 @@ TRANSPILATION_RECIPES = {
     ),
     "qhe49-interferometer-operator-graph-v1": (49, "simple_elitzur_vaidman", ""),
     "qhe68-repeated-observation-probability-graph-v1": (
+        68,
+        "zeno_elitzur_vaidman_bomb_tester",
+        "bomb_live, cycles=25",
+    ),
+    REPEATED_OBSERVATION_V2: (
         68,
         "zeno_elitzur_vaidman_bomb_tester",
         "bomb_live, cycles=25",
@@ -450,9 +457,25 @@ return max(costs), circuits
 }
 
 
-def public_contract(number):
+DUD_WIDTH = (
+    "Use cycles+1 classical bits. If bomb_live is False, "
+    "measure only once into classical bit 0 after the final rotation. "
+)
+assert DUD_WIDTH in CONTRACTS[68]
+CONTRACT_REVISIONS = {
+    REPEATED_OBSERVATION_V2: CONTRACTS[68].replace(
+        DUD_WIDTH,
+        "In that case use exactly cycles+1 classical bits. If bomb_live is False, "
+        "use exactly one classical bit and measure qubit 0 into it once, after the "
+        "final rotation. ",
+    ),
+}
+
+
+def public_contract(number, recipe=None):
     instruction_limit = "" if number in (49, 68, 102, 104) else "Return at most 512 instructions. "
-    return CONTRACTS[number] + RUNTIME + instruction_limit + GRAPH
+    contract = CONTRACT_REVISIONS.get(recipe, CONTRACTS[number])
+    return contract + RUNTIME + instruction_limit + GRAPH
 
 
 def revised_task(task, recipe):
@@ -460,7 +483,7 @@ def revised_task(task, recipe):
     suite = task.public.suite
     pinned, context_digest = SOURCE_RECORDS[number, suite]
     prefix = f"def {entry}({arguments}):\n"
-    requirement = public_contract(number)
+    requirement = public_contract(number, recipe)
     reference = indent(REFERENCES[number], "    ")
     if suite == "normal":
         prompt = prefix + f'    """{requirement}"""\n'
@@ -528,7 +551,7 @@ class TranspilationJudge:
             "source_task_digest": SOURCE_RECORDS[self.number, task.public.suite][0],
             "task_digest": task.digest,
             "public_contract_digest": task.public.digest,
-            "public_contract": public_contract(self.number),
+            "public_contract": public_contract(self.number, self.recipe),
             "inner": inner,
             "release_eligible": False,
         }

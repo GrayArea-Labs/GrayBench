@@ -18,6 +18,11 @@ SYNTHESIS_RECIPES = {
         "create_product_formula_circuit",
         "pauli_strings, times, reps",
     ),
+    "qhe112-ordered-pauli-evolution-graph-v2": (
+        112,
+        "create_product_formula_circuit",
+        "pauli_strings, times, reps",
+    ),
     "qhe119-ripple-carry-action-graph-v1": (
         119,
         "create_ripple_carry_adder_circuit",
@@ -148,6 +153,24 @@ CONTRACTS = {
         "is allowed."
     ),
 }
+# V2 of Task 112 states that PauliEvolutionGate cannot cross the graph (issue 52).
+# The checker is unchanged. A returned PauliEvolutionGate fails graph encoding and
+# scores unsupported.
+SUPPORTED_GATES = "Use synthesized circuits or equivalent supported gates."
+assert CONTRACTS[112].endswith(SUPPORTED_GATES)
+CONTRACT_REVISIONS = {
+    "qhe112-ordered-pauli-evolution-graph-v2": CONTRACTS[112]
+    + " PauliEvolutionGate has no graph codec, so a returned circuit that contains a "
+    "PauliEvolutionGate scores unsupported. Synthesize each evolution first, for example "
+    "with LieTrotter(reps=reps).synthesize(gate), and append the result.",
+}
+
+
+def public_contract(recipe):
+    number = SYNTHESIS_RECIPES[recipe][0]
+    return CONTRACT_REVISIONS.get(recipe, CONTRACTS[number]) + COMMON
+
+
 REFERENCES = {
     9: """from qiskit.circuit.library import efficient_su2
 return efficient_su2(3, reps=1, insert_barriers=True)
@@ -202,7 +225,7 @@ def revised_task(task, recipe):
     suite = task.public.suite
     pinned, context_digest = SOURCE_RECORDS[number, suite]
     prefix = f"from qiskit import QuantumCircuit\ndef {entry}({arguments}):\n"
-    requirement = CONTRACTS[number] + COMMON
+    requirement = public_contract(recipe)
     reference = indent(REFERENCES[number], "    ")
     if suite == "normal":
         prompt = prefix + f'    """{requirement}"""\n'
@@ -266,7 +289,7 @@ class CircuitSynthesisJudge:
             "source_task_digest": SOURCE_RECORDS[self.number, task.public.suite][0],
             "task_digest": task.digest,
             "public_contract_digest": task.public.digest,
-            "public_contract": CONTRACTS[self.number] + COMMON,
+            "public_contract": public_contract(self.recipe),
             "inner": inner,
             "release_eligible": False,
         }

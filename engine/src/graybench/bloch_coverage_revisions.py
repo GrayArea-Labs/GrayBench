@@ -13,7 +13,13 @@ EQUATOR_RECIPE = "qhe109-equator-coverage-graph-v1"
 SPHERE_RECIPE = "qhe111-bloch-sphere-coverage-graph-v1"
 EQUATOR_VALUE_RECIPE = "qhe109-equator-coverage-values-v1"
 SPHERE_VALUE_RECIPE = "qhe111-bloch-sphere-coverage-values-v1"
-VALUE_RECIPES = {EQUATOR_VALUE_RECIPE: (109, 1), SPHERE_VALUE_RECIPE: (111, 2)}
+# V2 states the checker's rotation rule concretely (issue 52). The checker is unchanged.
+SPHERE_VALUE_RECIPE_V2 = "qhe111-bloch-sphere-coverage-values-v2"
+VALUE_RECIPES = {
+    EQUATOR_VALUE_RECIPE: (109, 1),
+    SPHERE_VALUE_RECIPE: (111, 2),
+    SPHERE_VALUE_RECIPE_V2: (111, 2),
+}
 BLOCH_RECIPES = {
     EQUATOR_RECIPE: (109, 1),
     SPHERE_RECIPE: (111, 2),
@@ -74,6 +80,34 @@ VALUE_REQUIREMENTS = COMMON_REQUIREMENTS.replace(
     "Coverage is judged on the circuit's logical instructions and angle expressions. "
     "The bridge and process output limits are 1 MiB.",
 )
+ABSTRACT_RULE = (
+    "Use an independent fixed-axis rotation representation of the required coverage, after "
+    "decomposing the supported gates and simplifying fixed, initial phase-only, and adjacent "
+    "parallel-axis rotations."
+)
+EXPLICIT_RULE = (
+    "The checker decomposes each gate into rotations about fixed axes: RX, RY and RZ about "
+    "their own axes, P and U1 about Z, R(theta, phi) as RZ(-phi) then RX(theta) then "
+    "RZ(phi), and U(theta, phi, lam) as RZ(lam) then RY(theta) then RZ(phi), with U2 as U "
+    "with theta pi/2. It moves fixed gates and constant-angle rotations to the end, drops a "
+    "first parameter-dependent rotation that leaves |0> unchanged, and merges adjacent "
+    "parameter-dependent rotations about parallel axes. Exactly two parameter-dependent "
+    "rotations must remain. The first must turn |0> along a great circle and the second axis "
+    "must be perpendicular to the first. A circuit can cover the sphere and still fail this "
+    "rule. For example, H followed by R(a, b) leaves three parameter-dependent rotations "
+    "and fails."
+)
+assert ABSTRACT_RULE in VALUE_REQUIREMENTS
+CONTRACT_REQUIREMENTS = {
+    SPHERE_VALUE_RECIPE_V2: VALUE_REQUIREMENTS.replace(ABSTRACT_RULE, EXPLICIT_RULE),
+}
+
+
+def contract_requirements(recipe):
+    if recipe in CONTRACT_REQUIREMENTS:
+        return CONTRACT_REQUIREMENTS[recipe]
+    return VALUE_REQUIREMENTS if recipe in VALUE_RECIPES else COMMON_REQUIREMENTS
+
 
 # Only the trusted process receives this checker. The candidate circuit is a decoded value.
 CHECK = Template("""def check(candidate):
@@ -297,7 +331,7 @@ def revised_task(task, recipe):
     suite = task.public.suite
     pinned, context_digest = SOURCE_RECORDS[number, suite]
     values = recipe in VALUE_RECIPES
-    requirement = REQUIREMENTS[number] + (VALUE_REQUIREMENTS if values else COMMON_REQUIREMENTS)
+    requirement = REQUIREMENTS[number] + contract_requirements(recipe)
     prompt = (
         "from qiskit.circuit import QuantumCircuit, Parameter\n"
         "def circuit() -> QuantumCircuit:\n"
@@ -330,7 +364,7 @@ def revised_task(task, recipe):
 class BlochCoverageJudge:
     def __init__(self, recipe, **kwargs):
         self.recipe = recipe
-        self.requirements = COMMON_REQUIREMENTS
+        self.requirements = contract_requirements(recipe)
         if recipe in VALUE_RECIPES:
             if (
                 kwargs.pop("protocol", 3) != 3
@@ -341,7 +375,6 @@ class BlochCoverageJudge:
             self.inner = UpstreamJudge(
                 protocol=3, result_policy=CIRCUIT_RECORD, output_limit=OUTPUT_BYTES, **kwargs
             )
-            self.requirements = VALUE_REQUIREMENTS
             return
         if (
             kwargs.pop("protocol", 4) != 4

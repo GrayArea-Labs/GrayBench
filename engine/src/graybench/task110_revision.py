@@ -96,3 +96,19 @@ CHECK = f"""def check(candidate):
                 f'Incorrect Clifford action at {{location}}'
             )
 """
+
+# V3 applies a returned transpiler layout (issue 52). Default-level transpile
+# moves SWAPs into final_layout, which v2 ignores by its stated contract.
+TRACK_V3 = "qhe110-clifford-list-graph-v3"
+IGNORED_LAYOUT = (
+    "The judge compares each output to the input's original action and ignores layout metadata."
+)
+assert IGNORED_LAYOUT in REQUIREMENT
+REQUIREMENT_V3 = REQUIREMENT.replace(
+    IGNORED_LAYOUT,
+    "The judge compares each output to the input's original action. If an output carries "
+    "a transpiler layout, the judge applies it as Operator.from_circuit does: the initial "
+    "layout maps input qubits to circuit wires and the final layout permutes the outputs.",
+)
+assert CHECK.count("ignore_set_layout=True") == 1
+CHECK_V3 = CHECK.replace("ignore_set_layout=True", "ignore_set_layout=False")

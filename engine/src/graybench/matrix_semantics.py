@@ -18,8 +18,11 @@ from graybench.matrix_task_sources import SOURCE_RECORDS
 from graybench.provenance import source_manifest
 from graybench.qhe_population import QHE_SUITES
 from graybench.task110_revision import CHECK as CLIFFORD_LIST_CHECK
+from graybench.task110_revision import CHECK_V3 as CLIFFORD_LIST_CHECK_V3
 from graybench.task110_revision import REQUIREMENT as CLIFFORD_LIST_REQUIREMENT
+from graybench.task110_revision import REQUIREMENT_V3 as CLIFFORD_LIST_REQUIREMENT_V3
 from graybench.task110_revision import TRACK as CLIFFORD_LIST_RECIPE
+from graybench.task110_revision import TRACK_V3 as CLIFFORD_LIST_RECIPE_V3
 from graybench.task147_revision import CHECK as MCY_CHECK
 from graybench.task147_revision import REQUIREMENT as MCY_REQUIREMENT
 from graybench.task147_revision import TRACK as MCY_RECIPE
@@ -129,7 +132,7 @@ GATE_CHECK = """def check(candidate):
 """
 
 DENSE_QFT_RECIPE = "qhe145-inverse-qft-wide-graph-v2"
-DENSE_GRAPH_RECIPES = frozenset({DENSE_QFT_RECIPE, CLIFFORD_LIST_RECIPE})
+DENSE_GRAPH_RECIPES = frozenset({DENSE_QFT_RECIPE, CLIFFORD_LIST_RECIPE, CLIFFORD_LIST_RECIPE_V3})
 
 QFT_CONTRACT = (
     "Given a Python integer n from 0 through 10, return a Qiskit QuantumCircuit "
@@ -187,6 +190,13 @@ REVISIONS = {
         "circuit, n",
         CLIFFORD_LIST_REQUIREMENT,
         CLIFFORD_LIST_CHECK,
+    ),
+    CLIFFORD_LIST_RECIPE_V3: (
+        110,
+        "equivalent_clifford_circuit",
+        "circuit, n",
+        CLIFFORD_LIST_REQUIREMENT_V3,
+        CLIFFORD_LIST_CHECK_V3,
     ),
     "qhe116-evolution-graph-v2": (
         116,

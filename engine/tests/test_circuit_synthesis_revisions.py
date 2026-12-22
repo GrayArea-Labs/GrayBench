@@ -18,7 +18,7 @@ RECIPES = {
     9: "qhe9-efficient-su2-layers-graph-v1",
     77: "qhe77-distribution-state-graph-v1",
     86: "qhe86-linear-block-action-graph-v1",
-    112: "qhe112-ordered-pauli-evolution-graph-v1",
+    112: "qhe112-ordered-pauli-evolution-graph-v2",
     119: "qhe119-ripple-carry-action-graph-v1",
     126: "qhe126-phase-fidelity-graph-v1",
 }
@@ -280,3 +280,41 @@ def test_synthesis_rejects_incorrect_behavior(pinned, number, body, reason):
 
 
 CALLS = {9: 1, 77: 8, 86: 1, 112: 7, 119: 9, 126: 7}
+
+PAULI_V1 = "qhe112-ordered-pauli-evolution-graph-v1"
+DIRECT_EVOLUTION = """from qiskit.circuit.library import PauliEvolutionGate
+from qiskit.quantum_info import SparsePauliOp
+circuit = QuantumCircuit(len(pauli_strings[0]))
+for label, time in zip(pauli_strings, times, strict=True):
+    circuit.append(PauliEvolutionGate(SparsePauliOp(label), time), range(circuit.num_qubits))
+return circuit"""
+
+
+# Issue 52 counterexample. PauliEvolutionGate has no graph codec, so both versions
+# report an interface failure (scored unsupported in Docker). V2 states this.
+def test_direct_pauli_evolution_cannot_cross_the_graph(pinned):
+    from graybench.circuit_wire import WireError
+
+    _, records = pinned
+    for recipe in (PAULI_V1, RECIPES[112]):
+        judge = recipe_judge(recipe, image=IMAGE)
+        task = judge.revise(records[112])
+        entry = task.public.entry_point
+        candidate = compile_candidate(authored(112, entry, DIRECT_EVOLUTION), entry)
+        with pytest.raises(WireError, match="component codec"):
+            run_graph_control(task, judge, candidate)
+
+
+def test_pauli_evolution_v2_changes_only_the_public_contract(pinned):
+    _, records = pinned
+    old = recipe_judge(PAULI_V1, image=IMAGE)
+    new = recipe_judge(RECIPES[112], image=IMAGE)
+    before, after = old.revise(records[112]), new.revise(records[112])
+    assert before.upstream_test == after.upstream_test
+    assert before.canonical_solution == after.canonical_solution
+    assert before.digest != after.digest
+    text = "PauliEvolutionGate has no graph codec"
+    assert text not in before.public.prompt
+    assert text in after.public.prompt
+    assert text in new.configuration(after)[1]["public_contract"]
+    assert new.revise(after) == after

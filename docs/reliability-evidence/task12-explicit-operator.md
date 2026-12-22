@@ -1,5 +1,7 @@
 # Task12: explicit complete Bell operator
 
+`qhe12-explicit-bell-operator-values-v2` supersedes this condition for new plans. [Contract corrections for issue 52](contract-corrections-issue-52.md) explains the change. The older identifier stays selectable for replay.
+
 ## Problem and condition choice
 
 The exact pinned normal and hard prompts ask for a phi-plus Bell circuit matrix,

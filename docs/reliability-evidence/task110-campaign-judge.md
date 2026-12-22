@@ -1,5 +1,7 @@
 # Task 110 Clifford-list campaign judge
 
+`qhe110-clifford-list-graph-v3` supersedes this condition for new plans. [Contract corrections for issue 52](contract-corrections-issue-52.md) explains the change. The older identifier stays selectable for replay.
+
 The pinned normal and hard tests check each item they receive and accept
 an empty result at count 10. Their tolerance also accepted 98 of 100
 incorrect Clifford operators in a fixed-seed diagnostic.

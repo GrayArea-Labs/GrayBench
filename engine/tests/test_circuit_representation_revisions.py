@@ -212,3 +212,24 @@ def test_qasm3_bounds_nested_gate_definitions_before_conversion(monkeypatch):
     )
     with pytest.raises(AssertionError, match="expansion|deeply nested"):
         parse_qasm3(source)
+
+
+# Issue 52 counterexample. The file checker would accept a Bell preparation
+# followed by resets, but the Protected DAG projection has no reset codec, so the
+# answer never reaches the checker. In Docker it scores unsupported, not pass.
+def test_bell_dag_with_resets_cannot_reach_the_checker(pinned):
+    from graybench.circuit_wire import WireError
+
+    _, records = pinned
+    judge = recipe_judge(RECIPES[26], image=IMAGE)
+    task = judge.revise(records[26])
+    body = """from qiskit.converters import circuit_to_dag
+qc = QuantumCircuit(3)
+qc.h(0)
+qc.cx(0, 1)
+qc.reset(0)
+qc.reset(1)
+return circuit_to_dag(qc)"""
+    code = authored(26, task.public.entry_point, body)
+    with pytest.raises(WireError, match="Unsupported operation in DAG projection"):
+        run_graph_control(task, judge, compile_candidate(code, task.public.entry_point))

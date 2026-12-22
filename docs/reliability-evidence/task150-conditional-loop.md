@@ -1,5 +1,7 @@
 # Task 150 conditional loop
 
+`qhe150-conditional-loop-graph-v2` supersedes this condition for new plans. [Contract corrections for issue 52](contract-corrections-issue-52.md) explains the change. The older identifier stays selectable for replay.
+
 The pinned normal and hard tests inspect the first loop at `n=2`.
 They accepted a branch with no break, a break on bit value 0, and a loop
 with a fixed count of two. [Pinned Task 150 evidence](task150-loop-oracle-review.md)

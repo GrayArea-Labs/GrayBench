@@ -1,4 +1,5 @@
 import os
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -9,9 +10,9 @@ from graybench.datasets import load_suite
 from graybench.evaluation_recipes import recipe_judge
 from graybench.graph_limits import DENSE_GRAPH_OUTPUT_BYTES, DENSE_GRAPH_PROFILE
 from graybench.identity import canonical
-from graybench.mixed_task_conditions import RecipeCondition, task_key
+from graybench.mixed_task_conditions import TASK_CONDITIONS, RecipeCondition, task_key
 from graybench.providers import adapter
-from graybench.task110_revision import TRACK
+from graybench.task110_revision import COUNTS, TRACK, TRACK_V3
 
 IMAGE = "sha256:" + "b" * 64
 
@@ -188,3 +189,73 @@ def test_incorrect_lists_and_post_call_input_changes_fail(source, fault, diagnos
         run_graph_control(
             task, judge, lambda circuit, n: incorrect_circuits(circuit, n, fault=fault)
         )
+
+
+def transpiled_circuits(circuit, n, *, level):
+    from qiskit import transpile
+
+    options = {} if level is None else {"optimization_level": level}
+    return [
+        transpile(circuit, basis_gates=["rz", "sx", "x", "cx"], seed_transpiler=k, **options)
+        for k in range(n)
+    ]
+
+
+# Default and level-3 transpilation elide the SWAP in the split case into
+# final_layout. Level 1 keeps it as gates, so v2 already accepts that answer.
+@pytest.mark.parametrize("level,v2_fails", [(None, True), (1, False), (3, True)])
+def test_layout_track_accepts_transpiled_answers_that_v2_rejects(source, level, v2_fails):
+    pytest.importorskip("qiskit")
+    _, tasks = source
+    answer = partial(transpiled_circuits, level=level)
+    current = recipe_judge(TRACK_V3, image=IMAGE)
+    calls = run_graph_control(current.revise(tasks[110]), current, answer)
+    assert len(calls) == len(COUNTS)
+    replay = recipe_judge(TRACK, image=IMAGE)
+    if not v2_fails:
+        run_graph_control(replay.revise(tasks[110]), replay, answer)
+        return
+    with pytest.raises(AssertionError, match="Clifford action at 4/0"):
+        run_graph_control(replay.revise(tasks[110]), replay, answer)
+
+
+@pytest.mark.parametrize("style", ["copies", "phase", "unitary", "dense", "in-place-pair"])
+def test_layout_track_keeps_v2_verdicts_for_answers_without_layouts(source, style):
+    pytest.importorskip("qiskit")
+    _, tasks = source
+    judge = recipe_judge(TRACK_V3, image=IMAGE)
+    run_graph_control(
+        judge.revise(tasks[110]),
+        judge,
+        lambda circuit, n: correct_circuits(circuit, n, style=style),
+    )
+
+
+def test_layout_track_rejects_a_borrowed_layout_that_v2_ignores(source):
+    pytest.importorskip("qiskit")
+    _, tasks = source
+    answer = partial(correct_circuits, style="layout")
+    replay = recipe_judge(TRACK, image=IMAGE)
+    run_graph_control(replay.revise(tasks[110]), replay, answer)
+    current = recipe_judge(TRACK_V3, image=IMAGE)
+    with pytest.raises(AssertionError, match="Clifford action"):
+        run_graph_control(current.revise(tasks[110]), current, answer)
+
+
+def test_layout_track_discloses_the_rule_and_keeps_v2_text(source):
+    _, tasks = source
+    old = recipe_judge(TRACK, image=IMAGE).revise(tasks[110])
+    new = recipe_judge(TRACK_V3, image=IMAGE).revise(tasks[110])
+    assert "ignores layout metadata" in old.public.prompt
+    assert "ignores layout metadata" not in new.public.prompt
+    assert "final layout permutes the outputs" in new.public.prompt
+    assert old.digest != new.digest
+    assert "ignore_set_layout=True" in old.upstream_test
+    assert "ignore_set_layout=False" in new.upstream_test
+
+
+def test_condition_map_selects_the_layout_track():
+    path = Path(__file__).parents[1] / "examples/qhe-protected-development-conditions.json"
+    conditions = TASK_CONDITIONS.validate_json(path.read_bytes())
+    for suite in ("normal", "hard"):
+        assert conditions[f"{suite}/qiskitHumanEval/110"].recipe == TRACK_V3

@@ -7,6 +7,10 @@ from graybench.provenance import source_manifest
 from graybench.upstream import UpstreamJudge
 
 TRACK = "qhe150-conditional-loop-graph-v1"
+# V2 changes only the public wording of the CX control (issue 52). The checker
+# has always required control qubit 0, target qubit 1 and a closed control.
+TRACK_V2 = "qhe150-conditional-loop-graph-v2"
+TRACKS = (TRACK, TRACK_V2)
 OUTPUT_BYTES = 16 * 1024 * 1024
 COUNTS = (1, 2, 3, 6, 4, 8, 5, 7, 2)
 SOURCE_DIGESTS = {
@@ -40,6 +44,12 @@ REQUIREMENT = (
     "Register names, instruction labels and builder style are unrestricted "
     "within the registered graph interface and resource limits."
 )
+REQUIREMENT_V2 = REQUIREMENT.replace(
+    "apply CX from qubit 0 to qubit 1 with control on 1, ",
+    "apply CX with control qubit 0 and target qubit 1, with the control "
+    "active when qubit 0 is 1 (closed control, ctrl_state=1), ",
+)
+REQUIREMENTS = {TRACK: REQUIREMENT, TRACK_V2: REQUIREMENT_V2}
 
 # Executed only in the trusted graph judge, over reconstructed circuit data.
 CHECK = f"""def check(candidate):
@@ -238,12 +248,13 @@ CHECK = f"""def check(candidate):
 """
 
 
-def revised_task(task):
+def revised_task(task, track=TRACK):
+    requirement = REQUIREMENTS[track]
     suite = task.public.suite
     prompt = (
-        NORMAL_HEADER + '    """' + REQUIREMENT + '"""\n'
+        NORMAL_HEADER + '    """' + requirement + '"""\n'
         if suite == "normal"
-        else REQUIREMENT + " Implement for_loop_circuit(qc, n) in Python."
+        else requirement + " Implement for_loop_circuit(qc, n) in Python."
     )
     if task.digest == SOURCE_DIGESTS[suite]:
         return task.model_copy(
@@ -265,7 +276,10 @@ def revised_task(task):
 
 
 class ConditionalLoopJudge:
-    def __init__(self, **kwargs):
+    def __init__(self, track=TRACK, **kwargs):
+        if track not in TRACKS:
+            raise ValueError("Unknown Task 150 condition")
+        self.track = track
         if kwargs.pop("protocol", 4) != 4:
             raise ValueError("Task 150 requires graph protocol 4")
         if kwargs.pop("graph_transport", "delta-v1") != "delta-v1":
@@ -290,19 +304,19 @@ class ConditionalLoopJudge:
         )
 
     def revise(self, task):
-        return revised_task(task)
+        return revised_task(task, self.track)
 
     def configuration(self, task):
         if task != self.revise(task):
             raise ValueError("Revise Task 150 before generation and judgment")
         payload, inner = self.inner.configuration(task)
         return payload, {
-            "track": TRACK,
+            "track": self.track,
             "source": source_manifest(),
             "source_task_digest": SOURCE_DIGESTS[task.public.suite],
             "task_digest": task.digest,
             "public_task_digest": task.public.digest,
-            "public_contract": REQUIREMENT,
+            "public_contract": REQUIREMENTS[self.track],
             "iteration_counts": list(COUNTS),
             "inner": inner,
             "release_eligible": False,

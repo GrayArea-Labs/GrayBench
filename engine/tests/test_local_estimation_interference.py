@@ -17,8 +17,9 @@ from graybench.providers import adapter
 RECIPES = {
     35: "qhe35-seeded-auckland-estimation-graph-v1",
     49: "qhe49-interferometer-operator-graph-v1",
-    68: "qhe68-repeated-observation-probability-graph-v1",
+    68: "qhe68-repeated-observation-probability-graph-v2",
 }
+V1_68 = "qhe68-repeated-observation-probability-graph-v1"
 ARGS = {35: "parameters=None", 49: "", 68: "bomb_live, cycles=25"}
 CALLS = {35: 3, 49: 1, 68: 7}
 POLICY = "unique_entrypoint_fence_v4"
@@ -259,3 +260,46 @@ def test_local_semantic_mutants(pinned, number, body, reason, calls):
     with pytest.raises(AssertionError, match=reason):
         run_graph_control(task, judge, observed)
     assert len(seen) == calls
+
+
+def test_68_v2_states_the_dud_width_and_keeps_the_v1_checker(pinned, model):
+    cache, records = pinned
+    source = records[68]
+    v1 = recipe_judge(V1_68, image=IMAGE).revise(source)
+    v2 = recipe_judge(RECIPES[68], image=IMAGE).revise(source)
+    assert "Use cycles+1 classical bits. If bomb_live is False" in v1.public.prompt
+    assert "use exactly one classical bit" in v2.public.prompt
+    assert "Use cycles+1 classical bits. If bomb_live is False" not in v2.public.prompt
+    assert v1.upstream_test == v2.upstream_test
+    assert v1.canonical_solution == v2.canonical_solution
+    assert v1.digest != v2.digest
+    with pytest.raises(ValueError, match="exact pinned"):
+        recipe_judge(V1_68, image=IMAGE).revise(v2)
+    old = build_setup("dud v1", model, (source,), IMAGE, evaluation_recipe=V1_68)
+    new = build_setup("dud v2", model, (source,), IMAGE, evaluation_recipe=RECIPES[68])
+    assert old.protocol.request_digests != new.protocol.request_digests
+    assert old.protocol.judge_digest != new.protocol.judge_digest
+    _, manifest = new.judge().configuration(new.tasks(cache)[0])
+    assert manifest["track"] == RECIPES[68]
+    assert manifest["public_contract"] in v2.public.prompt
+
+
+@pytest.mark.parametrize("recipe", [V1_68, RECIPES[68]])
+def test_68_issue_52_dud_with_cycles_plus_one_bits_fails(pinned, recipe):
+    # The v1 wording reads as cycles+1 bits for both cases; the checker wants one.
+    _, records = pinned
+    judge = recipe_judge(recipe, image=IMAGE)
+    task = judge.revise(records[68])
+    entry = task.public.entry_point
+    body = ALTERNATE[68].replace(
+        "QuantumCircuit(1, cycles + 1 if bomb_live else 1)", "QuantumCircuit(1, cycles + 1)"
+    )
+    assert body != ALTERNATE[68]
+    answer = compile_candidate(candidate_source(entry, 68, body), entry)
+    with pytest.raises(AssertionError, match="classical width"):
+        run_graph_control(task, judge, answer)
+    reference = extract(task.canonical_solution, task.public, POLICY)
+    calls = run_graph_control(
+        task, judge, compile_candidate(reference.public_prefix + reference.code, entry)
+    )
+    assert len(calls) == CALLS[68]

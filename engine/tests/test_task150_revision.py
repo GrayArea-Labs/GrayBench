@@ -10,7 +10,7 @@ from graybench.evaluation_recipes import recipe_judge
 from graybench.identity import canonical
 from graybench.mixed_task_conditions import RecipeCondition
 from graybench.providers import adapter
-from graybench.task150_revision import OUTPUT_BYTES, TRACK
+from graybench.task150_revision import OUTPUT_BYTES, TRACK, TRACK_V2
 
 IMAGE = "sha256:" + "a" * 64
 
@@ -137,8 +137,8 @@ def explicit_loop(qc, n, *, partial_break=False):
     return result
 
 
-def evaluate(pinned, candidate, *, graph):
-    judge = recipe_judge(TRACK, image=IMAGE)
+def evaluate(pinned, candidate, *, graph, track=TRACK):
+    judge = recipe_judge(track, image=IMAGE)
     task = judge.revise(pinned)
     if graph:
         return [args[1] for args, _ in run_graph_control(task, judge, candidate)]
@@ -192,3 +192,43 @@ def test_break_must_cover_extra_enclosing_loop_resources(pinned):
     pytest.importorskip("qiskit")
     with pytest.raises(AssertionError, match="whole loop"):
         evaluate(pinned, lambda qc, n: explicit_loop(qc, n, partial_break=True), graph=True)
+
+
+def test_v2_names_the_control_qubit_and_keeps_the_v1_task(model, pinned):
+    v1 = recipe_judge(TRACK, image=IMAGE).revise(pinned)
+    v2 = recipe_judge(TRACK_V2, image=IMAGE).revise(pinned)
+    assert "apply CX from qubit 0 to qubit 1 with control on 1, " in v1.public.prompt
+    assert "control qubit 0 and target qubit 1" in v2.public.prompt
+    assert "ctrl_state=1" in v2.public.prompt
+    assert "control on 1" not in v2.public.prompt
+    assert v2.upstream_test == v1.upstream_test
+    assert v2.digest != v1.digest
+    assert recipe_judge(TRACK_V2, image=IMAGE).revise(v2) == v2
+    with pytest.raises(ValueError, match="exact pinned"):
+        recipe_judge(TRACK, image=IMAGE).revise(v2)
+    old = build_setup("loop v1", model, (pinned,), IMAGE, evaluation_recipe=TRACK)
+    new = build_setup("loop v2", model, (pinned,), IMAGE, evaluation_recipe=TRACK_V2)
+    assert old.protocol.request_digests != new.protocol.request_digests
+    assert old.protocol.judge_digest != new.protocol.judge_digest
+    _, manifest = new.judge().configuration(new.tasks(Path(os.environ["GRAYBENCH_TEST_CACHE"]))[0])
+    assert manifest["track"] == TRACK_V2
+    assert "control qubit 0" in manifest["public_contract"]
+
+
+@pytest.mark.parametrize("style", ["bit", "explicit"])
+def test_v2_accepts_the_reference_constructions(pinned, style):
+    pytest.importorskip("qiskit")
+    candidate = explicit_loop if style == "explicit" else builder_loop
+    counts = evaluate(pinned, candidate, graph=True, track=TRACK_V2)
+    assert set(counts) == set(range(1, 9))
+
+
+@pytest.mark.parametrize("fault", ["reverse", "open-control"])
+def test_issue_52_control_qubit_misreadings_fail_under_both_versions(pinned, fault):
+    # "with control on 1" can be read as control qubit 1; v2 states the rule instead.
+    pytest.importorskip("qiskit")
+    for track in (TRACK, TRACK_V2):
+        with pytest.raises(AssertionError, match="operands"):
+            evaluate(
+                pinned, lambda qc, n: builder_loop(qc, n, fault=fault), graph=True, track=track
+            )
