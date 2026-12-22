@@ -313,23 +313,56 @@ class GraphArena:
             if type(roots[key]) is dict and set(roots[key]) == {"ref"}
         ]
         starts.extend(sorted(records))
-        seen = set()
+        children = {}
+        for handle, record in records.items():
+            children[handle] = [
+                token["ref"]
+                for token in REGISTRY[record["kind"]].tokens(record["state"])
+                if type(token) is dict and set(token) == {"ref"}
+            ]
+        # Bound the longest reference path below every node, not the path that
+        # first reached it. Shared children would otherwise hide deep chains.
+        self._check_heights(starts, children)
+        # A cycle must pass through a mutable node. Immutable chains, such as
+        # nested tuples, are hashed and compared recursively by trusted code, so
+        # bound them separately with exact heights.
+        immutable = {handle for handle in records if REGISTRY[records[handle]["kind"]].immutable}
+        self._check_heights(
+            [handle for handle in starts if handle in immutable],
+            {
+                handle: [child for child in children[handle] if child in immutable]
+                for handle in immutable
+            },
+        )
+
+    def _check_heights(self, starts, children):
+        # Iterative post-order walk. An edge back into the active path closes a
+        # cycle and adds no height.
+        heights = {}
         for start in starts:
-            pending = [(start, 0)]
-            while pending:
-                handle, depth = pending.pop()
-                if handle in seen:
-                    continue
-                if depth > self.limits.depth:
+            if start in heights:
+                continue
+            active = {start}
+            stack = [[start, iter(children[start]), 0]]
+            while stack:
+                if len(stack) > self.limits.depth + 1:
                     raise WireLimitError("Graph nesting exceeds limit")
-                seen.add(handle)
-                record = records[handle]
-                children = [
-                    token["ref"]
-                    for token in REGISTRY[record["kind"]].tokens(record["state"])
-                    if type(token) is dict and set(token) == {"ref"}
-                ]
-                pending.extend((child, depth + 1) for child in reversed(children))
+                frame = stack[-1]
+                for child in frame[1]:
+                    if child in heights:
+                        frame[2] = max(frame[2], heights[child] + 1)
+                    elif child not in active:
+                        active.add(child)
+                        stack.append([child, iter(children[child]), 0])
+                        break
+                else:
+                    stack.pop()
+                    active.discard(frame[0])
+                    if frame[2] > self.limits.depth:
+                        raise WireLimitError("Graph nesting exceeds limit")
+                    heights[frame[0]] = frame[2]
+                    if stack:
+                        stack[-1][2] = max(stack[-1][2], frame[2] + 1)
 
     def _materialize(self, records, existing, *, codecs=None):
         registry = REGISTRY if codecs is None else codecs

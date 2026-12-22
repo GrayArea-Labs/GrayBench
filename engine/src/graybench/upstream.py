@@ -259,6 +259,7 @@ class UpstreamJudge:
                         else {}
                     ),
                     "graph_limits": payload["graph_limits"],
+                    "graph_depth_rule": "longest-path-v1",
                     "graph_transport": payload["graph_transport"],
                     "wire_output_accounting": "cumulative-per-process-including-bootstrap-v1",
                     **(

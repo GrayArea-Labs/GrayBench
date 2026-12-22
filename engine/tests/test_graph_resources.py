@@ -31,6 +31,7 @@ def test_graph_limit_record_is_part_of_private_payload_and_judge_identity():
         "depth": 32,
     }
     assert manifest["wire_output_accounting"] == "cumulative-per-process-including-bootstrap-v1"
+    assert manifest["graph_depth_rule"] == "longest-path-v1"
     assert small.configuration(item)[0]["graph_limits"]["message_bytes"] == 1048576
     assert identity(manifest) != identity(small.configuration(item)[1])
 
