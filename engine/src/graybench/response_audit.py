@@ -52,6 +52,31 @@ def _reported_reasoning_tokens(provider, usage):
     return count if type(count) is int and count >= 0 else None
 
 
+# Usage fields that already hold a total, then input and output fields by provider.
+TOTAL_FIELDS = ("total_tokens", "totalTokenCount")
+PART_FIELDS = (
+    ("prompt_tokens", "completion_tokens"),
+    ("input_tokens", "output_tokens"),
+    ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount"),
+    ("prompt_eval_count", "eval_count"),
+)
+
+
+def usage_tokens(usage: dict | None) -> int | None:
+    """Total reported input and output tokens, including reasoning tokens, or None."""
+    if not isinstance(usage, dict):
+        return None
+    for field in TOTAL_FIELDS:
+        value = usage.get(field)
+        if type(value) is int and value >= 0:
+            return value
+    for fields in PART_FIELDS:
+        values = [usage.get(field) for field in fields]
+        if any(type(value) is int for value in values):
+            return sum(value for value in values if type(value) is int and value >= 0)
+    return None
+
+
 def _answer_channel(provider, generation, raw, reported_tokens):
     if generation.text.strip():
         return "nonempty_final_answer"
@@ -85,13 +110,19 @@ def _answer_channel(provider, generation, raw, reported_tokens):
     return "empty_final_answer"
 
 
-def _response_fields(provider, generation, evidence_scope, raw=None):
+def _response_fields(provider, generation, evidence_scope, raw=None, include_usage=False):
+    usage = (
+        {"reported_total_tokens": usage_tokens(generation.usage if generation else None)}
+        if include_usage
+        else {}
+    )
     if generation is None:
         return {
             "finish_class": "unreturned",
             "finish_reason": None,
             "answer_channel": None,
             "reported_reasoning_tokens": None,
+            **usage,
         }
     tokens = _reported_reasoning_tokens(provider, generation.usage)
     return {
@@ -100,6 +131,7 @@ def _response_fields(provider, generation, evidence_scope, raw=None):
         "answer_channel": _answer_channel(provider, generation, raw, tokens),
         "reported_reasoning_tokens": tokens,
         "response_evidence": evidence_scope,
+        **usage,
     }
 
 
@@ -143,7 +175,7 @@ def _judgment_fields(outcome, evidence_digest, evidence):
     }
 
 
-def _direct_slots(ledger, run_id, protocol):
+def _direct_slots(ledger, run_id, protocol, include_usage=False):
     provider = adapter(protocol.model.adapter)
     rows = ledger.db.execute(
         "SELECT s.task_key,s.replicate,g.content AS generation,a.request,d.evidence,"
@@ -181,12 +213,12 @@ def _direct_slots(ledger, run_id, protocol):
             "last_http_status": row["last_http_status"],
             "generation_digest": row["generation"],
             "delivery_evidence_digest": row["evidence"],
-            **_response_fields(provider.name, generation, evidence_scope, raw),
+            **_response_fields(provider.name, generation, evidence_scope, raw, include_usage),
             **_judgment_fields(row["outcome"], row["judgment"], judgment),
         }
 
 
-def _batch_slots(ledger, run_id, journal, registration):
+def _batch_slots(ledger, run_id, journal, registration, include_usage=False):
     imported_row = ledger.db.execute(
         "SELECT content FROM batch_result_imports WHERE run_id=?", (run_id,)
     ).fetchone()
@@ -231,15 +263,20 @@ def _batch_slots(ledger, run_id, journal, registration):
                 "terminal_receipt_digest": result.terminal_receipt if result is not None else None,
                 "provider_row_digests": list(slot.row_digests) if slot is not None else [],
                 "generation_digest": generation.digest if generation is not None else None,
-                **_response_fields(provider, generation, "replayed_batch_result"),
+                **_response_fields(
+                    provider, generation, "replayed_batch_result", include_usage=include_usage
+                ),
                 **_judgment_fields(
                     observed["outcome"] if observed is not None else None, evidence_digest, evidence
                 ),
             }
 
 
-def report_responses(ledger, run_id):
-    """Keep each frozen slot visible, including absent results and historical evidence."""
+def report_responses(ledger, run_id, *, include_usage=False):
+    """Keep each frozen slot visible, including absent results and historical evidence.
+
+    include_usage adds each slot's reported total tokens; the default output is unchanged.
+    """
     with _snapshot(ledger.db):
         integrity = ledger.verify()
         direct = ledger.db.execute("SELECT 1 FROM runs WHERE id=?", (run_id,)).fetchone()
@@ -247,7 +284,7 @@ def report_responses(ledger, run_id):
             protocol = ledger.protocol(run_id)
             protocol_digest = ledger.protocol_manifest_digest(run_id)
             route = "direct"
-            slots = list(_direct_slots(ledger, run_id, protocol))
+            slots = list(_direct_slots(ledger, run_id, protocol, include_usage))
         else:
             exists = ledger.db.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='batch_registrations'"
@@ -265,7 +302,7 @@ def report_responses(ledger, run_id):
             protocol = registration.protocol.evaluation
             protocol_digest = registration.protocol.digest
             route = registration.protocol.generation.route
-            slots = list(_batch_slots(ledger, run_id, journal, registration))
+            slots = list(_batch_slots(ledger, run_id, journal, registration, include_usage))
         expected = [(task, i) for task in protocol.task_keys for i in range(protocol.repeats)]
         observed = {(slot["task_key"], slot["replicate"]): slot for slot in slots}
         if len(slots) != len(expected) or observed.keys() != set(expected):

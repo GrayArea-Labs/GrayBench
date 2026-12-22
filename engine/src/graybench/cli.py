@@ -153,12 +153,14 @@ from graybench.provenance import environment, source_manifest
 from graybench.providers import adapter
 from graybench.qhe_population import describe_offline_population, select_offline_conditions
 from graybench.qhe_roster_audit import audit_offline_roster
+from graybench.readiness import readiness
 from graybench.reference_scan import (
     inspect_reference_scan,
     run_native_reference_scan,
     run_reference_scan,
 )
 from graybench.response_audit import report_responses
+from graybench.results_report import export_report
 from graybench.run_abandonment import AbandonmentPlan, abandon_run, plan_abandonment
 from graybench.sample_metrics import (
     SampleMetricsPlan,
@@ -888,7 +890,17 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     _batch_arguments(commands)
     add_driver_commands(commands)
-    commands.add_parser("doctor", help="Record relevant runtime and source provenance")
+    doctor = commands.add_parser("doctor", help="Record relevant runtime and source provenance")
+    doctor.add_argument(
+        "--check",
+        action="store_true",
+        help="Also check Docker, the pinned datasets, the image lock and the model's API key; "
+        "exit 1 when one fails",
+    )
+    doctor.add_argument("--docker", default="docker")
+    doctor.add_argument("--cache", type=Path, help="Dataset cache to check")
+    doctor.add_argument("--lock", type=Path, help="Image lock to check")
+    doctor.add_argument("--model-spec", type=Path, help="Model spec whose API key to check")
     holdout = commands.add_parser("holdout-screen", help="Audit private holdout overlap offline")
     holdout.add_argument("holdout", type=Path)
     holdout.add_argument("cache", type=Path)
@@ -1260,6 +1272,17 @@ def main(argv=None):
     )
     response_audit.add_argument("path", type=Path)
     response_audit.add_argument("run_id")
+    report = commands.add_parser(
+        "report", help="Export a run as rows in the published results.csv format, or Markdown"
+    )
+    report.add_argument("path", type=Path, help="Ledger")
+    report.add_argument("run_id")
+    report.add_argument("output", type=Path, help="File to write")
+    report.add_argument("--format", choices=("csv", "markdown"), default="csv")
+    report.add_argument("--model-name", help="Display name for the model column")
+    report.add_argument(
+        "--cache", type=Path, help="Dataset cache; fills the function column from pinned tasks"
+    )
     discover = commands.add_parser("discover", help="Read model/server metadata without generation")
     discover.add_argument("model_spec", type=Path)
     probe = commands.add_parser(
@@ -1565,6 +1588,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "doctor":
         result = environment()
+        if args.check:
+            result["readiness"] = readiness(
+                docker=args.docker, cache=args.cache, lock=args.lock, model_spec=args.model_spec
+            )
     elif args.command in DRIVER_COMMANDS:
         result = run_driver_command(args)
     elif args.command == "batch":
@@ -2670,6 +2697,21 @@ def main(argv=None):
                 )
         except (OSError, ValueError, sqlite3.Error) as exc:
             parser.error(str(exc))
+    elif args.command == "report":
+        if not args.path.is_file():
+            parser.error("Ledger does not exist")
+        with closing(Ledger(args.path, readonly=True)) as ledger:
+            try:
+                result = export_report(
+                    ledger,
+                    args.run_id,
+                    args.output,
+                    fmt=args.format,
+                    model_name=args.model_name,
+                    cache=args.cache,
+                )
+            except (OSError, ValueError, StateError) as exc:
+                parser.error(str(exc))
     elif args.command in {"verify-ledger", "summary", "response-audit"}:
         if not args.path.is_file():
             parser.error("Ledger does not exist")
@@ -2699,6 +2741,9 @@ def main(argv=None):
         )
         result = inventory(tasks)
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    if args.command == "doctor" and result.get("readiness", {}).get("ready") is False:
+        print("error: A readiness check failed", file=sys.stderr)
+        raise SystemExit(1)
     if (
         args.command in {"saved-answer-verify", "external-answer-verify"}
         and result["evidence_complete"] is not True

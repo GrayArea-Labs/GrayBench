@@ -126,13 +126,17 @@ def _stream(command: list[str], cwd: Path) -> None:
         raise ImageError(f"Command failed with exit code {code}: {' '.join(command)}")
 
 
-def inspect_image(reference: str, docker: str = "docker") -> str:
-    result = subprocess.run(
-        [docker, "image", "inspect", reference, "--format", "{{.Id}}"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+def inspect_image(reference: str, docker: str = "docker", *, timeout: float = 60) -> str:
+    try:
+        result = subprocess.run(
+            [docker, "image", "inspect", reference, "--format", "{{.Id}}"],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ImageError(f"Docker cannot inspect image {reference!r}: {exc}") from exc
     image_id = result.stdout.strip()
     if result.returncode != 0 or not IMAGE_ID.fullmatch(image_id):
         raise ImageError(f"Docker cannot inspect image {reference!r}: {result.stderr.strip()}")
