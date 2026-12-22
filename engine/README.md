@@ -111,6 +111,12 @@ uv run --locked --extra dataset --extra qiskit python -m graybench.cli inventory
 uv run --locked --extra dataset --extra qiskit python -m graybench.cli --help
 ```
 
+`doctor --check --cache ../data/datasets --model-spec MODEL.json` also checks
+that Docker answers, that both pinned datasets match their SHA-256 pins, that
+every image in the image lock is present, and that the model's `credential_env`
+is set. It reports only whether the key is set, never its value, and exits 1
+when a check fails.
+
 `inventory` imports the pinned 151 normal and 151 hard records and emits review
 cards. Loading records or passing their reference tests does not admit them for
 publication. The offline cohort excludes eight explicit service-dependent
@@ -1041,6 +1047,14 @@ answer channels by finish class.
 [Gemini usage fields](https://aistudio.google.com/api-reference/generate-content#Resource:GenerateContentResponse) ·
 [OpenAI Responses usage](https://developers.openai.com/api/docs/guides/reasoning) ·
 [OpenAI Chat usage](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+
+Use `graybench report LEDGER RUN_ID results.csv` to export one row per frozen
+sample in the column order of the published
+[results.csv](https://huggingface.co/datasets/GrayArea-Labs/GrayBench-results).
+Pass `--format markdown` for a table of outcome counts by track, difficulty and
+cohort, and `--cache` to fill the `function` column from the pinned tasks. The
+`original` column equals `outcome` because a run has no review overlay, and
+`cost_usd` stays blank because the engine does not price tokens.
 
 Linux and Windows reproduced the same reports for four partial hosted
 Native runs and two completed Protected fixture runs. All 241 stored
