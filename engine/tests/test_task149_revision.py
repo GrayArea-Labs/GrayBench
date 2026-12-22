@@ -53,7 +53,7 @@ def test_task149_revision_freezes_a_separate_public_contract(suite):
     payload, manifest = judge.configuration(revised)
     assert payload["test"] == revised.upstream_test
     assert manifest["track"] == RECIPE
-    assert manifest["inner"]["protocol"] == "upstream-proxy-v1"
+    assert manifest["inner"]["protocol"] == "upstream-proxy-v2"
     assert manifest["release_eligible"] is False
     if suite == "normal":
         assert payload["prefix"] == (

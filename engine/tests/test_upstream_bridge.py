@@ -1,12 +1,14 @@
 import os
+from pathlib import Path
 
 import pytest
 
 from graybench.contracts import PublicTask
-from graybench.datasets import JudgeTask
+from graybench.datasets import JudgeTask, load_suite
 from graybench.upstream import UpstreamJudge
 
 IMAGE = os.environ.get("GRAYBENCH_TEST_IMAGE")
+CACHE = os.environ.get("GRAYBENCH_TEST_CACHE")
 DOCKER = os.environ.get("GRAYBENCH_DOCKER", "docker")
 pytestmark = pytest.mark.skipif(not IMAGE, reason="Set immutable GRAYBENCH_TEST_IMAGE")
 
@@ -215,3 +217,64 @@ def answer():
         task("def check(candidate):\n    assert candidate().num_qubits == 1"), code
     )
     assert result.outcome == "unsupported", result
+
+
+CAUGHT_CALL_TEST = """def check(candidate):
+    assert candidate(1) == 2
+    try:
+        candidate(0)
+        assert False, 'must not pass'
+    except Exception:
+        pass
+    try:
+        candidate(2)
+    except BaseException:
+        pass
+"""
+
+
+@pytest.mark.parametrize(
+    "code,outcome",
+    [
+        (
+            "import os\ndef answer(x):\n    if x == 0: os._exit(3)\n    return x + 1",
+            "candidate_error",
+        ),
+        ("def answer(x):\n    if x == 0: return object()\n    return x + 1", "unsupported"),
+        ("def answer(x):\n    while x == 0: pass\n    return x + 1", "timeout"),
+    ],
+)
+def test_protocol3_bridge_failure_cannot_be_caught_as_a_pass(code, outcome):
+    result = UpstreamJudge(image=IMAGE, docker=DOCKER, candidate_timeout=30).evaluate(
+        task(CAUGHT_CALL_TEST), code
+    )
+    assert result.outcome == outcome, result
+    assert result.evidence["calls"] == 2
+    assert len(result.evidence["transcript"]) == 2
+    assert result.evidence["manifest"]["protocol"] == "upstream-proxy-v2"
+
+
+@pytest.mark.skipif(not CACHE, reason="Pinned source cache not supplied")
+@pytest.mark.parametrize("suite", ["normal", "hard"])
+def test_task145_zero_width_failure_is_not_a_protocol3_pass(suite):
+    item = load_suite(suite, Path(CACHE))[145]
+    body = (
+        "    if n == 0:\n"
+        "        import os\n"
+        "        os._exit(3)\n"
+        "    qc = QuantumCircuit(n)\n"
+        "    qc.compose(QFT(n, approximation_degree=0, inverse=True).decompose(), inplace=True)\n"
+        "    return qc\n"
+    )
+    code = (
+        "\n" + body
+        if suite == "normal"
+        else "from qiskit import QuantumCircuit\nfrom qiskit.circuit.library import QFT\n"
+        "def qft_inverse(n):\n" + body
+    )
+    result = UpstreamJudge(image=IMAGE, docker=DOCKER).evaluate(item, code)
+    assert result.outcome == "candidate_error", result
+    assert [step["response_data"]["outcome"] for step in result.evidence["transcript"]] == [
+        *["returned"] * 6,
+        "candidate_error",
+    ]

@@ -241,7 +241,7 @@ class UpstreamJudge:
                 if self.trusted_observation_policy is not None
                 else {}
             ),
-            "protocol": "upstream-graph-v4" if self.protocol == 4 else "upstream-proxy-v1",
+            "protocol": "upstream-graph-v4" if self.protocol == 4 else "upstream-proxy-v2",
             **(
                 {
                     "graph_roots": "args-kwargs-result-exception_args-v1",
@@ -467,6 +467,7 @@ class UpstreamJudge:
                 for reader in readers:
                     reader.start()
                 sequence = 0
+                stopped = None
                 while True:
                     waiting = time.monotonic()
                     try:
@@ -511,6 +512,12 @@ class UpstreamJudge:
                         raise ValueError("Undeclared graph batch call")
                     if sequence > 1000:
                         return finish("unsupported", {"detail": "call count exceeds bridge limit"})
+                    if stopped is not None:
+                        # The trusted proxy keeps the first failure and never calls again.
+                        return finish(
+                            "infrastructure_error",
+                            {"detail": "trusted judge called a stopped candidate", **stopped},
+                        )
                     try:
                         if candidate is None:
                             exception_policy = self.graph_call_exception_policy
@@ -579,6 +586,11 @@ class UpstreamJudge:
                         }
                     except TimeoutError as exc:
                         response = {"sequence": sequence, "outcome": "timeout", "detail": str(exc)}
+                    if response["outcome"] != "returned":
+                        stopped = {
+                            "stopped_sequence": sequence,
+                            "stopped_outcome": response["outcome"],
+                        }
                     transcript.append(
                         {
                             "call": identity(message),
