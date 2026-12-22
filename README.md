@@ -190,6 +190,31 @@ uv run --locked --extra dataset --extra qiskit python -m graybench.cli campaign-
 | [`environments/`](environments/reference-env.md) | Reference environment definitions pinning Qiskit `2.4.2`. |
 | [`graybench/`](README-v2.md) | Archived V2 implementation retained for historical pilot reproduction *(see [README-v2.md](README-v2.md))*. |
 
+### Local checks while CI is disabled
+
+> **CI status:** Both GitHub Actions workflows (`Replacement engine foundation` and `Evaluation regression checks`) are currently `disabled_manually` following the September 27, 2026 organization billing/payment failure. Re-enabling them first requires resolving billing or spending limits in the `GrayArea-Labs` organization settings and then explicitly enabling the workflows.
+
+Until CI is re-enabled, run these checks locally before merging:
+
+```sh
+# Active V3 engine (from engine/)
+cd engine
+uv sync --locked --extra qiskit --extra dataset --group qualification
+uv run --no-sync ruff check src tests
+uv run --no-sync ruff format --check src tests
+uv run --no-sync python -m pytest -rs
+```
+
+```sh
+# Archived V2 package (from repository root)
+uv sync --locked --extra dev
+uv run --no-sync pytest -rs
+uv run --no-sync black --check graybench tests
+uv run --no-sync ruff check graybench tests --select E9,F63,F7,F82
+```
+
+Without the pinned dataset cache (`GRAYBENCH_TEST_CACHE`) and immutable evaluator and parser Docker images (`GRAYBENCH_TEST_IMAGE`, `GRAYBENCH_TEST_PARSER_IMAGE`), over half of the engine tests skip (`-rs` prints the skip reasons). See [engine/runtime/README.md](engine/runtime/README.md) for building and verifying those images.
+
 ---
 
 ## License
