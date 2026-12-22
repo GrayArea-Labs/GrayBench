@@ -123,7 +123,6 @@ docs/reliability-evidence/artifacts/task63-graph-throughput-2026-09-29/*.json -t
 docs/reliability-evidence/artifacts/task63-graph-throughput-2026-09-29/*.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/task63_batch_probe.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/artifacts/task63-batch-controls-2026-10-05/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
-docs/reliability-evidence/artifacts/task63-batch-controls-2026-10-05/*.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/artifacts/task63-batch-controls-2026-10-05/*.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/task149_batch_probe.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/reliability-evidence/artifacts/task149-batch-controls-2026-10-05/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
@@ -226,7 +225,6 @@ docs/reliability-evidence/artifacts/bell-shot-diagnostics-2026-10-07/*.xml -text
 
 docs/reliability-evidence/bell_native_diagnostic.py text eol=lf
 docs/reliability-evidence/artifacts/bell-native-reference-2026-11-28/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
-docs/reliability-evidence/artifacts/bell-native-reference-2026-11-28/*.xml -text whitespace=trailing-space,space-before-tab,cr-at-eol
 
 docs/reliability-evidence/task14_sampling_controls.py text eol=lf
 docs/reliability-evidence/artifacts/task14-protected-sampling-2026-11-28/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
