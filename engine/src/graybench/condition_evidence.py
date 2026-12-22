@@ -3,8 +3,8 @@
 import hashlib
 
 from graybench.campaign_setup import host_contract
-from graybench.contracts import Generation, Observation, PreparedRequest
-from graybench.identity import canonical, identity
+from graybench.contracts import Observation, PreparedRequest
+from graybench.identity import canonical, identity, lossless_canonical
 from graybench.ledger import StateError
 from graybench.model_discovery import discovery_identity
 from graybench.providers import prepared_discovery
@@ -18,7 +18,7 @@ from graybench.transport import parse_generation_response, parse_provider_json
 
 
 def replay_returned_answer(ledger, row, protocol, provider):
-    generation = Generation.model_validate_json(canonical(ledger.blob(row["generation"])))
+    generation = ledger.generation(row["generation"])
     request = PreparedRequest.model_validate_json(canonical(ledger.blob(row["request"])))
     evidence = ledger.blob(row["evidence"])
     raw = evidence.get("response_body")
@@ -31,7 +31,9 @@ def replay_returned_answer(ledger, row, protocol, provider):
         reloaded, decoded = parse_generation_response(provider, evidence)
     except (ValueError, TypeError, AttributeError, IndexError, KeyError) as exc:
         raise StateError("Could not replay the returned provider response") from exc
-    if canonical(generation.model_dump(mode="json")) != canonical(reloaded.model_dump(mode="json")):
+    if lossless_canonical(generation.model_dump(mode="json")) != lossless_canonical(
+        reloaded.model_dump(mode="json")
+    ):
         raise StateError("Returned response differs from its stored generation")
     return generation, decoded
 

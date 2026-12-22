@@ -20,6 +20,7 @@ from graybench.identity import (
     canonical,
     contains_credential_value,
     identity,
+    lossless_canonical,
     reject_credential_value,
 )
 from graybench.providers import Adapter, prepared_discovery
@@ -463,7 +464,7 @@ class Transport:
         try:
             generation, _ = parse_generation_response(adapter, evidence)
             # Validate the persisted representation while the HTTP capture is still available.
-            canonical(generation.model_dump(mode="json"))
+            lossless_canonical(generation.model_dump(mode="json"))
         except (ValueError, TypeError, KeyError, AttributeError, IndexError, RecursionError) as exc:
             evidence["error_type"] = type(exc).__name__
             evidence["error"] = self._error_text(str(exc))

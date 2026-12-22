@@ -149,11 +149,10 @@ def test_empty_answer_and_permanent_rejection_are_never_retried(ledger, protocol
 @pytest.mark.parametrize(
     "message,metadata,error",
     [
-        (rb'{"role":"assistant","content":"\ud800"}', b"", "UnicodeEncodeError"),
         (b'{"role":"assistant","content":"pass"}', b',"eval_count":NaN', "ValueError"),
         (b'{"role":"assistant","content":"pass"}', rb',"\ud800":0,"\ud800":1', "ValueError"),
     ],
-    ids=["non-scalar-text", "nonfinite-usage", "duplicate-non-scalar-key"],
+    ids=["nonfinite-usage", "duplicate-non-scalar-key"],
 )
 def test_unusable_response_retains_http_receipt_without_replay(
     ledger, protocol, task, message, metadata, error
@@ -184,3 +183,46 @@ def test_unusable_response_retains_http_receipt_without_replay(
             assert resumed.step() == {"state": "stopped", "reason": "unresolved_delivery"}
             assert not restored.db.execute("SELECT 1 FROM generations").fetchone()
         assert len(calls) == 1
+
+
+def test_lone_surrogate_answer_is_stored_without_stopping_the_campaign(ledger, protocol, task):
+    from graybench.ledger_bundle import export_ledger_bundle, verify_ledger_bundle
+    from graybench.response_audit import report_responses
+
+    body = (
+        b'{"model":"test-model","done":true,'
+        b'"message":{"role":"assistant","content":"def answer(x): return x+1 \\ud800"}}'
+    )
+    runner = setup(ledger, protocol, task, lambda _: httpx.Response(200, content=body))
+    with runner.transport.client:
+        result = runner.step()
+        assert result["delivery"] == "returned"
+        assert runner.step() == {"state": "generation_complete", "reason": "all_returned"}
+    content = ledger.db.execute("SELECT content FROM generations").fetchone()[0]
+    generation = ledger.generation(content)
+    assert generation.text == "def answer(x): return x+1 \ud800"
+    # The stored blob is canonical JSON in UTF-8 with the surrogatepass handler.
+    raw = ledger.db.execute("SELECT content FROM blobs WHERE digest=?", (content,)).fetchone()[0]
+    assert b"\xed\xa0\x80" in raw
+    assert sha256(raw).hexdigest() == content
+    assert ledger.verify()["integrity"] == "verified"
+    assert "missing_generations" not in ledger.summary(runner.run_id)["score_blockers"]
+    report = report_responses(ledger, runner.run_id)
+    assert [slot["response_evidence"] for slot in report["slots"]] == ["replayed_http"]
+    ledger.close()
+    with closing(Ledger(ledger.path, readonly=True)) as restored:
+        assert restored.verify()["integrity"] == "verified"
+    bundle = ledger.path.parent / "bundle"
+    exported = export_ledger_bundle(ledger.path, bundle)
+    assert verify_ledger_bundle(bundle)["chain_head"] == exported["chain_head"]
+
+
+def test_only_generation_blobs_may_keep_lone_surrogates(ledger, protocol):
+    ledger.create_run(protocol)
+    with ledger.transaction():
+        digest = ledger._blob({"text": "\ud800"}, lossless=True)
+    assert ledger.blob(digest, lossless=True) == {"text": "\ud800"}
+    with pytest.raises(StateError, match="invalid"):
+        ledger.blob(digest)
+    with pytest.raises(StateError, match="invalid"):
+        ledger.verify()

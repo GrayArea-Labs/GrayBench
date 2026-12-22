@@ -788,6 +788,18 @@ class Generation(Contract):
     metadata: dict[str, JsonValue] = Field(default_factory=dict)
 
 
+def load_generation(value: Any) -> Generation:
+    """Validate a stored generation, including text with lone surrogates.
+
+    Pydantic's JSON parser rejects lone surrogates, so only such values skip the JSON path.
+    """
+    try:
+        raw = canonical(value)
+    except UnicodeEncodeError:
+        return Generation.model_validate(value)
+    return Generation.model_validate_json(raw)
+
+
 class Observation(Contract):
     name: str
     status: Literal["observed", "unavailable", "error"]

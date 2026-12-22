@@ -26,10 +26,11 @@ from graybench.contracts import (
     ModelSpec,
     PreparedRequest,
     Protocol,
+    load_generation,
     reject_model_credential,
     require_credential_scope_for_new_run,
 )
-from graybench.identity import canonical, identity
+from graybench.identity import canonical, identity, lossless_canonical
 from graybench.judgment_evidence import campaign_judgment_binding
 from graybench.ledger_evidence import event_records, verify_records
 from graybench.model_discovery import PREDISPATCH_METADATA_UNAVAILABLE, is_metadata_gateway_failure
@@ -431,25 +432,31 @@ class Ledger:
             self.db.execute("ROLLBACK")
             raise
 
-    def _blob(self, value: Any) -> str:
-        digest = identity(value)
-        self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (digest, canonical(value)))
+    def _blob(self, value: Any, *, lossless: bool = False) -> str:
+        content = lossless_canonical(value) if lossless else canonical(value)
+        digest = hashlib.sha256(content).hexdigest()
+        self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (digest, content))
         return digest
 
-    def blob(self, digest: str) -> Any:
+    def blob(self, digest: str, *, lossless: bool = False) -> Any:
+        """Load one verified artifact. Only generation text may keep lone surrogates."""
         row = self.db.execute("SELECT content FROM blobs WHERE digest=?", (digest,)).fetchone()
         if not row:
             raise StateError("Missing artifact")
         try:
+            # json.loads decodes bytes with surrogatepass, so lossless content round-trips.
             value = json.loads(row[0])
-            canonical_bytes = canonical(value)
+            canonical_bytes = lossless_canonical(value) if lossless else canonical(value)
         except (TypeError, ValueError) as exc:
             raise StateError("Artifact JSON is invalid") from exc
         if canonical_bytes != row[0]:
             raise StateError("Artifact JSON is not canonical")
-        if identity(value) != digest:
+        if hashlib.sha256(canonical_bytes).hexdigest() != digest:
             raise StateError("Artifact digest mismatch")
         return value
+
+    def generation(self, digest: str) -> Generation:
+        return load_generation(self.blob(digest, lossless=True))
 
     def _event(self, kind: str, **data: Any) -> None:
         row = self.db.execute("SELECT seq,digest FROM events ORDER BY seq DESC LIMIT 1").fetchone()
@@ -1155,7 +1162,7 @@ class Ledger:
                     (attempt_id, hashlib.sha256(post_token.encode()).hexdigest()),
                 )
             if generation is not None:
-                content = self._blob(generation.model_dump(mode="json"))
+                content = self._blob(generation.model_dump(mode="json"), lossless=True)
                 self.db.execute(
                     "INSERT INTO generations VALUES (?,?,?)",
                     (attempt["sample_id"], attempt_id, content),
@@ -1187,9 +1194,7 @@ class Ledger:
                     generation["content"],
                     outcome,
                     evidence,
-                    completion=Generation.model_validate_json(
-                        canonical(self.blob(generation["content"]))
-                    ).text,
+                    completion=self.generation(generation["content"]).text,
                 )
             except ValueError as exc:
                 raise StateError(str(exc)) from exc
@@ -1277,8 +1282,9 @@ class Ledger:
             raise
 
     def _verify(self) -> dict:
+        generations = {row[0] for row in self.db.execute("SELECT content FROM generations")}
         for row in self.db.execute("SELECT digest FROM blobs"):
-            self.blob(row[0])
+            self.blob(row[0], lossless=row[0] in generations)
         previous, count = "0" * 64, 0
         events = []
         for row in self.db.execute("SELECT * FROM events ORDER BY seq"):
@@ -1342,9 +1348,7 @@ class Ledger:
                     row["content"],
                     row["outcome"],
                     self.blob(row["evidence"]),
-                    completion=Generation.model_validate_json(
-                        canonical(self.blob(row["content"]))
-                    ).text,
+                    completion=self.generation(row["content"]).text,
                 )
                 judgment_binding[status] += 1
         request_binding = {"bound": 0, "unbound": 0}
@@ -1593,7 +1597,7 @@ class Ledger:
         spec = self.protocol(run_id).model
         accepted = set(spec.accepted_returned_models or (spec.model,))
         returned = [
-            self.blob(row[0])["returned_model"]
+            self.generation(row[0]).returned_model
             for row in self.db.execute(
                 "SELECT g.content FROM generations g JOIN samples s ON s.id=g.sample_id "
                 "WHERE s.run_id=?",
