@@ -228,6 +228,7 @@ def test_campaign_checks_and_judge_share_one_endpoint(tmp_path, task, model, mon
     monkeypatch.setattr(
         "graybench.docker_runtime.local_docker_endpoint", lambda *_args, **_kwargs: selected[0]
     )
+    monkeypatch.setattr("graybench.docker_runtime.resolve_docker_executable", lambda name: name)
     monkeypatch.setattr("graybench.campaign_runner.local_image_ready", inspect)
     monkeypatch.setattr("graybench.campaign_runner.UpstreamCampaign", Campaign)
     monkeypatch.setattr(

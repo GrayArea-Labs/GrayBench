@@ -15,6 +15,8 @@ from graybench.providers import Ollama
 @pytest.fixture
 def fixture_docker_endpoint(monkeypatch):
     endpoint = "unix:///graybench-fixture.sock"
+    # Fixture runtimes never launch the CLI, so they do not need Docker on PATH.
+    monkeypatch.setattr("graybench.docker_runtime.resolve_docker_executable", lambda name: name)
     monkeypatch.setattr(
         "graybench.docker_runtime.local_docker_endpoint", lambda *_a, **_k: endpoint
     )

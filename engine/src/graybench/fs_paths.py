@@ -19,7 +19,7 @@ def readable_path(path: Path) -> Path:
 
 def executable_on_absolute_path(name: str) -> str | None:
     """Resolve an executable from PATH without an implicit current-directory search."""
-    leaf = f"{name}.exe" if os.name == "nt" else name
+    leaf = f"{name}.exe" if os.name == "nt" and not name.lower().endswith(".exe") else name
     for entry in os.get_exec_path():
         folder = Path(entry)
         if folder.is_absolute() and (executable := shutil.which(str(folder / leaf))):
