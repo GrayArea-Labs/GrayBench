@@ -1085,8 +1085,13 @@ They use fixed local fixtures and synthetic credentials, and do not qualify
 live providers or container isolation.
 
 For protected regression tests, set `GRAYBENCH_TEST_IMAGE` to the inspected immutable
-Python 3.12 evaluation image and, if needed, `GRAYBENCH_DOCKER` to its executable.
-Without the image setting, Docker tests skip. On source-manifest digest
+Python 3.12 evaluation image and `GRAYBENCH_TEST_PARSER_IMAGE` to the inspected QPY
+parser image for QPY file-judge tests (and `GRAYBENCH_TEST_CACHE` for dataset-backed
+tests), plus `GRAYBENCH_DOCKER` if `docker` is not on PATH. Without the image settings,
+Docker tests skip. To download/verify the dataset cache, build or reuse the image
+pair, verify both fingerprints, and run pytest with `-rs` in one command, see the
+[local full-regression runner script](runtime/README.md#local-full-regression-runner-script)
+(`scripts/run_full_regression.py`). On source-manifest digest
 `ea0f22f9f5b30d12fe8f6cb8fa5b23dc1fa174c230489604e8580c302390655d`,
 the complete pinned-image regression before adding four graph-integrity controls
 had 1,130 passed, one experimental skip and two expected failures. An earlier
