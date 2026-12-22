@@ -236,10 +236,10 @@ def test_slow_delivery_persistence_counts_towards_post_delay(ledger, protocol, t
         monkeypatch.setattr(ledger_module, "now", lambda: clock[0].isoformat())
         original_blob = ledger._blob
 
-        def slow_blob(value):
+        def slow_blob(value, **options):
             if value == {"stall": True}:
                 clock[0] = started + timedelta(seconds=130)
-            return original_blob(value)
+            return original_blob(value, **options)
 
         monkeypatch.setattr(ledger, "_blob", slow_blob)
         token = ledger.finish_attempt(
