@@ -192,6 +192,9 @@ done
   the 3 MiB output limit for Task 62, with no model requests. That December 8
   check used `unique_entrypoint_fence_v6`
   ([installed planning verification](docs/reliability-evidence/artifacts/installed-readme-plan-verification-fff1c33-2026-12-08.json)).
+  That receipt records separate Linux and Windows raw SHA-256 values because
+  Windows wrote CRLF plan files then. Planning outputs now use LF on every OS,
+  so their raw hashes no longer depend on line endings.
 
 ### Protected extractor history
 
