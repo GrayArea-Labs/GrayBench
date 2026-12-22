@@ -9,7 +9,7 @@ This folder holds the receipts, probes and write-ups behind GrayBench's reliabil
 - Replace local home paths with `~` or a placeholder in new artifacts. `engine/tests/test_repository_hygiene.py` enforces this for every file added after the check existed.
 - A verification script reproduces its receipt only at the commit the receipt names, because most receipts also bind the engine source digest.
 
-Besides the 241 write-ups listed below, this folder holds 203 probe and verification scripts, 115 JSON receipts and 65 JSONL result files at the top level, plus `artifacts/` and `baselines/`.
+Besides the 243 write-ups listed below, this folder holds 204 probe and verification scripts, 115 JSON receipts and 65 JSONL result files at the top level, plus `artifacts/` and `baselines/`.
 
 ## Task-specific evidence
 
@@ -52,6 +52,7 @@ Besides the 241 write-ups listed below, this folder holds 203 probe and verifica
 - [Task 117: explicit nesting resource condition](task117-nesting-resource-condition.md)
 - [Task 117: supplied unitary and expanded CX basis](task117-unitary-basis-development.md)
 - [Task 117: decomposing the supplied two-qubit unitary](task117-unitary-oracle-review.md)
+- [Task 117: transpiler layout condition](task117-layout-condition.md)
 - [Task 119: ripple-carry adder kinds and widths](task119-adder-oracle-review.md)
 - [Task 121: conditional correction is not checked](task121-conditional-oracle-review.md)
 - [Task 122: external transpiler call without output comparison](task122-ai-transpiler-oracle-review.md)
@@ -99,6 +100,7 @@ Besides the 241 write-ups listed below, this folder holds 203 probe and verifica
 - [Protected circuit sequence and action checks](circuit-sequence-conditions.md)
 - [Circuit synthesis and fidelity conditions](circuit-synthesis-conditions.md)
 - [Conditional preparation judges for Tasks 121 and 128](conditional-preparation-judges.md)
+- [Contract corrections for issue 52](contract-corrections-issue-52.md)
 - [Protected gate basis and controlled action](controlled-basis-conditions.md)
 - [Dynamic circuits and measurements](dynamic-measurement-conditions.md)
 - [Explicit development evaluation recipes](evaluation-recipes.md)
