@@ -147,7 +147,7 @@ from graybench.protected_campaign import (
     freeze_protected_cohort,
 )
 from graybench.protected_oracle_review import run_protected_review
-from graybench.protected_task_registry import VALUE_TASKS, revised_value_task
+from graybench.protected_task_registry import VALUE_TASKS, revised_value_task, value_output_limit
 from graybench.protected_value_contract import SHARED_CASE_WORKER, CaseExecution
 from graybench.provenance import environment, source_manifest
 from graybench.providers import adapter
@@ -1569,6 +1569,12 @@ def main(argv=None):
     protected_plan.add_argument(
         "--case-execution", choices=get_args(CaseExecution), default=SHARED_CASE_WORKER
     )
+    protected_plan.add_argument(
+        "--output-limit",
+        type=int,
+        help="Candidate output bytes across all cases of one answer "
+        "(default: the condition-map limit, 3 MiB with Task 62 and 1 MiB otherwise)",
+    )
     protected_plan.add_argument("--system-prompt", type=Path)
     protected_plan.add_argument("--capability-probe", action="append", type=Path, default=[])
     protected_create = commands.add_parser(
@@ -2528,6 +2534,9 @@ def main(argv=None):
             repeats=args.repeats,
             case_execution=args.case_execution,
             judge_timeout=args.judge_timeout,
+            output_limit=value_output_limit(tasks)
+            if args.output_limit is None
+            else args.output_limit,
             system_prompt=args.system_prompt.read_text(encoding="utf-8")
             if args.system_prompt
             else None,
@@ -2544,6 +2553,7 @@ def main(argv=None):
             "suite": cohort.suite,
             "population": cohort.population,
             "planned_samples": len(cohort.task_keys) * args.repeats,
+            "output_limit": setup.output_limit,
             "excluded": cohort.excluded,
             "publication_eligible": False,
             "output": str(args.output),

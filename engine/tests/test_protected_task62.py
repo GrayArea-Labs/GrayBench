@@ -377,3 +377,109 @@ def test_task62_pinned_docker_judge_accepts_alternative_and_rejects_fixed_answer
         assert verdict.outcome == probe.expectation, (name, verdict.evidence)
         assert len(verdict.evidence["case_results"]) == 124
         assert verdict.evidence["native_object_attested"] is False
+
+
+# Issue 43: a correct answer whose compact JSON values exceed 1 MiB in total.
+VERBOSE_CORRECT = (
+    "def bb84_sender_amplitudes(state, basis):\n"
+    "    from math import pi\n"
+    "    from qiskit import QuantumCircuit\n"
+    "    from qiskit.quantum_info import Statevector\n"
+    "    circuit = QuantumCircuit(len(state), global_phase=0.3)\n"
+    "    for wire, (bit, axis) in enumerate(zip(state, basis)):\n"
+    "        if bit: circuit.ry(pi, wire)\n"
+    "        if axis: circuit.h(wire)\n"
+    "    return [[float(z.real), float(z.imag)] for z in Statevector(circuit).data]\n"
+)
+
+
+def test_value_output_limits_match_the_checked_in_condition_map():
+    from graybench.mixed_task_conditions import TASK_CONDITIONS, ValueCondition
+    from graybench.protected_task_registry import (
+        DEFAULT_VALUE_OUTPUT_LIMIT,
+        VALUE_OUTPUT_LIMITS,
+    )
+
+    path = (
+        Path(__file__).resolve().parents[1] / "examples/qhe-protected-development-conditions.json"
+    )
+    conditions = TASK_CONDITIONS.validate_json(path.read_bytes())
+    values = [value for value in conditions.values() if isinstance(value, ValueCondition)]
+    assert {value.oracle for value in values} >= set(VALUE_OUTPUT_LIMITS)
+    for value in values:
+        expected = VALUE_OUTPUT_LIMITS.get(value.oracle, DEFAULT_VALUE_OUTPUT_LIMIT)
+        assert value.output_limit == expected, value.oracle
+    assert VALUE_OUTPUT_LIMITS == {task62_module.TASK62_ORACLE_V2: 3145728}
+
+
+@pytest.mark.skipif(not CACHE, reason="Pinned source cache required")
+def test_verbose_correct_answer_needs_more_than_one_mebibyte():
+    pytest.importorskip("qiskit")
+    from graybench.identity import canonical
+
+    task = revised_value_task(source())
+    scope = {}
+    exec(compile(VERBOSE_CORRECT, "<task62-verbose-control>", "exec"), scope)
+    total = 0
+    for case in task.cases:
+        value = scope["bb84_sender_amplitudes"](*case.call.args)
+        assert _task62_bb84_value(*case.call.args, value)["passed"]
+        total += len(canonical(value))
+    assert len(task.cases) == 1364
+    assert 1024**2 < total < 3 * 1024**2
+
+
+@pytest.mark.skipif(not CACHE, reason="Pinned source cache required")
+@pytest.mark.parametrize(
+    ("extra", "expected"),
+    (((), 3145728), (("--output-limit", "1048576"), 1048576)),
+    ids=("condition-map-default", "explicit-legacy-limit"),
+)
+def test_protected_plan_freezes_the_task62_output_limit(
+    tmp_path, monkeypatch, capsys, extra, expected
+):
+    from graybench.protected_campaign import ProtectedCampaignSetup
+
+    model_path, setup_path = tmp_path / "model.json", tmp_path / "setup.json"
+    model = ModelSpec(adapter="ollama", model="fixture", base_url="http://localhost:11434")
+    model_path.write_text(model.model_dump_json(), encoding="utf-8")
+    argv = [
+        "graybench",
+        "protected-plan",
+        str(model_path),
+        CACHE,
+        str(setup_path),
+        "--name",
+        "task62",
+        "--label",
+        "task62 output limit",
+        "--suite",
+        "normal",
+        "--task",
+        "normal/qiskitHumanEval/62",
+        "--image",
+        "sha256:" + "a" * 64,
+        "--case-execution",
+        "fresh_container_per_case_v3",
+        *extra,
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+    assert json.loads(capsys.readouterr().out)["output_limit"] == expected
+    planned = ProtectedCampaignSetup.model_validate_json(setup_path.read_bytes())
+    assert planned.output_limit == expected
+    manifest = planned.judge().manifest(planned.tasks[0])
+    assert manifest["runner"]["output_limit"] == expected
+
+
+@pytest.mark.skipif(not CACHE or not IMAGE, reason="Pinned cache and image required")
+def test_verbose_correct_answer_fails_at_one_mebibyte_and_passes_at_three():
+    pinned = source()
+    task = revised_value_task(pinned)
+    outcomes = {}
+    for limit in (1024**2, 3 * 1024**2):
+        judge = ProtectedSemanticJudge(ValueRunner(image=IMAGE, timeout=300, output_limit=limit))
+        verdict = judge.evaluate(task, pinned, VERBOSE_CORRECT)
+        outcomes[limit] = (verdict.outcome, verdict.evidence.get("reason"))
+    assert outcomes[1024**2][0] == "candidate_error"
+    assert outcomes[3 * 1024**2][0] == "pass"

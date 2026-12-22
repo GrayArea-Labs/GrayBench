@@ -997,6 +997,18 @@ All 302 pinned source cards remain pending independent admission review; see
 the [task-2](../docs/reliability-evidence/protected-task2-value-development.md)
 and [task-20](../docs/reliability-evidence/protected-task20-value-development.md)
 development evidence.
+
+`protected-plan` freezes one output limit for all cases of an answer. Without
+`--output-limit` it uses the value the checked-in condition map gives the
+selected oracles: 3 MiB (3,145,728 bytes) when Task 62 is selected and 1 MiB
+otherwise. A correct Task 62 answer can return 1,062,189 bytes across its 1,364
+cases. Plans made before this option recorded 1 MiB and replay with it. To
+match the condition map for Task 62, also select fresh case containers:
+
+```sh
+uv run graybench protected-plan MODEL_SPEC.json CACHE SETUP.json --name task62 --label 'BB84 sender values' --suite normal --task normal/qiskitHumanEval/62 --image sha256:IMAGE_ID --case-execution fresh_container_per_case_v3
+```
+
 Use each command's `--help` for required arguments. See
 [model discovery](../docs/reliability-evidence/model-discovery.md) and
 [evaluation recipes](../docs/reliability-evidence/evaluation-recipes.md).

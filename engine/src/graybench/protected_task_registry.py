@@ -40,6 +40,19 @@ VALUE_TASKS: dict[str, Callable[[JudgeTask], ProtectedSemanticTask]] = {
     **dict.fromkeys(TWO_QUBIT_TASK_KEYS.values(), two_qubit_dataset_task),
 }
 
+# Output limits the checked-in condition map freezes for value oracles. A
+# correct Task 62 answer can return more than 1 MiB across its 1,364 cases.
+DEFAULT_VALUE_OUTPUT_LIMIT = 1024**2
+VALUE_OUTPUT_LIMITS = {TASK62_ORACLE_V2: 3 * 1024**2}
+
+
+def value_output_limit(tasks: tuple[ProtectedSemanticTask, ...]) -> int:
+    """Return the largest mapped output limit among the selected value tasks."""
+    return max(
+        (VALUE_OUTPUT_LIMITS.get(task.oracle, DEFAULT_VALUE_OUTPUT_LIMIT) for task in tasks),
+        default=DEFAULT_VALUE_OUTPUT_LIMIT,
+    )
+
 
 def revised_value_task(
     source: JudgeTask, *, oracle: str | None = None, extraction: ExtractionPolicy | None = None

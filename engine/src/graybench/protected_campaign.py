@@ -258,6 +258,7 @@ def build_protected_setup(
     capability_probes: tuple[CapabilityProbe, ...] = (),
     case_execution: CaseExecution = SHARED_CASE_WORKER,
     judge_timeout: float = 120.0,
+    output_limit: int = 1048576,
 ) -> ProtectedCampaignSetup:
     require_credential_scope_for_new_run(model, system_prompt=system_prompt)
     pinned = validate_protected_cohort(cohort, tasks, cache=cache)
@@ -297,6 +298,7 @@ def build_protected_setup(
         capability_probes=capability_probes,
         case_execution=case_execution,
         judge_timeout=judge_timeout,
+        output_limit=output_limit,
     )
     binding = cohort_identities(tasks, pinned, setup_stub.judge())
     adapter_digest = identity(adapter_manifest)
