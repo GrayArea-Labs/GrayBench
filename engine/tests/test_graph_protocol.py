@@ -87,10 +87,10 @@ def test_delta_recipe_roundtrip_preserves_transport_and_model_requests(model, ta
 def test_reference_scan_cli_selects_graph_protocol(task, monkeypatch, capsys, tmp_path):
     item = fixture(task)
     monkeypatch.setattr(
-        "graybench.cli.load_suite", lambda suite, _: (item,) if suite == "hard" else ()
+        "graybench.cli.reference.load_suite", lambda suite, _: (item,) if suite == "hard" else ()
     )
     monkeypatch.setattr(
-        "graybench.cli.run_reference_scan",
+        "graybench.cli.reference.run_reference_scan",
         lambda tasks, judge, path, **kwargs: {"protocol": judge.protocol},
     )
     monkeypatch.setattr(

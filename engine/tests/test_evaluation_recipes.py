@@ -158,9 +158,11 @@ def test_other_recipes_bind_limits_and_keep_public_prompt(model, task, recipe, f
 def test_cli_freezes_explicit_recipe_without_network(model, task, tmp_path, monkeypatch, capsys):
     original = pauli_task(task)
     monkeypatch.setattr(
-        "graybench.cli.load_suite", lambda suite, _: (original,) if suite == "hard" else ()
+        "graybench.cli.campaign.load_suite", lambda suite, _: (original,) if suite == "hard" else ()
     )
-    monkeypatch.setattr("graybench.cli.Transport", lambda *a, **k: pytest.fail("Offline plan"))
+    monkeypatch.setattr(
+        "graybench.cli.campaign.Transport", lambda *a, **k: pytest.fail("Offline plan")
+    )
     spec, output = tmp_path / "model.json", tmp_path / "setup.json"
     spec.write_text(model.model_dump_json())
     monkeypatch.setattr(
@@ -195,7 +197,7 @@ def test_cli_freezes_explicit_recipe_without_network(model, task, tmp_path, monk
 def test_cli_freezes_separate_task82_parser_image(model, task, tmp_path, monkeypatch, recipe):
     selected = file_task(task)
     monkeypatch.setattr(
-        "graybench.cli.load_suite", lambda suite, _: (selected,) if suite == "hard" else ()
+        "graybench.cli.campaign.load_suite", lambda suite, _: (selected,) if suite == "hard" else ()
     )
     spec, output = tmp_path / "model.json", tmp_path / "setup.json"
     spec.write_text(model.model_dump_json())
@@ -287,7 +289,7 @@ def test_cli_comparison_reconstructs_revision_from_both_run_contexts(
         return (original,) if suite == "hard" else ()
 
     monkeypatch.setattr("graybench.campaign_setup.load_suite", selected)
-    monkeypatch.setattr("graybench.cli.load_suite", selected)
+    monkeypatch.setattr("graybench.cli.analysis.load_suite", selected)
     setups = [
         build_setup(name, model, (original,), IMAGE, evaluation_recipe=RECIPE)
         for name in ("left", "right")

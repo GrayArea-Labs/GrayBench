@@ -71,6 +71,12 @@ To add a suite:
 
 Commands that accept `--suite both`, and the mixed campaign conditions, apply to Qiskit HumanEval only. Judge-side modules such as `native_worker.py` keep their own suite checks, because judge identities hash those files. A suite that needs a different judge behavior adds a new policy identifier.
 
+## Add a command
+
+`engine/src/graybench/cli/` holds the `graybench` command line, with one module per command group: `campaign`, `native`, `protected`, `batch`, `reference`, `saved_answers`, `ledger`, `analysis`, `admission`, `holdout` and `environment`. Each module has a `register(commands)` function that adds its subparsers and a `HANDLERS` table that maps each command name to a function `(args, parser)` returning the JSON result. `cli/__init__.py` builds the parser, calls the handler and prints the result. Shared helpers live in `cli/_common.py`.
+
+To add a command, register it in the module for its group and add it to that module's `HANDLERS`. A test that replaces a name the handler uses, such as `load_suite` or `Transport`, patches it in that module, for example `graybench.cli.campaign.load_suite`.
+
 ## Evidence
 
 Read the conventions in the [reliability evidence index](docs/reliability-evidence/README.md). Committed evidence stays at its path, and new artifacts must not contain local home paths.

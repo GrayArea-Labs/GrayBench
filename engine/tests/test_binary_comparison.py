@@ -281,7 +281,7 @@ def test_cli_binary_study_freeze_replay_verify_and_refuse_partial_inputs(
         return tasks if suite == "hard" else ()
 
     monkeypatch.setattr("graybench.campaign_setup.load_suite", selected)
-    monkeypatch.setattr("graybench.cli.load_suite", selected)
+    monkeypatch.setattr("graybench.cli.analysis.load_suite", selected)
     setups = [
         build_setup(
             name, protocol.model.model_copy(update={"model": name}), tasks, "sha256:" + "a" * 64

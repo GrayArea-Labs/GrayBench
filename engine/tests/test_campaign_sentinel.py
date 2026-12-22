@@ -600,7 +600,7 @@ def test_guarded_cli_loopback_seals_or_withholds_the_score(
     def runtime(*_args):
         return None if available[0] else {"state": "stopped", "reason": "fixture_image_unavailable"}
 
-    prepare = cli.prepare_sentinel
+    prepare = cli.campaign.prepare_sentinel
     prepared_runtime = None
 
     def prepare_on_runtime(*args, **kwargs):
@@ -612,8 +612,8 @@ def test_guarded_cli_loopback_seals_or_withholds_the_score(
         assert docker is prepared_runtime and docker.config.is_dir()
         return runtime(setup, docker)
 
-    monkeypatch.setattr(cli, "prepare_sentinel", prepare_on_runtime)
-    monkeypatch.setattr(cli, "unavailable_runtime", sentinel_preflight)
+    monkeypatch.setattr(cli.campaign, "prepare_sentinel", prepare_on_runtime)
+    monkeypatch.setattr(cli.campaign, "unavailable_runtime", sentinel_preflight)
     monkeypatch.setattr(campaign_runner, "unavailable_runtime", runtime)
 
     def invoke(command, *args):

@@ -180,7 +180,7 @@ def test_cli_freezes_repeats_and_metrics_then_replays_readonly_evidence(
         return tasks if suite == "hard" else ()
 
     monkeypatch.setattr("graybench.campaign_setup.load_suite", selected)
-    monkeypatch.setattr("graybench.cli.load_suite", selected)
+    monkeypatch.setattr("graybench.cli.analysis.load_suite", selected)
     frozen = build_setup("metric fixture", protocol.model, tasks, "sha256:" + "a" * 64, repeats=3)
     setup_file, plan_file, report_file, book_file = (
         tmp_path / name for name in ("setup.json", "plan.json", "report.json", "book.sqlite")

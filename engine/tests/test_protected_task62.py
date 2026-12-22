@@ -318,7 +318,7 @@ def test_task62_cli_accepts_explicit_protected_control_selection(monkeypatch, tm
             "task_keys": ["normal/qiskitHumanEval/62"],
         }
 
-    monkeypatch.setattr("graybench.cli.run_protected_review", fake_run)
+    monkeypatch.setattr("graybench.cli.reference.run_protected_review", fake_run)
     monkeypatch.setattr(
         sys,
         "argv",
