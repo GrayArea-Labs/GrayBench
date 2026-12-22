@@ -57,6 +57,7 @@ EXPLICIT_RETURN_RECIPES = frozenset(
         "qhe81-qasm2-bell-conversion-graph-v1",
         "qhe85-qasm2-export-graph-v1",
         "qhe88-conditional-measurement-graph-v1",
+        "qhe88-conditional-measurement-graph-v2",
         "qhe94-qasm3-export-graph-v1",
         "qhe95-remove-barriers-graph-v1",
         "qhe99-remove-unbound-gates-graph-v1",

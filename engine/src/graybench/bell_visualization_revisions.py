@@ -11,6 +11,33 @@ from graybench.seeded_count_revisions import LIMIT, LIMITS
 from graybench.upstream import UpstreamJudge
 
 RETURN_REQUIRED_RECIPE = "qhe29-athens-layout-figure-graph-v2"
+LAYOUT_GUARD_RECIPE = "qhe29-athens-layout-figure-graph-v3"
+# v1 and v2 read the returned TranspileLayout index maps without a guard. A
+# layout with missing fields raised TypeError, AttributeError or KeyError, and
+# the judge scored that as infrastructure_error. v3 makes it an assertion.
+CHECKER_REVISIONS = {
+    LAYOUT_GUARD_RECIPE: (
+        """        assert all(
+            tuple(indices(filter_ancillas=True)) == physical
+            for indices in (circuit.layout.initial_index_layout, circuit.layout.final_index_layout)
+        ), "Incorrect initial or final logical placement"
+""",
+        """        try:
+            placements = tuple(
+                tuple(indices(filter_ancillas=True))
+                for indices in (
+                    circuit.layout.initial_index_layout,
+                    circuit.layout.final_index_layout,
+                )
+            )
+        except Exception:
+            raise AssertionError("Invalid returned transpile layout") from None
+        assert all(placement == physical for placement in placements), (
+            "Incorrect initial or final logical placement"
+        )
+""",
+    ),
+}
 VISUAL_FIGURE_RETURN_POLICIES = {
     "qhe28-bell-basis-histogram-graph-v1": MATPLOTLIB_FIGURE,
     "qhe30-bell-density-city-graph-v1": MATPLOTLIB_FIGURE,
@@ -29,6 +56,7 @@ VISUAL_RECIPES = {
         "physical=(0, 1)",
     ),
     RETURN_REQUIRED_RECIPE: (29, "plot_circuit_layout_bell", "physical=(0, 1)"),
+    LAYOUT_GUARD_RECIPE: (29, "plot_circuit_layout_bell", "physical=(0, 1)"),
     "qhe30-bell-density-city-graph-v1": (
         30,
         "plot_circuit_layout_bell",
@@ -267,6 +295,11 @@ def revised_task(task, recipe):
         reference = prefix + reference
     source = Path(__file__).with_name("bell_visualization_oracle.py").read_text(encoding="utf-8")
     checker = source + f"\n\nVISUAL_TASK = {number}\n"
+    if recipe in CHECKER_REVISIONS:
+        old, new = CHECKER_REVISIONS[recipe]
+        if checker.count(old) != 1:
+            raise ValueError("Bell visualization checker revision no longer applies")
+        checker = checker.replace(old, new)
     if task.digest == pinned:
         return task.model_copy(
             update={
@@ -291,7 +324,7 @@ class BellVisualizationJudge:
     def __init__(self, recipe, **kwargs):
         self.recipe = recipe
         self.number, _, _ = VISUAL_RECIPES[recipe]
-        if recipe == RETURN_REQUIRED_RECIPE:
+        if recipe in (RETURN_REQUIRED_RECIPE, LAYOUT_GUARD_RECIPE):
             policy = kwargs.setdefault("graph_call_exception_policy", RETURN_REQUIRED)
             if policy != RETURN_REQUIRED:
                 raise ValueError("Task 29 requires its frozen return policy")

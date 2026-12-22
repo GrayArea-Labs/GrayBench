@@ -17,7 +17,7 @@ from graybench.providers import adapter
 
 RECIPES = {
     28: "qhe28-bell-basis-histogram-graph-v1",
-    29: "qhe29-athens-layout-figure-graph-v2",
+    29: "qhe29-athens-layout-figure-graph-v3",
     30: "qhe30-bell-density-city-graph-v1",
     32: "qhe32-bell-observable-vector-graph-v1",
     123: "qhe123-calibration-error-map-graph-v1",
@@ -212,6 +212,19 @@ return plot_histogram([counts, counts], legend=['phi_plus','phi_minus'])
         1,
     ),
     (29, "return plt.figure()", "circuit and figure", 1),
+    # v2 read these incomplete index maps without a guard and raised TypeError.
+    (
+        29,
+        ALTERNATIVE[29].replace(
+            "return compiled, fig",
+            "from qiskit.transpiler import TranspileLayout\n"
+            "old = compiled.layout\n"
+            "compiled._layout = TranspileLayout(old.initial_layout, old.input_qubit_mapping)\n"
+            "return compiled, fig",
+        ),
+        "Invalid returned transpile layout",
+        1,
+    ),
     (
         29,
         ALTERNATIVE[29].replace("initial_layout=list(physical)", "initial_layout=[0,1]"),
