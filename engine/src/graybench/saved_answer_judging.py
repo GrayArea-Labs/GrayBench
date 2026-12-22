@@ -14,7 +14,7 @@ from graybench.binary_comparison import load_binary_json
 from graybench.bundle_signature import read_regular_file
 from graybench.campaign_runner import bind_campaign_runtime, unavailable_runtime
 from graybench.comparison import frozen_public_tasks
-from graybench.contracts import Contract, Generation, PreparedRequest
+from graybench.contracts import Contract, PreparedRequest
 from graybench.evaluation_campaign import prepare_judge
 from graybench.fs_paths import readable_path
 from graybench.identity import canonical
@@ -297,9 +297,7 @@ def saved_answer_snapshot(path, run_id, setup, tasks):
             raise StateError("Archived sample rows differ from the complete planned schedule")
 
         def read_completion(slot):
-            return Generation.model_validate_json(
-                canonical(ledger.blob(slot.generation_digest))
-            ).text
+            return ledger.generation(slot.generation_digest).text
 
         yield (
             SavedAnswerPlan(

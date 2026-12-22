@@ -212,3 +212,37 @@ def test_saved_generations_flow_through_protected_judge_without_replacement(ledg
     assert ledger.summary(run)["pass_at_1"] == 0.5
     assert ledger.summary(run)["certification"] == "not_certified"
     assert ledger.verify()["integrity"] == "verified"
+
+
+def test_lone_surrogate_answer_is_judged_as_candidate_error(ledger, protocol, task):
+    protocol, task, judge = configured(protocol, task)
+    discovery = {
+        "/api/version": {"version": "fixture"},
+        "/api/tags": {"models": [{"name": "test-model", "digest": "a" * 64}]},
+        "/api/show": {"model_info": {"architecture": "fixture"}},
+        "/api/ps": {"models": []},
+    }
+
+    def handler(request):
+        if request.url.path in discovery:
+            return httpx.Response(200, json=discovery[request.url.path])
+        return httpx.Response(
+            200,
+            content=b'{"model":"test-model","done":true,'
+            b'"message":{"role":"assistant","content":"def answer(x): return x+1 \\ud800"}}',
+        )
+
+    run = ledger.create_run(protocol)
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        campaign = UpstreamCampaign(
+            ledger, run, (task,), judge, Transport(protocol.model, client=client)
+        )
+        assert campaign.step()["delivery"] == "returned"
+        assert campaign.step()["outcome"] == "candidate_error"
+        assert campaign.step()["state"] == "judgments_complete"
+    evidence = ledger.blob(ledger.db.execute("SELECT evidence FROM judgments").fetchone()[0])
+    assert evidence["judgment"]["completion_digest_encoding"] == "utf-8-surrogatepass"
+    summary = ledger.summary(run)
+    assert summary["complete"] is True
+    assert summary["pass_at_1"] == 0.0
+    assert ledger.verify()["integrity"] == "verified"

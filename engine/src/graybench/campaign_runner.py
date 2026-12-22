@@ -171,6 +171,9 @@ def run_campaign(
         if "exhausted" in states:
             return {**initial, "state": "stopped", "reason": "retry_exhausted"}
         if "deferred" in states:
+            # This command bills no sample while any backoff is pending, so it can next
+            # progress at the latest retry time. GenerationRunner.step dispatches other
+            # ready samples first and reports the earliest retry time instead.
             not_before = max(
                 state["not_before"] for state in dispatch if state["state"] == "deferred"
             )

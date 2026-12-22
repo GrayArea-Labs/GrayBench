@@ -1,5 +1,6 @@
 """Versioned experiment contracts, independent of SDKs and private task oracles."""
 
+import json
 import os
 import re
 from datetime import date
@@ -325,6 +326,15 @@ def reject_model_credential(model: ModelSpec, value: Any, context: str) -> None:
 
 
 class RetryPolicy(Contract):
+    """Retry only an HTTP rejection whose status is listed.
+
+    Transport records every 5xx response as ambiguous, because the server may already
+    have generated an answer. An ambiguous delivery stops the run, so the 500 to 504
+    entries in the default never cause a retry; only 429 can. The default stays as it
+    is because frozen protocols and plans include it. New campaign builders freeze
+    statuses=() and one attempt.
+    """
+
     max_attempts: int = Field(default=3, ge=1, le=10)
     statuses: tuple[int, ...] = (429, 500, 502, 503, 504)
     delays_seconds: tuple[float, ...] = (2.0, 10.0)
@@ -786,6 +796,30 @@ class Generation(Contract):
     usage: dict[str, JsonValue]
     effective_settings: dict[str, JsonValue] = Field(default_factory=dict)
     metadata: dict[str, JsonValue] = Field(default_factory=dict)
+
+
+def lossless_canonical(value: Any) -> bytes:
+    """Canonical bytes that keep lone surrogates; equal to canonical() wherever it succeeds.
+
+    A model answer can hold a lone surrogate escape such as "\\ud800". Strict UTF-8 cannot
+    encode it, so returned generations are stored as UTF-8 with the surrogatepass handler.
+    This lives here, not in identity.py, because judge manifests hash identity.py.
+    """
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode("utf-8", "surrogatepass")
+
+
+def load_generation(value: Any) -> Generation:
+    """Validate a stored generation, including text with lone surrogates.
+
+    Pydantic's JSON parser rejects lone surrogates, so only such values skip the JSON path.
+    """
+    try:
+        raw = canonical(value)
+    except UnicodeEncodeError:
+        return Generation.model_validate(value)
+    return Generation.model_validate_json(raw)
 
 
 class Observation(Contract):

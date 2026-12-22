@@ -113,7 +113,7 @@ from graybench.holdout_review import (
     verify_holdout_reviews,
 )
 from graybench.ibm_snapshot import IbmSnapshot
-from graybench.identity import canonical, identity
+from graybench.identity import canonical, identity, reject_credential_value
 from graybench.ledger import Ledger, StateError
 from graybench.ledger_bundle import (
     export_ledger_bundle,
@@ -2687,6 +2687,7 @@ def main(argv=None):
                     o.model_dump(mode="json") for o in transport.discover(adapter(spec.adapter))
                 ],
             }
+            reject_credential_value(result, transport.secret, "discovery output")
         finally:
             transport.close()
     else:
@@ -2695,6 +2696,13 @@ def main(argv=None):
         )
         result = inventory(tasks)
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    if (
+        args.command in {"saved-answer-verify", "external-answer-verify"}
+        and result["evidence_complete"] is not True
+    ):
+        # The report stays visible, but a truncated verdict file must not pass a script.
+        print("error: Judgment evidence is incomplete", file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -96,10 +96,17 @@ Each reviewer independently checks authorship, licenses, access and exposure
 history, family separation and the suitability of the proposed benchmark.
 Their JSON notes contain a nonempty `assessment` and an array
 `overlap_dispositions`. An approval explains each `flagged_pairs` entry in
-screen order. Each disposition contains `decision` and `rationale`. Use
-`distinct` for a justified non-overlap and `overlap` for a duplicate. A
-rejection can leave the array empty. The verifier requires distinct task
-and family identities and resolved overlap flags for an approval.
+screen order. Each disposition contains `holdout_task`,
+`comparison_corpus` and `comparison_task`, copied from its report entry,
+plus `decision` and `rationale`. Use `distinct` for a justified
+non-overlap and `overlap` for a duplicate. A rejection can leave the array
+empty. The verifier requires distinct task and family identities for an
+approval. It also requires one `distinct` disposition per flagged pair,
+named in screen order. The `holdout-review-target-v2` target stores a
+SHA-256 digest of the ordered pair names, so the target names no private
+task. A `holdout-review-target-v1` target from an earlier engine still
+verifies with its original notes, which contain only `decision` and
+`rationale`.
 
 ```sh
 uv run --locked graybench holdout-review-statement TARGET.json REVIEWER approve NOTES.json STATEMENT.json

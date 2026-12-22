@@ -4,9 +4,9 @@ This validates identities, not test adequacy. Reviewed eligibility and publicati
 remain separate requirements; a bound development cohort does not become certified.
 """
 
-from graybench.contracts import PRIVATE_HOLDOUT_TRACK, Generation, Protocol
+from graybench.contracts import PRIVATE_HOLDOUT_TRACK, Protocol
 from graybench.datasets import JudgeTask
-from graybench.identity import canonical, identity
+from graybench.identity import identity
 from graybench.judgment_evidence import validate_judgment_result
 from graybench.ledger import Ledger, StateError
 from graybench.providers import adapter, cohort_request_code
@@ -131,7 +131,7 @@ class JudgmentRunner:
         for row in rows:
             if row["content"] is None or row["outcome"] is not None:
                 continue
-            generation = Generation.model_validate_json(canonical(self.ledger.blob(row["content"])))
+            generation = self.ledger.generation(row["content"])
             self.ledger.claim_judgment(row["id"], protocol.judge_digest)
             result = None
             try:

@@ -16,7 +16,6 @@ from graybench.contracts import (
     POSTDISPATCH_METADATA_POLICY,
     PREDISPATCH_METADATA_POLICY,
     Contract,
-    Generation,
     ModelObservationTiming,
     ModelSpec,
     Protocol,
@@ -25,7 +24,7 @@ from graybench.contracts import (
     require_credential_scope_for_new_run,
 )
 from graybench.datasets import PINS, JudgeTask, load_suite
-from graybench.identity import canonical, identity
+from graybench.identity import identity
 from graybench.judgment_evidence import POLICY, validate_judgment_result
 from graybench.ledger import Ledger, StateError
 from graybench.protected_semantic_judge import ProtectedSemanticJudge, ProtectedSemanticTask
@@ -409,7 +408,7 @@ class ProtectedCampaign:
         for row in rows:
             if row["content"] is None or row["outcome"] is not None:
                 continue
-            generation = Generation.model_validate_json(canonical(self.ledger.blob(row["content"])))
+            generation = self.ledger.generation(row["content"])
             if not self._image_ready():
                 return {"state": "stopped", "reason": "frozen_judge_image_unavailable"}
             self.ledger.claim_judgment(row["id"], protocol.judge_digest)

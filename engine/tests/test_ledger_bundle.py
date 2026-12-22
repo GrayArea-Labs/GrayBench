@@ -355,3 +355,45 @@ def test_signature_verifier_ignores_implicit_working_directory_lookup(tmp_path, 
     monkeypatch.setenv("PATH", os.pathsep.join((".", "bin", str(tmp_path / "missing"))))
     with pytest.raises(ValueError, match="OpenSSH ssh-keygen"):
         ssh_keygen_path()
+
+
+@pytest.mark.parametrize("change", ["blob", "table"])
+def test_new_ledger_refuses_unreferenced_blob_or_side_table(ledger, populated, tmp_path, change):
+    from graybench.identity import identity
+    from graybench.ledger import LEDGER_POLICY
+
+    first = ledger.db.execute("SELECT payload FROM events WHERE seq=1").fetchone()[0]
+    assert ledger.blob(first)["ledger_policy"] == LEDGER_POLICY
+    head = ledger.verify()["chain_head"]
+    if change == "blob":
+        value = {"side": "channel"}
+        ledger.db.execute("INSERT INTO blobs VALUES (?,?)", (identity(value), canonical(value)))
+    else:
+        ledger.db.execute("CREATE TABLE side_channel (content TEXT)")
+        ledger.db.execute("INSERT INTO side_channel VALUES ('extra')")
+    with pytest.raises(StateError, match="no ledger row references|outside its schema"):
+        ledger.verify()
+    with pytest.raises(StateError):
+        export_ledger_bundle(ledger.path, tmp_path / "bundle")
+    assert ledger.db.execute("SELECT digest FROM events ORDER BY seq DESC").fetchone()[0] == head
+
+
+def test_ledger_without_policy_keeps_its_original_verification(tmp_path, protocol, monkeypatch):
+    from graybench.identity import identity
+    from graybench.ledger import Ledger
+
+    # Simulate a ledger whose first event an earlier engine wrote without a policy.
+    monkeypatch.setattr(Ledger, "_unreferenced_blobs", lambda self: {"legacy"})
+    book = Ledger(tmp_path / "legacy.sqlite")
+    try:
+        book.create_run(protocol)
+        monkeypatch.undo()
+        first = book.db.execute("SELECT payload FROM events WHERE seq=1").fetchone()[0]
+        assert "ledger_policy" not in book.blob(first)
+        value = {"older": "engine"}
+        book.db.execute("INSERT INTO blobs VALUES (?,?)", (identity(value), canonical(value)))
+        assert book.verify()["integrity"] == "verified"
+        book.create_run(protocol)
+        assert book.verify()["integrity"] == "verified"
+    finally:
+        book.close()

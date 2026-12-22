@@ -236,10 +236,10 @@ def test_slow_delivery_persistence_counts_towards_post_delay(ledger, protocol, t
         monkeypatch.setattr(ledger_module, "now", lambda: clock[0].isoformat())
         original_blob = ledger._blob
 
-        def slow_blob(value):
+        def slow_blob(value, **options):
             if value == {"stall": True}:
                 clock[0] = started + timedelta(seconds=130)
-            return original_blob(value)
+            return original_blob(value, **options)
 
         monkeypatch.setattr(ledger, "_blob", slow_blob)
         token = ledger.finish_attempt(
@@ -517,4 +517,51 @@ def test_late_or_backwards_post_observation_remains_bound_but_unscored(
     assert ledger.db.execute("SELECT count(*) FROM generations").fetchone()[0] == 1
     with pytest.raises(StateError, match="model observations"):
         ledger.judge(sample, protocol.judge_digest, "pass", {})
+    assert ledger.verify()["integrity"] == "verified"
+
+
+def test_abandonment_between_dispatch_commit_and_abort_keeps_ledger_verifiable(
+    ledger, protocol, task, monkeypatch
+):
+    from graybench import run_abandonment
+    from graybench.ledger import Ledger
+
+    protocol = _version(protocol)
+    run = ledger.create_run(protocol)
+    request = Ollama().prepare(protocol.model, task, None)
+    with httpx.Client(transport=httpx.MockTransport(_metadata)) as client:
+        pre = observe_run(ledger, run, Transport(protocol.model, client=client))
+    recorded = datetime.fromisoformat(
+        ledger.db.execute("SELECT recorded_at FROM model_observations").fetchone()[0]
+    )
+    clock = [recorded + timedelta(seconds=1)]
+    monkeypatch.setattr(ledger_module, "now", lambda: clock[0].isoformat())
+    original_transaction = ledger.transaction
+    abandoned = []
+
+    @contextlib.contextmanager
+    def stalled_commit():
+        with original_transaction():
+            yield
+        if not abandoned:
+            # Another process abandons the run after the attempt commits.
+            other = Ledger(ledger.path)
+            try:
+                frozen = run_abandonment.plan_abandonment(
+                    other, run, reason="Operator closed the run", workers_stopped=True
+                )
+                run_abandonment.abandon_run(other, frozen)
+            finally:
+                other.close()
+            abandoned.append(True)
+        clock[0] = recorded + timedelta(seconds=31)
+
+    monkeypatch.setattr(ledger, "transaction", stalled_commit)
+    with pytest.raises(StateError, match="abandoned"):
+        ledger.begin_attempt(
+            ledger.samples(run)[0]["id"], request, pre_observation_id=pre["observation_id"]
+        )
+    assert ledger.db.execute("SELECT count(*) FROM attempt_dispatch_aborts").fetchone()[0] == 0
+    last = ledger.db.execute("SELECT payload FROM events ORDER BY seq DESC LIMIT 1").fetchone()[0]
+    assert ledger.blob(last)["kind"] == "run_abandoned"
     assert ledger.verify()["integrity"] == "verified"

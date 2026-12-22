@@ -5,7 +5,12 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
 from graybench.batch_evidence import BATCH_EVENTS, BATCH_TABLES, BatchReplay
-from graybench.contracts import POSTDISPATCH_METADATA_POLICY, Generation, PreparedRequest, Protocol
+from graybench.contracts import (
+    POSTDISPATCH_METADATA_POLICY,
+    PreparedRequest,
+    Protocol,
+    load_generation,
+)
 from graybench.identity import canonical, identity
 from graybench.judgment_evidence import campaign_judgment_binding
 from graybench.model_discovery import is_metadata_gateway_failure
@@ -687,7 +692,7 @@ def verify_records(db, events):
                     generation["content"],
                     judgment["outcome"],
                     json.loads(evidence["content"]),
-                    completion=Generation.model_validate_json(generation_blob["content"]).text,
+                    completion=load_generation(json.loads(generation_blob["content"])).text,
                 )
     batch_replay.verify_recovery_projections()
     for (run, phase), receipts in checkpoint_receipts.items():

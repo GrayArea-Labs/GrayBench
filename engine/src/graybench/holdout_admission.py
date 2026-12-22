@@ -10,7 +10,12 @@ from graybench.bundle_signature import read_regular_file
 from graybench.contracts import Contract
 from graybench.holdout import DeclaredText, _label
 from graybench.holdout_preflight import PreparedHoldoutPreflight, verify_holdout_preflight
-from graybench.holdout_review import HoldoutReviewNotes, HoldoutReviewTarget, check_holdout_notes
+from graybench.holdout_review import (
+    AnyHoldoutReviewTarget,
+    HoldoutPairReviewNotes,
+    HoldoutReviewNotes,
+    check_holdout_notes,
+)
 from graybench.signed_admission_reviews import (
     MAX_NOTES_BYTES,
     MAX_TARGET_BYTES,
@@ -26,7 +31,7 @@ NAMESPACE = "graybench-holdout-admission-v1@github.com"
 
 class HoldoutAdmissionTarget(Contract):
     method: Literal["holdout-admission-target-v1"] = "holdout-admission-target-v1"
-    screen: HoldoutReviewTarget
+    screen: AnyHoldoutReviewTarget
     preflight_plan_digest: Digest
     qualification_evidence_sha256: Digest
     qualification_chain_head: Digest
@@ -45,6 +50,10 @@ class HoldoutAdmissionNotes(HoldoutReviewNotes):
     oracle_assessment: DeclaredText
 
 
+class HoldoutAdmissionPairNotes(HoldoutPairReviewNotes):
+    oracle_assessment: DeclaredText
+
+
 def load_holdout_admission_target(path: Path) -> HoldoutAdmissionTarget:
     target, _ = load_canonical_record(
         HoldoutAdmissionTarget, path, MAX_TARGET_BYTES, "Holdout admission target"
@@ -53,7 +62,7 @@ def load_holdout_admission_target(path: Path) -> HoldoutAdmissionTarget:
 
 
 def make_holdout_admission_target(
-    screen: HoldoutReviewTarget, prepared: PreparedHoldoutPreflight, evidence: Path
+    screen: AnyHoldoutReviewTarget, prepared: PreparedHoldoutPreflight, evidence: Path
 ) -> HoldoutAdmissionTarget:
     if prepared.plan.review_target_digest != screen.digest:
         raise ValueError("Holdout preflight belongs to a different screening target")
@@ -77,7 +86,13 @@ def make_holdout_admission_statement(target, principal, decision, notes):
         decision=decision,
         review_sha256=sha256(raw).hexdigest(),
     )
-    check_holdout_notes(target.screen, statement.decision, raw, notes_type=HoldoutAdmissionNotes)
+    check_holdout_notes(
+        target.screen,
+        statement.decision,
+        raw,
+        notes_type=HoldoutAdmissionNotes,
+        pair_notes_type=HoldoutAdmissionPairNotes,
+    )
     return statement
 
 
@@ -91,7 +106,11 @@ def verify_holdout_admission(target, screen, prepared, evidence, policy, inputs,
         if _label(statement.principal) in authors:
             raise ValueError("Holdout reviewer must be distinct from every declared author")
         check_holdout_notes(
-            target.screen, statement.decision, raw, notes_type=HoldoutAdmissionNotes
+            target.screen,
+            statement.decision,
+            raw,
+            notes_type=HoldoutAdmissionNotes,
+            pair_notes_type=HoldoutAdmissionPairNotes,
         )
 
     checks = verify_review_signatures(

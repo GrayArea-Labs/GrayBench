@@ -62,7 +62,7 @@ def capture_probe(
         delivery = transport.generate(request, provider)
     finally:
         transport.close()
-    return CapabilityProbe(
+    record = CapabilityProbe(
         spec=bare,
         base_url=bare.base_url,
         request=request,
@@ -72,6 +72,9 @@ def capture_probe(
         generation=delivery.generation,
         recorded_at=datetime.now(UTC).isoformat(),
     )
+    # The caller writes this record to disk. Check it after transport withholding.
+    reject_credential_value(record.model_dump(mode="json"), secret, "capability probe record")
+    return record
 
 
 def verify_probe_record(record: CapabilityProbe, target: ModelSpec, provider: Adapter) -> str:

@@ -300,7 +300,7 @@ def test_holdout_reviews_need_distinct_keys_and_cannot_be_self_reviewed(holdout_
 
 
 def test_holdout_approval_has_to_address_each_flag(holdout_review, capsys):
-    prepare, key, trust, sign, verify, _, _ = holdout_review
+    prepare, key, trust, sign, verify, _, report = holdout_review
     proposed = family(
         "renamed",
         "Count active signals after ordering them.",
@@ -315,7 +315,77 @@ def test_holdout_approval_has_to_address_each_flag(holdout_review, capsys):
     with pytest.raises(SystemExit):
         sign("ada", first)
     assert "all flagged overlaps" in capsys.readouterr().err
-    red = ({"decision": "overlap", "rationale": "The reference reuses an existing structure."},)
+    pair = {
+        field: json.loads(report.read_bytes())["flagged_pairs"][0][field]
+        for field in ("holdout_task", "comparison_corpus", "comparison_task")
+    }
+    red = ({**pair, "decision": "overlap", "rationale": "The reference reuses a structure."},)
     assert (
         verify(sign("ada", first, red, decision="reject"))["review_status"] == "rejection_recorded"
     )
+
+
+def _named(report, *, order=None):
+    pairs = json.loads(report.read_bytes())["flagged_pairs"]
+    return [
+        {
+            "holdout_task": pair["holdout_task"],
+            "comparison_corpus": pair["comparison_corpus"],
+            "comparison_task": pair["comparison_task"],
+            "decision": "distinct",
+            "rationale": "Reviewed the flagged prompts and references; they differ in substance.",
+        }
+        for pair in (pairs if order is None else [pairs[i] for i in order])
+    ]
+
+
+def test_holdout_approval_names_each_flagged_pair_in_screen_order(holdout_review, capsys):
+    prepare, key, trust, sign, verify, _, report = holdout_review
+    proposed = family(
+        "renamed",
+        "Count active signals after ordering them.",
+        "    prepared = sorted(value)\n    return sum(signal != 1 for signal in prepared)\n",
+    )
+    result = prepare(proposed)
+    assert result["flagged_pairs"] >= 2 and result["identity_overlaps"] == 0
+    first, second = key("ada"), key("sam")
+    trust(("ada", first), ("sam", second))
+    generic = [
+        {"decision": "distinct", "rationale": "Reviewed and judged distinct for this cohort."}
+    ] * result["flagged_pairs"]
+    with pytest.raises(SystemExit):
+        sign("ada", first, generic)
+    assert "JSON schema" in capsys.readouterr().err
+    named = _named(report)
+    repeated = [named[0]] * len(named)
+    with pytest.raises(SystemExit):
+        sign("ada", first, repeated)
+    assert "one flagged pair twice" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        sign("ada", first, _named(report, order=range(len(named) - 1, -1, -1)))
+    assert "screen order" in capsys.readouterr().err
+    completed = verify(sign("ada", first, named), sign("sam", second, named))
+    assert completed["review_status"] == "two_approval_signatures_verified"
+
+
+def test_historical_v1_target_keeps_count_only_notes(holdout_review, tmp_path):
+    prepare, key, trust, sign, verify, _, _ = holdout_review
+    proposed = family(
+        "renamed",
+        "Count active signals after ordering them.",
+        "    prepared = sorted(value)\n    return sum(signal != 1 for signal in prepared)\n",
+    )
+    result = prepare(proposed)
+    target = tmp_path / "target.json"
+    legacy = json.loads(target.read_bytes())
+    assert legacy.pop("method") == "holdout-review-target-v2"
+    legacy.pop("flagged_pairs_sha256")
+    target.write_bytes(canonical({**legacy, "method": "holdout-review-target-v1"}))
+    generic = [
+        {"decision": "distinct", "rationale": "Reviewed and judged distinct for this cohort."}
+    ] * result["flagged_pairs"]
+    first, second = key("ada"), key("sam")
+    trust(("ada", first), ("sam", second))
+    completed = verify(sign("ada", first, generic), sign("sam", second, generic))
+    assert completed["review_status"] == "two_approval_signatures_verified"
+    assert completed["method"] == "holdout-review-target-v1"

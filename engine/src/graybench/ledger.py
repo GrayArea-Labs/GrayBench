@@ -7,6 +7,7 @@ Exported chain heads must be anchored outside the execution worker for release p
 import contextlib
 import hashlib
 import json
+import re
 import secrets
 import sqlite3
 import uuid
@@ -26,6 +27,8 @@ from graybench.contracts import (
     ModelSpec,
     PreparedRequest,
     Protocol,
+    load_generation,
+    lossless_canonical,
     reject_model_credential,
     require_credential_scope_for_new_run,
 )
@@ -268,6 +271,11 @@ CREATE TABLE IF NOT EXISTS batch_control_claims (
  PRIMARY KEY(run_id, phase, case_index)
 );
 """
+SCHEMA_TABLES = frozenset(re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", SCHEMA))
+# A new ledger binds this policy in its first event. Verification of such a ledger
+# requires every blob to be referenced by a ledger row and refuses tables outside
+# SCHEMA. Older ledgers lack the field and keep their original verification rules.
+LEDGER_POLICY = "reachable-blobs-v1"
 
 
 def now() -> str:
@@ -431,34 +439,76 @@ class Ledger:
             self.db.execute("ROLLBACK")
             raise
 
-    def _blob(self, value: Any) -> str:
-        digest = identity(value)
-        self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (digest, canonical(value)))
+    def _blob(self, value: Any, *, lossless: bool = False) -> str:
+        content = lossless_canonical(value) if lossless else canonical(value)
+        digest = hashlib.sha256(content).hexdigest()
+        self.db.execute("INSERT OR IGNORE INTO blobs VALUES (?,?)", (digest, content))
         return digest
 
-    def blob(self, digest: str) -> Any:
+    def blob(self, digest: str, *, lossless: bool = False) -> Any:
+        """Load one verified artifact. Only generation text may keep lone surrogates."""
         row = self.db.execute("SELECT content FROM blobs WHERE digest=?", (digest,)).fetchone()
         if not row:
             raise StateError("Missing artifact")
         try:
+            # json.loads decodes bytes with surrogatepass, so lossless content round-trips.
             value = json.loads(row[0])
-            canonical_bytes = canonical(value)
+            canonical_bytes = lossless_canonical(value) if lossless else canonical(value)
         except (TypeError, ValueError) as exc:
             raise StateError("Artifact JSON is invalid") from exc
         if canonical_bytes != row[0]:
             raise StateError("Artifact JSON is not canonical")
-        if identity(value) != digest:
+        if hashlib.sha256(canonical_bytes).hexdigest() != digest:
             raise StateError("Artifact digest mismatch")
         return value
+
+    def generation(self, digest: str) -> Generation:
+        return load_generation(self.blob(digest, lossless=True))
 
     def _event(self, kind: str, **data: Any) -> None:
         row = self.db.execute("SELECT seq,digest FROM events ORDER BY seq DESC LIMIT 1").fetchone()
         seq, previous = (row[0] + 1, row[1]) if row else (1, "0" * 64)
         event = {"kind": kind, "at": now(), **data}
+        if seq == 1 and not self._unreferenced_blobs():
+            event["ledger_policy"] = LEDGER_POLICY
         event["records"] = event_records(self.db, event)
         payload = self._blob(event)
         digest = identity({"seq": seq, "previous": previous, "payload": payload})
         self.db.execute("INSERT INTO events VALUES (?,?,?,?)", (seq, previous, digest, payload))
+
+    def _unreferenced_blobs(self) -> set[str]:
+        """Return blob digests that no column of a SCHEMA table references."""
+        referenced = set()
+        for (table,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'"):
+            if table not in SCHEMA_TABLES:
+                continue
+            for reference in self.db.execute(f"PRAGMA foreign_key_list({table})").fetchall():
+                if reference["table"] == "blobs":
+                    column = reference["from"]
+                    referenced.update(
+                        value
+                        for (value,) in self.db.execute(
+                            f"SELECT {column} FROM {table} WHERE {column} IS NOT NULL"
+                        )
+                    )
+        return {digest for (digest,) in self.db.execute("SELECT digest FROM blobs")} - referenced
+
+    def _verify_ledger_policy(self, events: list[dict]) -> None:
+        if any("ledger_policy" in event for event in events[1:]):
+            raise StateError("Ledger policy may appear only in the first event")
+        if not events or "ledger_policy" not in events[0]:
+            return
+        if events[0]["ledger_policy"] != LEDGER_POLICY:
+            raise StateError("Unknown ledger policy")
+        unknown = sorted(
+            name
+            for (name,) in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")
+            if name not in SCHEMA_TABLES and not name.startswith("sqlite_")
+        )
+        if unknown:
+            raise StateError("Ledger has a table outside its schema: " + unknown[0])
+        if self._unreferenced_blobs():
+            raise StateError("Ledger has a blob that no ledger row references")
 
     def create_run(self, protocol: Protocol, context: dict | None = None) -> str:
         if (
@@ -1056,6 +1106,9 @@ class Ledger:
             ).total_seconds()
             if committed_age < 0 or committed_age > timing.max_pre_age_seconds:
                 with self.transaction():
+                    # An operator may have abandoned the run after the attempt committed.
+                    # Execution evidence after abandonment would break verification.
+                    self.require_run_open(sample["run_id"])
                     self.db.execute(
                         "INSERT INTO attempt_dispatch_aborts VALUES (?,?,?)",
                         (attempt_id, checked_at, committed_age),
@@ -1152,7 +1205,7 @@ class Ledger:
                     (attempt_id, hashlib.sha256(post_token.encode()).hexdigest()),
                 )
             if generation is not None:
-                content = self._blob(generation.model_dump(mode="json"))
+                content = self._blob(generation.model_dump(mode="json"), lossless=True)
                 self.db.execute(
                     "INSERT INTO generations VALUES (?,?,?)",
                     (attempt["sample_id"], attempt_id, content),
@@ -1184,9 +1237,7 @@ class Ledger:
                     generation["content"],
                     outcome,
                     evidence,
-                    completion=Generation.model_validate_json(
-                        canonical(self.blob(generation["content"]))
-                    ).text,
+                    completion=self.generation(generation["content"]).text,
                 )
             except ValueError as exc:
                 raise StateError(str(exc)) from exc
@@ -1274,8 +1325,9 @@ class Ledger:
             raise
 
     def _verify(self) -> dict:
+        generations = {row[0] for row in self.db.execute("SELECT content FROM generations")}
         for row in self.db.execute("SELECT digest FROM blobs"):
-            self.blob(row[0])
+            self.blob(row[0], lossless=row[0] in generations)
         previous, count = "0" * 64, 0
         events = []
         for row in self.db.execute("SELECT * FROM events ORDER BY seq"):
@@ -1291,6 +1343,7 @@ class Ledger:
             bindings = verify_records(self.db, events)
         except (ValueError, KeyError, TypeError) as exc:
             raise StateError(str(exc)) from exc
+        self._verify_ledger_policy(events)
         return {
             "events": count,
             "chain_head": previous,
@@ -1339,9 +1392,7 @@ class Ledger:
                     row["content"],
                     row["outcome"],
                     self.blob(row["evidence"]),
-                    completion=Generation.model_validate_json(
-                        canonical(self.blob(row["content"]))
-                    ).text,
+                    completion=self.generation(row["content"]).text,
                 )
                 judgment_binding[status] += 1
         request_binding = {"bound": 0, "unbound": 0}
@@ -1590,7 +1641,7 @@ class Ledger:
         spec = self.protocol(run_id).model
         accepted = set(spec.accepted_returned_models or (spec.model,))
         returned = [
-            self.blob(row[0])["returned_model"]
+            self.generation(row[0]).returned_model
             for row in self.db.execute(
                 "SELECT g.content FROM generations g JOIN samples s ON s.id=g.sample_id "
                 "WHERE s.run_id=?",

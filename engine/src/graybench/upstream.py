@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 import uuid
+from io import BufferedReader
 from pathlib import Path
 
 from graybench.candidate_exit import EXIT_CAPTURE, EXIT_CAPTURE_FIELD
@@ -21,10 +22,11 @@ from graybench.docker_runtime import (
     docker_runtime_manifest,
     prepare_readonly_bind_tree,
 )
-from graybench.extraction import EXTRACTION_POLICIES, extract
+from graybench.extraction import EXTRACTION_POLICIES, Extracted, extract
 from graybench.graph_rpc import validate_call_exception_policy, validate_call_return_policy
 from graybench.identity import canonical, identity
 from graybench.judge import Judgment, ProtectedJudge
+from graybench.judgment_evidence import completion_binding
 from graybench.sandbox import (
     Candidate,
     CandidateError,
@@ -52,6 +54,30 @@ FILES = (
     "primitive_wire.py",
 )
 OBSERVATION_VALIDATOR = "trusted_observation.py"
+
+
+def read_judge_lines(pipe, limit, put, stopping, exceeded) -> None:
+    """Queue judge stdout lines until EOF or the cumulative byte limit.
+
+    The pipe is unbuffered, and readline on it issues one read per byte. A buffered
+    reader cut a 4 MB line from 2.36 s to 0.07 s of trusted judge wait.
+    """
+    count = 0
+    with BufferedReader(pipe, buffer_size=64 * 1024) as output:
+        while not stopping.is_set():
+            try:
+                line = output.readline(limit + 1)
+            except (OSError, ValueError):
+                line = b""
+            count += len(line)
+            if count > limit:
+                exceeded.set()
+                put(None)
+                return
+            if not line:
+                put(None)
+                return
+            put(line)
 
 
 class UpstreamJudge:
@@ -248,7 +274,13 @@ class UpstreamJudge:
         return payload, manifest
 
     def evaluate(self, task: JudgeTask, completion: str) -> Judgment:
-        extracted = extract(completion, task.public, self.extraction)
+        try:
+            completion.encode("utf-8")
+        except UnicodeEncodeError:
+            # A lone surrogate cannot reach the candidate process.
+            extracted = Extracted("", "rejected", "Response is not UTF-8 encodable")
+        else:
+            extracted = extract(completion, task.public, self.extraction)
         payload, manifest = self.configuration(task)
         source = Path(__file__).parent
         digest = identity(manifest)
@@ -261,7 +293,7 @@ class UpstreamJudge:
                     "extraction_method": extracted.method,
                     "manifest": manifest,
                     "termination_source": "host_error",
-                    "completion_sha256": hashlib.sha256(completion.encode()).hexdigest(),
+                    **completion_binding(completion),
                     "public_task_digest": task.public.digest,
                 },
             )
@@ -289,18 +321,7 @@ class UpstreamJudge:
                     pass
 
         def read_stdout():
-            count = 0
-            while not stopping.is_set():
-                line = process.stdout.readline(self.limit + 1)
-                count += len(line)
-                if count > self.limit:
-                    exceeded.set()
-                    put(None)
-                    return
-                if not line:
-                    put(None)
-                    return
-                put(line)
+            read_judge_lines(process.stdout, self.limit, put, stopping, exceeded)
 
         def read_stderr():
             while not stopping.is_set():
