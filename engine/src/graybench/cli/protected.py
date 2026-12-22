@@ -113,7 +113,7 @@ def _cmd_protected_plan(args, parser):
             CapabilityProbe.model_validate_json(path.read_bytes()) for path in args.capability_probe
         ),
     )
-    with args.output.open("x", encoding="utf-8") as output:
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
         output.write(setup.model_dump_json(indent=2) + "\n")
     result = {
         "setup_digest": setup.digest,

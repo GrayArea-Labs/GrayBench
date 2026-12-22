@@ -267,7 +267,7 @@ def _cmd_capability_probe(args, parser):
     provider = adapter(spec.adapter)
     # Reserve the evidence path before any billable call. A failed invocation
     # remains visible and is never silently retried into the same artifact.
-    with args.output.open("x", encoding="utf-8") as output:
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
         record = capture_probe(spec, provider)
         output.write(record.model_dump_json(indent=2) + "\n")
     qualification_error = None
@@ -389,7 +389,7 @@ def _cmd_campaign_plan(args, parser):
         ),
     )
     # Exclusive creation preserves an existing experiment instead of silently rewriting it.
-    with args.output.open("x", encoding="utf-8") as output:
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
         output.write(setup.model_dump_json(indent=2) + "\n")
     result = {
         "setup_digest": setup.digest,
