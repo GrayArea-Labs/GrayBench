@@ -144,7 +144,7 @@ To stop at a planned control boundary, start a phase with
 and controls. An interruption after a claim leaves the phase unresolved
 and preserves the existing evidence. Use a separate ledger for a
 replacement run. If a provider submission was already claimed, resolve
-it through the [batch recovery procedure](../../engine/README.md#run-a-provider-batch)
+it through the [batch recovery procedure](../guide/provider-batch.md)
 before making another submission.
 
 ## Verification with local HTTP and Docker

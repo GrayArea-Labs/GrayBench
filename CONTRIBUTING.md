@@ -5,6 +5,8 @@
 | Path | Contents |
 | :--- | :--- |
 | `engine/` | The active Python 3.12 engine: the `graybench` package, its tests, Docker runtime recipes and example specs. |
+| `docs/guide/` | The [engine guide](docs/guide/README.md): how to install, run, report and test. |
+| `docs/benchmarks/` | One folder per benchmark. [QHE](docs/benchmarks/qhe/README.md) holds its suites, populations and task conditions. |
 | `docs/` | Methodology, the reliability plan, published comparisons and the [reliability evidence](docs/reliability-evidence/README.md). |
 | `archive/v2/` | The archived V2 implementation, kept to reproduce the historical pilot. Change it only to keep that reproduction working. |
 
@@ -65,6 +67,7 @@ To add a suite:
 2. Write a loader that downloads the pinned file into the dataset cache, checks its SHA-256 and returns `JudgeTask` records.
 3. Call `register_suite` with a `SuiteSpec` and list only the tracks the suite supports.
 4. Add tests that load the pinned rows and freeze a plan for each supported track.
+5. Document the suite in `docs/benchmarks/NAME/README.md`, as `docs/benchmarks/qhe/` does.
 
 Commands that accept `--suite both`, and the mixed campaign conditions, apply to Qiskit HumanEval only. Judge-side modules such as `native_worker.py` keep their own suite checks, because judge identities hash those files. A suite that needs a different judge behavior adds a new policy identifier.
 

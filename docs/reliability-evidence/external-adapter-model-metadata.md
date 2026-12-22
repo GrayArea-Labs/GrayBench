@@ -127,7 +127,7 @@ gb native-plan MODEL.json "$CACHE" SETUP.json \
   --task hard/qiskitHumanEval/0 --image "$IMAGE"
 ```
 
-Continue with `sentinel-plan` in the [one-task walkthrough](../../engine/README.md#one-task-ollama-run)
+Continue with `sentinel-plan` in the [one-task walkthrough](../guide/ollama-walkthrough.md)
 and use the adapter-aware `gb` above for each command. Once you have the
 run ID, run `gb campaign-observe "$run_dir/run.sqlite" "$run_id"` to
 record the provider metadata before `campaign-run`.

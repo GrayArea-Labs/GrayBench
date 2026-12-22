@@ -25,7 +25,7 @@ link to specific documents here.
   and are not maintained as live status trackers.
 - Treat these files as historical context. For how to run and configure GrayBench
   today, use the root [`README.md`](../../README.md) and
-  [`engine/README.md`](../../engine/README.md). For verified measurements,
+  [engine guide](../guide/README.md). For verified measurements,
   review status, and release gates, use
   [`docs/RELIABILITY_PLAN.md`](../RELIABILITY_PLAN.md) and
   [`docs/reliability-evidence/`](../reliability-evidence/current-admission-review-packet.md).
