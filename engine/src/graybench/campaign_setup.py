@@ -48,6 +48,7 @@ from graybench.providers import adapter, prepared_discovery
 from graybench.qhe_population import (
     FULL_SOURCE_DIGESTS,
     OFFLINE_SOURCE_DIGESTS,
+    QHE_SUITES,
     QheSuite,
     full_task_keys,
     offline_task_keys,
@@ -143,7 +144,7 @@ class CampaignSetup(Contract):
         ):
             raise StateError("Campaign adapter code differs from frozen plan")
         suite_scope = self.protocol.mixed_offline_suite or self.protocol.mixed_extended_suite
-        suites = (suite_scope,) if suite_scope is not None else ("normal", "hard")
+        suites = (suite_scope,) if suite_scope is not None else QHE_SUITES
         tasks = tuple(
             task
             for suite in suites

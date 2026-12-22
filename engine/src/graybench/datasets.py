@@ -11,6 +11,7 @@ from pydantic import Field
 from graybench.contracts import Contract, PublicTask
 from graybench.identity import identity
 from graybench.qhe_population import EXTERNAL_IDS, PINS
+from graybench.suites import get_suite
 
 # Frozen registry used by historical schema-2 admission inventories. Do not
 # append new findings here: those inventories must remain verifiable as saved.
@@ -103,6 +104,15 @@ class JudgeTask(Contract):
 
 
 def load_suite(suite: str, cache: Path, *, download: bool = False) -> tuple[JudgeTask, ...]:
+    """Load a registered suite's pinned tasks through its registry loader."""
+    return get_suite(suite).load(cache, download=download)
+
+
+def dataset_pin(suite: str) -> dict[str, str]:
+    return get_suite(suite).pin
+
+
+def load_qhe_suite(suite: str, cache: Path, *, download: bool = False) -> tuple[JudgeTask, ...]:
     if suite not in PINS:
         raise ValueError("Expected normal or hard")
     pin = PINS[suite]

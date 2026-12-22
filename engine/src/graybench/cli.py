@@ -126,7 +126,6 @@ from graybench.native_campaign import NativeCampaignSetup, build_native_setup
 from graybench.native_cohort import (
     NATIVE_EXCEPTION_POLICIES,
     NATIVE_NAMESPACE_POLICIES,
-    Population,
     freeze_native_cohort,
     revise_native_tasks,
     task_key,
@@ -184,6 +183,7 @@ from graybench.signed_admission_reviews import (
     make_review_target,
     verify_admission_reviews,
 )
+from graybench.suites import population_names, suite_names
 from graybench.task_admission import (
     AdmissionInventory,
     admission_blockers,
@@ -193,6 +193,9 @@ from graybench.task_admission import (
 )
 from graybench.transport import Transport
 from graybench.upstream import UpstreamJudge
+
+# Commands that accept "both" or mix suites are specific to Qiskit HumanEval.
+QHE_SUITES = suite_names(benchmark="qhe")
 
 
 def _comparison_setup(payload: bytes):
@@ -260,7 +263,7 @@ def _run_tasks(protocol, ledger, run, cache):
     if protocol.track == "upstream":
         return tuple(
             task
-            for suite in ("normal", "hard")
+            for suite in QHE_SUITES
             for task in load_suite(suite, cache)
             if f"{suite}/{task.public.task_id}" in protocol.task_keys
         )
@@ -1173,7 +1176,7 @@ def main(argv=None):
     reference.add_argument("--image", required=True)
     reference.add_argument("--docker", default="docker")
     reference.add_argument("--bridge-protocol", type=int, choices=(3, 4), default=3)
-    reference.add_argument("--suite", choices=("normal", "hard", "both"), default="both")
+    reference.add_argument("--suite", choices=(*QHE_SUITES, "both"), default="both")
     reference.add_argument(
         "--offline", action="store_true", help="Explicitly omit known external-service tasks"
     )
@@ -1183,7 +1186,7 @@ def main(argv=None):
     )
     native_reference.add_argument("cache", type=Path)
     native_reference.add_argument("output", type=Path)
-    native_reference.add_argument("--suite", choices=("normal", "hard"), required=True)
+    native_reference.add_argument("--suite", choices=suite_names(track="native"), required=True)
     native_reference.add_argument("--image", required=True)
     native_reference.add_argument("--docker", default="docker")
     native_reference.add_argument("--extraction", choices=EXTRACTION_POLICIES, required=True)
@@ -1217,7 +1220,7 @@ def main(argv=None):
     )
     protected_controls.add_argument("cache", type=Path)
     protected_controls.add_argument("output", type=Path)
-    protected_controls.add_argument("--suite", choices=("normal", "hard", "both"), required=True)
+    protected_controls.add_argument("--suite", choices=(*QHE_SUITES, "both"), required=True)
     protected_controls.add_argument("--image", required=True)
     protected_controls.add_argument(
         "--task",
@@ -1359,16 +1362,16 @@ def main(argv=None):
     selection.add_argument(
         "--task", action="append", help="Exact suite/task key; repeat for multiple tasks"
     )
-    selection.add_argument("--suite", choices=("normal", "hard", "both"))
+    selection.add_argument("--suite", choices=(*QHE_SUITES, "both"))
     selection.add_argument("--task-conditions", type=Path, help="JSON map of exact task conditions")
     plan.add_argument(
         "--offline-suite",
-        choices=("normal", "hard"),
+        choices=QHE_SUITES,
         help="Require an explicit mixed condition for all 143 offline tasks of one pinned suite",
     )
     plan.add_argument(
         "--extended-suite",
-        choices=("normal", "hard"),
+        choices=QHE_SUITES,
         help="Combine the 143 offline conditions with the eight IBM snapshot conditions",
     )
     plan.add_argument("--ibm-snapshot", type=Path)
@@ -1385,7 +1388,7 @@ def main(argv=None):
     roster.add_argument("cache", type=Path)
     roster.add_argument("task_conditions", type=Path)
     roster.add_argument("output", type=Path)
-    roster.add_argument("--suite", choices=("normal", "hard"), required=True)
+    roster.add_argument("--suite", choices=QHE_SUITES, required=True)
     roster.add_argument("--image", required=True)
     roster.add_argument("--parser-image")
     roster.add_argument(
@@ -1486,8 +1489,8 @@ def main(argv=None):
     native_plan.add_argument("output", type=Path)
     native_plan.add_argument("--name", required=True)
     native_plan.add_argument("--label", required=True)
-    native_plan.add_argument("--suite", choices=("normal", "hard"), required=True)
-    native_plan.add_argument("--population", choices=get_args(Population), default="offline_143")
+    native_plan.add_argument("--suite", choices=suite_names(track="native"), required=True)
+    native_plan.add_argument("--population", choices=population_names(), default="offline_143")
     native_plan.add_argument("--ibm-snapshot", type=Path)
     native_plan.add_argument("--image", required=True)
     native_plan.add_argument(
@@ -1534,7 +1537,7 @@ def main(argv=None):
     protected_plan.add_argument("output", type=Path)
     protected_plan.add_argument("--name", required=True)
     protected_plan.add_argument("--label", required=True)
-    protected_plan.add_argument("--suite", choices=("normal", "hard"), required=True)
+    protected_plan.add_argument("--suite", choices=suite_names(track="protected"), required=True)
     protected_plan.add_argument("--task", action="append", required=True)
     protected_plan.add_argument("--image", required=True)
     protected_plan.add_argument("--repeats", type=int, default=1)
@@ -1941,7 +1944,7 @@ def main(argv=None):
         if plan.left.track == "upstream":
             tasks = tuple(
                 task
-                for suite in ("normal", "hard")
+                for suite in QHE_SUITES
                 for task in load_suite(suite, args.cache)
                 if f"{suite}/{task.public.task_id}" in plan.left.task_keys
             )
@@ -1976,7 +1979,7 @@ def main(argv=None):
     elif args.command == "reference-scan":
         all_tasks = tuple(
             task
-            for suite in ("normal", "hard")
+            for suite in QHE_SUITES
             if args.suite in (suite, "both")
             for task in load_suite(suite, args.cache)
         )
@@ -2103,7 +2106,7 @@ def main(argv=None):
             parser.error("Model-observation timing bounds require protocol 3.3")
         model = ModelSpec.model_validate_json(args.model_spec.read_bytes())
         scope = args.offline_suite or args.extended_suite
-        suites = (scope,) if scope is not None else ("normal", "hard")
+        suites = (scope,) if scope is not None else QHE_SUITES
         all_tasks = tuple(task for suite in suites for task in load_suite(suite, args.cache))
         if task_conditions is not None:
             available = {task_key(task): task for task in all_tasks}

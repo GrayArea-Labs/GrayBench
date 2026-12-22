@@ -55,6 +55,19 @@ Plans freeze recipe, oracle, extractor, protocol, policy and image identifiers s
 - A fix that only changes an infrastructure crash path, with no effect on any verdict, may change in place. Say so in the pull request.
 - Add each bug's counterexample as a control or regression test.
 
+## Add a benchmark suite
+
+`engine/src/graybench/suites.py` is the registry of task suites. Each `SuiteSpec` names its dataset pin, a `module:function` loader, its task keys, its frozen populations and the tracks that can run it. Contracts validate suite and population names against the registry, and the plan commands take their `--suite` choices from it.
+
+To add a suite:
+
+1. Put the pin, task keys and population digests in a population module, as `qhe_population.py` does for Qiskit HumanEval.
+2. Write a loader that downloads the pinned file into the dataset cache, checks its SHA-256 and returns `JudgeTask` records.
+3. Call `register_suite` with a `SuiteSpec` and list only the tracks the suite supports.
+4. Add tests that load the pinned rows and freeze a plan for each supported track.
+
+Commands that accept `--suite both`, and the mixed campaign conditions, apply to Qiskit HumanEval only. Judge-side modules such as `native_worker.py` keep their own suite checks, because judge identities hash those files. A suite that needs a different judge behavior adds a new policy identifier.
+
 ## Evidence
 
 Read the conventions in the [reliability evidence index](docs/reliability-evidence/README.md). Committed evidence stays at its path, and new artifacts must not contain local home paths.

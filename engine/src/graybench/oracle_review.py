@@ -12,6 +12,7 @@ from graybench.identity import identity
 from graybench.judge import Judgment
 from graybench.judgment_evidence import validate_fresh_case_receipts
 from graybench.provenance import source_manifest
+from graybench.qhe_population import QHE_SUITES
 from graybench.reference_scan import inspect_reference_scan, run_evidence_cases
 from graybench.upstream import UpstreamJudge
 from graybench.upstream_evidence import verify_review_judgment
@@ -242,7 +243,7 @@ def inspect_oracle_review(path: Path, cache: Path) -> dict:
         raise ValueError("Oracle-review source manifest digest mismatch")
     pinned = {}
     for suite in sorted({key.split("/", 1)[0] for key in cases}):
-        if suite not in {"normal", "hard"}:
+        if suite not in set(QHE_SUITES):
             raise ValueError("Unknown oracle-review suite")
         pinned.update(
             (f"{suite}/{task.public.task_id}", task.digest) for task in load_suite(suite, cache)

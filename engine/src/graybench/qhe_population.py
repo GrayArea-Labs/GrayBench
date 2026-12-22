@@ -1,9 +1,11 @@
 """Pinned QHE populations, independent of the dataset loader."""
 
 from collections.abc import Mapping
-from typing import Literal
+from typing import Literal, get_args
 
 QheSuite = Literal["normal", "hard"]
+# Qiskit HumanEval suites in pinned order; graybench.suites registers each one.
+QHE_SUITES: tuple[str, ...] = get_args(QheSuite)
 PINS = {
     "normal": {
         "repo": "Qiskit/qiskit_humaneval",

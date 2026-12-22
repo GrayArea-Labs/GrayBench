@@ -11,10 +11,11 @@ from pydantic import AfterValidator, ConfigDict, Field, model_validator
 from graybench.contracts import Contract, ExtractionPolicy, Protocol, PublicTask
 from graybench.datasets import JudgeTask
 from graybench.identity import identity
+from graybench.qhe_population import QheSuite
 
 NonBlank = Annotated[str, Field(pattern=r"\S")]
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
-Suite = Literal["normal", "hard"]
+Suite = QheSuite
 TaskKey = Annotated[str, Field(pattern=r"^(normal|hard)/qiskitHumanEval/(0|[1-9][0-9]*)$")]
 
 

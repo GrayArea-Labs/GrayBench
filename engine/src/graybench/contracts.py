@@ -17,6 +17,12 @@ from graybench.request_headers import (
     freeze_public_headers,
     validate_frozen_public_headers,
 )
+from graybench.suites import (
+    PopulationName,
+    SuiteName,
+    get_suite,
+    require_suite_population,
+)
 
 
 class Contract(BaseModel):
@@ -30,7 +36,7 @@ class Contract(BaseModel):
 class PublicTask(Contract):
     """The only task data a provider is allowed to receive."""
 
-    suite: Literal["normal", "hard"]
+    suite: SuiteName
     task_id: str = Field(min_length=1)
     family_id: str = Field(min_length=1)
     prompt: str = Field(min_length=1)
@@ -406,10 +412,8 @@ class Protocol(Contract):
     native_cohort_digest: str | None = Field(
         default=None, pattern="^[0-9a-f]{64}$", exclude_if=lambda value: value is None
     )
-    native_suite: Literal["normal", "hard"] | None = Field(
-        default=None, exclude_if=lambda value: value is None
-    )
-    native_population: Literal["offline_143", "extended_151", "custom_development"] | None = Field(
+    native_suite: SuiteName | None = Field(default=None, exclude_if=lambda value: value is None)
+    native_population: PopulationName | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
     native_exception_policy: Literal["test_exception_is_failure_v1"] | None = Field(
@@ -421,9 +425,7 @@ class Protocol(Contract):
     protected_cohort_digest: str | None = Field(
         default=None, pattern="^[0-9a-f]{64}$", exclude_if=lambda value: value is None
     )
-    protected_suite: Literal["normal", "hard"] | None = Field(
-        default=None, exclude_if=lambda value: value is None
-    )
+    protected_suite: SuiteName | None = Field(default=None, exclude_if=lambda value: value is None)
     protected_population: Literal["custom_development"] | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
@@ -564,11 +566,15 @@ class Protocol(Contract):
         if self.track == "qhe-pinned-native-v1":
             if self.schema_version != "3.3" or any(value is None for value in native_fields):
                 raise ValueError("Native track requires protocol 3.3 and complete cohort identity")
+            if "native" not in get_suite(self.native_suite).tracks:
+                raise ValueError(f"Suite {self.native_suite!r} does not support the native track")
+            require_suite_population(self.native_suite, self.native_population)
             if any(not key.startswith(f"{self.native_suite}/") for key in self.task_keys):
                 raise ValueError("Native protocol cannot mix suites")
             if self.native_population == "extended_151" and (
                 self.ibm_snapshot_digest is None
-                or self.task_keys != full_task_keys(self.native_suite)
+                or self.task_keys
+                != get_suite(self.native_suite).population("extended_151").task_keys()
             ):
                 raise ValueError("Native extended scope requires an IBM snapshot and all 151 tasks")
         elif any(value is not None for value in native_fields):
@@ -582,7 +588,12 @@ class Protocol(Contract):
                 raise ValueError(
                     "Protected track requires protocol 3.3 and complete cohort identity"
                 )
-            expected = {f"{self.protected_suite}/qiskitHumanEval/{number}" for number in range(151)}
+            suite = get_suite(self.protected_suite)
+            if "protected" not in suite.tracks:
+                raise ValueError(
+                    f"Suite {self.protected_suite!r} does not support the protected track"
+                )
+            expected = suite.key_set()
             scheduled = set(self.task_keys)
             if (
                 not scheduled <= expected

@@ -23,7 +23,7 @@ from graybench.contracts import (
     reject_model_credential,
     require_credential_scope_for_new_run,
 )
-from graybench.datasets import PINS, JudgeTask, load_suite
+from graybench.datasets import JudgeTask, dataset_pin, load_suite
 from graybench.identity import identity
 from graybench.judgment_evidence import POLICY, validate_judgment_result
 from graybench.ledger import Ledger, StateError
@@ -37,6 +37,7 @@ from graybench.protected_value_contract import (
 from graybench.protected_value_runner import ValueRunner
 from graybench.provenance import source_manifest
 from graybench.providers import adapter, cohort_request_code, prepared_discovery
+from graybench.suites import SuiteName, get_suite
 
 
 def task_key(task: ProtectedSemanticTask) -> str:
@@ -45,12 +46,12 @@ def task_key(task: ProtectedSemanticTask) -> str:
 
 
 def suite_keys(suite: str) -> set[str]:
-    return {f"{suite}/qiskitHumanEval/{number}" for number in range(151)}
+    return set(get_suite(suite).task_keys())
 
 
 class ProtectedCohort(Contract):
     track: Literal["graybench-protected-semantic-v1"] = "graybench-protected-semantic-v1"
-    suite: Literal["normal", "hard"]
+    suite: SuiteName
     population: Literal["custom_development"] = "custom_development"
     label: str = Field(min_length=1)
     task_keys: tuple[str, ...] = Field(min_length=1)
@@ -70,7 +71,7 @@ class ProtectedCohort(Contract):
             or any(not reason.strip() for reason in self.excluded.values())
             or set(self.task_digests) != scheduled
             or any(len(digest) != 64 for digest in self.task_digests.values())
-            or self.dataset_pin != PINS[self.suite]
+            or self.dataset_pin != dataset_pin(self.suite)
         ):
             raise ValueError("Protected cohort must freeze one complete 151-task suite inventory")
         return self
@@ -114,7 +115,7 @@ def freeze_protected_cohort(
     tasks: tuple[ProtectedSemanticTask, ...],
     *,
     cache: Path,
-    suite: Literal["normal", "hard"],
+    suite: SuiteName,
     image: str,
     label: str,
     excluded: dict[str, str],
@@ -125,7 +126,7 @@ def freeze_protected_cohort(
         task_keys=tuple(task_key(task) for task in tasks),
         task_digests={task_key(task): task.digest for task in tasks},
         excluded=dict(excluded),
-        dataset_pin=dict(PINS[suite]),
+        dataset_pin=dataset_pin(suite),
         image=image,
         source_digest=source_manifest()["digest"],
     )
