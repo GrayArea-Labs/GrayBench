@@ -12,6 +12,7 @@ from graybench.graph_delta import DeltaGraphArena
 from graybench.graph_limits import validate_transport
 from graybench.graph_owned import GraphReconstructionError
 from graybench.graph_rpc import EXCEPTIONS, validate_arguments, validate_root_shapes, validate_roots
+from graybench.graph_singleton import SingletonSemantics
 from graybench.graph_wire import GraphArena, GraphLimits
 
 
@@ -25,6 +26,9 @@ def main():
     channel = sys.stdout
     calls = 0
     registry = PublicAnchorRegistry.capture()
+    # Peer data may update the judge's live factory singletons. Their gate
+    # meaning must stay the same across each candidate call.
+    singletons = SingletonSemantics()
     arena = GraphArena(
         side="judge",
         session=task["graph_session"],
@@ -51,6 +55,10 @@ def main():
     def exchange(args, kwargs, *, batch=False):
         nonlocal calls
         calls += 1
+        try:
+            trusted_gates = singletons.observe()
+        except WireError as exc:
+            raise BridgeFailure("infrastructure_error", str(exc)) from exc
         try:
             outgoing = arena.snapshot({"args": args, "kwargs": kwargs}, sequence=calls)
         except GraphReconstructionError as exc:
@@ -98,6 +106,8 @@ def main():
             expanded = prepared.snapshot if isinstance(arena, DeltaGraphArena) else wire["graph"]
             validate_root_shapes(expanded, response=True, raised=raised)
             roots = arena.commit(prepared)
+            if singletons.observe() != trusted_gates:
+                raise WireError("Candidate data changed a public gate singleton")
             validate_arguments(roots)
             if raised is None:
                 if roots["exception_args"] is not None:

@@ -23,6 +23,20 @@ DYNAMIC_MEASUREMENT_RECIPES = {
     ),
     "qhe73-x-basis-measurement-graph-v1": (73, "x_measurement", "circuit, qubit, clbit"),
     "qhe88-conditional-measurement-graph-v1": (88, "create_conditional_circuit", ""),
+    "qhe88-conditional-measurement-graph-v2": (88, "create_conditional_circuit", ""),
+}
+# v1 compares the last three decoded items before checking their types. Two
+# trailing one-qubit gates compare NumPy matrices, which raises ValueError, and
+# the judge scored that as infrastructure_error. v2 checks the types first.
+CHECKER_REVISIONS = {
+    "qhe88-conditional-measurement-graph-v2": (
+        "            assert len(items) >= 4 and items[-3] == items[-1] == Measurement(0, 0), (\n",
+        "            assert (\n"
+        "                len(items) >= 4\n"
+        "                and type(items[-3]) is type(items[-1]) is Measurement\n"
+        "                and items[-3] == items[-1] == Measurement(0, 0)\n"
+        "            ), (\n",
+    ),
 }
 SOURCE_RECORDS = {
     (51, "normal"): (
@@ -189,6 +203,11 @@ def revised_task(task, recipe):
         reference = prefix + reference
     source = Path(__file__).with_name("dynamic_measurement_oracle.py").read_text(encoding="utf-8")
     checker = source + f"\n\nDYNAMIC_TASK = {number}\n"
+    if recipe in CHECKER_REVISIONS:
+        old, new = CHECKER_REVISIONS[recipe]
+        if checker.count(old) != 1:
+            raise ValueError("Dynamic measurement checker revision no longer applies")
+        checker = checker.replace(old, new)
     if task.digest == pinned:
         return task.model_copy(
             update={

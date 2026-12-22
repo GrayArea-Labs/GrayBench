@@ -42,6 +42,18 @@ atomicity, raw definition updates, shared controlled-X bases and stale preparati
 handling. Initial factory-child binding versus replacement must be resolved
 explicitly; matching objects merely by equal values is insufficient.
 
+## Judge-side gate meaning
+
+Live binding lets candidate data change the judge's factory singletons. The
+judge accepts label, metadata and cache changes, which the alias tests depend
+on. It rejects changes to gate meaning. Before each call it records the class,
+name, width, parameters, control fields, base gate and definition content of
+all 31 factories, and it compares that record after the response is applied.
+A nested operation whose cached definition equals the definition its class
+builds counts as unchanged. A difference is scored `candidate_error`, and the
+bridge failure decides the attempt even if test code catches it. Protocol 4
+manifests record `graph_singleton_semantics: unchanged-per-call-v1`.
+
 ## Evidence
 
 Fixture: engine/review/singleton_ownership_diagnostic.py, SHA-256:

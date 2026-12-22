@@ -17,6 +17,7 @@ IMAGE = "sha256:2fc74bd3dd29a28154c566e21610072e24cda279c3d03f3ab8cd27f33c9b27bd
 RECIPE = "qhe108-choi-values-graph-v1"
 RETURN_REQUIRED_RECIPE = "qhe108-choi-values-graph-v2"
 SUBSYSTEM_RECIPE = "qhe108-choi-values-graph-v3"
+GUARDED_RECIPE = "qhe108-choi-values-graph-v4"
 
 
 def controls_module():
@@ -319,3 +320,68 @@ def test_isolated_choi_controls_match_predeclared_outcomes():
         for probe in module.probes(source):
             result = judge.evaluate(source, probe.completion)
             assert result.outcome == probe.expectation, (suite, probe.name, result.evidence)
+
+
+def non_iterable_returns():
+    from qiskit.quantum_info import Choi
+
+    return (lambda a, b: None, lambda a, b: Choi(a), lambda a, b: 3)
+
+
+@pytest.mark.skipif(not CACHE, reason="Pinned source cache required")
+@pytest.mark.parametrize("suite", ["normal", "hard"])
+def test_task108_guarded_recipe_fails_wrong_return_types(suite, model):
+    pytest.importorskip("qiskit")
+    from qiskit.quantum_info import Choi
+
+    cache = Path(CACHE)
+    source = load_suite(suite, cache)[108]
+    previous = build_setup(
+        "choi-subsystems", model, (source,), IMAGE, evaluation_recipe=SUBSYSTEM_RECIPE
+    )
+    current = build_setup("choi-guarded", model, (source,), IMAGE, evaluation_recipe=GUARDED_RECIPE)
+    (prior,), (revised,) = previous.tasks(cache), current.tasks(cache)
+    validate_cohort(current.protocol, (revised,), current.judge())
+    assert current.protocol.request_digests == previous.protocol.request_digests
+    assert current.protocol.judge_digest != previous.protocol.judge_digest
+    assert revised.public == prior.public
+    payload, _ = current.judge().configuration(revised)
+    assert payload["graph_call_exception_policy"] == "return-required-v1"
+
+    def correct(a, b):
+        first, second = Choi(a), Choi(b)
+        qubits = (2,) * (first.dim[0].bit_length() - 1)
+        return tuple(
+            Choi(value.data, input_dims=qubits, output_dims=qubits)
+            for value in (first, first.adjoint(), first.compose(second))
+        )
+
+    checker(revised)(correct)
+    for wrong in non_iterable_returns():
+        # v3 raised TypeError, which the judge scored as infrastructure_error.
+        with pytest.raises(TypeError):
+            checker(prior)(wrong)
+        with pytest.raises(AssertionError, match="Expected exactly three Choi values"):
+            checker(revised)(wrong)
+
+
+@pytest.mark.skipif(
+    not CACHE or not os.environ.get("GRAYBENCH_TEST_IMAGE"),
+    reason="Pinned image and cache required",
+)
+def test_task108_guarded_recipe_scores_non_iterable_return_as_fail():
+    from graybench.task108_revision import ChoiValuesJudge, revised_task
+
+    source = load_suite("hard", Path(CACHE))[108]
+    image = os.environ["GRAYBENCH_TEST_IMAGE"]
+    answer = (
+        "from qiskit.quantum_info import Choi\n"
+        "def initialize_adjoint_and_compose(data1, data2):\n"
+        "    return Choi(data1)\n"
+    )
+    previous = ChoiValuesJudge(image=image, track=SUBSYSTEM_RECIPE)
+    result = previous.evaluate(revised_task(source, track=SUBSYSTEM_RECIPE), answer)
+    assert result.outcome == "infrastructure_error", result.evidence
+    guarded = ChoiValuesJudge(image=image, track=GUARDED_RECIPE)
+    result = guarded.evaluate(revised_task(source, track=GUARDED_RECIPE), answer)
+    assert result.outcome == "fail", result.evidence

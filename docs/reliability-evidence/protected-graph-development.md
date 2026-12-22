@@ -45,6 +45,17 @@ protocol downgrade, unsupported exception metadata and execution timeout cannot
 be converted into a successful judgment this way. These failures remain distinct
 from legitimate candidate value-exceptions.
 
+Candidate data can update the judge's live factory singletons, such as `HGate()`.
+Before the December 2026 fix, one response could rename the judge's H gate to
+`x`, add a parameter or replace its definition. Fresh trusted circuits then
+reported the wrong name and decomposed to X. The judge now records the gate
+meaning of all 31 factory singletons before each call and compares it after
+the response is applied. The record covers class, name, width, parameters,
+control fields, base gate and definition content. A change is a
+`candidate_error`. Labels, definition metadata and lazily cached standard
+definitions still transfer. Protocol 4 manifests name this rule as
+`graph_singleton_semantics: unchanged-per-call-v1`.
+
 Protected tests also cover normal-suite public prefixes, candidate global changes
 after bootstrap, circuit-only singleton mutation, exclusion of private tests and
 references from candidate files, bootstrap mismatch before authorization, container

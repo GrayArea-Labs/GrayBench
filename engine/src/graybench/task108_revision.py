@@ -11,6 +11,7 @@ from graybench.upstream import UpstreamJudge
 TRACK = "qhe108-choi-values-graph-v1"
 RETURN_REQUIRED_TRACK = "qhe108-choi-values-graph-v2"
 SUBSYSTEM_TRACK = "qhe108-choi-values-graph-v3"
+GUARDED_TRACK = "qhe108-choi-values-graph-v4"
 SOURCE_DIGESTS = {
     "normal": "37f0d8dab549f91ee6960add0bfba01135fd36cd05f60f31fc62d738e47c5f9d",
     "hard": "4c80e1d2943add5b96a5ef85f32dda48d4ebddd9738b58d4bb4e2e64e5168e07",
@@ -99,10 +100,27 @@ SUBSYSTEM_CHECK = CHECK.replace(
     "            )\n"
     "            data = np.asarray(value.data)",
 )
+# v1 to v3 convert the return with tuple() and index Choi data before checking
+# its type, so a wrong return such as None or one Choi raised TypeError. The
+# judge scored that as infrastructure_error. v4 keeps the v3 public contract and
+# turns those wrong values into assertion failures.
+GUARDED_CHECK = SUBSYSTEM_CHECK.replace(
+    "        actual = tuple(candidate(first.copy(), second.copy()))\n",
+    "        returned = candidate(first.copy(), second.copy())\n"
+    "        try:\n"
+    "            actual = tuple(returned)\n"
+    "        except Exception:\n"
+    "            raise AssertionError('Expected exactly three Choi values') from None\n",
+).replace(
+    "            assert np.isfinite(data).all(), 'Nonfinite Choi data'\n",
+    "            assert data.dtype.kind in 'biufc', 'Non-numeric Choi data'\n"
+    "            assert np.isfinite(data).all(), 'Nonfinite Choi data'\n",
+)
 CHOI_RECIPES = {
     TRACK: (REQUIREMENT, CHECK),
     RETURN_REQUIRED_TRACK: (REQUIREMENT, CHECK),
     SUBSYSTEM_TRACK: (SUBSYSTEM_REQUIREMENT, SUBSYSTEM_CHECK),
+    GUARDED_TRACK: (SUBSYSTEM_REQUIREMENT, GUARDED_CHECK),
 }
 PINNED_DESCRIPTION = (
     "Initialize Choi matrices for the given data1 and data2 as inputs. Compute data1 "

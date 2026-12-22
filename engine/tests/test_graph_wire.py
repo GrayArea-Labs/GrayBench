@@ -268,3 +268,53 @@ def test_snapshot_records_do_not_expose_mutable_immutable_history():
     with pytest.raises(WireError, match="immutable"):
         sender.prepare(receiver.snapshot({"value": remote}, sequence=1), sequence=1)
     assert original == (1,)
+
+
+def shortcut_chain(length, *, step=30, leaf_first=True):
+    """Nested tuples plus a list that reaches every 30th link from the deep end."""
+    chain = [
+        {"id": f"c:{index}", "kind": "tuple", "state": [{"ref": f"c:{index + 1}"}]}
+        for index in range(length - 1)
+    ]
+    chain.append({"id": f"c:{length - 1}", "kind": "tuple", "state": [0]})
+    shortcuts = {
+        "id": f"c:{length}",
+        "kind": "list",
+        "state": [{"ref": f"c:{index}"} for index in reversed(range(0, length, step))],
+    }
+    nodes = [shortcuts, *(reversed(chain) if leaf_first else chain)]
+    return {
+        "format": "call_graph_v1",
+        "session": "test",
+        "sequence": 1,
+        "roots": {"a": {"ref": f"c:{length}"}, "b": {"ref": "c:0"}},
+        "nodes": nodes,
+    }
+
+
+@pytest.mark.parametrize("leaf_first", [True, False])
+def test_shared_shortcuts_cannot_hide_deep_tuple_nesting(leaf_first):
+    receiver = GraphArena(side="judge", session="test", limits=GraphLimits())
+    with pytest.raises(WireError, match="nesting"):
+        receiver.prepare(shortcut_chain(5000, leaf_first=leaf_first), sequence=1)
+
+
+def test_longest_path_counts_when_a_shared_child_is_seen_first():
+    leaf = (1,)
+    middle = (leaf,)
+    sender, receiver = arenas(depth=3)
+    value = transfer(sender, receiver, {"value": ([leaf], (middle,))}, 1)["value"]
+    assert value[0][0] is value[1][0][0]
+    # The leaf is first reached at depth 2. The longer path through the tuples has 4 links.
+    sender, _ = arenas(depth=3)
+    with pytest.raises(WireError, match="nesting"):
+        sender.snapshot({"value": ([leaf], ((middle,),))}, sequence=1)
+
+
+def test_mutable_cycles_add_no_depth():
+    sender, receiver = arenas(depth=3)
+    items = []
+    items.append(items)
+    items.append((items,))
+    result = transfer(sender, receiver, {"value": items}, 1)["value"]
+    assert result[0] is result and result[1][0] is result

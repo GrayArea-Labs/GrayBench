@@ -37,6 +37,18 @@ Z branch is evaluated as an operator because the preceding measurement
 collapses the state and the second measurement alone cannot observe
 that phase change.
 
+## Task 88 measurement guard
+
+`qhe88-conditional-measurement-graph-v1` compares the last three decoded
+items with `Measurement(0, 0)` before it checks their types. When the
+returned circuit ends with two one-qubit gates on the same wire, the
+comparison reaches two NumPy matrices and raises `ValueError`. The graph
+judge scored that as `infrastructure_error`, which blocks the run.
+`qhe88-conditional-measurement-graph-v2` keeps the v1 prompt and asserts that
+both items are measurements first. The default Protected plans select v2
+with the same `return-required-v1` call policy. v1 keeps its checker for
+replay.
+
 ## Verification
 
 Both production graph workers ran in separate local processes using

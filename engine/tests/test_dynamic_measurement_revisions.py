@@ -19,7 +19,7 @@ RECIPES = {
     61: "qhe61-measurement-registers-graph-v1",
     72: "qhe72-conditional-gate-truth-table-graph-v1",
     73: "qhe73-x-basis-measurement-graph-v1",
-    88: "qhe88-conditional-measurement-graph-v1",
+    88: "qhe88-conditional-measurement-graph-v2",
 }
 ARGS = {
     51: "data",
@@ -124,6 +124,19 @@ circuit.measure(qubit, clbit)""",
     (
         88,
         ALTERNATIVES[88].replace("qc.measure(0, 0)\nreturn qc", "return qc"),
+        "two required measurements",
+    ),
+    # v1 compared two gate matrices here and raised ValueError.
+    (
+        88,
+        "qc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.s(0)\nqc.h(0)\nqc.s(0)\nreturn qc",
+        "two required",
+    ),
+    (
+        88,
+        ALTERNATIVES[88].replace(
+            "qc.measure(0, 0)\nreturn qc", "qc.measure(0, 0)\nqc.h(0)\nreturn qc"
+        ),
         "two required measurements",
     ),
 ]

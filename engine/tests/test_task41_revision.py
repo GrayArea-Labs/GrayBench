@@ -113,7 +113,7 @@ def test_exact_source_revision_and_campaign_reconstruction(suite, model):
             judge.revise(changed)
     payload, manifest = judge.configuration(task)
     assert "graph_transport" not in payload
-    assert manifest["inner"]["protocol"] == "upstream-proxy-v1"
+    assert manifest["inner"]["protocol"] == "upstream-proxy-v2"
     assert manifest["source_task_digest"] == source.digest
     assert manifest["public_contract_digest"] == task.public.digest
     assert manifest["release_eligible"] is False

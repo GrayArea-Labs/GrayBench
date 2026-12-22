@@ -99,7 +99,7 @@ def test_exact_source_contracts_and_request_bytes(pinned, model):
         payload, manifest = frozen.judge().configuration(task)
         if task.condition.recipe != RECIPES[5]:
             assert "graph_transport" not in payload
-            assert manifest["inner"]["protocol"] == "upstream-proxy-v1"
+            assert manifest["inner"]["protocol"] == "upstream-proxy-v2"
         else:
             assert payload["graph_transport"]["mode"] == "delta-v1"
         assert manifest["source_task_digest"] == source.digest

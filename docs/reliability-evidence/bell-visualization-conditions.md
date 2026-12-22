@@ -47,6 +47,17 @@ unitary preparations cover multiple Bell phases, unequal state weights,
 changed parity and a product state.
 [StatevectorEstimator API](https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.4/qiskit.primitives.StatevectorEstimator)
 
+## Task 29 layout guard
+
+`qhe29-athens-layout-figure-graph-v1` and `-v2` call `initial_index_layout()`
+and `final_index_layout()` on the returned `TranspileLayout` without a guard.
+A wrong answer whose layout lacks the input qubit count or final layout
+raised `TypeError` in the trusted checker. The graph judge scored that as
+`infrastructure_error`, which blocks the run. `qhe29-athens-layout-figure-graph-v3`
+keeps the v2 prompt and return policy and turns any error from those two calls
+into the assertion "Invalid returned transpile layout". The default Protected
+plans select v3. v1 and v2 keep their checkers for replay.
+
 ## Verification
 
 The focused regression passed 187 tests. Separate staged host

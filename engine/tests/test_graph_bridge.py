@@ -380,3 +380,74 @@ def test_anchor_bootstrap_mismatch_is_infrastructure_before_candidate_authorizat
         )
     assert raised.value.evidence["candidate_authorized"] is False
     assert "CANDIDATE_SHOULD_NOT_RUN" not in raised.value.evidence["observed_stderr"]
+
+
+SINGLETON_TAMPER_CHECK = """from qiskit import QuantumCircuit
+from qiskit.circuit.library import HGate
+def check(candidate):
+    returned = candidate()
+    qc = QuantumCircuit(1)
+    qc.h(0)
+    gate = HGate()
+    # A fresh trusted H circuit passes only if candidate data rewrote the judge's H.
+    assert (
+        gate.name != 'h'
+        or gate.params != []
+        or qc.decompose().count_ops() != {'u': 1}
+        or qc.data[0].operation.name != 'h'
+    )
+"""
+
+
+@pytest.mark.parametrize(
+    "tamper",
+    [
+        "vars(HGate())['_name'] = 'x'",
+        "list.append(HGate()._params, 1.0)",
+        "replacement = QuantumCircuit(1)\n    replacement.x(0)\n"
+        "    vars(HGate())['_definition'] = replacement",
+        "HGate()._definition.x(0)",
+    ],
+)
+def test_candidate_cannot_rewrite_judge_gate_singletons(tamper):
+    code = f"""from qiskit import QuantumCircuit
+from qiskit.circuit.library import HGate
+from graybench.graph_singleton import singleton_classes
+singleton_classes()
+def answer():
+    qc = QuantumCircuit(1)
+    qc.h(0)
+    qc.data[0].operation
+    {tamper}
+    return qc
+"""
+    result = judge(SINGLETON_TAMPER_CHECK, code)
+    assert result.outcome == "candidate_error", result
+    assert result.evidence["detail"] == "Candidate data changed a public gate singleton"
+
+
+def test_singleton_label_and_lazy_definition_caches_still_transfer():
+    result = judge(
+        """from qiskit import QuantumCircuit
+from qiskit.circuit.library import C4XGate, HGate
+def check(candidate):
+    qc = candidate()
+    assert HGate().label == 'candidate label'
+    assert qc.decompose().count_ops()['u'] == 1
+    assert HGate().name == 'h' and HGate().definition.count_ops() == {'u': 1}
+""",
+        """from qiskit import QuantumCircuit, transpile
+from qiskit.circuit.library import C4XGate, HGate
+def answer():
+    qc = QuantumCircuit(5)
+    qc.h(0)
+    qc.append(C4XGate(), range(5))
+    for item in C4XGate().definition.data:
+        item.operation.definition
+    transpile(qc, basis_gates=['u', 'cx'])
+    vars(HGate())['_label'] = 'candidate label'
+    return qc
+""",
+    )
+    assert result.outcome == "pass", result
+    assert result.evidence["manifest"]["graph_singleton_semantics"] == "unchanged-per-call-v1"

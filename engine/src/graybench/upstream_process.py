@@ -10,7 +10,8 @@ from circuit_wire import WireError, WireLimitError
 from value_wire import CIRCUIT_RECORD, decode, decode_circuit_result, encode
 
 
-class BridgeFailure(Exception):
+class BridgeFailure(BaseException):
+    # A test that catches Exception must not turn a candidate failure into a pass.
     def __init__(self, outcome, detail):
         self.outcome, self.detail = outcome, detail
 
@@ -19,10 +20,31 @@ def main():
     task = json.loads(Path("/judge/task.json").read_text(encoding="utf-8"))
     channel = sys.stdout
     calls = 0
+    bridge_failure = None
     result_policy = task.get("result_policy")
     decode_result = decode_circuit_result if result_policy == CIRCUIT_RECORD else decode
 
     def proxy(*args, **kwargs):
+        nonlocal bridge_failure
+        if bridge_failure is not None:
+            raise bridge_failure
+        try:
+            return exchange(args, kwargs)
+        except BridgeFailure as exc:
+            bridge_failure = exc
+            raise
+        except BaseException as exc:
+            # Record the failure before reading its diagnostic, which may also fail.
+            bridge_failure = BridgeFailure(
+                "infrastructure_error", "Unexpected trusted bridge failure"
+            )
+            try:
+                bridge_failure.detail += f": {type(exc).__name__}: {exc}"[:4096]
+            except BaseException:
+                pass
+            raise bridge_failure from exc
+
+    def exchange(args, kwargs):
         nonlocal calls
         calls += 1
         try:
@@ -92,6 +114,10 @@ def main():
             "infrastructure_error",
             {"exception": type(exc).__name__, "detail": str(exc)[:4096]},
         )
+    # Tests may catch any exception around a candidate call. A recorded bridge
+    # failure still decides the outcome.
+    if bridge_failure is not None:
+        outcome, evidence = bridge_failure.outcome, {"detail": bridge_failure.detail}
     print(
         json.dumps(
             {"kind": "judgment", "outcome": outcome, "evidence": {**evidence, "calls": calls}},
