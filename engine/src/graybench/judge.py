@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from graybench.docker_runtime import (
+    THREAD_POLICY,
     DockerRuntimeError,
     bind_local_docker,
     docker_runtime_manifest,
@@ -76,6 +77,8 @@ class ProtectedJudge:
             "timeout": self.timeout,
             "output_limit": self.limit,
             "memory_bytes": 4 * 1024**3,
+            "memory_swap_bytes": 4 * 1024**3,
+            "thread_policy": THREAD_POLICY,
             "cpus": 1,
             "protocol": 1,
         }
@@ -131,6 +134,8 @@ class ProtectedJudge:
                 "128",
                 "--memory",
                 "4g",
+                "--memory-swap",
+                "4g",
                 "--cpus",
                 "1",
                 "--user",
@@ -145,6 +150,8 @@ class ProtectedJudge:
                 "HOME=/tmp",
                 "--env",
                 "OMP_NUM_THREADS=1",
+                "--env",
+                "RAYON_NUM_THREADS=1",
                 self.image,
                 "python",
                 "-u",

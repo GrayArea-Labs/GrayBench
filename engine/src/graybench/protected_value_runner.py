@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import get_args
 
 from graybench.docker_runtime import (
+    THREAD_POLICY,
     bind_local_docker,
     docker_runtime_manifest,
     prepare_readonly_bind_tree,
@@ -117,6 +118,8 @@ def value_command(
         "HOME=/tmp",
         "--env",
         "OMP_NUM_THREADS=1",
+        "--env",
+        "RAYON_NUM_THREADS=1",
         image,
         "python",
         "-u",
@@ -186,6 +189,7 @@ class ValueRunner:
             "cpus": self.cpus,
             "pids_limit": self.pids_limit,
             "tmpfs_bytes": self.tmpfs_bytes,
+            "thread_policy": THREAD_POLICY,
             "origin_claim": "candidate_submitted_value_only",
             "release_eligible": False,
             **(

@@ -10,6 +10,9 @@ from pathlib import Path
 
 CONTEXT_HOST = "{{json .Endpoints.docker.Host}}"
 PROXY_VARIABLES = {"HTTP_PROXY", "HTTPS_PROXY", "FTP_PROXY", "ALL_PROXY", "NO_PROXY"}
+# Containers receive OMP_NUM_THREADS=1 and RAYON_NUM_THREADS=1. Without the Rayon
+# setting, Qiskit sizes its Rust pool to the host CPUs, which can exceed --pids-limit.
+THREAD_POLICY = "omp-1-rayon-1-v1"
 
 
 class DockerRuntimeError(OSError):
