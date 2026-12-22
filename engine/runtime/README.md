@@ -64,8 +64,59 @@ containing both cached pinned suites. The `qualification` group locks the
 test host's OpenQASM parser, drawing, Aer and local fake-backend dependencies.
 
 ```sh
-uv run --locked --extra dataset --extra qiskit --group qualification pytest -q
+uv run --locked --extra dataset --extra qiskit --group qualification pytest -rs -q
 ```
+
+### Local full-regression runner script
+
+A plain `pytest` run skips over half of `engine/tests` when the pinned dataset
+cache and immutable Docker images are not configured. Protected QPY file-judge
+tests (`tests/test_file_judge.py`) also require `GRAYBENCH_TEST_PARSER_IMAGE`
+in addition to `GRAYBENCH_TEST_CACHE` and `GRAYBENCH_TEST_IMAGE`. CI workflows do
+not set these variables, so they only run when you run them locally.
+
+`scripts/run_full_regression.py` runs the whole pipeline on Windows, Linux, or
+macOS and reuses local caches so repeat runs do not re-download or rebuild:
+
+1. Runs `inventory --download` into `<repo>/data/datasets` by default (override
+   with `--cache DIR` or `GRAYBENCH_TEST_CACHE`; `--skip-download` verifies an
+   existing cache's pinned SHA-256 hashes without network access).
+2. Builds the `evaluator` and `qpy-parser` targets from `Dockerfile.pinned` with
+   BuildKit and `--provenance=false`, reusing cached Docker layers unless
+   `--no-cache` is passed (the parser build always reuses the evaluator's layers).
+   To reuse already-built images instead, pass both `--image sha256:...` and
+   `--parser-image sha256:...` (or set the matching environment variables).
+3. Verifies the evaluator and parser pair with `verify_runtime.py` (package
+   fingerprints, Bell and OpenQASM 3 smoke checks, and parser layer extension),
+   failing fast before tests if anything mismatches.
+4. Runs `python -u -m pytest -rs --durations=20` with `GRAYBENCH_TEST_CACHE`,
+   `GRAYBENCH_TEST_IMAGE`, and `GRAYBENCH_TEST_PARSER_IMAGE` exported into the
+   environment. `-rs` prints remaining skip reasons and `--durations=20` shows
+   where wall time goes.
+
+Run from `engine/`:
+
+```sh
+uv run --locked --extra dataset --extra qiskit --group qualification python scripts/run_full_regression.py
+```
+
+For a fast focused Docker check of the runtime, parser, and file judge instead of
+the multi-hour full suite, pass pytest arguments after `--` (include `-rs`
+yourself when overriding defaults):
+
+```sh
+uv run --locked --extra dataset --extra qiskit --group qualification python scripts/run_full_regression.py -- tests/test_runtime_reproduction.py tests/test_runtime_parser_reproduction.py tests/test_file_judge.py -rs --durations=15
+```
+
+Docker tests need a daemon serving `linux/amd64` images (native Linux is fastest;
+Docker Desktop with Linux containers also works on Windows, but spawning thousands
+of isolated judge containers makes a full run slow). Even with all three variables
+set, a small number of specialized tests intentionally skip unless their separate
+artifacts are provided (`GRAYBENCH_TEST_AI_IMAGE` for the extended AI transpilation
+image, `GRAYBENCH_TEST_SAMPLER_PYTHON` for a pinned sampler interpreter, and
+`GRAYBENCH_TEST_BROKEN_QASM_IMAGE` for a deliberately broken QASM importer control
+image with identical package metadata), alongside the suite's explicit `xfail` and
+platform-specific markers.
 
 Save the build logs, verifier output and the image IDs alongside the test
 report. Freeze the inspected evaluator with
