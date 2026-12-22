@@ -191,7 +191,11 @@ def encode_circuit(circuit, *, depth=0, operation_budget=None):
         )
     for registers in (circuit.qregs, circuit.cregs):
         for register in registers:
-            owning = all(bit._register == register for bit in register)
+            owning = (
+                all(bit._register == register for bit in register)
+                if len(register)
+                else register == type(register)(0, register.name)
+            )
             if not owning and owns_bits(register.name, len(register), bit_origins(register)):
                 # The decoder rebuilds this record as the owning register.
                 raise WireError("An alias register that matches its owner needs an explicit codec")
@@ -451,8 +455,9 @@ def decode_circuit(value, *, depth=0, operation_budget=None):
     ):
         for name, bits in value[key]:
             if owns_bits(name, len(bits), [origins[i] for i in bits]):
-                # Restore the owning register itself, not an alias over its bits.
-                circuit.add_register(owned[name, len(bits)])
+                # Restore the owning register itself, not an alias over its bits. An
+                # empty register has no bit to carry its owner, so build it here.
+                circuit.add_register(owned.get((name, len(bits))) or register_type(0, name))
             else:
                 circuit.add_register(register_type(name=name, bits=[members[i] for i in bits]))
     circuit.name = value["name"]

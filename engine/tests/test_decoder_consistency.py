@@ -148,3 +148,17 @@ def test_circuit_v5_still_decodes_saved_identity_routing_records():
     record["layout"]["routing"] = [0, 1]
     decoded = decode_circuit(record)
     assert decoded.layout.routing_permutation() == [0, 1]
+
+
+def test_circuit_v5_restores_an_empty_owning_register():
+    circuit = QuantumCircuit(QuantumRegister(0, "empty"), QuantumRegister(2, "q"))
+    decoded = decode_circuit(encode_circuit(circuit))
+    assert decoded.qregs == [QuantumRegister(0, "empty"), QuantumRegister(2, "q")]
+    generated = QuantumCircuit(QuantumRegister(0))
+    assert decode_circuit(encode_circuit(generated)).qregs == generated.qregs
+
+
+def test_circuit_v5_refuses_an_empty_alias_register():
+    circuit = QuantumCircuit(QuantumRegister(name="empty", bits=[]))
+    with pytest.raises(WireError, match="explicit codec"):
+        encode_circuit(circuit)
