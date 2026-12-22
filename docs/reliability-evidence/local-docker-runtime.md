@@ -81,7 +81,7 @@ Resume with the original ledger and run ID after the previous driver has
 exited and the image ID verifies. The scheduler handles a saved response
 awaiting judgment before dispatching another sample. Use `--max-steps 1`
 to inspect that step when there is a saved response pending. An uncertain
-delivery still follows the [delivery recovery policy](../../engine/README.md#campaigns-and-provenance).
+delivery still follows the [delivery recovery policy](../guide/campaigns.md).
 
 In two live preflight stops, Gemini Native Normal retained 127 answers
 and OpenAI Native Hard retained 174. Each had one answer awaiting judgment.

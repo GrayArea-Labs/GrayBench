@@ -140,7 +140,7 @@ The selected tests exercised Native Normal and Hard reference and wrong-answer
 controls, the Normal continuation policy, and Protected Task 82 file judging
 with the separate QPY parser. The linked receipt specifies the exact selectors,
 images, source and report digests. The separate v6
-[first-run walkthrough](../README.md#one-task-ollama-run) passed both
+[first-run walkthrough](../../docs/guide/ollama-walkthrough.md) passed both
 pre-dispatch controls and exported a ledger whose bundle verified against
 its manifest digest. These checks made zero provider requests.
 [Docker qualification receipt](../../docs/reliability-evidence/artifacts/engine-docker-qualification-b770488-2026-12-01.json)

@@ -53,7 +53,7 @@ same distribution of worker interfaces.
 Graph and proxy scores describe correctness of the submitted representations
 under their declared contracts. The host validates the data and owns the
 verdict. The candidate process owns its encoding. A claim about the origin of
-a native Qiskit object would require additional evidence. [Execution conditions](../../engine/README.md#execution-conditions)
+a native Qiskit object would require additional evidence. [Execution conditions](../benchmarks/qhe/conditions.md)
 
 Both frozen Task 2 conditions use a numeric amplitude contract. The six
 expected failures in the Linux regression exercise older Task 2 encoder
